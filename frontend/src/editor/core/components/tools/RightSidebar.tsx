@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Transition, useDirection } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
+import { useMeasurementDocked } from "../../../features/measurement";
 import { useTranslation } from "react-i18next";
 import { useToolWorkflow } from "@editor/contexts/ToolWorkflowContext";
 import { useNavigationActions } from "@editor/contexts/NavigationContext";
@@ -53,6 +54,8 @@ export default function RightSidebar() {
   });
 
   const [allToolsView, setAllToolsView] = useState(false);
+  const measurementDocked = useMeasurementDocked();
+
 
   const handleShowAllTools = () => setAllToolsView(true);
 
@@ -142,6 +145,11 @@ export default function RightSidebar() {
             position: "relative",
           }}
         >
+          <div id="stirling-measure-native-slot"
+            className="stirling-measure-native-slot"
+            style={{ display: measurementDocked ? "flex" : "none", flex: 1, minHeight: 0, flexDirection: "column", overflow: "hidden" }}
+          />
+          <div style={{ display: measurementDocked ? "none" : "flex", flex: 1, minHeight: 0, flexDirection: "column" }}>
           <>
             {policiesEnabled && <EditorPipelinesPanel />}
             <div className="tool-panel__stage">
@@ -219,6 +227,7 @@ export default function RightSidebar() {
               </Transition>
             </div>
           </>
+          </div>
         </div>
       )}
 

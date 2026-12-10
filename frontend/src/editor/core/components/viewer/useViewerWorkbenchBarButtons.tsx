@@ -53,6 +53,7 @@ function panelPopoverPosition(isPhone: boolean, railOwned: boolean) {
 export function useViewerWorkbenchBarButtons(
   isRulerActive?: boolean,
   setIsRulerActive?: (v: boolean) => void,
+  openMeasurementPanel?: () => void,
   customScale?: MeasureScale | null,
   setCustomScale?: (scale: MeasureScale | null) => void,
   isScaleCalibrationActive?: boolean,
@@ -253,6 +254,7 @@ export function useViewerWorkbenchBarButtons(
     const toggleRuler = () =>
       leaveTextEditThen(() => {
         const next = !isRulerActive;
+        if (next) openMeasurementPanel?.(); // målepanelet åpnes når linjalen slås på
         setIsRulerActive?.(next);
         if (next && isPanning) {
           viewer.panActions.disablePan();
@@ -747,6 +749,7 @@ export function useViewerWorkbenchBarButtons(
     leaveTextEditThen,
     rulerLabel,
     rulerSettingsLabel,
+    openMeasurementPanel,
     isRulerActive,
     setIsRulerActive,
     handleStartScaleCalibration,
