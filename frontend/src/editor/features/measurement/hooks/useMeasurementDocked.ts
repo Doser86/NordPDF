@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** Read the measurement panel docking state without owning it in Stirling core. */
+/** Read the measurement panel docking state without owning it in NordPDF core. */
 export function useMeasurementDocked(): boolean {
   const [measurementDocked, setMeasurementDocked] = useState(false);
 

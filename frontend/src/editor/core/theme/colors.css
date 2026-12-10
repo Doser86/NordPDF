@@ -32,9 +32,9 @@ html[data-app-theme="light"] {
   --c-border-subtle: var(--p-gray-200);
   --c-border-strong: var(--p-gray-400);
 
-  --c-primary: var(--p-blue-500);
-  --c-primary-hover: var(--p-blue-600);
-  --c-primary-subtle: color-mix(in srgb, var(--p-blue-500) 10%, transparent);
+  --c-primary: var(--p-nord-500);
+  --c-primary-hover: var(--p-nord-600);
+  --c-primary-subtle: color-mix(in srgb, var(--p-nord-500) 10%, transparent);
   /* Accent used as TEXT (links, toggles): a deeper hue that clears 4.5:1 on
      light surfaces, where --c-primary itself does not. */
   --c-accent-text: var(--p-blue-700);
@@ -95,8 +95,8 @@ html[data-app-theme="light"] {
      marks, vendor colours, categorical avatar dots, static illustrations,
      and the multi-hue gradients on feature/upgrade/onboarding surfaces.
      Named here so components reference a --c-* token, never a raw --p-*. */
-  --c-brand-mark: var(--p-brand-red-650);
-  --c-brand-mark-soft: var(--p-brand-red-400); /* Stirling logo mark fill */
+  --c-brand-mark: var(--p-nord-600);
+  --c-brand-mark-soft: var(--p-nord-400); /* Stirling logo mark fill */
   --c-accent-stripe: var(--p-periwinkle-500); /* Stripe "connect" CTA */
 
   /* Feature-accent hues (fixed) used as stops in multi-hue gradients. */
@@ -184,9 +184,9 @@ html[data-app-theme="midnight"] {
   --c-border-subtle: rgba(255, 255, 255, 0.05);
   --c-border-strong: var(--p-zinc-500);
 
-  --c-primary: var(--p-blue-500);
-  --c-primary-hover: var(--p-blue-700);
-  --c-primary-subtle: color-mix(in srgb, var(--p-blue-500) 15%, transparent);
+  --c-primary: var(--p-nord-500);
+  --c-primary-hover: var(--p-nord-700);
+  --c-primary-subtle: color-mix(in srgb, var(--p-nord-500) 15%, transparent);
 
   --c-success: var(--p-green-500);
   --c-danger: var(--p-red-500);
@@ -208,7 +208,7 @@ html[data-app-theme="midnight"] {
 
 /* ── Base accent — fixed default (blue buttons); [data-accent="default"] blocks at the end keep surfaces neutral. LIGHT base here, DARK base next. ── */
 html[data-app-theme="custom"] {
-  --c-primary: var(--p-blue-500);
+  --c-primary: var(--p-nord-500);
   /* Also the accent text colour (--_text), so 80% keeps 4.5:1 on the canvas. */
   --c-primary-hover: color-mix(in srgb, var(--c-primary) 80%, var(--p-black));
   --c-primary-subtle: color-mix(in srgb, var(--c-primary) 14%, transparent);

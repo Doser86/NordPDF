@@ -1234,7 +1234,7 @@ const EmbedPdfViewerContent = ({
     redactionsApplied,
   ]);
 
-  // Editable measurement data follows Stirling's existing PDF save action.
+  // Editable measurement data follows NordPDF's existing PDF save action.
   const measurementPdfSnapshotRef = useRef({
     measurements: [] as Measurement[],
     groups: [] as typeof measurementGroups,
@@ -2027,7 +2027,7 @@ const EmbedPdfViewerContent = ({
     pageScales: pageMeasureScales ? Array.from(pageMeasureScales.entries()) : [],
   };
 
-  // Exports go through Stirling's policy/download pipeline; keep its PDF snapshot current.
+  // Exports go through NordPDF's policy/download pipeline; keep its PDF snapshot current.
   useEffect(() => {
     if (previewFile || !currentFile) return;
     setActiveMeasurementExport(currentFileStableId, currentFile.name, measurementPdfSnapshotRef.current);

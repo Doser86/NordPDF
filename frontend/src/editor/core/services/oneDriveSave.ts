@@ -117,7 +117,7 @@ export async function saveToOneDrive(
 function saveError(error: unknown): OneDriveSaveError {
   const server = new OneDriveSaveError(
     "server",
-    "OneDrive or the Stirling server had a problem saving the file.",
+    "OneDrive or the NordPDF server had a problem saving the file.",
   );
   if (!isAxiosError(error)) return server;
   const response = error.response;

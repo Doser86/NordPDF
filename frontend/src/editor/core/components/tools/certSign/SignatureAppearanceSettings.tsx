@@ -264,7 +264,7 @@ const MoreOptions = ({
               )}
               info={t(
                 "certSign.appearance.graphic.watermarkInfo",
-                "Your organisation's logo if an admin has uploaded one, otherwise the Stirling PDF logo, faded behind the signature.",
+                "Your organisation's logo if an admin has uploaded one, otherwise the NordPDF logo, faded behind the signature.",
               )}
               checked={parameters.showWatermark}
               onChange={(event) =>

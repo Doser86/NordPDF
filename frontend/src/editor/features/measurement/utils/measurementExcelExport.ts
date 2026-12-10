@@ -35,7 +35,7 @@ function worksheet(items: MeasurementRow[], group: MeasurementGroup, opts: Optio
   const rows: string[] = [];
   const add = (index: number, values: (string | number | null)[], style = 0) => rows.push(`<row r="${index}">${values.map((v, c) => cell(index,c,v,style)).join("")}</row>`);
   add(1, [t("measurementWorkbench.reportTitle")], 4);
-  add(3, [`${group.name} | Stirling PDF`], 4);
+  add(3, [`${group.name} | NordPDF`], 4);
   add(5, [`${t("measurementWorkbench.date")}: ${new Date().toLocaleDateString(language || "en-US")}`, null, `${t("measurementWorkbench.scale")}: ${scale?.ratio ? `1:${scale.ratio}` : t("measurementWorkbench.uncalibrated")}`, null, `${t("measurementWorkbench.count")}: ${items.length}`]);
   add(7, heading, 4);
   items.forEach((item, index) => {

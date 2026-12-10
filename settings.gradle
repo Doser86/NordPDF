@@ -86,13 +86,14 @@ if (enableSaas && disableAdditional) {
 gradle.ext.disableAdditional = disableAdditional
 gradle.ext.enableSaas = enableSaas
 
-include 'stirling-pdf', 'common', 'proprietary'
+// NordPDF: bare MIT-kjernen (proprietary/saas er fjernet)
+disableAdditional = true
+enableSaas = false
+gradle.ext.disableAdditional = true
+gradle.ext.enableSaas = false
+include 'stirling-pdf', 'common'
 
 project(':stirling-pdf').projectDir = file('app/core')
 project(':common'      ).projectDir = file('app/common')
-project(':proprietary' ).projectDir = file('app/proprietary')
 
-if (enableSaas) {
-    include 'saas'
-    project(':saas').projectDir = file('app/saas')
-}
+

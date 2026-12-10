@@ -45,12 +45,12 @@ export async function readMeasurementPayloadFromPdf(bytes: ArrayBuffer): Promise
   const pdf = await PDFDocument.load(bytes);
   const entry = pdf.catalog.get(CATALOG_KEY);
   if (!entry) return null;
-  if (!(entry instanceof PDFHexString)) throw new Error("Invalid Stirling measurement metadata");
+  if (!(entry instanceof PDFHexString)) throw new Error("Invalid NordPDF measurement metadata");
   const payload: unknown = JSON.parse(entry.decodeText());
   if (!payload || typeof payload !== "object") throw new Error("Invalid measurement payload");
   const data = payload as Partial<MeasurementPayload>;
   if (data.schema !== "stirling.measurements" || data.version !== 2 || !Array.isArray(data.measurements)) {
-    throw new Error("Unsupported Stirling measurement payload");
+    throw new Error("Unsupported NordPDF measurement payload");
   }
   return {
     schema: "stirling.measurements",

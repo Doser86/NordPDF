@@ -44,7 +44,7 @@ export interface Provider {
   scope: string; // Summary of what this provider does
   businessTier?: boolean; // Enterprise only
   documentationUrl?: string; // Optional link to documentation
-  /** What an admin does outside Stirling before the provider works, in order. */
+  /** What an admin does outside NordPDF before the provider works, in order. */
   setupSteps?: string[];
   fields: ProviderField[];
 }
@@ -450,7 +450,7 @@ const useTelegramProvider = (): Provider => {
         ),
         description: t(
           "admin.settings.telegram.enabled.description",
-          "Allow users to interact with Stirling PDF through your configured Telegram bot.",
+          "Allow users to interact with NordPDF through your configured Telegram bot.",
         ),
         defaultValue: false,
       },
@@ -920,7 +920,7 @@ const useGoogleDriveProvider = (): Provider => {
         label: t("provider.googledrive.accountScope.label", "Drive access"),
         description: t(
           "provider.googledrive.accountScope.description",
-          "drive reaches every file (Google must verify a public app for it); drive.file only files people pick or Stirling creates",
+          "drive reaches every file (Google must verify a public app for it); drive.file only files people pick or NordPDF creates",
         ),
         placeholder: "drive",
         defaultValue: "drive",
@@ -1055,7 +1055,7 @@ const useMicrosoftProvider = (): Provider => {
         ),
         description: t(
           "provider.microsoft.allowEditorSaves.description",
-          "Turn off to keep edits in Stirling: files opened from OneDrive then download instead, and the server refuses saves to OneDrive.",
+          "Turn off to keep edits in NordPDF: files opened from OneDrive then download instead, and the server refuses saves to OneDrive.",
         ),
         defaultValue: true,
       },

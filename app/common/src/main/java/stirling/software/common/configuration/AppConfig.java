@@ -70,7 +70,7 @@ public class AppConfig {
 
     @Bean(name = "appName")
     public String appName() {
-        return "Stirling PDF";
+        return "NordPDF";
     }
 
     @Bean(name = "appVersion")
@@ -104,7 +104,7 @@ public class AppConfig {
     @Bean(name = "navBarText")
     public String navBarText() {
         String navBar = applicationProperties.getUi().getAppNameNavbar();
-        return (navBar != null) ? navBar : "Stirling PDF";
+        return (navBar != null) ? navBar : "NordPDF";
     }
 
     @Bean(name = "enableAlphaFunctionality")
@@ -201,7 +201,7 @@ public class AppConfig {
 
     @Bean(name = "StirlingPDFLabel")
     public String stirlingPDFLabel() {
-        return "Stirling-PDF" + " v" + appVersion();
+        return "NordPDF" + " v" + appVersion();
     }
 
     @Bean(name = "UUID")

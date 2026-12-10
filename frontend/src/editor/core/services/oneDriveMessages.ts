@@ -27,7 +27,7 @@ export function oneDriveFailureMessage(
     default:
       return t(
         "provider.onedrive.errors.serverError",
-        "OneDrive or the Stirling server had a problem. Try again, or ask your administrator if it keeps happening.",
+        "OneDrive or the NordPDF server had a problem. Try again, or ask your administrator if it keeps happening.",
       );
   }
 }

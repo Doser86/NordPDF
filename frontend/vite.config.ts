@@ -531,14 +531,9 @@ export default defineConfig(async ({ mode, command }) => {
     flavor === "core" || flavor === "proprietary" || flavor === "saas"
       ? flavor
       : null;
-  const effectiveMode: BuildMode =
-    explicitMode ??
-    flavorMode ??
-    (process.env.ENABLE_SAAS === "true"
-      ? "saas"
-      : process.env.DISABLE_ADDITIONAL_FEATURES === "true"
-        ? "core"
-        : "proprietary");
+  // NordPDF: bare kjernen (MIT) finnes – alle bygg er core.
+  void explicitMode; void flavorMode;
+  const effectiveMode: BuildMode = "core";
 
   const tsconfigProject = TSCONFIG_MAP[effectiveMode];
 

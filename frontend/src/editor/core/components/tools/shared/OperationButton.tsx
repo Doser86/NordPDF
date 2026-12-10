@@ -103,7 +103,7 @@ const OperationButton = ({
       <Tooltip
         content={t(
           "tool.signInRequired",
-          "This needs a Stirling account. Sign in to continue.",
+          "This needs a NordPDF account. Sign in to continue.",
         )}
         position="top"
         arrow

@@ -15,7 +15,7 @@ type Options = {
   overlayRef: RefObject<RulerOverlayHandle | null>;
 };
 
-/** Persist per-document measurement groups without owning Stirling's PDF viewer. */
+/** Persist per-document measurement groups without owning NordPDF's PDF viewer. */
 export function useMeasurementGroups({
   documentName, stableId, legacyFileId, measurements, overlayRef,
 }: Options) {
