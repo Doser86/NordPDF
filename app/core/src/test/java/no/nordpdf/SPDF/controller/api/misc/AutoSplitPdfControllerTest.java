@@ -673,8 +673,6 @@ class AutoSplitPdfControllerTest {
             f.setAccessible(true);
             Set<String> valid = new HashSet<>((Set<String>) f.get(null));
             assertTrue(valid.contains("https://github.com/Doser86/NordPDF"));
-            assertTrue(valid.contains("https://github.com/Doser86/NordPDF"));
-            assertTrue(valid.contains("https://github.com/Frooodle/NordPDF"));
             assertFalse(valid.contains("https://example.com"));
         }
     }

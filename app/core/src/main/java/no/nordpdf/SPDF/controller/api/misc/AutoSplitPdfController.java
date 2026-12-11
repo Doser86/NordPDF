@@ -60,10 +60,7 @@ import no.nordpdf.common.util.WebResponseUtils;
 public class AutoSplitPdfController {
 
     private static final Set<String> VALID_QR_CONTENTS =
-            Set.of(
-                    "https://github.com/Doser86/NordPDF",
-                    "https://github.com/Frooodle/NordPDF",
-                    "https://github.com/Doser86/NordPDF");
+            Set.of("https://github.com/Doser86/NordPDF");
 
     private static final int MAX_IMAGES_FOR_DIRECT_EXTRACTION = 3;
 
