@@ -6,8 +6,8 @@ import { bypassOnboarding } from "@editor/tests/helpers/api-stubs";
  * SAML login round-trip via Keycloak.
  *
  * Requires the docker-compose-keycloak-saml stack:
- *   - Keycloak on http://localhost:9080 with realm `stirling-saml`
- *   - Stirling-PDF on http://localhost:8080 with PREMIUM_KEY set and
+ *   - Keycloak on http://localhost:9080 with realm `nordpdf-saml`
+ *   - NordPDF on http://localhost:8080 with PREMIUM_KEY set and
  *     security.saml2.enabled=true
  *
  * Validates:
@@ -36,7 +36,7 @@ test.describe("Enterprise SAML (Keycloak) — full SSO flow", () => {
     await expect(samlBtn).toBeVisible({ timeout: 10_000 });
     await samlBtn.click();
 
-    await page.waitForURL(/\/realms\/stirling-saml\//, {
+    await page.waitForURL(/\/realms\/nordpdf-saml\//, {
       timeout: 30_000,
     });
     await page.locator("#username").fill("samluser");

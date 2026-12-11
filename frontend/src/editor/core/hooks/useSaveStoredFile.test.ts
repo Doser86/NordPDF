@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { useSaveStoredFile } from "@editor/hooks/useSaveStoredFile";
 import type { SaveTarget } from "@editor/services/saveTargets";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 const mocks = vi.hoisted(() => ({
@@ -11,13 +11,13 @@ const mocks = vi.hoisted(() => ({
   updateStub: vi.fn(),
   enforce: vi.fn(async (files: File[]) => files),
   targets: [] as SaveTarget[],
-  getStirlingFile: vi.fn(async (): Promise<File | null> => null),
+  getNordPDFFile: vi.fn(async (): Promise<File | null> => null),
 }));
 
 vi.mock("@editor/components/toast", () => ({ alert: mocks.alert }));
 vi.mock("@editor/contexts/FileContext", () => ({
   useFileActions: () => ({
-    actions: { updateStirlingFileStub: mocks.updateStub },
+    actions: { updateNordPDFFileStub: mocks.updateStub },
   }),
 }));
 vi.mock("@editor/hooks/useSaveTargets", () => ({
@@ -27,15 +27,15 @@ vi.mock("@editor/services/downloadService", () => ({
   downloadFile: mocks.download,
 }));
 vi.mock("@editor/services/fileStorage", () => ({
-  fileStorage: { getStirlingFile: mocks.getStirlingFile },
+  fileStorage: { getNordPDFFile: mocks.getNordPDFFile },
 }));
 vi.mock("@editor/services/policyExport", () => ({
   enforceExportPolicies: mocks.enforce,
 }));
 
 const pdf = () => new File(["%PDF"], "old-name.pdf");
-const stub = (extra: Partial<StirlingFileStub> = {}): StirlingFileStub =>
-  ({ id: "f1" as FileId, name: "Report.pdf", ...extra }) as StirlingFileStub;
+const stub = (extra: Partial<NordPDFFileStub> = {}): NordPDFFileStub =>
+  ({ id: "f1" as FileId, name: "Report.pdf", ...extra }) as NordPDFFileStub;
 
 function target(save: SaveTarget["save"]): SaveTarget {
   return {
@@ -122,7 +122,7 @@ it("reports a missing file instead of saving nothing", async () => {
 });
 
 it("reports a storage error as a failed save", async () => {
-  mocks.getStirlingFile.mockRejectedValueOnce(new Error("IndexedDB closed"));
+  mocks.getNordPDFFile.mockRejectedValueOnce(new Error("IndexedDB closed"));
   const { result } = renderHook(() => useSaveStoredFile());
   expect(await result.current.saveStoredFile(stub())).toBe("failed");
   expect(mocks.alert).toHaveBeenCalled();

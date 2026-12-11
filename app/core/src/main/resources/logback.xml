@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-	<define name="LOG_PATH" class="stirling.software.SPDF.config.LogbackPropertyLoader" />
+	<define name="LOG_PATH" class="no.nordpdf.SPDF.config.LogbackPropertyLoader" />
 
     <!-- Console Appender -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder class="stirling.software.SPDF.config.SelectableLogEncoder">
+        <encoder class="no.nordpdf.SPDF.config.SelectableLogEncoder">
             <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
         </encoder>
     </appender>
@@ -40,7 +40,7 @@
          disk + Jetty threads. -->
     <appender name="GENERAL" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_PATH}/info.log</file>
-        <encoder class="stirling.software.SPDF.config.SelectableLogEncoder">
+        <encoder class="no.nordpdf.SPDF.config.SelectableLogEncoder">
             <pattern>%d %p %c{1} [%thread] %m%n</pattern>
         </encoder>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
@@ -76,11 +76,11 @@
         </encoder>
     </appender>
 
-    <logger name="stirling.audit.file" level="INFO" additivity="false">
+    <logger name="nordpdf.audit.file" level="INFO" additivity="false">
         <appender-ref ref="AUDITFILE"/>
     </logger>
 
-    <logger name="stirling.audit.console" level="INFO" additivity="false">
+    <logger name="nordpdf.audit.console" level="INFO" additivity="false">
         <appender-ref ref="AUDITCONSOLE"/>
     </logger>
 
@@ -91,7 +91,7 @@
     </root>
 
     <!-- Specific Logger -->
-    <logger name="stirling.software.proprietary.security.CustomAuthenticationFailureHandler"
+    <logger name="no.nordpdf.proprietary.security.CustomAuthenticationFailureHandler"
             level="ERROR" additivity="false">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="AUTHLOG"/>

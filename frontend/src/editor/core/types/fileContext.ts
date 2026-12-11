@@ -45,20 +45,20 @@ export interface ProcessedFileMetadata {
 }
 
 /**
- * StirlingFileStub - Metadata record for files in the active workbench session
+ * NordPDFFileStub - Metadata record for files in the active workbench session
  *
  * Contains UI display data and processing state. Actual File objects stored
  * separately in refs for memory efficiency. Supports multi-tool workflows
  * where files persist across tool operations.
  */
 /**
- * StirlingFileStub - Runtime UI metadata for files in the active workbench session
+ * NordPDFFileStub - Runtime UI metadata for files in the active workbench session
  *
  * Contains UI display data and processing state. Actual File objects stored
  * separately in refs for memory efficiency. Supports multi-tool workflows
  * where files persist across tool operations.
  */
-export interface StirlingFileStub extends BaseFileMetadata {
+export interface NordPDFFileStub extends BaseFileMetadata {
   quickKey?: string; // Fast deduplication key: name|size|lastModified
   thumbnailUrl?: string; // Generated thumbnail blob URL for visual display
   blobUrl?: string; // File access blob URL for downloads/processing
@@ -115,7 +115,7 @@ export interface StirlingFileStub extends BaseFileMetadata {
 
 export interface FileContextNormalizedFiles {
   ids: FileId[];
-  byId: Record<FileId, StirlingFileStub>;
+  byId: Record<FileId, NordPDFFileStub>;
 }
 
 export function createFileId(): FileId {
@@ -129,13 +129,13 @@ export function createQuickKey(file: File): string {
 }
 
 // NordPDF file with embedded UUID - replaces loose File + FileId parameter passing
-export interface StirlingFile extends File {
+export interface NordPDFFile extends File {
   readonly fileId: FileId;
   readonly quickKey: string; // Fast deduplication key: name|size|lastModified
 }
 
 // Type guard to check if a File object has an embedded fileId
-export function isStirlingFile(file: File | Blob): file is StirlingFile {
+export function isNordPDFFile(file: File | Blob): file is NordPDFFile {
   const candidate = file as { fileId?: unknown; quickKey?: unknown };
   return (
     file instanceof File &&
@@ -158,8 +158,8 @@ export function getFormFillFileId(
 ): string | null {
   if (!file) return null;
 
-  if (isStirlingFile(file)) {
-    return `stirling-${file.fileId}-${file.quickKey}`;
+  if (isNordPDFFile(file)) {
+    return `nordpdf-${file.fileId}-${file.quickKey}`;
   }
 
   if (file instanceof File) {
@@ -190,15 +190,15 @@ export function documentBytesReplaced(
 }
 
 /** Storage reads opt out of rebinding: reading a copy must not revoke access to the active bytes. */
-export function createStirlingFile(
+export function createNordPDFFile(
   file: File,
   id?: FileId,
   options?: { bindSessionAccess?: boolean },
-): StirlingFile {
+): NordPDFFile {
   // If the file already has NordPDF metadata and we aren't trying to override it,
   // return as–is. When a new id is requested we clone the File so we can embed
   // the fresh identifier without mutating the original object.
-  if (isStirlingFile(file)) {
+  if (isNordPDFFile(file)) {
     if (!id || file.fileId === id) {
       return file;
     }
@@ -231,21 +231,21 @@ export function createStirlingFile(
   });
 
   if (options?.bindSessionAccess !== false) bindPdfAccess(file, fileId);
-  return file as StirlingFile;
+  return file as NordPDFFile;
 }
 
-// Extract FileIds from StirlingFile array
-export function extractFileIds(files: StirlingFile[]): FileId[] {
+// Extract FileIds from NordPDFFile array
+export function extractFileIds(files: NordPDFFile[]): FileId[] {
   return files.map((file) => file.fileId);
 }
 
-// Extract regular File objects from StirlingFile array
-export function extractFiles(files: StirlingFile[]): File[] {
+// Extract regular File objects from NordPDFFile array
+export function extractFiles(files: NordPDFFile[]): File[] {
   return files;
 }
 
-// Check if an object is a File or StirlingFile (replaces instanceof File checks)
-export function isFileObject(obj: unknown): obj is File | StirlingFile {
+// Check if an object is a File or NordPDFFile (replaces instanceof File checks)
+export function isFileObject(obj: unknown): obj is File | NordPDFFile {
   const o = obj as {
     name?: unknown;
     size?: unknown;
@@ -263,12 +263,12 @@ export function isFileObject(obj: unknown): obj is File | StirlingFile {
   );
 }
 
-export function createNewStirlingFileStub(
+export function createNewNordPDFFileStub(
   file: File,
   id?: FileId,
   thumbnail?: string,
   processedFileMetadata?: ProcessedFileMetadata,
-): StirlingFileStub {
+): NordPDFFileStub {
   const fileId = id || createFileId();
   return {
     id: fileId,
@@ -286,7 +286,7 @@ export function createNewStirlingFileStub(
   };
 }
 
-export function revokeFileResources(record: StirlingFileStub): void {
+export function revokeFileResources(record: NordPDFFileStub): void {
   // Only revoke blob: URLs to prevent errors on other schemes
   if (record.thumbnailUrl && record.thumbnailUrl.startsWith("blob:")) {
     try {
@@ -333,7 +333,7 @@ export interface FileContextState {
   // Core file management - lightweight file IDs only
   files: {
     ids: FileId[];
-    byId: Record<FileId, StirlingFileStub>;
+    byId: Record<FileId, NordPDFFileStub>;
   };
 
   // Pinned files - files that won't be consumed by tools
@@ -353,11 +353,11 @@ export interface FileContextState {
 // Action types for reducer pattern
 export type FileContextAction =
   // File management actions
-  | { type: "ADD_FILES"; payload: { stirlingFileStubs: StirlingFileStub[] } }
+  | { type: "ADD_FILES"; payload: { nordpdfFileStubs: NordPDFFileStub[] } }
   | { type: "REMOVE_FILES"; payload: { fileIds: FileId[] } }
   | {
       type: "UPDATE_FILE_RECORD";
-      payload: { id: FileId; updates: Partial<StirlingFileStub> };
+      payload: { id: FileId; updates: Partial<NordPDFFileStub> };
     }
   | { type: "REORDER_FILES"; payload: { orderedFileIds: FileId[] } }
 
@@ -368,7 +368,7 @@ export type FileContextAction =
       type: "CONSUME_FILES";
       payload: {
         inputFileIds: FileId[];
-        outputStirlingFileStubs: StirlingFileStub[];
+        outputNordPDFFileStubs: NordPDFFileStub[];
         /** Replace inputs in place without auto-selecting/reordering the outputs
          *  (background enforcement). Defaults to false — normal tool behaviour. */
         silent?: boolean;
@@ -377,7 +377,7 @@ export type FileContextAction =
   | {
       type: "UNDO_CONSUME_FILES";
       payload: {
-        inputStirlingFileStubs: StirlingFileStub[];
+        inputNordPDFFileStubs: NordPDFFileStub[];
         outputFileIds: FileId[];
       };
     }
@@ -415,7 +415,7 @@ export interface FileContextActions {
        */
       derivedFromTool?: boolean;
     },
-  ) => Promise<StirlingFile[]>;
+  ) => Promise<NordPDFFile[]>;
   addFilesWithOptions: (
     files: File[],
     options?: {
@@ -431,22 +431,22 @@ export interface FileContextActions {
       allowDuplicates?: boolean;
       skipUploadTracking?: boolean;
     },
-  ) => Promise<StirlingFile[]>;
-  addStirlingFileStubs: (
-    stirlingFileStubs: StirlingFileStub[],
+  ) => Promise<NordPDFFile[]>;
+  addNordPDFFileStubs: (
+    nordpdfFileStubs: NordPDFFileStub[],
     options?: {
       insertAfterPageId?: string;
       selectFiles?: boolean;
       recordOpen?: boolean;
     },
-  ) => Promise<StirlingFile[]>;
+  ) => Promise<NordPDFFile[]>;
   removeFiles: (
     fileIds: FileId[],
     deleteFromStorage?: boolean,
   ) => Promise<void>;
-  updateStirlingFileStub: (
+  updateNordPDFFileStub: (
     id: FileId,
-    updates: Partial<StirlingFileStub>,
+    updates: Partial<NordPDFFileStub>,
   ) => void;
   /** Something changed at these source locations; settle any open record
    *  that came from one of them. */
@@ -462,20 +462,20 @@ export interface FileContextActions {
     spare?: ReadonlySet<string>,
   ) => Promise<FileId[]>;
 
-  // File pinning - accepts StirlingFile for safer type checking
-  pinFile: (file: StirlingFile) => void;
-  unpinFile: (file: StirlingFile) => void;
+  // File pinning - accepts NordPDFFile for safer type checking
+  pinFile: (file: NordPDFFile) => void;
+  unpinFile: (file: NordPDFFile) => void;
 
   // File consumption (replace unpinned files with outputs)
   consumeFiles: (
     inputFileIds: FileId[],
-    outputStirlingFiles: StirlingFile[],
-    outputStirlingFileStubs: StirlingFileStub[],
+    outputNordPDFFiles: NordPDFFile[],
+    outputNordPDFFileStubs: NordPDFFileStub[],
     options?: { silent?: boolean },
   ) => Promise<FileId[]>;
   undoConsumeFiles: (
     inputFiles: File[],
-    inputStirlingFileStubs: StirlingFileStub[],
+    inputNordPDFFileStubs: NordPDFFileStub[],
     outputFileIds: FileId[],
   ) => Promise<void>;
   // Selection management
@@ -518,17 +518,17 @@ export interface FileContextActions {
 
 // File selectors (separate from actions to avoid re-renders)
 export interface FileContextSelectors {
-  getFile: (id: FileId) => StirlingFile | undefined;
-  getFiles: (ids?: FileId[]) => StirlingFile[];
-  getStirlingFileStub: (id: FileId) => StirlingFileStub | undefined;
-  getStirlingFileStubs: (ids?: FileId[]) => StirlingFileStub[];
+  getFile: (id: FileId) => NordPDFFile | undefined;
+  getFiles: (ids?: FileId[]) => NordPDFFile[];
+  getNordPDFFileStub: (id: FileId) => NordPDFFileStub | undefined;
+  getNordPDFFileStubs: (ids?: FileId[]) => NordPDFFileStub[];
   getAllFileIds: () => FileId[];
-  getSelectedFiles: () => StirlingFile[];
-  getSelectedStirlingFileStubs: () => StirlingFileStub[];
+  getSelectedFiles: () => NordPDFFile[];
+  getSelectedNordPDFFileStubs: () => NordPDFFileStub[];
   getPinnedFileIds: () => FileId[];
-  getPinnedFiles: () => StirlingFile[];
-  getPinnedStirlingFileStubs: () => StirlingFileStub[];
-  isFilePinned: (file: StirlingFile) => boolean;
+  getPinnedFiles: () => NordPDFFile[];
+  getPinnedNordPDFFileStubs: () => NordPDFFileStub[];
+  isFilePinned: (file: NordPDFFile) => boolean;
   getFilesSignature: () => string;
 }
 

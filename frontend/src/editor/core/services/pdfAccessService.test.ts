@@ -15,7 +15,7 @@ import {
 } from "@editor/services/pdfAccessService";
 
 import { preflightPdfOperation } from "@editor/services/pdfSessionUnlock";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import apiClient from "@editor/services/apiClient";
 
 vi.mock("@editor/services/apiClient", () => ({ default: { post: vi.fn() } }));
@@ -266,7 +266,7 @@ describe("local inspection lifetime", () => {
   it.each(["abort", "logout", "close", "replace"])(
     "discards credentials and terminates work on %s",
     async (action) => {
-      const file = createStirlingFile(new File(["PDF"], "protected.pdf"));
+      const file = createNordPDFFile(new File(["PDF"], "protected.pdf"));
       bindPdfAccess(file, file.fileId);
       const controller = new AbortController();
       const result = ensureLocalPdfAccess(file, controller.signal);
@@ -286,7 +286,7 @@ describe("local inspection lifetime", () => {
   );
 
   it("preflights uncached tool inputs locally and reuses the result", async () => {
-    const file = createStirlingFile(new File(["PDF"], "protected.pdf"));
+    const file = createNordPDFFile(new File(["PDF"], "protected.pdf"));
     const ownerPrompt = vi.fn();
     const preflight = () =>
       preflightPdfOperation(
@@ -382,7 +382,7 @@ describe("warm workers and background signature details", () => {
   });
 
   it("discards signature details for a file closed before they arrive", async () => {
-    const file = createStirlingFile(new File(["PDF"], "signed.pdf"));
+    const file = createNordPDFFile(new File(["PDF"], "signed.pdf"));
     bindPdfAccess(file, file.fileId);
     const result = ensureLocalPdfAccess(file);
     workers[0].onmessage?.({

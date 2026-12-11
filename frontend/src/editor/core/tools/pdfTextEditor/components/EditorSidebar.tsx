@@ -6,7 +6,7 @@ import { Button } from "@editor/ui/Button";
 import { Chip } from "@editor/ui/Chip";
 import { ProgressBar } from "@editor/ui/ProgressBar";
 import { Spinner } from "@editor/ui/Spinner";
-import { useStirlingFileStub } from "@editor/contexts/FileContext";
+import { useNordPDFFileStub } from "@editor/contexts/FileContext";
 import { useLazyThumbnail } from "@editor/hooks/useLazyThumbnail";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
 import type { FileId } from "@editor/types/file";
@@ -398,7 +398,7 @@ function WorkbenchThumbnail({
   fileId: FileId;
   busy: boolean;
 }) {
-  const { record } = useStirlingFileStub(fileId);
+  const { record } = useNordPDFFileStub(fileId);
   const src = useLazyThumbnail(
     fileId,
     record?.size ?? 0,

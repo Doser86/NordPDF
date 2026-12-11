@@ -27,7 +27,7 @@ const PASSWORD = "Corr3ct-Horse-Battery";
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
 const transport = new StreamableHTTPClientTransport(new URL(cfg.url), { requestInit: { headers: cfg.authHeaders } });
-const client = new Client({ name: "stirling-mcp-correctness", version: "1.0.0" });
+const client = new Client({ name: "nordpdf-mcp-correctness", version: "1.0.0" });
 const offered = new Set();
 const TOOL_FOR = {};
 const uploaded = {};
@@ -44,7 +44,7 @@ async function call(name, args) {
     }
     for (let polls = 0; res.structuredContent?.kind === "pending" && polls < 40; polls++) {
       await sleep(15000);
-      res = await call("stirling_job_status", { jobId: res.structuredContent.jobId });
+      res = await call("nordpdf_job_status", { jobId: res.structuredContent.jobId });
     }
     return res;
   }
@@ -59,7 +59,7 @@ async function op(operation, input, parameters = {}) {
 }
 
 async function download(fileId) {
-  const res = await call("stirling_download", { fileId });
+  const res = await call("nordpdf_download", { fileId });
   const resource = res.content?.find((c) => c.type === "resource")?.resource;
   if (res.isError || (!resource?.blob && typeof resource?.text !== "string")) {
     throw new Error(`download of ${fileId} failed: ${firstText(res).slice(0, 200)}`);
@@ -118,7 +118,7 @@ async function setup() {
   fixtures = await buildFixtures();
   for (const [name, bytes] of Object.entries(fixtures)) {
     if (!bytes) continue;
-    const up = await call("stirling_upload", { file: Buffer.from(bytes).toString("base64"), fileName: name });
+    const up = await call("nordpdf_upload", { file: Buffer.from(bytes).toString("base64"), fileName: name });
     if (up.isError || !up.structuredContent?.fileId) throw new Error(`upload of ${name} failed: ${firstText(up)}`);
     uploaded[name] = up.structuredContent.fileId;
   }
@@ -333,7 +333,7 @@ async function redactionChecks() {
 
 async function pipelineChecks() {
   await check("run_pipeline rotate then compress: result is rotated, content kept", ["rotate-pdf", "compress-pdf"], async () => {
-    const res = await call("stirling_run_pipeline", {
+    const res = await call("nordpdf_run_pipeline", {
       fileId: uploaded["pages.pdf"],
       steps: [
         { operation: "rotate-pdf", parameters: { angle: 90 } },

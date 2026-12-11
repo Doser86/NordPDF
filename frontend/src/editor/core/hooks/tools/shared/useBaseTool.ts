@@ -4,7 +4,7 @@ import { useViewScopedFiles } from "@editor/hooks/tools/shared/useViewScopedFile
 import { BaseToolProps } from "@editor/types/tool";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
 import { BaseParametersHook } from "@editor/hooks/tools/shared/useBaseParameters";
-import { StirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile } from "@editor/types/fileContext";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
 
 interface BaseToolReturn<
@@ -12,7 +12,7 @@ interface BaseToolReturn<
   TParamsHook extends BaseParametersHook<TParams>,
 > {
   // File management
-  selectedFiles: StirlingFile[];
+  selectedFiles: NordPDFFile[];
 
   // Tool-specific hooks
   params: TParamsHook;

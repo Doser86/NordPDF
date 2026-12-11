@@ -6,11 +6,11 @@ import {
   useFilesModalContext,
 } from "@editor/contexts/FilesModalContext";
 import {
-  createNewStirlingFileStub,
-  createStirlingFile,
+  createNewNordPDFFileStub,
+  createNordPDFFile,
   type FileId,
-  type StirlingFile,
-  type StirlingFileStub,
+  type NordPDFFile,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
 
 vi.mock("react-i18next", () => ({
@@ -25,11 +25,11 @@ vi.mock("react-i18next", () => ({
 
 const state = vi.hoisted(() => ({
   addFiles: vi.fn().mockResolvedValue(undefined),
-  addStirlingFileStubs: vi.fn().mockResolvedValue(undefined),
+  addNordPDFFileStubs: vi.fn().mockResolvedValue(undefined),
   setSelectedFiles: vi.fn(),
   setWorkbench: vi.fn(),
   workbench: "fileEditor",
-  getStirlingFile: vi.fn(),
+  getNordPDFFile: vi.fn(),
   apiGet: vi.fn(),
 }));
 vi.mock("@editor/hooks/useFileHandler", () => ({
@@ -38,7 +38,7 @@ vi.mock("@editor/hooks/useFileHandler", () => ({
 vi.mock("@editor/contexts/FileContext", () => ({
   useFileActions: () => ({
     actions: {
-      addStirlingFileStubs: state.addStirlingFileStubs,
+      addNordPDFFileStubs: state.addNordPDFFileStubs,
       setSelectedFiles: state.setSelectedFiles,
     },
   }),
@@ -46,7 +46,7 @@ vi.mock("@editor/contexts/FileContext", () => ({
 vi.mock("@editor/contexts/file/fileHooks", () => ({
   useFileContext: () => ({
     findFileId: () => "uploaded",
-    selectors: { getSelectedStirlingFileStubs: () => [{ id: "already-open" }] },
+    selectors: { getSelectedNordPDFFileStubs: () => [{ id: "already-open" }] },
   }),
 }));
 vi.mock("@editor/contexts/NavigationContext", () => ({
@@ -56,7 +56,7 @@ vi.mock("@editor/contexts/NavigationContext", () => ({
   useNavigationState: () => ({ workbench: state.workbench }),
 }));
 vi.mock("@editor/services/fileStorage", () => ({
-  fileStorage: { getStirlingFile: state.getStirlingFile },
+  fileStorage: { getNordPDFFile: state.getNordPDFFile },
 }));
 vi.mock("@editor/services/apiClient", () => ({
   default: { get: state.apiGet },
@@ -65,12 +65,12 @@ vi.mock("@editor/services/apiClient", () => ({
 beforeEach(() => {
   vi.clearAllMocks();
   state.addFiles.mockImplementation(async (files: File[]) =>
-    files.map((file) => createStirlingFile(file, "uploaded" as FileId)),
+    files.map((file) => createNordPDFFile(file, "uploaded" as FileId)),
   );
-  state.addStirlingFileStubs.mockImplementation(
-    async (stubs: StirlingFileStub[]) =>
+  state.addNordPDFFileStubs.mockImplementation(
+    async (stubs: NordPDFFileStub[]) =>
       stubs.map((stub) =>
-        createStirlingFile(new File(["stored"], stub.name), stub.id),
+        createNordPDFFile(new File(["stored"], stub.name), stub.id),
       ),
   );
   state.workbench = "fileEditor";
@@ -79,13 +79,13 @@ beforeEach(() => {
 describe("file picker caller contract", () => {
   it("cancelled unlocks neither select a file nor navigate away", async () => {
     state.addFiles.mockResolvedValueOnce([]);
-    state.addStirlingFileStubs.mockResolvedValueOnce([]);
+    state.addNordPDFFileStubs.mockResolvedValueOnce([]);
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
     });
     await act(() =>
       result.current.onRecentFileSelect(
-        [createNewStirlingFileStub(new File(["locked"], "Stored.pdf"))],
+        [createNewNordPDFFileStub(new File(["locked"], "Stored.pdf"))],
         [new File(["locked"], "Upload.pdf")],
       ),
     );
@@ -115,14 +115,14 @@ describe("file picker caller contract", () => {
     const first = new File(["first"], "First.pdf");
     const last = new File(["last"], "Last.pdf");
     const stubs = [first, new File([], "Missing.pdf"), last].map((file) =>
-      createNewStirlingFileStub(file),
+      createNewNordPDFFileStub(file),
     );
     const shared = {
-      ...createNewStirlingFileStub(new File([], "Revoked.pdf")),
+      ...createNewNordPDFFileStub(new File([], "Revoked.pdf")),
       remoteShareToken: "revoked",
     };
     const upload = new File(["upload"], "Upload.pdf");
-    state.getStirlingFile.mockImplementation(async (id) =>
+    state.getNordPDFFile.mockImplementation(async (id) =>
       id === stubs[0].id ? first : id === stubs[2].id ? last : null,
     );
     state.apiGet.mockRejectedValueOnce(new Error("Share revoked"));
@@ -155,10 +155,10 @@ describe("file picker caller contract", () => {
   it("still opens local selections after a remote download fails", async () => {
     allowConsole.error(/Could not import selected file/);
     const locals = ["First.pdf", "Last.pdf"].map((name) =>
-      createNewStirlingFileStub(new File([], name)),
+      createNewNordPDFFileStub(new File([], name)),
     );
     const shared = {
-      ...createNewStirlingFileStub(new File([], "Revoked.pdf")),
+      ...createNewNordPDFFileStub(new File([], "Revoked.pdf")),
       remoteShareToken: "revoked",
     };
     state.apiGet.mockRejectedValueOnce(new Error("Share revoked"));
@@ -172,7 +172,7 @@ describe("file picker caller contract", () => {
       ).rejects.toThrow("Revoked.pdf");
     });
 
-    expect(state.addStirlingFileStubs).toHaveBeenCalledWith(locals, {
+    expect(state.addNordPDFFileStubs).toHaveBeenCalledWith(locals, {
       selectFiles: false,
     });
     expect(state.setSelectedFiles).toHaveBeenCalledWith([
@@ -184,7 +184,7 @@ describe("file picker caller contract", () => {
 
   it("preserves selection order when loading mixed sources", async () => {
     const local = new File(["local"], "Local.pdf");
-    state.getStirlingFile.mockResolvedValue(local);
+    state.getNordPDFFile.mockResolvedValue(local);
     state.apiGet.mockImplementation(async (path: string) => ({
       data: new Blob(["PDF"], { type: "application/pdf" }),
       headers: {
@@ -193,12 +193,12 @@ describe("file picker caller contract", () => {
       },
     }));
     const server = {
-      ...createNewStirlingFileStub(new File([], "Server.pdf")),
-      id: "server-12" as StirlingFileStub["id"],
+      ...createNewNordPDFFileStub(new File([], "Server.pdf")),
+      id: "server-12" as NordPDFFileStub["id"],
       remoteStorageId: 12,
     };
     const shared = {
-      ...createNewStirlingFileStub(new File([], "Shared.pdf")),
+      ...createNewNordPDFFileStub(new File([], "Shared.pdf")),
       remoteShareToken: "share-token",
     };
     const { result } = renderHook(useFilesModalContext, {
@@ -206,7 +206,7 @@ describe("file picker caller contract", () => {
     });
     const files = await result.current.loadFiles([
       server,
-      createNewStirlingFileStub(local),
+      createNewNordPDFFileStub(local),
       shared,
     ]);
     expect(files.map((file) => file.name)).toEqual([
@@ -222,8 +222,8 @@ describe("file picker caller contract", () => {
       headers: { "content-type": "application/pdf" },
     });
     const shared = {
-      ...createNewStirlingFileStub(new File([], "Shared.pdf")),
-      id: "server-12" as StirlingFileStub["id"],
+      ...createNewNordPDFFileStub(new File([], "Shared.pdf")),
+      id: "server-12" as NordPDFFileStub["id"],
       remoteStorageId: 12,
       remoteShareToken: "share-token",
     };
@@ -236,7 +236,7 @@ describe("file picker caller contract", () => {
       "/api/v1/storage/share-links/share-token",
       expect.anything(),
     );
-    expect(state.getStirlingFile).not.toHaveBeenCalled();
+    expect(state.getNordPDFFile).not.toHaveBeenCalled();
   });
 
   it("loads server and shared files through the existing download paths", async () => {
@@ -248,12 +248,12 @@ describe("file picker caller contract", () => {
       },
     });
     const server = {
-      ...createNewStirlingFileStub(new File([], "Remote.pdf")),
-      id: "server-12" as StirlingFileStub["id"],
+      ...createNewNordPDFFileStub(new File([], "Remote.pdf")),
+      id: "server-12" as NordPDFFileStub["id"],
       remoteStorageId: 12,
     };
     const shared = {
-      ...createNewStirlingFileStub(new File([], "Shared.pdf")),
+      ...createNewNordPDFFileStub(new File([], "Shared.pdf")),
       remoteShareToken: "share-token",
     };
     const handler = vi.fn();
@@ -276,7 +276,7 @@ describe("file picker caller contract", () => {
   it("delivers stored and new files together to a page-insertion handler without navigation", async () => {
     const stored = new File(["local"], "Stored.pdf");
     const upload = new File(["upload"], "Upload.pdf");
-    state.getStirlingFile.mockResolvedValue(stored);
+    state.getNordPDFFile.mockResolvedValue(stored);
     const handler = vi.fn();
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
@@ -291,7 +291,7 @@ describe("file picker caller contract", () => {
     await act(async () => {
       result.current.closeFilesModal();
       await result.current.onRecentFileSelect(
-        [createNewStirlingFileStub(stored)],
+        [createNewNordPDFFileStub(stored)],
         [upload],
       );
     });
@@ -302,7 +302,7 @@ describe("file picker caller contract", () => {
   });
 
   it("adds to the existing workspace selection", async () => {
-    const stored = createNewStirlingFileStub(new File(["local"], "Stored.pdf"));
+    const stored = createNewNordPDFFileStub(new File(["local"], "Stored.pdf"));
     const upload = new File(["upload"], "Upload.pdf");
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
@@ -310,7 +310,7 @@ describe("file picker caller contract", () => {
     act(() => result.current.openFilesModal());
     await act(() => result.current.onRecentFileSelect([stored], [upload]));
     expect(state.addFiles).toHaveBeenCalledWith([upload]);
-    expect(state.addStirlingFileStubs).toHaveBeenCalledWith([stored], {
+    expect(state.addNordPDFFileStubs).toHaveBeenCalledWith([stored], {
       selectFiles: false,
     });
     expect(state.setSelectedFiles).toHaveBeenCalledWith([
@@ -347,7 +347,7 @@ describe("file picker caller contract", () => {
   it("does not close a reopened picker when a previous import finishes", async () => {
     let finishImport!: () => void;
     state.addFiles.mockReturnValueOnce(
-      new Promise<StirlingFile[]>((resolve) => {
+      new Promise<NordPDFFile[]>((resolve) => {
         finishImport = () => resolve([]);
       }),
     );
@@ -376,7 +376,7 @@ describe("file picker caller contract", () => {
   it("closes a direct upload immediately and leaves a subsequently opened picker alone", async () => {
     let finishImport!: () => void;
     state.addFiles.mockReturnValueOnce(
-      new Promise<StirlingFile[]>((resolve) => {
+      new Promise<NordPDFFile[]>((resolve) => {
         finishImport = () => resolve([]);
       }),
     );
@@ -402,9 +402,9 @@ describe("file picker caller contract", () => {
 
   it("rejects without calling the insertion handler or reopening the picker if a selected file disappears", async () => {
     allowConsole.error(/Could not load selected file/);
-    state.getStirlingFile.mockResolvedValue(null);
+    state.getNordPDFFile.mockResolvedValue(null);
     const handler = vi.fn();
-    const stub = createNewStirlingFileStub(new File(["local"], "Missing.pdf"));
+    const stub = createNewNordPDFFileStub(new File(["local"], "Missing.pdf"));
     const { result } = renderHook(useFilesModalContext, {
       wrapper: FilesModalProvider,
     });

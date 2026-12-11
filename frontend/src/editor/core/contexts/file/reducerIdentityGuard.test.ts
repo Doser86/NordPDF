@@ -3,12 +3,12 @@ import { withReducerIdentityGuard } from "@editor/contexts/file/FileReducer";
 import type {
   FileContextState,
   FileContextAction,
-  StirlingFileStub,
+  NordPDFFileStub,
 } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const stub = (id: string): StirlingFileStub =>
-  ({ id: id as FileId, name: `${id}.pdf` }) as StirlingFileStub;
+const stub = (id: string): NordPDFFileStub =>
+  ({ id: id as FileId, name: `${id}.pdf` }) as NordPDFFileStub;
 
 function baseState(): FileContextState {
   return {

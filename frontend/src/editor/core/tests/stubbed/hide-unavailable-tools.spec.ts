@@ -33,7 +33,7 @@ async function openEditor(page: Page, hideUnavailableTools: boolean) {
   // The user's own choice, which the policy has to win over.
   await page.addInitScript(() => {
     localStorage.setItem(
-      "stirlingpdf_preferences",
+      "nordpdf_preferences",
       JSON.stringify({ hideUnavailableTools: false }),
     );
   });

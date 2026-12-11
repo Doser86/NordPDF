@@ -45,7 +45,7 @@ export const Input_WithIcon: Story = {
     <FormField label="Search">
       <Input
         leadingIcon={<SearchIcon size={14} />}
-        placeholder="Search Stirling…"
+        placeholder="Search NordPDF…"
       />
     </FormField>
   ),
@@ -94,8 +94,8 @@ export const Checkbox_GridOfCategories: Story = {
 export const Radio_Group: Story = {
   render: () => {
     function Bound() {
-      const [mode, setMode] = useState<"stirling" | "byok" | "hyok">(
-        "stirling",
+      const [mode, setMode] = useState<"nordpdf" | "byok" | "hyok">(
+        "nordpdf",
       );
       return (
         <FormField label="Key mode">
@@ -105,9 +105,9 @@ export const Radio_Group: Story = {
             onChange={setMode}
             options={[
               {
-                value: "stirling",
-                label: "Stirling-managed",
-                description: "Stirling generates and rotates keys.",
+                value: "nordpdf",
+                label: "NordPDF-managed",
+                description: "NordPDF generates and rotates keys.",
               },
               {
                 value: "byok",
@@ -117,7 +117,7 @@ export const Radio_Group: Story = {
               {
                 value: "hyok",
                 label: "HYOK (Enterprise)",
-                description: "Stirling never sees the key material.",
+                description: "NordPDF never sees the key material.",
               },
             ]}
           />
@@ -204,8 +204,8 @@ export const FullForm: Story = {
     function Form() {
       const [name, setName] = useState("");
       const [retention, setRetention] = useState("90");
-      const [mode, setMode] = useState<"stirling" | "byok" | "hyok">(
-        "stirling",
+      const [mode, setMode] = useState<"nordpdf" | "byok" | "hyok">(
+        "nordpdf",
       );
       const [conf, setConf] = useState(0.85);
       const [notify, setNotify] = useState(true);
@@ -236,7 +236,7 @@ export const FullForm: Story = {
               value={mode}
               onChange={setMode}
               options={[
-                { value: "stirling", label: "Stirling-managed" },
+                { value: "nordpdf", label: "NordPDF-managed" },
                 { value: "byok", label: "BYOK" },
                 { value: "hyok", label: "HYOK" },
               ]}

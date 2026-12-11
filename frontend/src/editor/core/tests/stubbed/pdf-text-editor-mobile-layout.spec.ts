@@ -42,7 +42,7 @@ async function openEditor(
   file: string = SAMPLE_PDF,
 ): Promise<void> {
   await page.addInitScript(() => {
-    localStorage.setItem("stirling.mobileSwipeHintSeen", "true");
+    localStorage.setItem("nordpdf.mobileSwipeHintSeen", "true");
   });
   await page.goto("/pdf-text-editor", { waitUntil: "domcontentloaded" });
   await addFile(
@@ -302,7 +302,7 @@ test.describe("PDF text editor - phone layout", () => {
     fs.writeFileSync(signedProtected, await pdf.save());
 
     await page.addInitScript(() => {
-      localStorage.setItem("stirling.mobileSwipeHintSeen", "true");
+      localStorage.setItem("nordpdf.mobileSwipeHintSeen", "true");
     });
     await page.goto("/pdf-text-editor", { waitUntil: "domcontentloaded" });
     await addFile(page, signedProtected);
@@ -399,7 +399,7 @@ test.describe("PDF text editor - resizing", () => {
   }) => {
     test.setTimeout(120_000);
     await page.addInitScript(() => {
-      localStorage.setItem("stirling.mobileSwipeHintSeen", "true");
+      localStorage.setItem("nordpdf.mobileSwipeHintSeen", "true");
     });
     await page.goto("/pdf-text-editor");
     await openInTextEditor(page, SAMPLE_PDF);

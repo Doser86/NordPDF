@@ -3,7 +3,7 @@ import type {
   WordHighlightEntry,
 } from "@editor/types/compare";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 import type { PagePreview } from "@editor/types/compare";
 
 /** Normalize rotation to [0, 360). */
@@ -183,10 +183,10 @@ export const mapChangesForDropdown = (
 
 /** File selection helpers */
 export const getFileFromSelection = (
-  explicit: StirlingFile | null | undefined,
+  explicit: NordPDFFile | null | undefined,
   fileId: FileId | null,
-  selectors: { getFile: (id: FileId) => StirlingFile | undefined | null },
-): StirlingFile | null => {
+  selectors: { getFile: (id: FileId) => NordPDFFile | undefined | null },
+): NordPDFFile | null => {
   if (explicit) return explicit;
   if (!fileId) return null;
   return selectors.getFile(fileId) ?? null;
@@ -195,11 +195,11 @@ export const getFileFromSelection = (
 export const getStubFromSelection = (
   fileId: FileId | null,
   selectors: {
-    getStirlingFileStub: (id: FileId) => StirlingFileStub | undefined;
+    getNordPDFFileStub: (id: FileId) => NordPDFFileStub | undefined;
   },
-): StirlingFileStub | null => {
+): NordPDFFileStub | null => {
   if (!fileId) return null;
-  const stub = selectors.getStirlingFileStub(fileId);
+  const stub = selectors.getNordPDFFileStub(fileId);
   return stub ?? null;
 };
 

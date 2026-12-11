@@ -1,6 +1,6 @@
 import type { IconName } from "@editor/ui/Icon";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 export type SaveOutcome = "saved" | "cancelled" | "failed";
 
@@ -19,23 +19,23 @@ export interface SaveMenuItem {
  */
 export interface SaveTarget {
   id: string;
-  handles: (stub: StirlingFileStub) => boolean;
+  handles: (stub: NordPDFFileStub) => boolean;
   /** True when this version is not saved to the target yet. */
-  isUnsaved: (stub: StirlingFileStub) => boolean;
+  isUnsaved: (stub: NordPDFFileStub) => boolean;
   /** What Save does for this file, e.g. "Update Report.pdf in OneDrive". */
-  saveLabel: (stub: StirlingFileStub) => string;
+  saveLabel: (stub: NordPDFFileStub) => string;
   /** Label for several files, e.g. "Update all in OneDrive". */
   saveAllLabel: () => string;
   statusLabel: (unsaved: boolean) => string;
   icon: IconName;
   /** "fallback" hands the file back to the built-in save, e.g. a download. */
   save: (
-    stub: StirlingFileStub,
+    stub: NordPDFFileStub,
     file: File,
   ) => Promise<SaveOutcome | "fallback">;
   /** Other destinations this target offers for one file. */
   menuItems?: (
-    stub: StirlingFileStub,
+    stub: NordPDFFileStub,
     file: () => Promise<File | undefined>,
   ) => SaveMenuItem[];
   /** The file being saved right now, if any. */
@@ -43,8 +43,8 @@ export interface SaveTarget {
 }
 
 export function sharedSaveTarget(
-  stubs: StirlingFileStub[],
-  targetFor: (stub: StirlingFileStub) => SaveTarget | undefined,
+  stubs: NordPDFFileStub[],
+  targetFor: (stub: NordPDFFileStub) => SaveTarget | undefined,
 ): SaveTarget | undefined {
   const first = stubs.length > 0 ? targetFor(stubs[0]) : undefined;
   return first && stubs.every((stub) => targetFor(stub) === first)
@@ -54,7 +54,7 @@ export function sharedSaveTarget(
 
 export function saveTargetLabel(
   target: SaveTarget,
-  stubs: StirlingFileStub[],
+  stubs: NordPDFFileStub[],
 ): string {
   return stubs.length > 1 ? target.saveAllLabel() : target.saveLabel(stubs[0]);
 }

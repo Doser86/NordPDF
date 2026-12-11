@@ -44,7 +44,7 @@ import {
   useIndexedDBRevision,
 } from "@editor/contexts/IndexedDBContext";
 import { SidebarHeader } from "@editor/components/shared/SidebarHeader";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { FileItem } from "@editor/components/shared/FileSidebarFileItem";
 import { useLabelName } from "@editor/data/labelDisplay";
@@ -224,7 +224,7 @@ function ClearRecentsButton({
 }
 
 interface LibraryHeaderProps {
-  stubs: StirlingFileStub[];
+  stubs: NordPDFFileStub[];
   scrolled: boolean;
   cloudPickers: CloudFilePicker[];
   onCloudPick: (picker: CloudFilePicker) => void;
@@ -353,7 +353,7 @@ function FileGroupSymbol({ icon, color, isOpen }: FileGroupSymbolProps) {
   );
 }
 
-type RenderFileRow = (stub: StirlingFileStub) => React.ReactNode;
+type RenderFileRow = (stub: NordPDFFileStub) => React.ReactNode;
 
 interface FileGroupProps {
   group: FileSidebarGroup;
@@ -480,7 +480,7 @@ interface LibraryFileListProps extends Omit<
   "groups" | "total" | "onViewAll"
 > {
   loaded: boolean;
-  stubs: StirlingFileStub[];
+  stubs: NordPDFFileStub[];
   groups: FileSidebarGroup[] | null;
   scrollRef: RefCallback<HTMLElement>;
   onOpenFilesPage: () => void;
@@ -614,7 +614,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
     const credits = useFreeCreditsSummary();
     const openPlan = useOpenPlan();
 
-    const [allFileStubs, setAllFileStubs] = useState<StirlingFileStub[]>([]);
+    const [allFileStubs, setAllFileStubs] = useState<NordPDFFileStub[]>([]);
     // Keep unreadable records so a reload can retry their bytes.
     const [lostFileIds, setLostFileIds] = useState<ReadonlySet<string>>(
       () => new Set(),
@@ -637,20 +637,20 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       }
     }, []);
     const [saveToServerTarget, setSaveToServerTarget] = useState<
-      StirlingFileStub[] | null
+      NordPDFFileStub[] | null
     >(null);
     const [versionHistoryTarget, setVersionHistoryTarget] =
-      useState<StirlingFileStub | null>(null);
+      useState<NordPDFFileStub | null>(null);
     // Kebab "Delete" target when the file is on the cloud; drives the
     // local/cloud/both choice dialog. Local-only files delete immediately.
-    const [deleteTarget, setDeleteTarget] = useState<StirlingFileStub | null>(
+    const [deleteTarget, setDeleteTarget] = useState<NordPDFFileStub | null>(
       null,
     );
     // Fixed when the dialog opens, so files added while it is up aren't cleared.
-    const [clearTargets, setClearTargets] = useState<StirlingFileStub[] | null>(
+    const [clearTargets, setClearTargets] = useState<NordPDFFileStub[] | null>(
       null,
     );
-    const [renameTarget, setRenameTarget] = useState<StirlingFileStub | null>(
+    const [renameTarget, setRenameTarget] = useState<NordPDFFileStub | null>(
       null,
     );
     // Storage gate: only offer Save-to-cloud when the server allows it and
@@ -666,7 +666,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       const gen = ++stubsGenRef.current;
       // `stubsLoaded` gates the spinner, so the `finally` below must set it on
       // every path - callers never await this, so a rejection goes nowhere.
-      let stubs: StirlingFileStub[] = [];
+      let stubs: NordPDFFileStub[] = [];
       try {
         stubs = await indexedDB.loadLeafMetadata();
       } catch (error) {
@@ -759,7 +759,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
             remoteSharedViaLink: false,
             remoteHasShareLinks: undefined,
           };
-          fileActions.updateStirlingFileStub(stub.id, cleared);
+          fileActions.updateNordPDFFileStub(stub.id, cleared);
           await fileStorage.updateFileMetadata(stub.id, cleared);
         }
         setDeleteTarget(null);
@@ -794,7 +794,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
     // through the policy wrapper so export policies enforce here too.
     const handleDownload = useStableCallback(async (fileId: FileId) => {
       const stub = allFileStubs.find((s) => s.id === fileId);
-      const file = await fileStorage.getStirlingFile(fileId);
+      const file = await fileStorage.getNordPDFFile(fileId);
       if (!file) {
         warnDataUnavailable();
         return;
@@ -819,7 +819,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
     const oneDriveSave = useOneDriveSave();
     const oneDriveHandlers = useMemo(() => {
       const forStub =
-        (act: (stub: StirlingFileStub) => unknown) => (fileId: FileId) => {
+        (act: (stub: NordPDFFileStub) => unknown) => (fileId: FileId) => {
           const stub = allFileStubs.find((s) => s.id === fileId);
           if (stub) void act(stub);
         };
@@ -867,7 +867,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       const saved = await renameStoredFile(
         stub,
         name,
-        fileActions.updateStirlingFileStub,
+        fileActions.updateNordPDFFileStub,
       );
       if (!saved) {
         throw new Error(
@@ -1065,7 +1065,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           navActions.setWorkbench("fileEditor");
         }
 
-        await fileActions.addStirlingFileStubs([stub], { selectFiles: true });
+        await fileActions.addNordPDFFileStubs([stub], { selectFiles: true });
 
         if (!staysOnAdd) {
           if (workbenchCount === 0) {
@@ -1107,7 +1107,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
             if (state.files.ids.length > 0 && currentWorkbench === "viewer") {
               navActions.setWorkbench("fileEditor");
             }
-            await fileActions.addStirlingFileStubs([stub], {
+            await fileActions.addNordPDFFileStubs([stub], {
               selectFiles: true,
             });
           }
@@ -1181,7 +1181,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
 
     const eligibleFileIds = useToolEligibleFileIds();
 
-    const renderFileRow = (stub: StirlingFileStub) => {
+    const renderFileRow = (stub: NordPDFFileStub) => {
       const isInWorkbench = workbenchIds.has(stub.id);
       const workbenchFileId = isInWorkbench ? stub.id : undefined;
       const isViewedInViewer = !!(

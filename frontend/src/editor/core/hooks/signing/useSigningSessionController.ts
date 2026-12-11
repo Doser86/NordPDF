@@ -14,7 +14,7 @@ import {
 } from "@editor/types/signingSession";
 import { getSubmittedSignaturePreviews } from "@editor/utils/signingPreviews";
 import { needsSignature } from "@editor/utils/signingItems";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { useFileActions } from "@editor/contexts/FileContext";
 import { useSigningOverlay } from "@editor/contexts/SigningOverlayContext";
 import { useViewScopedFiles } from "@editor/hooks/tools/shared/useViewScopedFiles";
@@ -576,7 +576,7 @@ export function useSigningSessionController(
     signatureSettings: SignatureSettings,
     selectedUserIds: number[],
     dueDate: string,
-    document?: StirlingFile,
+    document?: NordPDFFile,
   ): Promise<boolean> => {
     const selectedFile =
       document ?? (selectedFiles.length === 1 ? selectedFiles[0] : null);
@@ -585,13 +585,13 @@ export function useSigningSessionController(
     }
     setCreating(true);
     try {
-      const stirlingFile = await fileStorage.getStirlingFile(
+      const nordpdfFile = await fileStorage.getNordPDFFile(
         selectedFile.fileId,
       );
-      if (!stirlingFile) throw new Error("File not found");
+      if (!nordpdfFile) throw new Error("File not found");
 
       const formData = new FormData();
-      formData.append("file", stirlingFile, selectedFile.name);
+      formData.append("file", nordpdfFile, selectedFile.name);
       formData.append("workflowType", "SIGNING");
       formData.append("documentName", selectedFile.name);
       selectedUserIds.forEach((userId, index) => {

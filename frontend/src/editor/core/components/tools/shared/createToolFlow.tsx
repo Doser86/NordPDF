@@ -10,7 +10,7 @@ import {
   ToolWorkflowTitle,
   ToolWorkflowTitleProps,
 } from "@editor/components/tools/shared/ToolWorkflowTitle";
-import { StirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile } from "@editor/types/fileContext";
 import type { SidebarTooltipContent } from "@editor/types/tips";
 import type { ExecuteDisabledReason } from "@editor/hooks/tools/shared/toolOperationTypes";
 import classes from "@editor/components/tools/shared/createToolFlow.module.css";
@@ -18,7 +18,7 @@ import { ToolFileEligibility } from "@editor/contexts/ToolFileEligibilityContext
 import { PdfProtectionResult } from "@editor/components/tools/shared/PdfProtectionResult";
 
 export interface FilesStepConfig {
-  selectedFiles: StirlingFile[];
+  selectedFiles: NordPDFFile[];
   isCollapsed?: boolean;
   minFiles?: number;
   onCollapsedClick?: () => void;

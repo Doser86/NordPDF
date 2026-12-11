@@ -400,8 +400,8 @@ export const SomeEditsSkipped: Story = {
     [
       serveFormFields,
       fixtureResponse(EDIT_FIELDS_ENDPOINT, "form-fields-sample.pdf", {
-        "X-Stirling-Skipped-Field-Edits": btoa(JSON.stringify(SKIPPED_EDITS)),
-        "X-Stirling-Skipped-Field-Edits-Total": "3",
+        "X-NordPDF-Skipped-Field-Edits": btoa(JSON.stringify(SKIPPED_EDITS)),
+        "X-NordPDF-Skipped-Field-Edits-Total": "3",
       }),
     ],
     // The field chips' contrast, as in withFieldChips.

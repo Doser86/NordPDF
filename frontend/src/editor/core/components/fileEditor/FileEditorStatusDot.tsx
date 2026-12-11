@@ -1,11 +1,11 @@
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import {
   TargetStatusDot,
   type TargetStatus,
 } from "@editor/components/fileEditor/TargetStatusDot";
 
 interface FileEditorStatusDotProps {
-  file: StirlingFileStub;
+  file: NordPDFFileStub;
   /** Set when Save sends this file to a save target. */
   target?: TargetStatus;
 }

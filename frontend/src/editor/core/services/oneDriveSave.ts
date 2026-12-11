@@ -1,4 +1,4 @@
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import { isAxiosError } from "axios";
 import apiClient from "@editor/services/apiClient";
 import type { CloudOrigin } from "@editor/types/file";
@@ -106,8 +106,8 @@ export async function saveToOneDrive(
       name: saved.name,
       eTag: saved.eTag,
       webUrl: saved.webUrl,
-      stirlingCopy:
-        target.kind !== "replace" || Boolean(target.origin.stirlingCopy),
+      nordpdfCopy:
+        target.kind !== "replace" || Boolean(target.origin.nordpdfCopy),
     };
   } catch (error) {
     throw saveError(error);
@@ -173,7 +173,7 @@ export function copyName(name: string): string {
 }
 
 /** True when this version differs from the one last saved to OneDrive. */
-export function hasUnsavedCloudChanges(stub: StirlingFileStub): boolean {
+export function hasUnsavedCloudChanges(stub: NordPDFFileStub): boolean {
   const origin = stub.cloudOrigin;
   return Boolean(origin?.savedFileId && origin.savedFileId !== stub.id);
 }

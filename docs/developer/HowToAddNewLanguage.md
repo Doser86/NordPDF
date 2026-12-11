@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/stirling.png" width="80">
+  <img src="https://raw.githubusercontent.com/NordPDF/NordPDF/main/docs/nordpdf.png" width="80">
   <br>
-  <h1 align="center">Stirling-PDF</h1>
+  <h1 align="center">NordPDF</h1>
 </p>
 
-# How to add new languages to Stirling-PDF
+# How to add new languages to NordPDF
 
-Fork Stirling-PDF and create a new branch out of `main`.
+Fork NordPDF and create a new branch out of `main`.
 
 ## Frontend Translation Files (TOML Format)
 

@@ -1,6 +1,6 @@
 import { lazy, type ComponentType } from "react";
 import type { QueryClient } from "@tanstack/react-query";
-import { StirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile } from "@editor/types/fileContext";
 import type { ResponseHandler } from "@editor/utils/toolResponseProcessor";
 import { ToolId } from "@editor/types/toolId";
 import type { AppConfig } from "@editor/types/appConfig";
@@ -410,11 +410,11 @@ export interface ToolOperationHook<TParams = void> {
    * Operations with their own execution path can omit this to retain their own selection rules. */
   getEligibleFiles?: (
     params: TParams,
-    selectedFiles: StirlingFile[],
-  ) => StirlingFile[];
+    selectedFiles: NordPDFFile[],
+  ) => NordPDFFile[];
   executeOperation: (
     params: TParams,
-    selectedFiles: StirlingFile[],
+    selectedFiles: NordPDFFile[],
   ) => Promise<void>;
   resetResults: () => void;
   clearError: () => void;

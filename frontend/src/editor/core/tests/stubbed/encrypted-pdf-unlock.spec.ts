@@ -260,7 +260,7 @@ test.describe("Encrypted PDF Unlock Modal", () => {
     const storedRecords = () =>
       page.evaluate(async () => {
         const db = await new Promise<IDBDatabase>((resolve, reject) => {
-          const request = indexedDB.open("stirling-pdf-files");
+          const request = indexedDB.open("nordpdf-files");
           request.onsuccess = () => resolve(request.result);
           request.onerror = () => reject(request.error);
         });
@@ -456,7 +456,7 @@ test.describe("Encrypted PDF Unlock Modal", () => {
         .poll(() =>
           page.evaluate(async (legacyRecord) => {
             const db = await new Promise<IDBDatabase>((resolve, reject) => {
-              const request = indexedDB.open("stirling-pdf-files");
+              const request = indexedDB.open("nordpdf-files");
               request.onsuccess = () => resolve(request.result);
               request.onerror = () => reject(request.error);
             });

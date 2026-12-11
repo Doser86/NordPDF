@@ -1,5 +1,5 @@
 #!/bin/bash
-# This script initializes Stirling PDF without OCR features.
+# This script initializes NordPDF without OCR features.
 set -euo pipefail
 
 log() {
@@ -66,15 +66,15 @@ if [ ${#_py_entries[@]} -gt 0 ]; then
 fi
 unset _venv _site _py_entries
 
-if [ -x /scripts/stirling-diagnostics.sh ]; then
+if [ -x /scripts/nordpdf-diagnostics.sh ]; then
   mkdir -p /usr/local/bin
-  ln -sf /scripts/stirling-diagnostics.sh /usr/local/bin/diagnostics
-  ln -sf /scripts/stirling-diagnostics.sh /usr/local/bin/stirling-diagnostics
-  ln -sf /scripts/stirling-diagnostics.sh /usr/local/bin/diag
-  ln -sf /scripts/stirling-diagnostics.sh /usr/local/bin/debug
-  ln -sf /scripts/stirling-diagnostics.sh /usr/local/bin/diagnostic
+  ln -sf /scripts/nordpdf-diagnostics.sh /usr/local/bin/diagnostics
+  ln -sf /scripts/nordpdf-diagnostics.sh /usr/local/bin/nordpdf-diagnostics
+  ln -sf /scripts/nordpdf-diagnostics.sh /usr/local/bin/diag
+  ln -sf /scripts/nordpdf-diagnostics.sh /usr/local/bin/debug
+  ln -sf /scripts/nordpdf-diagnostics.sh /usr/local/bin/diagnostic
 fi
-if [ -x /scripts/aot-diagnostics.sh ] && [ "${STIRLING_AOT_ENABLE:-false}" = "true" ]; then
+if [ -x /scripts/aot-diagnostics.sh ] && [ "${NORDPDF_AOT_ENABLE:-false}" = "true" ]; then
   mkdir -p /usr/local/bin
   ln -sf /scripts/aot-diagnostics.sh /usr/local/bin/aot-diag
   ln -sf /scripts/aot-diagnostics.sh /usr/local/bin/aot-diagnostics
@@ -142,7 +142,7 @@ SWITCH_USER_WARNING_EMITTED=false
 
 warn_switch_user_once() {
   if [ "$SWITCH_USER_WARNING_EMITTED" = false ]; then
-    log "WARNING: Unable to switch to user ${RUNTIME_USER:-stirlingpdfuser}; running command as ${CURRENT_USER}."
+    log "WARNING: Unable to switch to user ${RUNTIME_USER:-nordpdfuser}; running command as ${CURRENT_USER}."
     SWITCH_USER_WARNING_EMITTED=true
   fi
 }
@@ -166,14 +166,14 @@ CONFIG_FILE=${CONFIG_FILE:-/configs/settings.yml}
 
 # ---------- VERSION_TAG ----------
 # Load VERSION_TAG from file if not provided via environment.
-if [ -z "${VERSION_TAG:-}" ] && [ -f /etc/stirling_version ]; then
-  VERSION_TAG="$(tr -d '\r\n' < /etc/stirling_version)"
+if [ -z "${VERSION_TAG:-}" ] && [ -f /etc/nordpdf_version ]; then
+  VERSION_TAG="$(tr -d '\r\n' < /etc/nordpdf_version)"
   export VERSION_TAG
 fi
 
 # ---------- AOT ----------
-# OFF by default. Set STIRLING_AOT_ENABLE=true to opt in.
-AOT_ENABLED="${STIRLING_AOT_ENABLE:-false}"
+# OFF by default. Set NORDPDF_AOT_ENABLE=true to opt in.
+AOT_ENABLED="${NORDPDF_AOT_ENABLE:-false}"
 
 # ---------- Dynamic Memory Detection ----------
 # Detects the container memory limit (in MB) from cgroups v2/v1 or /proc/meminfo.
@@ -277,7 +277,7 @@ generate_aot_cache() {
   aot_dir=$(dirname "$aot_path")
   mkdir -p "$aot_dir" 2>/dev/null || true
 
-  local aot_conf="/tmp/stirling.aotconf"
+  local aot_conf="/tmp/nordpdf.aotconf"
   local arch
   arch=$(uname -m)
 
@@ -320,7 +320,7 @@ generate_aot_cache() {
            -XX:AOTConfiguration="$aot_conf" \
            -Dspring.main.banner-mode=off \
            -Dspring.context.exit=onRefresh \
-           -Dstirling.datasource.url="jdbc:h2:mem:aottraining;DB_CLOSE_DELAY=-1;MODE=PostgreSQL" \
+           -Dnordpdf.datasource.url="jdbc:h2:mem:aottraining;DB_CLOSE_DELAY=-1;MODE=PostgreSQL" \
            "$@" >/tmp/aot-record.log 2>&1 || record_exit=$?
   else
     JAVA_TOOL_OPTIONS= JDK_JAVA_OPTIONS= _JAVA_OPTIONS= \
@@ -330,7 +330,7 @@ generate_aot_cache() {
          -XX:AOTConfiguration="$aot_conf" \
          -Dspring.main.banner-mode=off \
          -Dspring.context.exit=onRefresh \
-         -Dstirling.datasource.url="jdbc:h2:mem:aottraining;DB_CLOSE_DELAY=-1;MODE=PostgreSQL" \
+         -Dnordpdf.datasource.url="jdbc:h2:mem:aottraining;DB_CLOSE_DELAY=-1;MODE=PostgreSQL" \
          "$@" >/tmp/aot-record.log 2>&1 || record_exit=$?
   fi
 
@@ -341,7 +341,7 @@ generate_aot_cache() {
   fi
   if [ "$record_exit" -eq 137 ]; then
     log "AOT: RECORD phase OOM-killed (exit 137), container memory too low for training"
-    log "AOT: Set STIRLING_AOT_ENABLE=false or increase container memory above 1GB"
+    log "AOT: Set NORDPDF_AOT_ENABLE=false or increase container memory above 1GB"
     rm -f "$aot_conf" /tmp/aot-record.log
     return 1
   fi
@@ -506,15 +506,15 @@ else
 fi
 
 if [ -z "${JAVA_BASE_OPTS:-}" ]; then
-  if [ -n "${STIRLING_JVM_PROFILE:-}" ]; then
-    log "STIRLING_JVM_PROFILE is deprecated; use _JVM_OPTS or JAVA_BASE_OPTS instead"
+  if [ -n "${NORDPDF_JVM_PROFILE:-}" ]; then
+    log "NORDPDF_JVM_PROFILE is deprecated; use _JVM_OPTS or JAVA_BASE_OPTS instead"
   fi
   if [ -n "${_JVM_OPTS:-}" ]; then
     STRIPPED_JVM_OPTS=$(echo "$_JVM_OPTS" | sed -E 's/-XX:ConcGCThreads=[^ ]*//g')
     JAVA_BASE_OPTS="${STRIPPED_JVM_OPTS} -XX:ConcGCThreads=${CONC_GC_THREADS}"
   else
     log "JAVA_BASE_OPTS and _JVM_OPTS unset; applying fallback defaults."
-    JAVA_BASE_OPTS="-XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/stirling-pdf/heap_dumps -XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational -XX:ShenandoahGCHeuristics=adaptive -XX:ShenandoahUncommitDelay=1000 -XX:ShenandoahGuaranteedYoungGCInterval=10000 -XX:ShenandoahGuaranteedOldGCInterval=30000 -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication -XX:+ExplicitGCInvokesConcurrent -XX:ConcGCThreads=${CONC_GC_THREADS} -XX:ReservedCodeCacheSize=96m -XX:CICompilerCount=2 -XX:-UseBASE64Intrinsics -Dspring.threads.virtual.enabled=true -Djava.awt.headless=true"
+    JAVA_BASE_OPTS="-XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/nordpdf/heap_dumps -XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational -XX:ShenandoahGCHeuristics=adaptive -XX:ShenandoahUncommitDelay=1000 -XX:ShenandoahGuaranteedYoungGCInterval=10000 -XX:ShenandoahGuaranteedOldGCInterval=30000 -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication -XX:+ExplicitGCInvokesConcurrent -XX:ConcGCThreads=${CONC_GC_THREADS} -XX:ReservedCodeCacheSize=96m -XX:CICompilerCount=2 -XX:-UseBASE64Intrinsics -Dspring.threads.virtual.enabled=true -Djava.awt.headless=true"
   fi
 
   # Strip any hardcoded memory/CDS/AOT flags from the options (managed dynamically)
@@ -579,7 +579,7 @@ if [ "$AOT_ENABLED" = "true" ]; then
 fi
 
 # ---------- AOT Cache Management (Project Leyden) ----------
-AOT_CACHE="/configs/cache/stirling.aot"
+AOT_CACHE="/configs/cache/nordpdf.aot"
 AOT_GENERATE_BACKGROUND=false
 
 if [ "$AOT_ENABLED" = "true" ]; then
@@ -594,7 +594,7 @@ if [ "$AOT_ENABLED" = "true" ]; then
   elif validate_aot_cache "$AOT_CACHE"; then
     log "AOT cache valid: $AOT_CACHE"
     JAVA_BASE_OPTS="${JAVA_BASE_OPTS} -XX:AOTCache=${AOT_CACHE}"
-    rm -f /app/stirling.jsa /app/stirling.aot /app/stirling.aot.fingerprint 2>/dev/null || true
+    rm -f /app/nordpdf.jsa /app/nordpdf.aot /app/nordpdf.aot.fingerprint 2>/dev/null || true
   else
     log "No valid AOT cache found. Will generate in background after app starts."
     AOT_GENERATE_BACKGROUND=true
@@ -613,7 +613,7 @@ case "${JAVA_TOOL_OPTIONS}" in
   *) export JAVA_TOOL_OPTIONS="-Djava.awt.headless=true ${JAVA_TOOL_OPTIONS}" ;;
 esac
 # The JVM echoes JAVA_TOOL_OPTIONS itself ("Picked up ..."), so only log what it cannot
-log "Running Stirling PDF ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
+log "Running NordPDF ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
 
 # ---------- UMASK ----------
 # Set default permissions mask.
@@ -622,7 +622,7 @@ umask "$UMASK_VAL" 2>/dev/null || umask 022
 
 # ---------- XDG_RUNTIME_DIR ----------
 # Create the runtime directory, respecting UID/GID settings.
-RUNTIME_USER="stirlingpdfuser"
+RUNTIME_USER="nordpdfuser"
 if id -u "$RUNTIME_USER" >/dev/null 2>&1; then
   RUID="$(id -u "$RUNTIME_USER")"
   RGRP="$(id -gn "$RUNTIME_USER")"
@@ -650,33 +650,33 @@ fi
 # ---------- UID/GID remap ----------
 # Remap user/group IDs to match container runtime settings.
 if [ "$(id -u)" -eq 0 ]; then
-  if id -u stirlingpdfuser >/dev/null 2>&1; then
-    if [ -n "${PUID:-}" ] && [ "$PUID" != "$(id -u stirlingpdfuser)" ]; then
-      usermod -o -u "$PUID" stirlingpdfuser || true
-      chown stirlingpdfuser:stirlingpdfgroup "${XDG_RUNTIME_DIR}" 2>/dev/null || true
+  if id -u nordpdfuser >/dev/null 2>&1; then
+    if [ -n "${PUID:-}" ] && [ "$PUID" != "$(id -u nordpdfuser)" ]; then
+      usermod -o -u "$PUID" nordpdfuser || true
+      chown nordpdfuser:nordpdfgroup "${XDG_RUNTIME_DIR}" 2>/dev/null || true
     fi
   fi
-  if getent group stirlingpdfgroup >/dev/null 2>&1; then
-    if [ -n "${PGID:-}" ] && [ "$PGID" != "$(getent group stirlingpdfgroup | cut -d: -f3)" ]; then
-      groupmod -o -g "$PGID" stirlingpdfgroup || true
+  if getent group nordpdfgroup >/dev/null 2>&1; then
+    if [ -n "${PGID:-}" ] && [ "$PGID" != "$(getent group nordpdfgroup | cut -d: -f3)" ]; then
+      groupmod -o -g "$PGID" nordpdfgroup || true
     fi
   fi
 fi
 
 # ---------- Permissions ----------
 # Ensure required directories exist and set correct permissions.
-mkdir -p /tmp/stirling-pdf /tmp/stirling-pdf/heap_dumps /logs /configs /configs/heap_dumps /configs/cache /customFiles /pipeline /storage || true
-CHOWN_PATHS=("$HOME" "/logs" "/scripts" "/configs" "/customFiles" "/pipeline" "/storage" "/tmp/stirling-pdf" "/app.jar")
+mkdir -p /tmp/nordpdf /tmp/nordpdf/heap_dumps /logs /configs /configs/heap_dumps /configs/cache /customFiles /pipeline /storage || true
+CHOWN_PATHS=("$HOME" "/logs" "/scripts" "/configs" "/customFiles" "/pipeline" "/storage" "/tmp/nordpdf" "/app.jar")
 [ -d /usr/share/fonts/truetype ] && CHOWN_PATHS+=("/usr/share/fonts/truetype")
 # Chowned here rather than at build time so it follows PUID/PGID remapping.
-if [ -d "${STIRLING_ENGINE_HOME:-/opt/stirling-engine}" ]; then
-  mkdir -p "${STIRLING_ENGINE_HOME:-/opt/stirling-engine}/data" || true
-  CHOWN_PATHS+=("${STIRLING_ENGINE_HOME:-/opt/stirling-engine}/data")
+if [ -d "${NORDPDF_ENGINE_HOME:-/opt/nordpdf-engine}" ]; then
+  mkdir -p "${NORDPDF_ENGINE_HOME:-/opt/nordpdf-engine}/data" || true
+  CHOWN_PATHS+=("${NORDPDF_ENGINE_HOME:-/opt/nordpdf-engine}/data")
 fi
 CHOWN_OK=true
 for p in "${CHOWN_PATHS[@]}"; do
   if [ -e "$p" ]; then
-    chown -R "stirlingpdfuser:stirlingpdfgroup" "$p" 2>/dev/null || CHOWN_OK=false
+    chown -R "nordpdfuser:nordpdfgroup" "$p" 2>/dev/null || CHOWN_OK=false
     find "$p" -type d -exec chmod 755 {} + 2>/dev/null || true
   fi
 done
@@ -697,9 +697,9 @@ for dir in "${CRITICAL_DIRS[@]}"; do
 done
 
 # ---------- Private work areas ----------
-# STIRLING_TEMPDIR is user-set; a shared dir such as /tmp must keep its sticky bit and owner.
-STIRLING_FILE_STORE="${STIRLING_TEMPDIR:-/tmp/stirling-files}"
-for private_dir in /tmp/stirling-pdf "$STIRLING_FILE_STORE"; do
+# NORDPDF_TEMPDIR is user-set; a shared dir such as /tmp must keep its sticky bit and owner.
+NORDPDF_FILE_STORE="${NORDPDF_TEMPDIR:-/tmp/nordpdf-files}"
+for private_dir in /tmp/nordpdf "$NORDPDF_FILE_STORE"; do
   case "$(realpath -m "$private_dir" 2>/dev/null || printf '%s' "$private_dir")" in
     /|/tmp|/var|/var/tmp|/dev/shm|/home|/run|/usr|/etc|/opt)
       log "Not locking down shared dir ${private_dir}"
@@ -708,18 +708,18 @@ for private_dir in /tmp/stirling-pdf "$STIRLING_FILE_STORE"; do
   esac
   mkdir -p "$private_dir" 2>/dev/null || true
   if [ -d "$private_dir" ]; then
-    chown "stirlingpdfuser:stirlingpdfgroup" "$private_dir" 2>/dev/null || true
+    chown "nordpdfuser:nordpdfgroup" "$private_dir" 2>/dev/null || true
     chmod 700 "$private_dir" 2>/dev/null || true
   fi
 done
 
 # ---------- Java ----------
-# Start Stirling PDF Java application.
-log "Starting Stirling PDF"
+# Start NordPDF Java application.
+log "Starting NordPDF"
 JAVA_CMD=(
   java
   -Dfile.encoding=UTF-8
-  -Djava.io.tmpdir=/tmp/stirling-pdf
+  -Djava.io.tmpdir=/tmp/nordpdf
 )
 
 if [ -f "/app.jar" ]; then
@@ -727,7 +727,7 @@ if [ -f "/app.jar" ]; then
 elif [ -f "/app/app.jar" ]; then
   # Spring Boot 4 layered JAR structure (exploded via extract --layers).
   # Use -cp (not -jar) so the classpath matches the AOT cache exactly.
-  JAVA_CMD+=("-cp" "/app/app.jar:/app/lib/*" "stirling.software.SPDF.SPDFApplication")
+  JAVA_CMD+=("-cp" "/app/app.jar:/app/lib/*" "no.nordpdf.SPDF.SPDFApplication")
 else
   # Legacy fallback for Spring Boot 3 layered layout
   export JAVA_MAIN_CLASS=org.springframework.boot.loader.launch.JarLauncher
@@ -736,13 +736,13 @@ fi
 
 # ---------- AI engine ----------
 # Only the fat image ships it. The backend already defaults to http://localhost:5001.
-STIRLING_ENGINE_HOME="${STIRLING_ENGINE_HOME:-/opt/stirling-engine}"
+NORDPDF_ENGINE_HOME="${NORDPDF_ENGINE_HOME:-/opt/nordpdf-engine}"
 ENGINE_PID=""
 
 # Prints aiEngine.enabled from a settings file, parsed as real YAML by the engine's own Python.
 read_ai_engine_enabled() {
   [ -f "$1" ] || return
-  env -u PYTHONPATH "$STIRLING_ENGINE_HOME/.venv/bin/python" -c '
+  env -u PYTHONPATH "$NORDPDF_ENGINE_HOME/.venv/bin/python" -c '
 import sys, yaml
 doc = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
 ai = doc.get("aiEngine") if isinstance(doc, dict) else None
@@ -757,21 +757,21 @@ ai_engine_wanted() {
     [ "$(printf '%s' "$AIENGINE_ENABLED" | tr '[:upper:]' '[:lower:]')" = "true" ]
     return
   fi
-  local settings="${STIRLING_BASE_PATH:+${STIRLING_BASE_PATH%/}/configs/settings.yml}"
+  local settings="${NORDPDF_BASE_PATH:+${NORDPDF_BASE_PATH%/}/configs/settings.yml}"
   [ "$(read_ai_engine_enabled "${settings:-$CONFIG_FILE}")" = "true" ]
 }
 
-if [ -x "$STIRLING_ENGINE_HOME/.venv/bin/python" ] && ! ai_engine_wanted; then
+if [ -x "$NORDPDF_ENGINE_HOME/.venv/bin/python" ] && ! ai_engine_wanted; then
   log "AI engine bundled but aiEngine.enabled is not true; not starting it (enabling it later needs a container restart)."
-elif [ -x "$STIRLING_ENGINE_HOME/.venv/bin/python" ]; then
-  log "Starting bundled AI engine on port ${STIRLING_ENGINE_PORT:-5001}..."
+elif [ -x "$NORDPDF_ENGINE_HOME/.venv/bin/python" ]; then
+  log "Starting bundled AI engine on port ${NORDPDF_ENGINE_PORT:-5001}..."
   ENGINE_CMD=(
-    "$STIRLING_ENGINE_HOME/.venv/bin/python" -m uvicorn
-    stirling.api.app:app
+    "$NORDPDF_ENGINE_HOME/.venv/bin/python" -m uvicorn
+    nordpdf.api.app:app
     --host 127.0.0.1
-    --port "${STIRLING_ENGINE_PORT:-5001}"
-    --workers "${STIRLING_ENGINE_WORKERS:-2}"
-    --app-dir "$STIRLING_ENGINE_HOME/src"
+    --port "${NORDPDF_ENGINE_PORT:-5001}"
+    --workers "${NORDPDF_ENGINE_WORKERS:-2}"
+    --app-dir "$NORDPDF_ENGINE_HOME/src"
   )
   # init.sh exports PYTHONPATH for the 3.12 tool venv; inheriting it breaks the 3.13 engine.
   if [ "$CURRENT_USER" = "$RUNTIME_USER" ]; then
@@ -838,7 +838,7 @@ if [ "$AOT_GENERATE_BACKGROUND" = true ]; then
         _gen_rc=0
         if [ -f /app/app.jar ] && [ -d /app/lib ]; then
           generate_aot_cache "$AOT_CACHE" \
-            -cp "/app/app.jar:/app/lib/*" stirling.software.SPDF.SPDFApplication || _gen_rc=$?
+            -cp "/app/app.jar:/app/lib/*" no.nordpdf.SPDF.SPDFApplication || _gen_rc=$?
         elif [ -f /app.jar ]; then
           generate_aot_cache "$AOT_CACHE" -jar /app.jar || _gen_rc=$?
         elif [ -d /app/BOOT-INF ]; then
@@ -867,7 +867,7 @@ if [ "$AOT_GENERATE_BACKGROUND" = true ]; then
         fi
       done
       log "AOT: All attempts failed. App runs normally without cache."
-      log "AOT: To disable, set STIRLING_AOT_ENABLE=false"
+      log "AOT: To disable, set NORDPDF_AOT_ENABLE=false"
     ) &
     AOT_GEN_PID=$!
     log "AOT: Background generation scheduled (PID $AOT_GEN_PID, arch=$(uname -m))"
@@ -885,10 +885,10 @@ if [ -n "$ENGINE_PID" ] && kill -0 "$ENGINE_PID" 2>/dev/null; then
   wait "$ENGINE_PID" 2>/dev/null || true
 fi
 case "$exit_code" in
-  0)   log "Stirling PDF exited normally." ;;
-  137) log "Stirling PDF was OOM-killed (exit 137). Check container memory limits." ;;
-  143) log "Stirling PDF terminated by SIGTERM (normal orchestrator shutdown)." ;;
-  *)   log "Stirling PDF exited with code ${exit_code}." ;;
+  0)   log "NordPDF exited normally." ;;
+  137) log "NordPDF was OOM-killed (exit 137). Check container memory limits." ;;
+  143) log "NordPDF terminated by SIGTERM (normal orchestrator shutdown)." ;;
+  *)   log "NordPDF exited with code ${exit_code}." ;;
 esac
 # Propagate exit code so orchestrators can detect crashes vs clean shutdowns
 exit "${exit_code}"

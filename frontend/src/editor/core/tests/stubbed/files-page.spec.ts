@@ -57,7 +57,7 @@ async function seedFiles(
   );
   await page.addInitScript(
     ({ records, vFolders, dbVersion }) => {
-      const open = window.indexedDB.open("stirling-pdf-files", dbVersion);
+      const open = window.indexedDB.open("nordpdf-files", dbVersion);
       open.onupgradeneeded = (event) => {
         const db = (event.target as IDBOpenDBRequest).result;
         // Create both `files` and `folders` stores on this DB.
@@ -276,7 +276,7 @@ test.describe("Files page", () => {
     });
     test.use({ autoGoto: false });
 
-    test("Add to Stirling library hidden when nothing selected", async ({
+    test("Add to NordPDF library hidden when nothing selected", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -285,7 +285,7 @@ test.describe("Files page", () => {
       ).toHaveCount(0);
     });
 
-    test("Add to Stirling library visible when local file selected", async ({
+    test("Add to NordPDF library visible when local file selected", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -299,7 +299,7 @@ test.describe("Files page", () => {
       // dropdowns stay mounted once opened, so each is read through the id its
       // own trigger controls.
       await expect(
-        page.getByRole("button", { name: /^Add to Stirling library/i }),
+        page.getByRole("button", { name: /^Add to NordPDF library/i }),
       ).toHaveCount(0);
       await expect(
         await openMenuItem(
@@ -307,7 +307,7 @@ test.describe("Files page", () => {
           page.locator(
             ".files-page-selection-actions .files-page-toolbar-bulk-trigger",
           ),
-          /^Add to Stirling library/i,
+          /^Add to NordPDF library/i,
         ),
       ).toBeVisible();
       await expect(
@@ -316,12 +316,12 @@ test.describe("Files page", () => {
           page
             .locator(".files-page-details-actions-row")
             .getByRole("button", { name: /^Actions$/i }),
-          /^Add to Stirling library/i,
+          /^Add to NordPDF library/i,
         ),
       ).toBeVisible();
     });
 
-    test("Add to Stirling library hidden when ONLY cloud files selected", async ({
+    test("Add to NordPDF library hidden when ONLY cloud files selected", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -336,7 +336,7 @@ test.describe("Files page", () => {
           page.locator(
             ".files-page-selection-actions .files-page-toolbar-bulk-trigger",
           ),
-          /^Add to Stirling library/i,
+          /^Add to NordPDF library/i,
         ),
       ).toHaveCount(0);
       await expect(
@@ -345,12 +345,12 @@ test.describe("Files page", () => {
           page
             .locator(".files-page-details-actions-row")
             .getByRole("button", { name: /^Actions$/i }),
-          /^Add to Stirling library/i,
+          /^Add to NordPDF library/i,
         ),
       ).toHaveCount(0);
     });
 
-    test("Per-file kebab has Add to Stirling library item for local file", async ({
+    test("Per-file kebab has Add to NordPDF library item for local file", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -360,11 +360,11 @@ test.describe("Files page", () => {
         .filter({ hasText: "local-a.pdf" });
       await localCard.getByRole("button", { name: /File actions/i }).click();
       await expect(
-        page.getByRole("menuitem", { name: /^Add to Stirling library/i }),
+        page.getByRole("menuitem", { name: /^Add to NordPDF library/i }),
       ).toBeVisible();
     });
 
-    test("Per-file kebab hides Add to Stirling library for cloud file", async ({
+    test("Per-file kebab hides Add to NordPDF library for cloud file", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -373,12 +373,12 @@ test.describe("Files page", () => {
         .filter({ hasText: "cloud-a.pdf" });
       await cloudCard.getByRole("button", { name: /File actions/i }).click();
       await expect(
-        page.getByRole("menuitem", { name: /^Add to Stirling library/i }),
+        page.getByRole("menuitem", { name: /^Add to NordPDF library/i }),
       ).toHaveCount(0);
     });
   });
 
-  test.describe("Add to Stirling library gating (storage disabled)", () => {
+  test.describe("Add to NordPDF library gating (storage disabled)", () => {
     test.beforeEach(async ({ page }) => {
       // Keep the disabled action discoverable so users know to ask their admin.
       await stubStorageApis(page, { storageEnabled: false });
@@ -388,7 +388,7 @@ test.describe("Files page", () => {
     });
     test.use({ autoGoto: false });
 
-    test("bulk Add to Stirling library is disabled (not hidden) when storage off", async ({
+    test("bulk Add to NordPDF library is disabled (not hidden) when storage off", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -401,7 +401,7 @@ test.describe("Files page", () => {
         page.locator(
           ".files-page-selection-actions .files-page-toolbar-bulk-trigger",
         ),
-        /^Add to Stirling library/i,
+        /^Add to NordPDF library/i,
       );
       await expect(selectionSave).toBeVisible();
       await expect(selectionSave).toBeDisabled();
@@ -411,13 +411,13 @@ test.describe("Files page", () => {
         page
           .locator(".files-page-details-actions-row")
           .getByRole("button", { name: /^Actions$/i }),
-        /^Add to Stirling library/i,
+        /^Add to NordPDF library/i,
       );
       await expect(panelSave).toBeVisible();
       await expect(panelSave).toBeDisabled();
     });
 
-    test("per-file kebab Add to Stirling library is disabled (not hidden) when storage off", async ({
+    test("per-file kebab Add to NordPDF library is disabled (not hidden) when storage off", async ({
       page,
     }) => {
       await gotoFilesPage(page);
@@ -426,7 +426,7 @@ test.describe("Files page", () => {
         .filter({ hasText: "local-a.pdf" });
       await localCard.getByRole("button", { name: /File actions/i }).click();
       const item = page.getByRole("menuitem", {
-        name: /^Add to Stirling library/i,
+        name: /^Add to NordPDF library/i,
       });
       await expect(item).toBeVisible();
       await expect(item).toBeDisabled();
@@ -742,7 +742,7 @@ test.describe("Files page", () => {
     });
   });
 
-  test.describe("Add to Stirling library", () => {
+  test.describe("Add to NordPDF library", () => {
     test.use({ autoGoto: false, seedJwt: true });
 
     for (const destination of ["root", "new folder"] as const) {
@@ -816,7 +816,7 @@ test.describe("Files page", () => {
           page.getByRole("menuitem", { name: /Move to/i }),
         ).toHaveCount(0);
         await page
-          .getByRole("menuitem", { name: /Add to Stirling library/i })
+          .getByRole("menuitem", { name: /Add to NordPDF library/i })
           .click();
         const picker = page.getByRole("dialog").filter({
           has: page.getByRole("button", { name: "Add here", exact: true }),
@@ -868,7 +868,7 @@ test.describe("Files page", () => {
           page.getByRole("menuitem", { name: /Move to/i }),
         ).toBeVisible();
         await expect(
-          page.getByRole("menuitem", { name: /Add to Stirling library/i }),
+          page.getByRole("menuitem", { name: /Add to NordPDF library/i }),
         ).toHaveCount(0);
         await expect(page).toHaveURL(/\/files$/);
       });
@@ -1387,11 +1387,11 @@ test.describe("Files page", () => {
       const crumbs = page.getByRole("navigation", { name: /Folder path/i });
       await expect(crumbs).toBeVisible({ timeout: 5_000 });
       await expect(
-        crumbs.getByRole("button", { name: /Stirling library/i }),
+        crumbs.getByRole("button", { name: /NordPDF library/i }),
       ).toHaveCount(0);
       await page
         .getByRole("navigation", { name: "File sources" })
-        .getByRole("button", { name: "Stirling library", exact: true })
+        .getByRole("button", { name: "NordPDF library", exact: true })
         .click();
 
       await expect(page).toHaveURL(/\/files\?view=all$/, { timeout: 5_000 });
@@ -1611,7 +1611,7 @@ test.describe("Files page", () => {
       await page.evaluate(
         () =>
           new Promise<void>((resolve, reject) => {
-            const open = indexedDB.open("stirling-pdf-files");
+            const open = indexedDB.open("nordpdf-files");
             open.onerror = () => reject(open.error);
             open.onsuccess = () => {
               const db = open.result;
@@ -1649,7 +1649,7 @@ test.describe("Files page", () => {
       const history = await page.evaluate(
         () =>
           new Promise<boolean>((resolve, reject) => {
-            const open = indexedDB.open("stirling-pdf-files");
+            const open = indexedDB.open("nordpdf-files");
             open.onerror = () => reject(open.error);
             open.onsuccess = () => {
               const db = open.result;

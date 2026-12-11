@@ -14,8 +14,8 @@ import type { AddPasswordFullParameters } from "@editor/hooks/tools/addPassword/
 import { defaultParameters } from "@editor/hooks/tools/changePermissions/useChangePermissionsParameters";
 import AddPassword from "@editor/tools/AddPassword";
 import {
-  createStirlingFile,
-  type StirlingFile,
+  createNordPDFFile,
+  type NordPDFFile,
 } from "@editor/types/fileContext";
 import {
   clearPdfAccess,
@@ -23,7 +23,7 @@ import {
 } from "@editor/services/pdfAccessService";
 
 const { selection, operation, flow, inspectAccess } = vi.hoisted(() => ({
-  selection: { files: [] as StirlingFile[] },
+  selection: { files: [] as NordPDFFile[] },
   operation: {
     files: [] as File[],
     downloadUrl: null,
@@ -109,7 +109,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   clearPdfAccess();
   inspectAccess.mockReset().mockResolvedValue(access);
-  selection.files = [createStirlingFile(new File([], "input.pdf"))];
+  selection.files = [createNordPDFFile(new File([], "input.pdf"))];
   operation.files = [];
   operation.isLoading = false;
 });
@@ -162,7 +162,7 @@ describe("Add Password permission detection", () => {
   });
 
   test("keeps batch permissions manual", async () => {
-    selection.files.push(createStirlingFile(new File([], "second.pdf")));
+    selection.files.push(createNordPDFFile(new File([], "second.pdf")));
     render(<AddPassword />);
 
     expect(inspectAccess).not.toHaveBeenCalled();
@@ -190,7 +190,7 @@ describe("Add Password permission detection", () => {
 
     selection.files = [
       ...selection.files,
-      createStirlingFile(new File([], "second.pdf")),
+      createNordPDFFile(new File([], "second.pdf")),
     ];
     rerender(<AddPassword />);
     expect(currentFlow().executeButton?.disabled).toBe(false);
@@ -220,7 +220,7 @@ describe("Add Password permission detection", () => {
     operation.resetResults.mockClear();
 
     operation.isLoading = true;
-    selection.files = [createStirlingFile(new File([], "encrypted.pdf"))];
+    selection.files = [createNordPDFFile(new File([], "encrypted.pdf"))];
     rerender(<AddPassword />);
     expect(permissionSettings().disabled).toBe(true);
 

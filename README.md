@@ -53,4 +53,4 @@ Download the file for your system with the buttons above. First start on Windows
 
 ## Lisens / License
 
-MIT. NordPDF bygger på den åpne kjernen i [Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) (MIT); se [LICENSE](LICENSE).
+MIT – se [LICENSE](LICENSE).

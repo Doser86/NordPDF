@@ -16,7 +16,7 @@ export default meta;
 
 const ALL = Object.keys(ICONS).sort() as IconName[];
 const BRAND = new Set(ALL.filter((name) => ICONS[name].kind === "brand"));
-const CUSTOM = new Set(ALL.filter((name) => ICONS[name].kind === "stirling"));
+const CUSTOM = new Set(ALL.filter((name) => ICONS[name].kind === "nordpdf"));
 
 // Brand marks resolve from a connector id, never a literal, so the scan cannot see them.
 const USED = new Set([...usedIcons, ...BRAND]);
@@ -117,7 +117,7 @@ export const CustomIcons: StoryObj = {
   render: () => (
     <Gallery
       heading="Our own icons"
-      note="Drawn in Lucide's grammar and living in src/core/icons/svg/stirling."
+      note="Drawn in Lucide's grammar and living in src/core/icons/svg/nordpdf."
       names={[...CUSTOM].sort()}
     />
   ),

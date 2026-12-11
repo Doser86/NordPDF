@@ -4,10 +4,10 @@ import { VersionHistoryModal } from "@editor/components/filesPage/VersionHistory
 import { FileContextProvider } from "@editor/contexts/FileContext";
 import { NavigationProvider } from "@editor/contexts/NavigationContext";
 import { ToolRegistryProvider } from "@editor/contexts/ToolRegistryProvider";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const mockFile: StirlingFileStub = {
+const mockFile: NordPDFFileStub = {
   id: "file-3" as FileId,
   name: "report-watermarked.pdf",
   type: "application/pdf",

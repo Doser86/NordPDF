@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
 import type { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { resolveToolErrorMessage } from "@editor/utils/toolErrorHandler";
 import type { ShowJSParameters } from "@editor/hooks/tools/showJS/useShowJSParameters";
 
@@ -47,7 +47,7 @@ export const useShowJSOperation = (): ShowJSOperationHook => {
   }, []);
 
   const executeOperation = useCallback(
-    async (_params: ShowJSParameters, selectedFiles: StirlingFile[]) => {
+    async (_params: ShowJSParameters, selectedFiles: NordPDFFile[]) => {
       if (selectedFiles.length === 0) {
         setErrorMessage(t("noFileSelected", "No file loaded"));
         return;

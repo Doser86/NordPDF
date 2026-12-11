@@ -39,13 +39,13 @@ import { ToolRegistryProvider } from "@editor/contexts/ToolRegistryProvider";
 import { PreferencesProvider } from "@editor/contexts/PreferencesContext";
 import { I18nextProvider } from "react-i18next";
 import i18n from "@editor/i18n/config";
-import { createTestStirlingFile } from "@editor/tests/utils/testFileHelpers";
+import { createTestNordPDFFile } from "@editor/tests/utils/testFileHelpers";
 import { expectConsole } from "@editor/tests/failOnConsole";
 import { fileStorage } from "@editor/services/fileStorage";
 import * as thumbnailUtils from "@editor/utils/thumbnailUtils";
 import {
-  StirlingFile,
-  createNewStirlingFileStub,
+  NordPDFFile,
+  createNewNordPDFFileStub,
 } from "@editor/types/fileContext";
 import { MantineProvider } from "@mantine/core";
 
@@ -100,7 +100,7 @@ vi.mock("../../services/fileStorage", () => ({
         thumbnail: thumbnail,
       });
     }),
-    storeStirlingFile: vi.fn().mockResolvedValue(undefined),
+    storeNordPDFFile: vi.fn().mockResolvedValue(undefined),
     persistVersionedOutputs: vi.fn().mockResolvedValue(undefined),
     getAllFileMetadata: vi.fn().mockResolvedValue([]),
     cleanup: vi.fn().mockResolvedValue(undefined),
@@ -119,10 +119,10 @@ vi.mock("../../services/thumbnailGenerationService", () => ({
 }));
 
 // Create realistic test files
-const createPDFFile = (): StirlingFile => {
+const createPDFFile = (): NordPDFFile => {
   const pdfContent =
     "%PDF-1.4\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\ntrailer\n<<\n/Size 2\n/Root 1 0 R\n>>\nstartxref\n0\n%%EOF";
-  return createTestStirlingFile("test.pdf", pdfContent, "application/pdf");
+  return createTestNordPDFFile("test.pdf", pdfContent, "application/pdf");
 };
 
 // Test wrapper component
@@ -157,7 +157,7 @@ describe("Convert Tool Integration Tests", () => {
       rotated: thumbnail,
     });
     const pdf = createPDFFile();
-    const locked = createTestStirlingFile(
+    const locked = createTestNordPDFFile(
       "locked.pdf",
       "encrypted",
       "application/pdf",
@@ -187,8 +187,8 @@ describe("Convert Tool Integration Tests", () => {
       result.current.context.dispatch({
         type: "ADD_FILES",
         payload: {
-          stirlingFileStubs: files.map((file) => ({
-            ...createNewStirlingFileStub(file, file.fileId),
+          nordpdfFileStubs: files.map((file) => ({
+            ...createNewNordPDFFileStub(file, file.fileId),
             processedFile:
               file === locked ? { pages: [], isEncrypted: true } : undefined,
           })),
@@ -253,13 +253,13 @@ describe("Convert Tool Integration Tests", () => {
       { wrapper: TestWrapper },
     );
     const pdf = createPDFFile();
-    const svg = createTestStirlingFile(
+    const svg = createTestNordPDFFile(
       "drawing.svg",
       "<svg/>",
       "image/svg+xml",
     );
-    const image = createTestStirlingFile("photo.png", "image", "image/png");
-    const locked = createTestStirlingFile(
+    const image = createTestNordPDFFile("photo.png", "image", "image/png");
+    const locked = createTestNordPDFFile(
       "locked.pdf",
       "encrypted",
       "application/pdf",
@@ -277,8 +277,8 @@ describe("Convert Tool Integration Tests", () => {
       result.current.context.dispatch({
         type: "ADD_FILES",
         payload: {
-          stirlingFileStubs: files.map((file) => ({
-            ...createNewStirlingFileStub(file, file.fileId),
+          nordpdfFileStubs: files.map((file) => ({
+            ...createNewNordPDFFileStub(file, file.fileId),
             versionNumber: 2,
             processedFile:
               file === locked ? { pages: [], isEncrypted: true } : undefined,
@@ -507,7 +507,7 @@ describe("Convert Tool Integration Tests", () => {
         wrapper: TestWrapper,
       });
 
-      const testFile = createTestStirlingFile(
+      const testFile = createTestNordPDFFile(
         "invalid.pdf",
         "not a pdf",
         "application/pdf",
@@ -891,7 +891,7 @@ describe("Convert Tool Integration Tests", () => {
       });
       const files = [
         createPDFFile(),
-        createTestStirlingFile("test2.pdf", "%PDF-1.4...", "application/pdf"),
+        createTestNordPDFFile("test2.pdf", "%PDF-1.4...", "application/pdf"),
       ];
       const parameters: ConvertParameters = {
         fromExtension: "pdf",
@@ -1030,7 +1030,7 @@ describe("Convert Tool Integration Tests", () => {
         wrapper: TestWrapper,
       });
 
-      const corruptedFile = createTestStirlingFile(
+      const corruptedFile = createTestNordPDFFile(
         "corrupted.pdf",
         "not-a-pdf",
         "application/pdf",

@@ -18,7 +18,7 @@ import { absoluteWithBasePath } from "@editor/constants/app";
 import { alert } from "@editor/components/toast";
 import { Z_INDEX_OVER_FILE_MANAGER_MODAL } from "@editor/styles/zIndex";
 import { useAppConfig } from "@editor/contexts/AppConfigContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import { uploadHistoryChains } from "@editor/services/serverStorageUpload";
 import { fileStorage } from "@editor/services/fileStorage";
 import { useFileActions } from "@editor/contexts/FileContext";
@@ -27,7 +27,7 @@ import type { FileId } from "@editor/types/file";
 interface BulkShareModalProps {
   opened: boolean;
   onClose: () => void;
-  files: StirlingFileStub[];
+  files: NordPDFFileStub[];
   onShared?: () => Promise<void> | void;
 }
 
@@ -127,7 +127,7 @@ const BulkShareModal: React.FC<BulkShareModalProps> = ({
       setShareToken(shareResponse.token ?? null);
 
       for (const stub of chain) {
-        actions.updateStirlingFileStub(stub.id, {
+        actions.updateNordPDFFileStub(stub.id, {
           remoteStorageId: storedId,
           remoteStorageUpdatedAt: updatedAt,
           remoteOwnedByCurrentUser: true,

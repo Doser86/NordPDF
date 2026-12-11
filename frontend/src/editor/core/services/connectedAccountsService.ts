@@ -21,7 +21,7 @@ export interface ConnectedAccountsState {
 }
 
 const BASE = "/api/v1/connected-accounts";
-const CONNECT_MESSAGE_SOURCE = "stirling-connected-account";
+const CONNECT_MESSAGE_SOURCE = "nordpdf-connected-account";
 
 export function connectCallbackPath(provider: CloudProvider): string {
   return `${BASE}/callback/${provider}`;
@@ -71,7 +71,7 @@ export async function connectAccount(
 ): Promise<ConnectOutcome> {
   const popup = window.open(
     "",
-    `stirling-connect-${provider}`,
+    `nordpdf-connect-${provider}`,
     "width=520,height=680,menubar=no,toolbar=no",
   );
   if (!popup) {

@@ -8,10 +8,10 @@ import {
   useFileContext,
   useFileSelection,
   useFileSelectors,
-  useStirlingFileStub,
+  useNordPDFFileStub,
   useFileActions,
 } from "@editor/contexts/file/fileHooks";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import type { FileContextAction } from "@editor/types/fileContext";
 
@@ -21,14 +21,14 @@ import type { FileContextAction } from "@editor/types/fileContext";
  * other files' consumers, and selection changes don't re-render list consumers.
  */
 
-const stub = (id: string): StirlingFileStub =>
+const stub = (id: string): NordPDFFileStub =>
   ({
     id: id as FileId,
     name: `${id}.pdf`,
     type: "application/pdf",
     size: 1,
     lastModified: 0,
-  }) as StirlingFileStub;
+  }) as NordPDFFileStub;
 
 const renders: Record<string, number> = {};
 let dispatchRef: React.Dispatch<FileContextAction> | null = null;
@@ -40,7 +40,7 @@ function Controller() {
 }
 
 function StubWatcher({ fileId }: { fileId: string }) {
-  useStirlingFileStub(fileId as FileId);
+  useNordPDFFileStub(fileId as FileId);
   renders[`stub-${fileId}`] = (renders[`stub-${fileId}`] ?? 0) + 1;
   return null;
 }
@@ -74,7 +74,7 @@ function setup() {
   act(() => {
     dispatchRef!({
       type: "ADD_FILES",
-      payload: { stirlingFileStubs: [stub("a"), stub("b")] },
+      payload: { nordpdfFileStubs: [stub("a"), stub("b")] },
     });
   });
   return { ...renders };
@@ -195,7 +195,7 @@ describe("useFileContext — render-phase misuse guard", () => {
 
   function FilesReadDuringRender() {
     const { selectors } = useFileContext();
-    selectors.getStirlingFileStubs(); // files slice IS subscribed — legitimate
+    selectors.getNordPDFFileStubs(); // files slice IS subscribed — legitimate
     return null;
   }
 

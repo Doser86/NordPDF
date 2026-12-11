@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { useSaveButton } from "@editor/components/shared/workbenchBar/useSaveButton";
 import type { SaveStoredFile } from "@editor/hooks/useSaveStoredFile";
 import type { SaveTarget } from "@editor/services/saveTargets";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 const disk = vi.hoisted(() => ({ saves: false }));
@@ -19,8 +19,8 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 
-const stub = (id: string, extra: Partial<StirlingFileStub> = {}) =>
-  ({ id: id as FileId, name: `${id}.pdf`, ...extra }) as StirlingFileStub;
+const stub = (id: string, extra: Partial<NordPDFFileStub> = {}) =>
+  ({ id: id as FileId, name: `${id}.pdf`, ...extra }) as NordPDFFileStub;
 
 const cloud: SaveTarget = {
   id: "cloud",
@@ -42,7 +42,7 @@ const cloud: SaveTarget = {
 };
 
 function saver(targets: SaveTarget[]): SaveStoredFile {
-  const targetFor = (s: StirlingFileStub) => targets.find((t) => t.handles(s));
+  const targetFor = (s: NordPDFFileStub) => targets.find((t) => t.handles(s));
   return {
     targetFor,
     isUnsaved: (s) =>

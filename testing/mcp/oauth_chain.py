@@ -23,7 +23,7 @@ MCP_ACCEPT = "application/json, text/event-stream"
 EPILOG = """steps: 401 -> protected resource metadata -> AS metadata -> DCR -> sign-in -> code + iss -> token -> MCP calls
 
 env:
-  MCP_OAUTH_USERNAME, MCP_OAUTH_PASSWORD  IdP account bound to a Stirling user (required)
+  MCP_OAUTH_USERNAME, MCP_OAUTH_PASSWORD  IdP account bound to a NordPDF user (required)
   MCP_OAUTH_SCOPES    default "openid email offline_access mcp.tools.read mcp.tools.write"
   MCP_OAUTH_REDIRECT  default http://localhost:8765/cb (the IdP's DCR policy must allow it)"""
 
@@ -115,7 +115,7 @@ def run(args):
     username = os.environ.get("MCP_OAUTH_USERNAME")
     password = os.environ.get("MCP_OAUTH_PASSWORD")
     if not username or not password:
-        print("Set MCP_OAUTH_USERNAME and MCP_OAUTH_PASSWORD (an IdP account bound to a Stirling user).")
+        print("Set MCP_OAUTH_USERNAME and MCP_OAUTH_PASSWORD (an IdP account bound to a NordPDF user).")
         return 2
     scopes = os.environ.get("MCP_OAUTH_SCOPES", DEFAULT_SCOPES)
     redirect = os.environ.get("MCP_OAUTH_REDIRECT", "http://localhost:8765/cb")
@@ -156,7 +156,7 @@ def run(args):
         "POST",
         asm["registration_endpoint"],
         {
-            "client_name": "stirling-mcp-conformance",
+            "client_name": "nordpdf-mcp-conformance",
             "redirect_uris": [redirect],
             "token_endpoint_auth_method": "none",
             "grant_types": ["authorization_code", "refresh_token"],
@@ -224,11 +224,11 @@ def run(args):
     chain.check("initialize with the bearer token", status == 200 and init.get("result"), f"HTTP {status}")
     status, listed = chain.mcp(token, "tools/list", {}, 3)
     names = [t["name"] for t in listed.get("result", {}).get("tools", [])]
-    chain.check("tools/list with the bearer token", "stirling_pages" in names, ",".join(names))
+    chain.check("tools/list with the bearer token", "nordpdf_pages" in names, ",".join(names))
     with open(args.pdf, "rb") as f:
         pdf = base64.b64encode(f.read()).decode()
     arguments = {"operation": "rotate-pdf", "file": pdf, "fileName": "oauth.pdf", "parameters": {"angle": 90}}
-    status, called = chain.mcp(token, "tools/call", {"name": "stirling_pages", "arguments": arguments}, 4)
+    status, called = chain.mcp(token, "tools/call", {"name": "nordpdf_pages", "arguments": arguments}, 4)
     result = called.get("result", {})
     chain.check("tools/call rotate-pdf succeeds", status == 200 and not result.get("isError"), str(result)[:160])
     link = result.get("structuredContent", {}).get("downloadUrl")
@@ -242,7 +242,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=__doc__, epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("base", help="Public base URL of Stirling PDF, e.g. https://pdf.example.com")
+    parser.add_argument("base", help="Public base URL of NordPDF, e.g. https://pdf.example.com")
     parser.add_argument("--insecure", action="store_true", help="Skip TLS verification (self-signed test certs)")
     parser.add_argument("--pdf", default=DEFAULT_PDF, help="PDF to send through rotate-pdf")
     sys.exit(run(parser.parse_args()))

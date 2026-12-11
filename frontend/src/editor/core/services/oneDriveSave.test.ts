@@ -77,7 +77,7 @@ describe("saveToOneDrive", () => {
     expect(next).toMatchObject({
       itemId: "item-2",
       eTag: '"{E},2"',
-      stirlingCopy: false,
+      nordpdfCopy: false,
     });
   });
 
@@ -89,7 +89,7 @@ describe("saveToOneDrive", () => {
       origin,
       name: copyName(origin.name),
     });
-    expect(next.stirlingCopy).toBe(true);
+    expect(next.nordpdfCopy).toBe(true);
 
     expect(sent()).toMatchObject({
       driveId: "drive-1",

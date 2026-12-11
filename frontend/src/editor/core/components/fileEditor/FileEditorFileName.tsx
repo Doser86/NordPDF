@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
 import { FileNameInput } from "@editor/components/shared/FileNameInput";
 import { truncateCenter } from "@editor/utils/textUtils";
 import styles from "@editor/components/fileEditor/FileEditorThumbnail.module.css";
 
 interface FileEditorFileNameProps {
-  file: StirlingFileStub;
+  file: NordPDFFileStub;
   editing: boolean;
   onEditingChange: (editing: boolean) => void;
   /** Gets the new full name. Rejecting keeps the field open with the message. */

@@ -24,10 +24,10 @@ import { fileStorage } from "@editor/services/fileStorage";
 import { generateProcessedFileMetadata } from "@editor/contexts/file/fileActions";
 import { generateThumbnailPairWithMetadata } from "@editor/utils/thumbnailUtils";
 import {
-  createStirlingFile,
-  createNewStirlingFileStub,
+  createNordPDFFile,
+  createNewNordPDFFileStub,
   type FileId,
-  type StirlingFileStub,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
 import {
   isAwaitingUnlock,
@@ -143,8 +143,8 @@ vi.mock("@editor/contexts/file/fileActions", async (importOriginal) => {
       async (options, _stateRef, filesRef, dispatch) => {
         const source = options.files?.[0];
         if (!source) throw new Error("No test file supplied");
-        const file = createStirlingFile(source, id);
-        const stub: StirlingFileStub = {
+        const file = createNordPDFFile(source, id);
+        const stub: NordPDFFileStub = {
           id,
           name: file.name,
           size: file.size,
@@ -161,7 +161,7 @@ vi.mock("@editor/contexts/file/fileActions", async (importOriginal) => {
           },
         };
         filesRef.current.set(id, file);
-        dispatch({ type: "ADD_FILES", payload: { stirlingFileStubs: [stub] } });
+        dispatch({ type: "ADD_FILES", payload: { nordpdfFileStubs: [stub] } });
         observed.heldBeforeEffects = isAwaitingUnlock(id);
         await observed.afterDispatch?.();
         return [file];
@@ -231,7 +231,7 @@ describe("deferred opening inspection", () => {
       });
       await expect(loading).resolves.toEqual([file]);
       expect(
-        result.current.selectors.getStirlingFileStub(id)?.thumbnailUrl,
+        result.current.selectors.getNordPDFFileStub(id)?.thumbnailUrl,
       ).toBe(observed.thumbnailUrl);
       await waitFor(() => expect(finish).toBeDefined());
       if (closed)
@@ -246,7 +246,7 @@ describe("deferred opening inspection", () => {
       await act(async () => finish({ unrotated: metadata, rotated: metadata }));
       if (closed) expect(result.current.selectors.getAllFileIds()).toEqual([]);
       else
-        expect(result.current.selectors.getStirlingFileStub(id)).toMatchObject({
+        expect(result.current.selectors.getNordPDFFileStub(id)).toMatchObject({
           thumbnailUrl: observed.thumbnailUrl,
           processedFile: {
             isEncrypted: true,
@@ -404,10 +404,10 @@ describe("protected tool replacements", () => {
       await act(() =>
         result.current.actions.addFiles([new File(["original"], "source.pdf")]),
       );
-      const output = createStirlingFile(
+      const output = createNordPDFFile(
         new File(["encrypted"], "protected.pdf"),
       );
-      const stub = createNewStirlingFileStub(output, output.fileId, undefined, {
+      const stub = createNewNordPDFFileStub(output, output.fileId, undefined, {
         pages: [],
         isEncrypted: true,
         requiresOpeningPassword: true,
@@ -452,7 +452,7 @@ describe("protected tool replacements", () => {
       expect(accepted).toHaveLength(1);
       expect(result.current.selectors.getAllFileIds()).toEqual(accepted);
       expect(
-        result.current.selectors.getStirlingFileStub(accepted[0]),
+        result.current.selectors.getNordPDFFileStub(accepted[0]),
       ).toMatchObject({
         derivedFromTool: true,
         sourceFileIds: [id],
@@ -472,10 +472,10 @@ describe("protected tool replacements", () => {
         result.current.actions.addFiles([new File(["original"], "source.pdf")]),
       );
       const outputs = ["first", "second"].map((name) =>
-        createStirlingFile(new File(["encrypted"], `${name}.pdf`)),
+        createNordPDFFile(new File(["encrypted"], `${name}.pdf`)),
       );
       const stubs = outputs.map((file) =>
-        createNewStirlingFileStub(file, file.fileId, undefined, {
+        createNewNordPDFFileStub(file, file.fileId, undefined, {
           pages: [],
           isEncrypted: true,
           requiresOpeningPassword: true,
@@ -518,7 +518,7 @@ describe("protected tool replacements", () => {
         expect.arrayContaining([id, outputs[0].fileId]),
       );
       expect(
-        result.current.selectors.getStirlingFileStub(outputs[0].fileId)
+        result.current.selectors.getNordPDFFileStub(outputs[0].fileId)
           ?.sourceFileIds,
       ).toEqual([id]);
       await expect(consuming).resolves.toEqual([outputs[0].fileId]);
@@ -891,7 +891,7 @@ describe("encrypted bytes opened by another editor", () => {
     });
     await expect(loading).resolves.toEqual([original]);
     expect(result.current.selectors.getFile(id)).toBe(original);
-    expect(result.current.selectors.getStirlingFileStub(id)).toMatchObject({
+    expect(result.current.selectors.getNordPDFFileStub(id)).toMatchObject({
       id,
       versionNumber: 1,
       isLeaf: true,
@@ -1049,7 +1049,7 @@ it("preserves a preview credential after its bytes are admitted to FileContext",
   await act(() =>
     result.current.actions.unlockPreviewPdf(preview, "secret", lifetime.signal),
   );
-  const admitted = createStirlingFile(preview, id);
+  const admitted = createNordPDFFile(preview, id);
   bindPdfAccess(admitted, id);
   act(() => lifetime.abort());
   expect(getPdfAccess(id)?.password).toBe("secret");

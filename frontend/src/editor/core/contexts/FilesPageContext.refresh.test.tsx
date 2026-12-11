@@ -5,13 +5,13 @@ import {
   FilesPageProvider,
   useFilesPage,
 } from "@editor/contexts/FilesPageContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FolderId, FolderRecord } from "@editor/types/folder";
 import type { FileId } from "@editor/types/file";
 
 const state = vi.hoisted(() => ({
   revision: 0,
-  read: vi.fn<() => Promise<StirlingFileStub[]>>(),
+  read: vi.fn<() => Promise<NordPDFFileStub[]>>(),
   folders: {
     folders: [] as FolderRecord[],
     foldersById: new Map<FolderId, FolderRecord>(),
@@ -21,7 +21,7 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("@editor/services/fileStorage", () => ({
-  fileStorage: { getAllStirlingFileStubs: () => state.read() },
+  fileStorage: { getAllNordPDFFileStubs: () => state.read() },
 }));
 vi.mock("@editor/services/serverStorageUpload", () => ({
   uploadHistoryChain: vi.fn(),
@@ -30,10 +30,10 @@ vi.mock("@editor/services/folderSyncService", () => ({
   folderSyncService: { bulkMoveFiles: vi.fn() },
 }));
 vi.mock("@editor/services/fileSyncService", () => ({
-  reconcileServerFiles: async (files: StirlingFileStub[]) => files,
+  reconcileServerFiles: async (files: NordPDFFileStub[]) => files,
 }));
 vi.mock("@editor/services/pruneMissingRecentFiles", () => ({
-  pruneMissingRecentFiles: async (files: StirlingFileStub[]) => files,
+  pruneMissingRecentFiles: async (files: NordPDFFileStub[]) => files,
 }));
 vi.mock("@editor/contexts/IndexedDBContext", () => ({
   useIndexedDB: () => ({ moveFilesToFolder: vi.fn() }),
@@ -43,7 +43,7 @@ vi.mock("@editor/contexts/FolderContext", () => ({
   useFolders: () => state.folders,
 }));
 vi.mock("@editor/contexts/file/fileHooks", () => ({
-  useFileActions: () => ({ actions: { updateStirlingFileStub: vi.fn() } }),
+  useFileActions: () => ({ actions: { updateNordPDFFileStub: vi.fn() } }),
 }));
 vi.mock("@editor/hooks/useDiskLinkReconcile", () => ({
   useDiskLinkReconcile: () => ({
@@ -58,7 +58,7 @@ vi.mock("@editor/auth/UseSession", () => ({
   useAuth: () => ({ isAnonymous: true }),
 }));
 
-const stub = (id: string): StirlingFileStub => ({
+const stub = (id: string): NordPDFFileStub => ({
   id: id as FileId,
   originalFileId: id,
   name: `${id}.pdf`,
@@ -99,7 +99,7 @@ describe("library refresh ordering", () => {
 
   it("does not publish a scan that a newer one superseded", async () => {
     let releaseSlow!: () => void;
-    const slow = new Promise<StirlingFileStub[]>((resolve) => {
+    const slow = new Promise<NordPDFFileStub[]>((resolve) => {
       releaseSlow = () => resolve([stub("stale")]);
     });
     state.read
@@ -129,10 +129,10 @@ describe("library refresh ordering", () => {
   it("keeps the spinner up while a newer scan is still in flight", async () => {
     let releaseSuperseded!: () => void;
     let releaseLatest!: () => void;
-    const superseded = new Promise<StirlingFileStub[]>((resolve) => {
+    const superseded = new Promise<NordPDFFileStub[]>((resolve) => {
       releaseSuperseded = () => resolve([stub("stale")]);
     });
-    const latest = new Promise<StirlingFileStub[]>((resolve) => {
+    const latest = new Promise<NordPDFFileStub[]>((resolve) => {
       releaseLatest = () => resolve([stub("fresh")]);
     });
     state.read
@@ -164,7 +164,7 @@ describe("library refresh ordering", () => {
 
   it("does not report an error from a scan that outlives unmount", async () => {
     let failScan!: (error: Error) => void;
-    const scan = new Promise<StirlingFileStub[]>((_resolve, reject) => {
+    const scan = new Promise<NordPDFFileStub[]>((_resolve, reject) => {
       failScan = reject;
     });
     state.read.mockImplementation(() => scan);

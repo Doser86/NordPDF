@@ -6,7 +6,7 @@ import {
   sharedSaveTarget,
   type SaveMenuItem,
 } from "@editor/services/saveTargets";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import { SAVES_TO_DISK } from "@editor/services/downloadService";
 
 export interface SaveButton {
@@ -20,12 +20,12 @@ export interface SaveButton {
 
 interface Options {
   saver: SaveStoredFile;
-  targets: StirlingFileStub[];
+  targets: NordPDFFileStub[];
   /** The viewer acts on one file, so it also offers that file's destinations. */
   singleFile: boolean;
   onSaveLocalCopy: () => void;
   /** The file as the viewer shows it, annotations included. */
-  fileFor: (stub: StirlingFileStub) => Promise<File | undefined>;
+  fileFor: (stub: NordPDFFileStub) => Promise<File | undefined>;
 }
 
 /** What the toolbar's Save does for these files, and the other destinations. */

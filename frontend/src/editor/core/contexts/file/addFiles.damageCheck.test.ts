@@ -13,7 +13,7 @@ import { isDamageCheckPending } from "@editor/services/pendingDamageChecks";
 const generateThumbnailPairWithMetadata = vi.hoisted(() => vi.fn());
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    storeStirlingFile: vi.fn().mockResolvedValue(undefined),
+    storeNordPDFFile: vi.fn().mockResolvedValue(undefined),
     updateThumbnail: vi.fn(),
   },
 }));
@@ -38,11 +38,11 @@ function harness() {
   const pendingAtPublish: boolean[] = [];
   const dispatch = vi.fn((action: FileContextAction) => {
     if (action.type === "ADD_FILES")
-      for (const stub of action.payload.stirlingFileStubs)
+      for (const stub of action.payload.nordpdfFileStubs)
         pendingAtPublish.push(isDamageCheckPending(stub.id));
   });
   const lifecycleManager = {
-    updateStirlingFileStub: vi.fn(),
+    updateNordPDFFileStub: vi.fn(),
     removeFiles: vi.fn(),
     trackBlobUrl: vi.fn(),
   };
@@ -83,7 +83,7 @@ describe("damage checks during import", () => {
     await vi.waitFor(() =>
       expect(isDamageCheckPending(added.fileId)).toBe(false),
     );
-    expect(h.lifecycleManager.updateStirlingFileStub).toHaveBeenCalledWith(
+    expect(h.lifecycleManager.updateNordPDFFileStub).toHaveBeenCalledWith(
       added.fileId,
       expect.objectContaining({
         processedFile: expect.objectContaining({ isDamaged: true }),
@@ -103,7 +103,7 @@ describe("damage checks during import", () => {
     await vi.waitFor(() =>
       expect(isDamageCheckPending(added.fileId)).toBe(false),
     );
-    expect(h.lifecycleManager.updateStirlingFileStub).not.toHaveBeenCalled();
+    expect(h.lifecycleManager.updateNordPDFFileStub).not.toHaveBeenCalled();
   });
 
   test("never hold a large file, whose prefix parse cannot prove damage", async () => {

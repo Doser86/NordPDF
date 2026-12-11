@@ -32,7 +32,7 @@ import {
 } from "@editor/services/oneDriveMessages";
 import { openExternal } from "@editor/platform/openExternal";
 import type { SaveTarget } from "@editor/services/saveTargets";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 export interface OneDriveSave {
@@ -40,11 +40,11 @@ export interface OneDriveSave {
   saving: FileId | null;
   /** Save's view of OneDrive; null when editor saves to OneDrive are off. */
   target: SaveTarget | null;
-  save: (stub: StirlingFileStub, file?: File) => Promise<boolean>;
-  saveCopy: (stub: StirlingFileStub, file?: File) => Promise<boolean>;
+  save: (stub: NordPDFFileStub, file?: File) => Promise<boolean>;
+  saveCopy: (stub: NordPDFFileStub, file?: File) => Promise<boolean>;
   canSaveToFolder: boolean;
-  saveToFolder: (stub: StirlingFileStub, file?: File) => Promise<void>;
-  openInOneDrive: (stub: StirlingFileStub) => void;
+  saveToFolder: (stub: NordPDFFileStub, file?: File) => Promise<void>;
+  openInOneDrive: (stub: NordPDFFileStub) => void;
 }
 
 export const CONNECTED_ACCOUNTS_SETTINGS_PATH = "/settings/connectedAccounts";
@@ -83,7 +83,7 @@ export function useOneDriveSave(): OneDriveSave {
 
   const run = useCallback(
     async (
-      stub: StirlingFileStub,
+      stub: NordPDFFileStub,
       requested: OneDriveSaveTarget,
       content?: File,
     ): Promise<boolean> => {
@@ -92,7 +92,7 @@ export function useOneDriveSave(): OneDriveSave {
         saveFailed(oneDriveFailureMessage(t, "reconnect"), reconnectAction());
         return false;
       }
-      const stored = content ?? (await fileStorage.getStirlingFile(stub.id));
+      const stored = content ?? (await fileStorage.getNordPDFFile(stub.id));
       if (!stored) {
         saveFailed(
           t(
@@ -118,7 +118,7 @@ export function useOneDriveSave(): OneDriveSave {
           ...(await saveToOneDrive(file, target)),
           savedFileId: stub.id,
         };
-        actions.updateStirlingFileStub(stub.id, { cloudOrigin: origin });
+        actions.updateNordPDFFileStub(stub.id, { cloudOrigin: origin });
         const remembered = await fileStorage.updateFileMetadata(stub.id, {
           cloudOrigin: origin,
         });
@@ -200,7 +200,7 @@ export function useOneDriveSave(): OneDriveSave {
   );
 
   const save = useCallback(
-    async (stub: StirlingFileStub, file?: File) => {
+    async (stub: NordPDFFileStub, file?: File) => {
       const origin = stub.cloudOrigin;
       return origin ? run(stub, { kind: "replace", origin }, file) : false;
     },
@@ -208,7 +208,7 @@ export function useOneDriveSave(): OneDriveSave {
   );
 
   const saveCopy = useCallback(
-    async (stub: StirlingFileStub, file?: File) => {
+    async (stub: NordPDFFileStub, file?: File) => {
       const origin = stub.cloudOrigin;
       if (!origin) return false;
       return run(
@@ -221,7 +221,7 @@ export function useOneDriveSave(): OneDriveSave {
   );
 
   const saveToFolder = useCallback(
-    async (stub: StirlingFileStub, file?: File) => {
+    async (stub: NordPDFFileStub, file?: File) => {
       const fail = (err: unknown) => {
         if (isUserCancelled(err)) return;
         const failure = classifyOneDriveFailure(err);
@@ -288,7 +288,7 @@ export function useOneDriveSave(): OneDriveSave {
     [connected.connect, i18n?.language, reconnectAction, run, saveFailed, t],
   );
 
-  const openInOneDrive = useCallback((stub: StirlingFileStub) => {
+  const openInOneDrive = useCallback((stub: NordPDFFileStub) => {
     const url = stub.cloudOrigin?.webUrl;
     if (url) void openExternal(url);
   }, []);

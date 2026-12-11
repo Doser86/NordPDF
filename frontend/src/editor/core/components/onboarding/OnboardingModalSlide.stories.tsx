@@ -112,7 +112,7 @@ export default meta;
 
 type Story = StoryObj<typeof SlideStage>;
 
-/** "Welcome to Stirling" — the V2 intro slide (rocket hero). */
+/** "Welcome to NordPDF" — the V2 intro slide (rocket hero). */
 export const Welcome: Story = { args: { slideId: "welcome" } };
 
 /** The only stepped example: a multi-step flow shows the step pill + progress
@@ -124,7 +124,7 @@ export const SteppedFlowExample: Story = {
 /** Force a password change on first login (user types current + new). */
 export const FirstLogin: Story = { args: { slideId: "first-login" } };
 
-/** First login when the account is still on the default `stirling` password —
+/** First login when the account is still on the default `nordpdf` password —
  * the current-password field is hidden. */
 export const FirstLoginDefaultCredentials: Story = {
   args: {

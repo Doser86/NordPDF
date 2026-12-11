@@ -19,8 +19,8 @@ vars:
   DEV_LABEL:
     sh: >-
       {{if eq OS "windows"}}powershell -NoProfile -Command '$root = git rev-parse --show-toplevel 2>$null; if (-not $root) { $root = (Get-Location).Path }; Split-Path -Leaf $root'{{else}}basename "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"{{end}}
-  VITEST_JOBS: '{{if .STIRLING_CHECK_JOBS}} --maxWorkers={{.STIRLING_CHECK_JOBS}}{{end}}'
-  OX_THREADS: '{{if .STIRLING_CHECK_JOBS}} --threads={{.STIRLING_CHECK_JOBS}}{{end}}'
+  VITEST_JOBS: '{{if .NORDPDF_CHECK_JOBS}} --maxWorkers={{.NORDPDF_CHECK_JOBS}}{{end}}'
+  OX_THREADS: '{{if .NORDPDF_CHECK_JOBS}} --threads={{.NORDPDF_CHECK_JOBS}}{{end}}'
 
 tasks:
   install:
@@ -90,7 +90,7 @@ tasks:
       OPEN: '{{.OPEN | default ""}}'
     env:
       BACKEND_URL: '{{.BACKEND_URL}}'
-      STIRLING_DEV_LABEL: '{{.DEV_LABEL}}'
+      NORDPDF_DEV_LABEL: '{{.DEV_LABEL}}'
     cmds:
       - '{{if .SAAS_BASE_URL}}VITE_SAAS_API_URL={{.SAAS_BASE_URL}} {{end}}npx vite --mode {{.MODE}} --port {{.PORT}}{{if .OPEN}} --open{{end}}'
 
@@ -111,7 +111,7 @@ tasks:
       SAAS_ENV: '{{.SAAS_ENV | default "dev"}}'
     env:
       BACKEND_URL: '{{.BACKEND_URL}}'
-      STIRLING_DEV_LABEL: '{{.DEV_LABEL}}'
+      NORDPDF_DEV_LABEL: '{{.DEV_LABEL}}'
       SAAS_ENV: '{{.SAAS_ENV}}'
       # A real process.env VITE_* beats a committed .env in Vite (loadEnv applies
       # process.env last), which is what lets this override .env.

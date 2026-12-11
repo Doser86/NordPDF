@@ -12,7 +12,7 @@ import { uploadHistoryChain } from "@editor/services/serverStorageUpload";
 import { fileStorage } from "@editor/services/fileStorage";
 import { alert } from "@editor/components/toast";
 import { Z_INDEX_OVER_FILE_MANAGER_MODAL } from "@editor/styles/zIndex";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { usePolicyFileBadges } from "@editor/hooks/usePolicyFileBadges";
 import {
@@ -42,7 +42,7 @@ export default function ViewerShareButton({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const [shareStub, setShareStub] = useState<StirlingFileStub | null>(null);
+  const [shareStub, setShareStub] = useState<NordPDFFileStub | null>(null);
 
   // Resolve strictly to the file shown in the viewer. Never fall back to an
   // arbitrary file — sharing the wrong document would be worse than not
@@ -101,7 +101,7 @@ export default function ViewerShareButton({
     label
   );
 
-  const openShare = (target: StirlingFileStub) => {
+  const openShare = (target: NordPDFFileStub) => {
     setShareStub(target);
     setShareOpen(true);
   };
@@ -135,7 +135,7 @@ export default function ViewerShareButton({
       try {
         await Promise.all(
           chain.map((s) => {
-            actions.updateStirlingFileStub(s.id, metadata);
+            actions.updateNordPDFFileStub(s.id, metadata);
             return fileStorage.updateFileMetadata(s.id, metadata);
           }),
         );

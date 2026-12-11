@@ -34,7 +34,7 @@ qpdf --encrypt open-pass owner-pass 256 --print=none --modify=none --extract=n -
 
 ## Signature probe fixtures
 
-`signature-*.pdf` exercise the local signature probe (`utils/pdfiumSignatures.ts`). They were signed by Stirling-PDF's `cert-sign` endpoint with `certs/valid-test.p12` (password `testpass`, signer `Test Signer`):
+`signature-*.pdf` exercise the local signature probe (`utils/pdfiumSignatures.ts`). They were signed by NordPDF's `cert-sign` endpoint with `certs/valid-test.p12` (password `testpass`, signer `Test Signer`):
 
 - `signature-one.pdf`: one signature covering the whole file.
 - `signature-two.pdf`: `signature-one.pdf` countersigned, so the first signature no longer reaches the end of the file.

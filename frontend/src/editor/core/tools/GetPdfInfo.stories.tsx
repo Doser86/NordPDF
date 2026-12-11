@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const PDF_INFO = {
-  Metadata: { Title: "Sample", Author: "Stirling-PDF", PageCount: 1 },
+  Metadata: { Title: "Sample", Author: "NordPDF", PageCount: 1 },
   BasicInfo: { FileSizeInBytes: 12345, PdfVersion: "1.7" },
 };
 

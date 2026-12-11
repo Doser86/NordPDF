@@ -17,13 +17,13 @@ import ConvertToPdfUaSettings from "@editor/components/tools/convert/ConvertToPd
 import type { ConvertParameters } from "@editor/hooks/tools/convert/useConvertParameters";
 import type { ToolAutomationSettingsProps } from "@editor/hooks/tools/shared/toolOperationTypes";
 import {
-  createNewStirlingFileStub,
-  createStirlingFile,
+  createNewNordPDFFileStub,
+  createNordPDFFile,
   type FileContextState,
-  type StirlingFile,
-  type StirlingFileStub,
+  type NordPDFFile,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
-import { createTestStirlingFile } from "@editor/tests/utils/testFileHelpers";
+import { createTestNordPDFFile } from "@editor/tests/utils/testFileHelpers";
 import {
   ToolFileEligibilityProvider,
   useToolEligibleFileIds,
@@ -39,13 +39,13 @@ import {
 } from "@editor/services/pdfAccessService";
 
 const workspace = {
-  files: [] as StirlingFile[],
-  fileStubs: [] as StirlingFileStub[],
+  files: [] as NordPDFFile[],
+  fileStubs: [] as NordPDFFileStub[],
 };
 const viewer = { activeFileIndex: 0 };
 const navigation = { workbench: "fileEditor" };
 const selectors = {
-  getStirlingFileStub: (id: string) =>
+  getNordPDFFileStub: (id: string) =>
     workspace.fileStubs.find((stub) => stub.id === id),
 };
 const loadRecentFiles = vi.fn().mockResolvedValue([]);
@@ -158,7 +158,7 @@ vi.mock("@editor/components/tools/convert/ConvertSettings", () => ({
     onParameterChange,
     selectedFiles,
   }: ToolAutomationSettingsProps<ConvertParameters> & {
-    selectedFiles: StirlingFile[];
+    selectedFiles: NordPDFFile[];
   }) => (
     <>
       <span data-testid="settings-file-count">{selectedFiles.length}</span>
@@ -196,11 +196,11 @@ beforeEach(() => {
   viewer.activeFileIndex = 0;
   navigation.workbench = "fileEditor";
   workspace.files = [
-    createTestStirlingFile("report.pdf", "pdf", "application/pdf"),
-    createTestStirlingFile("photo.png", "png", "image/png"),
+    createTestNordPDFFile("report.pdf", "pdf", "application/pdf"),
+    createTestNordPDFFile("photo.png", "png", "image/png"),
   ];
   workspace.fileStubs = workspace.files.map((file) =>
-    createNewStirlingFileStub(file, file.fileId),
+    createNewNordPDFFileStub(file, file.fileId),
   );
 });
 
@@ -249,14 +249,14 @@ describe("tool file selection", () => {
     }
   });
   test("eligible selections keep their identity until file objects or order change", () => {
-    const secondPdf = createTestStirlingFile(
+    const secondPdf = createTestNordPDFFile(
       "second.pdf",
       "pdf",
       "application/pdf",
     );
     workspace.files.push(secondPdf);
     workspace.fileStubs.push(
-      createNewStirlingFileStub(secondPdf, secondPdf.fileId),
+      createNewNordPDFFileStub(secondPdf, secondPdf.fileId),
     );
     const { result, rerender } = renderHook(useCompressOperation);
     const first = result.current.getEligibleFiles?.(
@@ -306,7 +306,7 @@ describe("tool file selection", () => {
     const original = workspace.files[0];
     act(() => {
       workspace.files = [
-        createStirlingFile(
+        createNordPDFFile(
           new File(["updated pdf"], original.name, { type: original.type }),
           original.fileId,
         ),
@@ -350,15 +350,15 @@ describe("tool file selection", () => {
       screen.queryByRole("button", { name: "Sort" }),
     ).not.toBeInTheDocument();
 
-    let secondPdf!: StirlingFile;
+    let secondPdf!: NordPDFFile;
     act(() => {
-      secondPdf = createTestStirlingFile(
+      secondPdf = createTestNordPDFFile(
         "second.pdf",
         "pdf",
         "application/pdf",
       );
     });
-    const secondStub = createNewStirlingFileStub(secondPdf, secondPdf.fileId);
+    const secondStub = createNewNordPDFFileStub(secondPdf, secondPdf.fileId);
     workspace.files.push(secondPdf);
     workspace.fileStubs.push(secondStub);
     view.rerender(renderMerge());
@@ -469,7 +469,7 @@ describe("tool file selection", () => {
 
   test("Compress shows only eligible files and follows protection and viewer changes", async () => {
     workspace.files.push(
-      createTestStirlingFile("empty.pdf", "", "application/pdf"),
+      createTestNordPDFFile("empty.pdf", "", "application/pdf"),
     );
     const ui = (
       <MantineProvider>
@@ -516,7 +516,7 @@ describe("tool file selection", () => {
 
   test("Convert updates Files, settings and Run count as parameters change", async () => {
     workspace.files.push(
-      createTestStirlingFile("second.png", "png", "image/png"),
+      createTestNordPDFFile("second.png", "png", "image/png"),
     );
     render(
       <MantineProvider>

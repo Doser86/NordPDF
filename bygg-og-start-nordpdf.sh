@@ -24,7 +24,7 @@ if [ -f "$DIR/NordPDF.jar" ] && [ "$(cat "$DIR/.bygget_versjon" 2>/dev/null || e
 fi
 if [ ! -f "$DIR/NordPDF.jar" ]; then
   echo "== Bygger NordPDF (første gang tar det 5–15 minutter) …"
-  ./gradlew --no-daemon :stirling-pdf:bootJar \
+  ./gradlew --no-daemon :nordpdf:bootJar \
     -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false \
     -Dorg.gradle.java.installations.paths="$JAVA_HOME" -Dorg.gradle.java.installations.auto-download=false
   JAR=$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)

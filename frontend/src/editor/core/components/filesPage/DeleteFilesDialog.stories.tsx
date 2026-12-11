@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DeleteFilesDialog } from "@editor/components/filesPage/DeleteFilesDialog";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 const buildFileStub = (
-  overrides: Partial<StirlingFileStub> = {},
-): StirlingFileStub => ({
+  overrides: Partial<NordPDFFileStub> = {},
+): NordPDFFileStub => ({
   id: "file-1" as FileId,
   name: "report.pdf",
   type: "application/pdf",

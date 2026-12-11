@@ -145,8 +145,8 @@ export default function RightSidebar() {
             position: "relative",
           }}
         >
-          <div id="stirling-measure-native-slot"
-            className="stirling-measure-native-slot"
+          <div id="nordpdf-measure-native-slot"
+            className="nordpdf-measure-native-slot"
             style={{ display: measurementDocked ? "flex" : "none", flex: 1, minHeight: 0, flexDirection: "column", overflow: "hidden" }}
           />
           <div style={{ display: measurementDocked ? "none" : "flex", flex: 1, minHeight: 0, flexDirection: "column" }}>

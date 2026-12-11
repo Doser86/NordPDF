@@ -8,7 +8,7 @@ import {
 import { useViewer } from "@editor/contexts/ViewerContext";
 import { useStopReadAloudOnNavigation } from "@editor/components/viewer/useStopReadAloudOnNavigation";
 import { pdfWorkerManager } from "@editor/services/pdfWorkerManager";
-import { StirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile } from "@editor/types/fileContext";
 import { ZINDEX } from "@editor/constants/zIndex";
 
 interface TextItemWithGeometry {
@@ -79,7 +79,7 @@ function wordIndexAtChar(words: string[], charIndex: number): number {
  */
 export function useViewerReadAloud(
   defaultLanguage?: string,
-  displayedFile?: StirlingFile | File | null,
+  displayedFile?: NordPDFFile | File | null,
 ) {
   const viewer = useViewer();
 
@@ -106,7 +106,7 @@ export function useViewerReadAloud(
   const restartingSpeechRef = useRef(false);
   const restartTimeoutRef = useRef<number | null>(null);
   const pageAdvanceTimeoutRef = useRef<number | null>(null);
-  const currentFileRef = useRef<StirlingFile | File | null>(null);
+  const currentFileRef = useRef<NordPDFFile | File | null>(null);
   // Bumped whenever reading starts or stops; async work started under an
   // older value must not speak or tear down the session that replaced it.
   const sessionRef = useRef(0);
@@ -320,7 +320,7 @@ export function useViewerReadAloud(
    */
   const readPage = useCallback(
     async (
-      currentFile: StirlingFile | File,
+      currentFile: NordPDFFile | File,
       pageNumber: number,
       session: number,
     ) => {

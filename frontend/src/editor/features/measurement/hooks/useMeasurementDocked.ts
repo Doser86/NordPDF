@@ -8,8 +8,8 @@ export function useMeasurementDocked(): boolean {
     const onDockChange = (event: Event) => {
       setMeasurementDocked((event as CustomEvent<boolean>).detail === true);
     };
-    window.addEventListener("stirling-measure-dock-change", onDockChange);
-    return () => window.removeEventListener("stirling-measure-dock-change", onDockChange);
+    window.addEventListener("nordpdf-measure-dock-change", onDockChange);
+    return () => window.removeEventListener("nordpdf-measure-dock-change", onDockChange);
   }, []);
 
   return measurementDocked;

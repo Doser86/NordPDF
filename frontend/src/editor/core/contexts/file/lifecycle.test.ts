@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FileLifecycleManager } from "@editor/contexts/file/lifecycle";
 import type { FileId } from "@editor/types/file";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import {
   clearPdfAccess,
   getPdfAccess,
@@ -54,7 +54,7 @@ describe("FileLifecycleManager", () => {
     const filesRef = { current: new Map<FileId, File>([[fileId, original]]) };
     const manager = new FileLifecycleManager(filesRef, vi.fn());
 
-    manager.updateStirlingFileStub(fileId, { name: "new.pdf" });
+    manager.updateNordPDFFileStub(fileId, { name: "new.pdf" });
 
     const held = filesRef.current.get(fileId);
     expect(held?.name).toBe("new.pdf");
@@ -69,14 +69,14 @@ describe("FileLifecycleManager", () => {
     const filesRef = { current: new Map<FileId, File>([[fileId, original]]) };
     const manager = new FileLifecycleManager(filesRef, vi.fn());
 
-    manager.updateStirlingFileStub(fileId, { isDirty: true });
+    manager.updateNordPDFFileStub(fileId, { isDirty: true });
 
     expect(filesRef.current.get(fileId)).toBe(original);
   });
 
   it("keeps session access across a rename without retaining access after cleanup", async () => {
     const fileId = "protected-rename" as FileId;
-    const original = createStirlingFile(
+    const original = createNordPDFFile(
       new File(["encrypted bytes"], "old.pdf"),
       fileId,
     );
@@ -91,7 +91,7 @@ describe("FileLifecycleManager", () => {
     rememberPdfAccess(original, access);
     const filesRef = { current: new Map<FileId, File>([[fileId, original]]) };
     const manager = new FileLifecycleManager(filesRef, vi.fn());
-    manager.updateStirlingFileStub(fileId, { name: "renamed.pdf" });
+    manager.updateNordPDFFileStub(fileId, { name: "renamed.pdf" });
     const renamed = filesRef.current.get(fileId);
     expect(await renamed?.text()).toBe("encrypted bytes");
     expect(getPdfAccess(renamed)).toEqual(access);

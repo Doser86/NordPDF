@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { alert } from "@editor/components/toast";
 import { useFileContext } from "@editor/contexts/FileContext";
 import { useViewer } from "@editor/contexts/ViewerContext";
-import { createStirlingFilesAndStubs } from "@editor/services/fileStubHelpers";
+import { createNordPDFFilesAndStubs } from "@editor/services/fileStubHelpers";
 import {
   PolicyBlockedError,
   assertFilesNotBlocked,
@@ -67,7 +67,7 @@ export function useCheckedFileClaim(
   const write = useCallback(
     async (part: PdfUaPart | null) => {
       const file = fileId ? selectors.getFile(fileId) : undefined;
-      const parentStub = fileId ? selectors.getStirlingFileStub(fileId) : null;
+      const parentStub = fileId ? selectors.getNordPDFFileStub(fileId) : null;
       if (!fileId || !file || !parentStub) return;
       const policyIds = policySourceIds(parentStub);
       setPending({ fileId, part });
@@ -79,13 +79,13 @@ export function useCheckedFileClaim(
         const edited = new File([claimed as BlobPart], file.name, {
           type: "application/pdf",
         });
-        const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+        const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
           [edited],
           parentStub,
           "checkAccessibility",
         );
         assertFilesNotBlocked(policyIds);
-        const [written] = await consumeFiles([fileId], stirlingFiles, stubs);
+        const [written] = await consumeFiles([fileId], nordpdfFiles, stubs);
         if (!written) return;
         if (latest.current.activeFileId === fileId) setActiveFileId(written);
         if (latest.current.fileId === fileId) onWritten(written);

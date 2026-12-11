@@ -8,7 +8,7 @@ import {
 } from "@editor/contexts/file/fileHooks";
 import type {
   FileContextActions,
-  StirlingFileStub,
+  NordPDFFileStub,
 } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
@@ -16,15 +16,15 @@ import type { FileId } from "@editor/types/file";
 // reducer instead of replacing selections read from an earlier render.
 
 vi.mock("@editor/services/fileStorage", async () => {
-  const { createStirlingFile } = await import("@editor/types/fileContext");
+  const { createNordPDFFile } = await import("@editor/types/fileContext");
   return {
     onRecordUnreadable: () => () => {},
     fileStorage: {
       init: vi.fn().mockResolvedValue(undefined),
-      getAllStirlingFileStubs: vi.fn().mockResolvedValue([]),
+      getAllNordPDFFileStubs: vi.fn().mockResolvedValue([]),
       updateFileMetadata: vi.fn().mockResolvedValue(true),
-      getStirlingFile: vi.fn(async (id: FileId) =>
-        createStirlingFile(
+      getNordPDFFile: vi.fn(async (id: FileId) =>
+        createNordPDFFile(
           new File(["%PDF-1.7"], `${id}.pdf`, { type: "application/pdf" }),
           id,
         ),
@@ -36,14 +36,14 @@ vi.mock("@editor/utils/thumbnailUtils", () => ({
   generateThumbnailPairWithMetadata: () => new Promise(() => {}),
 }));
 
-function stub(id: string): StirlingFileStub {
+function stub(id: string): NordPDFFileStub {
   return {
     id: id as FileId,
     name: `${id}.pdf`,
     type: "application/pdf",
     size: 8,
     lastModified: 0,
-  } as StirlingFileStub;
+  } as NordPDFFileStub;
 }
 
 const FIRST = stub("a");
@@ -70,14 +70,14 @@ describe("selecting added files", () => {
 
     await act(async () => {
       await Promise.all([
-        actions?.addStirlingFileStubs([FIRST], { selectFiles: true }),
-        actions?.addStirlingFileStubs([SECOND], { selectFiles: true }),
+        actions?.addNordPDFFileStubs([FIRST], { selectFiles: true }),
+        actions?.addNordPDFFileStubs([SECOND], { selectFiles: true }),
       ]);
     });
     expect(selectedFileIds).toEqual([FIRST.id, SECOND.id]);
 
     await act(async () => {
-      await actions?.addStirlingFileStubs([FIRST], { selectFiles: true });
+      await actions?.addNordPDFFileStubs([FIRST], { selectFiles: true });
     });
     expect(selectedFileIds).toEqual([FIRST.id, SECOND.id]);
   });

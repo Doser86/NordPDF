@@ -115,7 +115,7 @@ describe("default startup view: Reader", () => {
     allowConsole.error(/not wrapped in act/);
     localStorage.clear();
     localStorage.setItem(
-      "stirlingpdf_preferences",
+      "nordpdf_preferences",
       JSON.stringify({ defaultStartupView: "read" }),
     );
   });

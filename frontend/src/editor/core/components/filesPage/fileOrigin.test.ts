@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { isUnfiledLocalFile } from "@editor/components/filesPage/fileOrigin";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import { createFolderId, type FolderRecord } from "@editor/types/folder";
 
 describe("isUnfiledLocalFile", () => {
@@ -20,7 +20,7 @@ describe("isUnfiledLocalFile", () => {
     ["shared file", { remoteOwnedByCurrentUser: false }, false],
     ["file opened through a share link", { remoteSharedViaLink: true }, false],
   ])("identifies a %s", (_name, metadata, expected) => {
-    expect(isUnfiledLocalFile(metadata as StirlingFileStub, folders)).toBe(
+    expect(isUnfiledLocalFile(metadata as NordPDFFileStub, folders)).toBe(
       expected,
     );
   });

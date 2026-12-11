@@ -6,7 +6,7 @@ import {
   takePendingDestination,
 } from "@editor/services/pendingDestination";
 
-const KEY = "stirling-pending-destination";
+const KEY = "nordpdf-pending-destination";
 
 beforeEach(() => {
   window.localStorage.clear();

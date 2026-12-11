@@ -1,32 +1,32 @@
 /**
- * Test utilities for creating StirlingFile objects in tests
+ * Test utilities for creating NordPDFFile objects in tests
  */
 
 import { rememberPdfAccess } from "@editor/services/pdfAccessService";
-import { StirlingFile, createStirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile, createNordPDFFile } from "@editor/types/fileContext";
 
 /**
- * Create a StirlingFile object for testing purposes
+ * Create a NordPDFFile object for testing purposes
  */
-export function createTestStirlingFile(
+export function createTestNordPDFFile(
   name: string,
   content: string = "test content",
   type: string = "application/pdf",
-): StirlingFile {
+): NordPDFFile {
   const file = new File([content], name, { type });
   rememberUnprotectedPdf(file);
-  return createStirlingFile(file);
+  return createNordPDFFile(file);
 }
 
 /**
- * Create multiple StirlingFile objects for testing
+ * Create multiple NordPDFFile objects for testing
  */
 export function createTestFilesWithId(
   files: Array<{ name: string; content?: string; type?: string }>,
-): StirlingFile[] {
+): NordPDFFile[] {
   return files.map(
     ({ name, content = "test content", type = "application/pdf" }) =>
-      createTestStirlingFile(name, content, type),
+      createTestNordPDFFile(name, content, type),
   );
 }
 

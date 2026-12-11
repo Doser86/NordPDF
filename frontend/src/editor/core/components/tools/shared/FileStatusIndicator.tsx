@@ -2,15 +2,15 @@ import { Text, Stack } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@editor/ui/Icon";
 import { useFileSources } from "@editor/components/shared/useFileSources";
-import { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 import { PrivateContent } from "@editor/components/shared/PrivateContent";
 import { ProtectedPdfToolNotice } from "@editor/components/tools/shared/ProtectedPdfToolNotice";
 import styles from "@editor/components/tools/shared/FileStatusIndicator.module.css";
 
 export interface FileStatusIndicatorProps {
-  selectedFiles?: StirlingFile[];
+  selectedFiles?: NordPDFFile[];
   minFiles?: number;
-  unavailableFiles?: readonly StirlingFileStub[];
+  unavailableFiles?: readonly NordPDFFileStub[];
 }
 
 export function needsMoreFiles(selectedCount: number, minFiles = 1): boolean {

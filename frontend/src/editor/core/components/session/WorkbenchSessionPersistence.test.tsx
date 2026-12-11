@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, waitFor, act } from "@testing-library/react";
 
 const mocks = vi.hoisted(() => ({
-  getLeafStirlingFileStubs: vi.fn(),
-  getStirlingFileStub: vi.fn(),
+  getLeafNordPDFFileStubs: vi.fn(),
+  getNordPDFFileStub: vi.fn(),
   alert: vi.fn(),
   setActiveFileId: vi.fn(),
   restoreWorkbench: vi.fn(),
@@ -17,8 +17,8 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    getLeafStirlingFileStubs: mocks.getLeafStirlingFileStubs,
-    getStirlingFileStub: mocks.getStirlingFileStub,
+    getLeafNordPDFFileStubs: mocks.getLeafNordPDFFileStubs,
+    getNordPDFFileStub: mocks.getNordPDFFileStub,
   },
 }));
 vi.mock("@editor/components/toast", () => ({ alert: mocks.alert }));
@@ -50,20 +50,20 @@ import {
   FileStoreContext,
   FileActionsContext,
 } from "@editor/contexts/file/contexts";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
-const SESSION_KEY = "stirling.workbench.session";
+const SESSION_KEY = "nordpdf.workbench.session";
 
 function stub(
   id: string,
   originalFileId: string,
   versionNumber = 1,
-): StirlingFileStub {
+): NordPDFFileStub {
   return { id, originalFileId, versionNumber, name: `${id}.pdf` } as never;
 }
 
 // A minimal stand-in for the FileContext store: mutable state plus subscribers.
-function makeStore(open: StirlingFileStub[] = [], selected: string[] = []) {
+function makeStore(open: NordPDFFileStub[] = [], selected: string[] = []) {
   const listeners = new Set<() => void>();
   const state = {
     files: {
@@ -88,7 +88,7 @@ function makeStore(open: StirlingFileStub[] = [], selected: string[] = []) {
 }
 
 const actions = {
-  addStirlingFileStubs: vi.fn().mockResolvedValue([]),
+  addNordPDFFileStubs: vi.fn().mockResolvedValue([]),
   setSelectedFiles: vi.fn(),
 };
 
@@ -126,9 +126,9 @@ beforeEach(() => {
   );
   sessionStorage.clear();
   vi.clearAllMocks();
-  actions.addStirlingFileStubs.mockResolvedValue([]);
-  mocks.getLeafStirlingFileStubs.mockResolvedValue([]);
-  mocks.getStirlingFileStub.mockResolvedValue(null);
+  actions.addNordPDFFileStubs.mockResolvedValue([]);
+  mocks.getLeafNordPDFFileStubs.mockResolvedValue([]);
+  mocks.getNordPDFFileStub.mockResolvedValue(null);
   mocks.workbench = "viewer";
   mocks.authUser = null;
   mocks.authLoading = false;
@@ -149,7 +149,7 @@ describe("restore", () => {
       }),
     );
     // root-a forked while the user was away: v3 must win over the stale v1 leaf.
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("a-v1", "root-a", 1),
       stub("a-v3", "root-a", 3),
       stub("root-b", "root-b", 1),
@@ -158,10 +158,10 @@ describe("restore", () => {
     mount(makeStore());
 
     await waitFor(() =>
-      expect(actions.addStirlingFileStubs).toHaveBeenCalled(),
+      expect(actions.addNordPDFFileStubs).toHaveBeenCalled(),
     );
-    const restored = actions.addStirlingFileStubs.mock.calls[0][0];
-    expect(restored.map((s: StirlingFileStub) => s.id)).toEqual([
+    const restored = actions.addNordPDFFileStubs.mock.calls[0][0];
+    expect(restored.map((s: NordPDFFileStub) => s.id)).toEqual([
       "a-v3",
       "root-b",
     ]);
@@ -174,11 +174,11 @@ describe("restore", () => {
       SESSION_KEY,
       JSON.stringify({ v: 2, fileIds: ["root-a"], selectedFileIds: [] }),
     );
-    mocks.getStirlingFileStub.mockResolvedValue(stub("root-a", "root-a"));
+    mocks.getNordPDFFileStub.mockResolvedValue(stub("root-a", "root-a"));
     mount(makeStore([stub("already-open", "already-open")]));
 
     await act(async () => {});
-    expect(actions.addStirlingFileStubs).toHaveBeenCalledWith(
+    expect(actions.addNordPDFFileStubs).toHaveBeenCalledWith(
       [stub("root-a", "root-a")],
       { recordOpen: false },
     );
@@ -192,19 +192,19 @@ describe("restore", () => {
       SESSION_KEY,
       JSON.stringify({ v: 2, fileIds: ["root-a"], selectedFileIds: [] }),
     );
-    mocks.getStirlingFileStub.mockResolvedValue(stub("root-a", "root-a"));
+    mocks.getNordPDFFileStub.mockResolvedValue(stub("root-a", "root-a"));
 
     mount(makeStore());
 
     await waitFor(() =>
-      expect(actions.addStirlingFileStubs).toHaveBeenCalled(),
+      expect(actions.addNordPDFFileStubs).toHaveBeenCalled(),
     );
     expect(
-      actions.addStirlingFileStubs.mock.calls[0][0].map(
-        (s: StirlingFileStub) => s.id,
+      actions.addNordPDFFileStubs.mock.calls[0][0].map(
+        (s: NordPDFFileStub) => s.id,
       ),
     ).toEqual(["root-a"]);
-    expect(mocks.getLeafStirlingFileStubs).not.toHaveBeenCalled();
+    expect(mocks.getLeafNordPDFFileStubs).not.toHaveBeenCalled();
   });
 
   it("scans for the current leaf once a recorded file has been versioned", async () => {
@@ -212,22 +212,22 @@ describe("restore", () => {
       SESSION_KEY,
       JSON.stringify({ v: 2, fileIds: ["root-a"], selectedFileIds: [] }),
     );
-    mocks.getStirlingFileStub.mockResolvedValue({
+    mocks.getNordPDFFileStub.mockResolvedValue({
       ...stub("root-a", "root-a"),
       isLeaf: false,
     });
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("a-v2", "root-a", 2),
     ]);
 
     mount(makeStore());
 
     await waitFor(() =>
-      expect(actions.addStirlingFileStubs).toHaveBeenCalled(),
+      expect(actions.addNordPDFFileStubs).toHaveBeenCalled(),
     );
     expect(
-      actions.addStirlingFileStubs.mock.calls[0][0].map(
-        (s: StirlingFileStub) => s.id,
+      actions.addNordPDFFileStubs.mock.calls[0][0].map(
+        (s: NordPDFFileStub) => s.id,
       ),
     ).toEqual(["a-v2"]);
   });
@@ -243,7 +243,7 @@ describe("restore", () => {
         workbench: "fileEditor",
       }),
     );
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
     mocks.launchFilesPending = true;
@@ -251,7 +251,7 @@ describe("restore", () => {
     mount(makeStore());
 
     await act(async () => {});
-    expect(actions.addStirlingFileStubs).toHaveBeenCalledWith(
+    expect(actions.addNordPDFFileStubs).toHaveBeenCalledWith(
       [stub("root-a", "root-a")],
       { recordOpen: false },
     );
@@ -280,11 +280,11 @@ describe("restore", () => {
         store.state.ui.selectedFileIds = ["launched"];
         store.notify();
       };
-      mocks.getStirlingFileStub.mockImplementation(async () => {
+      mocks.getNordPDFFileStub.mockImplementation(async () => {
         if (phase === "lookup") arrive();
         return stub("root-a", "root-a");
       });
-      actions.addStirlingFileStubs.mockImplementation(async () => {
+      actions.addNordPDFFileStubs.mockImplementation(async () => {
         if (phase === "addition") arrive();
         return [];
       });
@@ -292,7 +292,7 @@ describe("restore", () => {
       mount(store);
       await act(async () => {});
 
-      expect(actions.addStirlingFileStubs).toHaveBeenCalledWith(
+      expect(actions.addNordPDFFileStubs).toHaveBeenCalledWith(
         [stub("root-a", "root-a")],
         { recordOpen: false },
       );
@@ -308,17 +308,17 @@ describe("restore", () => {
       SESSION_KEY,
       JSON.stringify({ v: 2, fileIds: ["root-a"], selectedFileIds: [] }),
     );
-    mocks.getStirlingFileStub.mockResolvedValue({
+    mocks.getNordPDFFileStub.mockResolvedValue({
       ...stub("root-a", "root-a"),
       isLeaf: false,
     });
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("a-v3", "root-a", 3),
     ]);
     mount(makeStore([stub("a-v2", "root-a", 2)]));
 
     await act(async () => {});
-    expect(actions.addStirlingFileStubs).not.toHaveBeenCalled();
+    expect(actions.addNordPDFFileStubs).not.toHaveBeenCalled();
     expect(mocks.alert).not.toHaveBeenCalled();
   });
 
@@ -331,14 +331,14 @@ describe("restore", () => {
         selectedFileIds: [],
       }),
     );
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
 
     mount(makeStore());
 
     await waitFor(() => expect(mocks.alert).toHaveBeenCalled());
-    expect(actions.addStirlingFileStubs.mock.calls[0][0]).toHaveLength(1);
+    expect(actions.addNordPDFFileStubs.mock.calls[0][0]).toHaveLength(1);
     expect(mocks.alert.mock.calls[0][0].alertType).toBe("warning");
   });
 
@@ -351,7 +351,7 @@ describe("restore", () => {
         selectedFileIds: [],
       }),
     );
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([]);
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([]);
 
     mount(makeStore());
 
@@ -364,8 +364,8 @@ describe("restore", () => {
   it("does nothing when no session was recorded", async () => {
     mount(makeStore());
     await act(async () => {});
-    expect(actions.addStirlingFileStubs).not.toHaveBeenCalled();
-    expect(mocks.getLeafStirlingFileStubs).not.toHaveBeenCalled();
+    expect(actions.addNordPDFFileStubs).not.toHaveBeenCalled();
+    expect(mocks.getLeafNordPDFFileStubs).not.toHaveBeenCalled();
   });
 
   it("reopens the document the user was viewing, at its current version", async () => {
@@ -379,7 +379,7 @@ describe("restore", () => {
         activeFileId: "root-a",
       }),
     );
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("a-v2", "root-a", 2),
     ]);
 
@@ -400,14 +400,14 @@ describe("restore", () => {
         workbench: "myFiles",
       }),
     );
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
 
     mount(makeStore());
 
     await waitFor(() =>
-      expect(actions.addStirlingFileStubs).toHaveBeenCalled(),
+      expect(actions.addNordPDFFileStubs).toHaveBeenCalled(),
     );
     expect(mocks.restoreWorkbench).not.toHaveBeenCalled();
   });
@@ -429,14 +429,14 @@ describe("whose workbench it is", () => {
   it("does not open one user's workbench for the next person in the tab", async () => {
     await record("user-a");
     mocks.authUser = { id: "user-b" };
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
 
     mount(makeStore());
 
     await act(async () => {});
-    expect(actions.addStirlingFileStubs).not.toHaveBeenCalled();
+    expect(actions.addNordPDFFileStubs).not.toHaveBeenCalled();
     // The record is theirs now - the previous person's files are gone from it, so they cannot
     // resurface later in the session.
     const taken = JSON.parse(sessionStorage.getItem(SESSION_KEY)!);
@@ -447,14 +447,14 @@ describe("whose workbench it is", () => {
   it("reopens it for the user who left it", async () => {
     await record("user-a");
     mocks.authUser = { id: "user-a" };
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
 
     mount(makeStore());
 
     await waitFor(() =>
-      expect(actions.addStirlingFileStubs).toHaveBeenCalled(),
+      expect(actions.addNordPDFFileStubs).toHaveBeenCalled(),
     );
   });
 
@@ -462,7 +462,7 @@ describe("whose workbench it is", () => {
     await record("user-a");
     mocks.authUser = null;
     mocks.authLoading = true;
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
 
@@ -470,7 +470,7 @@ describe("whose workbench it is", () => {
 
     await act(async () => {});
     // Neither restored nor discarded - who is signed in is not known yet.
-    expect(actions.addStirlingFileStubs).not.toHaveBeenCalled();
+    expect(actions.addNordPDFFileStubs).not.toHaveBeenCalled();
     expect(sessionStorage.getItem(SESSION_KEY)).not.toBeNull();
   });
 });
@@ -535,14 +535,14 @@ describe("on the login screen", () => {
       SESSION_KEY,
       JSON.stringify({ v: 2, fileIds: ["root-a"], selectedFileIds: [] }),
     );
-    mocks.getLeafStirlingFileStubs.mockResolvedValue([
+    mocks.getLeafNordPDFFileStubs.mockResolvedValue([
       stub("root-a", "root-a"),
     ]);
 
     const store = makeStore();
     const { unmount } = mount(store);
     await act(async () => {});
-    expect(actions.addStirlingFileStubs).not.toHaveBeenCalled();
+    expect(actions.addNordPDFFileStubs).not.toHaveBeenCalled();
 
     // And the unmount flush must not write either.
     store.state.files.ids = ["f1" as never];
@@ -668,7 +668,7 @@ describe("writer", () => {
       JSON.stringify({ v: 2, fileIds: ["root-a"], selectedFileIds: [] }),
     );
     // Restore is still awaiting storage, so this mount's empty state is not the truth.
-    mocks.getLeafStirlingFileStubs.mockReturnValue(new Promise(() => {}));
+    mocks.getLeafNordPDFFileStubs.mockReturnValue(new Promise(() => {}));
 
     const store = makeStore();
     const { unmount } = mount(store);

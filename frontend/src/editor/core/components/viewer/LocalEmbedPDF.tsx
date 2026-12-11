@@ -117,7 +117,7 @@ import { AnnotationSelectionMenu } from "@editor/components/viewer/AnnotationSel
 import { AnnotationMenuEvents } from "@editor/components/viewer/AnnotationMenuEvents";
 import { DocumentSwapBridge } from "@editor/components/viewer/DocumentSwapBridge";
 import { PdfPasswordBridge } from "@editor/components/viewer/PdfPasswordBridge";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import {
   pdfAllows,
@@ -1906,7 +1906,7 @@ export function LocalEmbedPDF({
             onDismissDeletedAnnotationMenu={dismissDeletedAnnotationMenu}
           />
           <PdfPasswordBridge
-            fileId={file && isStirlingFile(file) ? file.fileId : undefined}
+            fileId={file && isNordPDFFile(file) ? file.fileId : undefined}
             password={pdfAccess?.password}
             onPasswordRequired={onPasswordRequired}
           />
@@ -1934,12 +1934,12 @@ export function LocalEmbedPDF({
           />
           <DocumentReadyWrapper
             onRepair={
-              onRepair && file && isStirlingFile(file)
+              onRepair && file && isNordPDFFile(file)
                 ? () => onRepair(file.fileId)
                 : undefined
             }
             repairing={
-              !!file && isStirlingFile(file) && repairingFileId === file.fileId
+              !!file && isNordPDFFile(file) && repairingFileId === file.fileId
             }
             fallback={
               <Center style={{ height: "100%", width: "100%" }}>

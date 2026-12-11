@@ -3,13 +3,13 @@ import { Box, Center, Loader, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@editor/ui/Icon";
 import { getFileTypeIcon } from "@editor/components/shared/filePreview/getFileTypeIcon";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import { PrivateContent } from "@editor/components/shared/PrivateContent";
 import { detectFileExtension } from "@editor/utils/fileUtils";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
 
 export interface DocumentThumbnailProps {
-  file: File | StirlingFileStub | null;
+  file: File | NordPDFFileStub | null;
   thumbnail?: string | null;
   isEncrypted?: boolean;
   isLoading?: boolean;

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PDFDocument, PDFString } from "@cantoo/pdf-lib";
-import { createStirlingFile, type FileId } from "@editor/types/fileContext";
+import { createNordPDFFile, type FileId } from "@editor/types/fileContext";
 import {
   SignatureFieldPickerProvider,
   useSignatureFieldPicker,
@@ -53,7 +53,7 @@ async function twoFieldPdf(): Promise<File> {
     form.acroForm.addField(widget);
   }
   const bytes = await doc.save();
-  return createStirlingFile(
+  return createNordPDFFile(
     new File([bytes.slice().buffer], "contract.pdf", {
       type: "application/pdf",
     }),

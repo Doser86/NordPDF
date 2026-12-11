@@ -5,7 +5,7 @@ import apiClient from "@editor/services/apiClient";
 import { Button } from "@editor/ui/Button";
 import { ConvertParameters } from "@editor/hooks/tools/convert/useConvertParameters";
 import { usePdfSignatureDetection } from "@editor/hooks/usePdfSignatureDetection";
-import { StirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile } from "@editor/types/fileContext";
 import { Z_INDEX_AUTOMATE_DROPDOWN } from "@editor/styles/zIndex";
 import { infoLabelProps } from "@editor/components/tools/shared/infoLabel";
 
@@ -15,7 +15,7 @@ interface ConvertToPdfUaSettingsProps {
     key: K,
     value: ConvertParameters[K],
   ) => void;
-  selectedFiles: StirlingFile[];
+  selectedFiles: NordPDFFile[];
   disabled?: boolean;
 }
 

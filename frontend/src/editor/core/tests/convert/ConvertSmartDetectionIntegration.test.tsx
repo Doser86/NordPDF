@@ -25,7 +25,7 @@ import i18n from "@editor/i18n/config";
 import { detectFileExtension } from "@editor/utils/fileUtils";
 import { FIT_OPTIONS } from "@editor/constants/convertConstants";
 import {
-  createTestStirlingFile,
+  createTestNordPDFFile,
   createTestFilesWithId,
 } from "@editor/tests/utils/testFileHelpers";
 import { allowConsole, expectConsole } from "@editor/tests/failOnConsole";
@@ -89,7 +89,7 @@ vi.mock("../../services/fileStorage", () => ({
         thumbnail: thumbnail,
       });
     }),
-    storeStirlingFile: vi.fn().mockResolvedValue(undefined),
+    storeNordPDFFile: vi.fn().mockResolvedValue(undefined),
     persistVersionedOutputs: vi.fn().mockResolvedValue(undefined),
     getAllFileMetadata: vi.fn().mockResolvedValue([]),
     cleanup: vi.fn().mockResolvedValue(undefined),
@@ -170,7 +170,7 @@ describe("Convert Tool - Smart Detection Integration Tests", () => {
       );
 
       // Create mock DOCX file
-      const docxFile = createTestStirlingFile(
+      const docxFile = createTestNordPDFFile(
         "document.docx",
         "docx content",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -225,7 +225,7 @@ describe("Convert Tool - Smart Detection Integration Tests", () => {
       );
 
       // Create mock unknown file
-      const unknownFile = createTestStirlingFile(
+      const unknownFile = createTestNordPDFFile(
         "document.xyz",
         "unknown content",
         "application/octet-stream",
@@ -465,7 +465,7 @@ describe("Convert Tool - Smart Detection Integration Tests", () => {
         },
       );
 
-      const htmlFile = createTestStirlingFile(
+      const htmlFile = createTestNordPDFFile(
         "page.html",
         "<html>content</html>",
         "text/html",
@@ -505,7 +505,7 @@ describe("Convert Tool - Smart Detection Integration Tests", () => {
         },
       );
 
-      const emlFile = createTestStirlingFile(
+      const emlFile = createTestNordPDFFile(
         "email.eml",
         "email content",
         "message/rfc822",
@@ -559,7 +559,7 @@ describe("Convert Tool - Smart Detection Integration Tests", () => {
         },
       );
 
-      const pdfFile = createTestStirlingFile(
+      const pdfFile = createTestNordPDFFile(
         "document.pdf",
         "pdf content",
         "application/pdf",

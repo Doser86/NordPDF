@@ -63,7 +63,7 @@ async function signInToServer(page: Page) {
     },
   });
   await page.addInitScript((token) => {
-    localStorage.setItem("stirling_jwt", token);
+    localStorage.setItem("nordpdf_jwt", token);
   }, TOKEN);
 }
 
@@ -127,7 +127,7 @@ async function markStoredFilesUnsaved(page: Page) {
   await page.evaluate(
     () =>
       new Promise<void>((resolve, reject) => {
-        const request = indexedDB.open("stirling-pdf-files");
+        const request = indexedDB.open("nordpdf-files");
         request.onsuccess = () => {
           const db = request.result;
           const store = db
@@ -164,16 +164,16 @@ test("opens the Processor as a page of the desktop app", async ({ page }) => {
   expect(sidebar?.height).toBeGreaterThan(page.viewportSize()!.height - 60);
 });
 
-test("opens the Processor on Stirling Cloud", async ({ page }) => {
+test("opens the Processor on NordPDF Cloud", async ({ page }) => {
   // Context routes yield to the page stubs, so this only catches what they leave:
-  // nothing reaches a real Stirling host.
+  // nothing reaches a real NordPDF host.
   await page
     .context()
     .route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
   await installTauri(page, {
     connection: {
       mode: "saas",
-      server_config: { url: "https://auth.stirling.com" },
+      server_config: { url: "https://github.com/Doser86/NordPDF" },
       lock_connection_mode: false,
     },
     commands: {

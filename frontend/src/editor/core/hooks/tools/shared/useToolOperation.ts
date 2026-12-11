@@ -29,10 +29,10 @@ import {
   isSignupRequiredError,
 } from "@editor/utils/toolErrorHandler";
 import {
-  StirlingFile,
+  NordPDFFile,
   extractFiles,
   FileId,
-  StirlingFileStub,
+  NordPDFFileStub,
 } from "@editor/types/fileContext";
 import { FILE_EVENTS } from "@editor/services/errorUtils";
 import {
@@ -50,7 +50,7 @@ import {
   createChildStub,
   generateProcessedFileMetadata,
 } from "@editor/contexts/file/fileActions";
-import { createNewStirlingFileStub } from "@editor/types/fileContext";
+import { createNewNordPDFFileStub } from "@editor/types/fileContext";
 import { ToolOperation } from "@editor/types/file";
 import { ensureBackendReady } from "@editor/services/backendReadinessGuard";
 import { trackEditorOperation } from "@editor/services/analytics";
@@ -155,7 +155,7 @@ export const useToolOperation = <TParams>(
   // Track last operation for undo functionality
   const lastOperationRef = useRef<{
     inputFiles: File[];
-    inputStirlingFileStubs: StirlingFileStub[];
+    inputNordPDFFileStubs: NordPDFFileStub[];
     outputFileIds: FileId[];
   } | null>(null);
 
@@ -217,7 +217,7 @@ export const useToolOperation = <TParams>(
   );
 
   const getCompatibleFiles = useCallback(
-    (params: TParams, selectedFiles: StirlingFile[]) => {
+    (params: TParams, selectedFiles: NordPDFFile[]) => {
       const endpoint =
         typeof config.endpoint === "function"
           ? config.endpoint(params)
@@ -226,7 +226,7 @@ export const useToolOperation = <TParams>(
         (file) =>
           toolAcceptsFile(
             endpoint ?? undefined,
-            selectors.getStirlingFileStub(file.fileId) ?? file,
+            selectors.getNordPDFFileStub(file.fileId) ?? file,
           ) &&
           !signedPdfEditRefused(
             getPdfAccess(file),
@@ -238,9 +238,9 @@ export const useToolOperation = <TParams>(
     [config.endpoint, editsInBrowser, selectors],
   );
 
-  const eligibleFilesRef = useRef<StirlingFile[]>([]);
+  const eligibleFilesRef = useRef<NordPDFFile[]>([]);
   const getEligibleFiles = useCallback(
-    (params: TParams, selectedFiles: StirlingFile[]) => {
+    (params: TParams, selectedFiles: NordPDFFile[]) => {
       const eligibleFiles = getCompatibleFiles(params, selectedFiles).filter(
         (file) => file.size > 0,
       );
@@ -258,9 +258,9 @@ export const useToolOperation = <TParams>(
   );
 
   const executeOperation = useCallback(
-    async (params: TParams, selectedFiles: StirlingFile[]): Promise<void> => {
+    async (params: TParams, selectedFiles: NordPDFFile[]): Promise<void> => {
       const policyIds = selectedFiles.flatMap((file) => {
-        const stub = selectors.getStirlingFileStub(file.fileId);
+        const stub = selectors.getNordPDFFileStub(file.fileId);
         return stub ? policySourceIds(stub) : [file.fileId];
       });
       const cancellation = new AbortController();
@@ -307,7 +307,7 @@ export const useToolOperation = <TParams>(
           console.log("markFileError", e);
         }
       }
-      const validFiles: StirlingFile[] = compatibleFiles.filter(
+      const validFiles: NordPDFFile[] = compatibleFiles.filter(
         (file) => file.size > 0,
       );
       if (validFiles.length === 0) {
@@ -376,7 +376,7 @@ export const useToolOperation = <TParams>(
             ),
           cancellation.signal,
           (file) =>
-            selectors.getStirlingFileStub(file.fileId)?.processedFile
+            selectors.getNordPDFFileStub(file.fileId)?.processedFile
               ?.isEncrypted === true,
           editsInBrowser(runtimeEndpoint),
         );
@@ -647,7 +647,7 @@ export const useToolOperation = <TParams>(
           );
           if (dropIfCancelled()) return;
 
-          const { inputFileIds, inputStirlingFileStubs } = buildInputTracking(
+          const { inputFileIds, inputNordPDFFileStubs } = buildInputTracking(
             validFiles,
             selectors,
           );
@@ -662,7 +662,7 @@ export const useToolOperation = <TParams>(
             // Output is a modified version of the input — link it to the input's version chain.
             // The input is removed from the workbench and replaced in-place by the output.
             const downloadLocalPath =
-              selectors.getStirlingFileStub(validFiles[0].fileId)
+              selectors.getNordPDFFileStub(validFiles[0].fileId)
                 ?.localFilePath ?? null;
 
             const newToolOperation: ToolOperation = {
@@ -671,8 +671,8 @@ export const useToolOperation = <TParams>(
             };
 
             const successInputStubs = successSourceIds
-              .map((id) => selectors.getStirlingFileStub(id))
-              .filter(Boolean) as StirlingFileStub[];
+              .map((id) => selectors.getNordPDFFileStub(id))
+              .filter(Boolean) as NordPDFFileStub[];
 
             if (successInputStubs.length !== processedFiles.length) {
               console.warn(
@@ -684,7 +684,7 @@ export const useToolOperation = <TParams>(
               );
             }
 
-            const { outputStirlingFileStubs, outputStirlingFiles } =
+            const { outputNordPDFFileStubs, outputNordPDFFiles } =
               buildOutputPairs(
                 processedFiles,
                 thumbnails,
@@ -692,8 +692,8 @@ export const useToolOperation = <TParams>(
                 (file, thumbnail, metadata, index) =>
                   createChildStub(
                     successInputStubs[index] ||
-                      inputStirlingFileStubs[index] ||
-                      inputStirlingFileStubs[0],
+                      inputNordPDFFileStubs[index] ||
+                      inputNordPDFFileStubs[0],
                     newToolOperation,
                     file,
                     metadata?.thumbnailUrl || thumbnail,
@@ -713,8 +713,8 @@ export const useToolOperation = <TParams>(
             assertFilesNotBlocked(policyIds);
             const outputFileIds = await consumeFiles(
               toConsumeInputIds,
-              outputStirlingFiles,
-              outputStirlingFileStubs,
+              outputNordPDFFiles,
+              outputNordPDFFileStubs,
             );
             // Tell the viewer to follow the replacement file — consumeFiles prepends the new file
             // to the list, so activeFileIndex would point to the wrong file without this.
@@ -726,11 +726,11 @@ export const useToolOperation = <TParams>(
 
             // Carry the desktop save path forward so the output can be saved back to the same file
             if (toConsumeInputIds.length === 1 && outputFileIds.length === 1) {
-              const inputStub = selectors.getStirlingFileStub(
+              const inputStub = selectors.getNordPDFFileStub(
                 toConsumeInputIds[0],
               );
               if (inputStub?.localFilePath) {
-                fileActions.updateStirlingFileStub(outputFileIds[0], {
+                fileActions.updateNordPDFFileStub(outputFileIds[0], {
                   localFilePath: inputStub.localFilePath,
                 });
               }
@@ -745,7 +745,7 @@ export const useToolOperation = <TParams>(
 
             lastOperationRef.current = {
               inputFiles: extractFiles(validFiles),
-              inputStirlingFileStubs: inputStirlingFileStubs.map((record) => ({
+              inputNordPDFFileStubs: inputNordPDFFileStubs.map((record) => ({
                 ...record,
               })),
               outputFileIds,
@@ -765,13 +765,13 @@ export const useToolOperation = <TParams>(
             // Outputs are independent artifacts (format conversion, merge, split).
             // Create fresh root stubs with no parent chain, then swap out only the inputs
             // that successfully produced outputs — other workbench files are untouched.
-            const { outputStirlingFileStubs, outputStirlingFiles } =
+            const { outputNordPDFFileStubs, outputNordPDFFiles } =
               buildOutputPairs(
                 processedFiles,
                 thumbnails,
                 processedFileMetadataArray,
                 (file, thumbnail, metadata) =>
-                  createNewStirlingFileStub(
+                  createNewNordPDFFileStub(
                     file,
                     undefined,
                     metadata?.thumbnailUrl || thumbnail,
@@ -790,8 +790,8 @@ export const useToolOperation = <TParams>(
             assertFilesNotBlocked(policyIds);
             const outputFileIds = await consumeFiles(
               toConsumeInputIds,
-              outputStirlingFiles,
-              outputStirlingFileStubs,
+              outputNordPDFFiles,
+              outputNordPDFFileStubs,
             );
             producedFileIds = outputFileIds;
 
@@ -813,7 +813,7 @@ export const useToolOperation = <TParams>(
 
             lastOperationRef.current = {
               inputFiles: extractFiles(validFiles),
-              inputStirlingFileStubs: inputStirlingFileStubs.map((record) => ({
+              inputNordPDFFileStubs: inputNordPDFFileStubs.map((record) => ({
                 ...record,
               })),
               outputFileIds,
@@ -836,7 +836,7 @@ export const useToolOperation = <TParams>(
           // the outputs that replaced it.
           notifyToolCompleted({
             toolId: config.operationType,
-            inputs: inputStirlingFileStubs.filter((stub) =>
+            inputs: inputNordPDFFileStubs.filter((stub) =>
               consumedInputIds.includes(stub.id),
             ),
             outputFileIds: producedFileIds,
@@ -945,11 +945,11 @@ export const useToolOperation = <TParams>(
       return;
     }
 
-    const { inputFiles, inputStirlingFileStubs, outputFileIds } =
+    const { inputFiles, inputNordPDFFileStubs, outputFileIds } =
       lastOperationRef.current;
 
     // Validate that we have data to undo
-    if (inputFiles.length === 0 || inputStirlingFileStubs.length === 0) {
+    if (inputFiles.length === 0 || inputNordPDFFileStubs.length === 0) {
       actions.setError(
         t("invalidUndoData", "Cannot undo: invalid operation data"),
       );
@@ -968,7 +968,7 @@ export const useToolOperation = <TParams>(
 
     try {
       // Undo the consume operation
-      await undoConsumeFiles(inputFiles, inputStirlingFileStubs, outputFileIds);
+      await undoConsumeFiles(inputFiles, inputNordPDFFileStubs, outputFileIds);
 
       // Clear results and operation tracking
       resetResults();

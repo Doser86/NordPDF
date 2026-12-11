@@ -19,7 +19,7 @@ import CompareWorkbenchView from "@editor/components/tools/compare/CompareWorkbe
 import { useToolWorkflow } from "@editor/contexts/ToolWorkflowContext";
 import { useNavigationActions } from "@editor/contexts/NavigationContext";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import DocumentThumbnail from "@editor/components/shared/filePreview/DocumentThumbnail";
 import type { CompareMode, CompareWorkbenchData } from "@editor/types/compare";
 import ButtonSelector from "@editor/components/shared/ButtonSelector";
@@ -82,10 +82,10 @@ const Compare = (props: BaseToolProps) => {
   useEffect(() => {
     base.params.setParameters((prev) => ({
       ...prev,
-      baseFileId: baseSlot?.stirlingFile.fileId ?? null,
-      comparisonFileId: compSlot?.stirlingFile.fileId ?? null,
+      baseFileId: baseSlot?.nordpdfFile.fileId ?? null,
+      comparisonFileId: compSlot?.nordpdfFile.fileId ?? null,
     }));
-  }, [baseSlot?.stirlingFile.fileId, compSlot?.stirlingFile.fileId]);
+  }, [baseSlot?.nordpdfFile.fileId, compSlot?.nordpdfFile.fileId]);
 
   const performClearSelected = useCallback(() => {
     try {
@@ -163,8 +163,8 @@ const Compare = (props: BaseToolProps) => {
     (
       baseId: FileId | null,
       compId: FileId | null,
-      baseFile: StirlingFile | null,
-      comparisonFile: StirlingFile | null,
+      baseFile: NordPDFFile | null,
+      comparisonFile: NordPDFFile | null,
     ) => {
       if (!baseId || !compId) return;
 
@@ -209,9 +209,9 @@ const Compare = (props: BaseToolProps) => {
         baseFileId,
         comparisonFileId,
         baseLocalFile:
-          baseSlot?.stirlingFile ?? previous?.baseLocalFile ?? null,
+          baseSlot?.nordpdfFile ?? previous?.baseLocalFile ?? null,
         comparisonLocalFile:
-          compSlot?.stirlingFile ?? previous?.comparisonLocalFile ?? null,
+          compSlot?.nordpdfFile ?? previous?.comparisonLocalFile ?? null,
         isLoading: false,
       });
       lastProcessedAtRef.current = processedAt;
@@ -225,9 +225,9 @@ const Compare = (props: BaseToolProps) => {
         baseFileId,
         comparisonFileId,
         baseLocalFile:
-          baseSlot?.stirlingFile ?? previous?.baseLocalFile ?? null,
+          baseSlot?.nordpdfFile ?? previous?.baseLocalFile ?? null,
         comparisonLocalFile:
-          compSlot?.stirlingFile ?? previous?.comparisonLocalFile ?? null,
+          compSlot?.nordpdfFile ?? previous?.comparisonLocalFile ?? null,
         isLoading: true,
       });
       return;
@@ -242,9 +242,9 @@ const Compare = (props: BaseToolProps) => {
         ...previous,
         baseFileId,
         comparisonFileId,
-        baseLocalFile: baseSlot?.stirlingFile ?? previous.baseLocalFile ?? null,
+        baseLocalFile: baseSlot?.nordpdfFile ?? previous.baseLocalFile ?? null,
         comparisonLocalFile:
-          compSlot?.stirlingFile ?? previous.comparisonLocalFile ?? null,
+          compSlot?.nordpdfFile ?? previous.comparisonLocalFile ?? null,
         isLoading: false,
       });
     }
@@ -262,18 +262,18 @@ const Compare = (props: BaseToolProps) => {
 
   const handleExecuteCompare = useCallback(async () => {
     if (!baseSlot || !compSlot) return;
-    const baseId = baseSlot.stirlingFile.fileId;
-    const compId = compSlot.stirlingFile.fileId;
-    const selected: StirlingFile[] = [
-      baseSlot.stirlingFile,
-      compSlot.stirlingFile,
+    const baseId = baseSlot.nordpdfFile.fileId;
+    const compId = compSlot.nordpdfFile.fileId;
+    const selected: NordPDFFile[] = [
+      baseSlot.nordpdfFile,
+      compSlot.nordpdfFile,
     ];
 
     prepareWorkbenchForRun(
       baseId,
       compId,
-      baseSlot.stirlingFile,
-      compSlot.stirlingFile,
+      baseSlot.nordpdfFile,
+      compSlot.nordpdfFile,
     );
     requestAnimationFrame(() => {
       navigationActions.setWorkbench(CUSTOM_WORKBENCH_ID);
@@ -299,17 +299,17 @@ const Compare = (props: BaseToolProps) => {
     setBaseSlot(newBase);
     setCompSlot(newComp);
     if (operation.result) {
-      const baseId = newBase.stirlingFile.fileId;
-      const compId = newComp.stirlingFile.fileId;
-      const selected: StirlingFile[] = [
-        newBase.stirlingFile,
-        newComp.stirlingFile,
+      const baseId = newBase.nordpdfFile.fileId;
+      const compId = newComp.nordpdfFile.fileId;
+      const selected: NordPDFFile[] = [
+        newBase.nordpdfFile,
+        newComp.nordpdfFile,
       ];
       prepareWorkbenchForRun(
         baseId,
         compId,
-        newBase.stirlingFile,
-        newComp.stirlingFile,
+        newBase.nordpdfFile,
+        newComp.nordpdfFile,
       );
       requestAnimationFrame(() => {
         navigationActions.setWorkbench(CUSTOM_WORKBENCH_ID);
@@ -446,7 +446,7 @@ const Compare = (props: BaseToolProps) => {
                       : "Select the edited PDF",
                   )
             }
-            excludeIds={otherSlot ? [otherSlot.stirlingFile.fileId] : []}
+            excludeIds={otherSlot ? [otherSlot.nordpdfFile.fileId] : []}
             disabled={isDisabled}
             onSelect={(result: FileSelectorResult) => {
               if (role === "base") setBaseSlot(result);
@@ -461,7 +461,7 @@ const Compare = (props: BaseToolProps) => {
   const canExecute = Boolean(
     baseSlot &&
     compSlot &&
-    baseSlot.stirlingFile.fileId !== compSlot.stirlingFile.fileId &&
+    baseSlot.nordpdfFile.fileId !== compSlot.nordpdfFile.fileId &&
     !base.operation.isLoading &&
     base.endpointEnabled !== false,
   );

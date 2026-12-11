@@ -11,13 +11,13 @@ vi.mock("react-i18next", () => ({
 }));
 
 import apiClient from "@editor/services/apiClient";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import { useCheckAccessibilityOperation } from "@editor/hooks/tools/checkAccessibility/useCheckAccessibilityOperation";
 import { defaultParameters } from "@editor/hooks/tools/checkAccessibility/useCheckAccessibilityParameters";
 import type { AccessibilityReport } from "@editor/types/checkAccessibility";
 
 function pdf(name: string) {
-  return createStirlingFile(
+  return createNordPDFFile(
     new File(["%PDF-1.7"], name, { type: "application/pdf" }),
   );
 }

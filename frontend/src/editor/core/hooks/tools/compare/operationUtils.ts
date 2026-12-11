@@ -1,7 +1,7 @@
 import { pdfWorkerManager } from "@editor/services/pdfWorkerManager";
 import { appendWord as sharedAppendWord } from "@editor/utils/textDiff";
 import { PARAGRAPH_SENTINEL } from "@editor/types/compare";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import type {
   PDFPageProxy,
   TextContent,
@@ -316,7 +316,7 @@ export const filterTokensForDiff = (
 };
 
 export const extractContentFromPdf = async (
-  file: StirlingFile,
+  file: NordPDFFile,
 ): Promise<ExtractedContent> => {
   const arrayBuffer = await file.arrayBuffer();
   const pdfDoc = await pdfWorkerManager.createDocument(arrayBuffer, {

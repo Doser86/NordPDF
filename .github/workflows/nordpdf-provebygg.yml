@@ -1,0 +1,46 @@
+# Checks a branch before it reaches main: compiles the engine and its tests, runs the configuration and
+# native-library smoke tests, and starts the engine to confirm it answers over HTTP.
+name: NordPDF prøvebygg
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Bygg grensesnittet
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          NODE_OPTIONS=--max-old-space-size=6144 npx vite build --mode core
+      - name: Kompiler motoren og testene
+        run: ./gradlew --no-daemon :common:compileTestJava :nordpdf:compileTestJava -PbuildWithPortal=false
+      - name: Utvalgte tester
+        run: ./gradlew --no-daemon :common:test --tests '*SupersededDefaultsTest' --tests '*JPDFiumSmokeTest' -PbuildWithPortal=false
+      - name: Bygg NordPDF.jar
+        run: ./gradlew --no-daemon :nordpdf:bootJar -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false
+      - name: Start motoren og sjekk at den svarer
+        run: |
+          JAR=$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)
+          mkdir -p /tmp/nordpdf-data && cd /tmp/nordpdf-data
+          java -Xmx1536m -jar "$GITHUB_WORKSPACE/$JAR" --server.port=47913 --server.address=127.0.0.1 > motor.log 2>&1 &
+          for i in $(seq 1 120); do
+            if curl -sf -o /dev/null http://127.0.0.1:47913/; then echo "Motoren svarer etter ${i}x2 s"; break; fi
+            sleep 2
+          done
+          curl -sf -o /dev/null http://127.0.0.1:47913/ || { tail -80 motor.log; exit 1; }
+          curl -sf http://127.0.0.1:47913/api/v1/info/status || true
+          grep -i -c "stirling" motor.log || true

@@ -1,7 +1,7 @@
 services:
-  stirling-pdf:
-    container_name: Stirling-PDF-Security-Fat
-    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:fat
+  nordpdf:
+    container_name: NordPDF-Security-Fat
+    image: github.com/Doser86/NordPDF/doser86/nordpdf:fat
     build:
       context: ../../../
       dockerfile: docker/embedded/Dockerfile.fat
@@ -17,10 +17,10 @@ services:
     ports:
       - 8080:8080
     volumes:
-      - ../../../stirling/latest/data:/usr/share/tessdata:rw
-      - ../../../stirling/latest/config:/configs:rw
-      - ../../../stirling/latest/logs:/logs:rw
-      - ../../../stirling/latest/storage:/storage:rw
+      - ../../../nordpdf/latest/data:/usr/share/tessdata:rw
+      - ../../../nordpdf/latest/config:/configs:rw
+      - ../../../nordpdf/latest/logs:/logs:rw
+      - ../../../nordpdf/latest/storage:/storage:rw
     environment:
       DISABLE_ADDITIONAL_FEATURES: "false"
       SECURITY_ENABLELOGIN: "false"
@@ -30,9 +30,9 @@ services:
       PGID: 1002
       UMASK: "022"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: Stirling-PDF
-      UI_HOMEDESCRIPTION: Demo site for Stirling-PDF Latest-fat with Security
-      UI_APPNAMENAVBAR: Stirling-PDF Latest-fat
+      UI_APPNAME: NordPDF
+      UI_HOMEDESCRIPTION: Demo site for NordPDF Latest-fat with Security
+      UI_APPNAMENAVBAR: NordPDF Latest-fat
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

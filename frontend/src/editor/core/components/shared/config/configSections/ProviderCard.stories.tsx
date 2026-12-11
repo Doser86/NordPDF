@@ -8,7 +8,7 @@ const mockProvider: Provider = {
   icon: "key",
   type: "oauth2",
   scope: "Sign-in authentication",
-  documentationUrl: "https://docs.stirlingpdf.com/Configuration/OAuth",
+  documentationUrl: "https://github.com/Doser86/NordPDF",
   fields: [
     {
       key: "clientId",

@@ -17,7 +17,7 @@ export interface AutomationConfig {
 }
 
 class AutomationStorage {
-  private dbName = "StirlingPDF_Automations";
+  private dbName = "NordPDF_Automations";
   private dbVersion = 1;
   private storeName = "automations";
   private db: IDBDatabase | null = null;

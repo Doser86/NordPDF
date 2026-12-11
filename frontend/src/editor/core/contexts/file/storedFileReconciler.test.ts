@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import {
   persistedSourceFields,
@@ -13,7 +13,7 @@ import {
 // the workbench has to be able to rely on that: a stub that started answering
 // would put link fields on files that have no source.
 
-const stub = { id: "f1" as FileId, name: "a.pdf" } as StirlingFileStub;
+const stub = { id: "f1" as FileId, name: "a.pdf" } as NordPDFFileStub;
 
 describe("reconciling a record with no source", () => {
   it("serves the stored copy untouched", async () => {

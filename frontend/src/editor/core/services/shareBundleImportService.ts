@@ -4,24 +4,24 @@ import {
   type LoadedShareBundle,
 } from "@editor/services/shareBundleUtils";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 
 interface ShareBundleImportHelpers {
-  addFiles: (files: File[]) => Promise<StirlingFile[]>;
-  updateStub: (id: FileId, updates: Partial<StirlingFileStub>) => void;
+  addFiles: (files: File[]) => Promise<NordPDFFile[]>;
+  updateStub: (id: FileId, updates: Partial<NordPDFFileStub>) => void;
   isCancelled?: () => boolean;
 }
 
 export interface ImportedShareBundleFile {
-  file: StirlingFile;
-  updates: Partial<StirlingFileStub>;
+  file: NordPDFFile;
+  updates: Partial<NordPDFFileStub>;
 }
 
 /** Ingests every bundle version and returns the current file for each root. */
 export async function importShareBundle(
   bundle: LoadedShareBundle,
   helpers: ShareBundleImportHelpers,
-  additionalUpdates: Partial<StirlingFileStub> = {},
+  additionalUpdates: Partial<NordPDFFileStub> = {},
 ): Promise<ImportedShareBundleFile[]> {
   const ingested = await helpers.addFiles(bundle.files);
   if (helpers.isCancelled?.()) return [];
@@ -38,7 +38,7 @@ export async function importShareBundle(
       return file ? [[rootLogicalId, file.fileId] as const] : [];
     }),
   );
-  const updatesByLogicalId = new Map<string, Partial<StirlingFileStub>>();
+  const updatesByLogicalId = new Map<string, Partial<NordPDFFileStub>>();
   const currentEntryByRoot = new Map<
     string,
     LoadedShareBundle["sortedEntries"][number]
@@ -48,7 +48,7 @@ export async function importShareBundle(
     const file = ingestedByLogicalId.get(entry.logicalId);
     if (!file) continue;
     const rootLogicalId = getShareBundleEntryRootId(bundle.manifest, entry);
-    const updates: Partial<StirlingFileStub> = {
+    const updates: Partial<NordPDFFileStub> = {
       ...additionalUpdates,
       versionNumber: entry.versionNumber,
       originalFileId:

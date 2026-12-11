@@ -95,14 +95,14 @@ test.describe("Convert Tool", () => {
     await navigateToConvert(page);
     await selectToFormat(page, "docx");
     await expect(
-      page.getByTestId("stirling-office-convert-switch"),
+      page.getByTestId("nordpdf-office-convert-switch"),
     ).toHaveCount(0);
     await dismissTourTooltip(page);
     const request = page.waitForRequest("**/api/v1/convert/pdf/word");
     await page.getByTestId("convert-button").click();
     const payload = (await request).postData() ?? "";
     expect(payload).toMatch(/name="outputFormat"\r\n\r\ndocx/);
-    expect(payload).not.toContain("useStirlingOfficeConvert");
+    expect(payload).not.toContain("useNordPDFOfficeConvert");
   });
 
   test("convert button is disabled before a TO format is selected", async ({

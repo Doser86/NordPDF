@@ -1,5 +1,5 @@
 import type { FileId } from "@editor/types/file";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 
 export type CompareDiffTokenType = "unchanged" | "removed" | "added";
 
@@ -433,8 +433,8 @@ export interface CompareWorkbenchData {
   onSelectBase?: (fileId: FileId | null) => void;
   onSelectComparison?: (fileId: FileId | null) => void;
   isLoading?: boolean;
-  baseLocalFile?: StirlingFile | null;
-  comparisonLocalFile?: StirlingFile | null;
+  baseLocalFile?: NordPDFFile | null;
+  comparisonLocalFile?: NordPDFFile | null;
 }
 
 export interface CompareChangeOption {

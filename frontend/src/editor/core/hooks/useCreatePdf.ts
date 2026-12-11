@@ -41,7 +41,7 @@ export function useCreatePdf() {
       const fileId =
         added?.fileId ??
         fileSelectors
-          .getStirlingFileStubs()
+          .getNordPDFFileStubs()
           .find((stub) => stub.quickKey === quickKey)?.id;
       if (!fileId) {
         throw new Error(

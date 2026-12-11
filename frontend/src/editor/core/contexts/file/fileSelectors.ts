@@ -4,11 +4,11 @@
 
 import { FileId } from "@editor/types/file";
 import {
-  StirlingFileStub,
+  NordPDFFileStub,
   FileContextState,
   FileContextSelectors,
-  StirlingFile,
-  createStirlingFile,
+  NordPDFFile,
+  createNordPDFFile,
 } from "@editor/types/fileContext";
 
 /**
@@ -22,7 +22,7 @@ export function createFileSelectors(
     getFile: (id: FileId) => {
       if (!stateRef.current.files.byId[id]) return undefined;
       const file = filesRef.current.get(id);
-      return file ? createStirlingFile(file, id) : undefined;
+      return file ? createNordPDFFile(file, id) : undefined;
     },
 
     getFiles: (ids?: FileId[]) => {
@@ -31,14 +31,14 @@ export function createFileSelectors(
         .filter((id) => Boolean(stateRef.current.files.byId[id]))
         .map((id) => {
           const file = filesRef.current.get(id);
-          return file ? createStirlingFile(file, id) : undefined;
+          return file ? createNordPDFFile(file, id) : undefined;
         })
-        .filter(Boolean) as StirlingFile[];
+        .filter(Boolean) as NordPDFFile[];
     },
 
-    getStirlingFileStub: (id: FileId) => stateRef.current.files.byId[id],
+    getNordPDFFileStub: (id: FileId) => stateRef.current.files.byId[id],
 
-    getStirlingFileStubs: (ids?: FileId[]) => {
+    getNordPDFFileStubs: (ids?: FileId[]) => {
       const currentIds = ids || stateRef.current.files.ids;
       return currentIds
         .map((id) => stateRef.current.files.byId[id])
@@ -51,12 +51,12 @@ export function createFileSelectors(
       return stateRef.current.ui.selectedFileIds
         .map((id) => {
           const file = filesRef.current.get(id);
-          return file ? createStirlingFile(file, id) : undefined;
+          return file ? createNordPDFFile(file, id) : undefined;
         })
-        .filter(Boolean) as StirlingFile[];
+        .filter(Boolean) as NordPDFFile[];
     },
 
-    getSelectedStirlingFileStubs: () => {
+    getSelectedNordPDFFileStubs: () => {
       return stateRef.current.ui.selectedFileIds
         .map((id) => stateRef.current.files.byId[id])
         .filter(Boolean);
@@ -71,18 +71,18 @@ export function createFileSelectors(
       return Array.from(stateRef.current.pinnedFiles)
         .map((id) => {
           const file = filesRef.current.get(id);
-          return file ? createStirlingFile(file, id) : undefined;
+          return file ? createNordPDFFile(file, id) : undefined;
         })
-        .filter(Boolean) as StirlingFile[];
+        .filter(Boolean) as NordPDFFile[];
     },
 
-    getPinnedStirlingFileStubs: () => {
+    getPinnedNordPDFFileStubs: () => {
       return Array.from(stateRef.current.pinnedFiles)
         .map((id) => stateRef.current.files.byId[id])
         .filter(Boolean);
     },
 
-    isFilePinned: (file: StirlingFile) => {
+    isFilePinned: (file: NordPDFFile) => {
       return stateRef.current.pinnedFiles.has(file.fileId);
     },
 
@@ -102,10 +102,10 @@ export function createFileSelectors(
  * Helper for building quickKey sets for deduplication
  */
 export function buildQuickKeySet(
-  stirlingFileStubs: Record<FileId, StirlingFileStub>,
+  nordpdfFileStubs: Record<FileId, NordPDFFileStub>,
 ): Set<string> {
   const quickKeys = new Set<string>();
-  Object.values(stirlingFileStubs).forEach((record) => {
+  Object.values(nordpdfFileStubs).forEach((record) => {
     if (record.quickKey) {
       quickKeys.add(record.quickKey);
     }
@@ -134,7 +134,7 @@ export function buildQuickKeySetFromMetadata(
 export function getPrimaryFile(
   stateRef: React.MutableRefObject<FileContextState>,
   filesRef: React.MutableRefObject<Map<FileId, File>>,
-): { file?: File; record?: StirlingFileStub } {
+): { file?: File; record?: NordPDFFileStub } {
   const primaryFileId = stateRef.current.files.ids[0];
   if (!primaryFileId) return {};
 

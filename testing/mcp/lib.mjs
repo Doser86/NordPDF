@@ -100,7 +100,7 @@ export async function checkResultLink(r, cfg, label, card) {
   r.check(`${label}: open link targets the /share page`, /\/share\/[^/?#]+\?action=open$/.test(card.openUrl ?? ""), card.openUrl);
   r.check(`${label}: private link refuses anonymous download`, anon.status === 401, `HTTP ${anon.status}`);
   if (!cfg.apiKey) {
-    r.skip(`${label}: private link signed-in download`, "needs MCP_API_KEY (an MCP OAuth token is not a Stirling session)");
+    r.skip(`${label}: private link signed-in download`, "needs MCP_API_KEY (an MCP OAuth token is not a NordPDF session)");
     return;
   }
   // S3 storage answers with a redirect to a presigned URL the test host may not resolve.

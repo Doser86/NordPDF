@@ -25,7 +25,7 @@ export function useActivityAutomations(
   useEffect(() => {
     let cancelled = false;
     fileStorage
-      .getLeafStirlingFileStubs()
+      .getLeafNordPDFFileStubs()
       .then((stubs) => {
         if (cancelled) return;
         setHistories(

@@ -3,12 +3,12 @@ import { useSignatureFieldPicker } from "@editor/contexts/SignatureFieldPickerCo
 import { useNavigation } from "@editor/contexts/NavigationContext";
 import { useViewer } from "@editor/contexts/ViewerContext";
 import type { SignatureLayout } from "@editor/services/signatureFieldLayout";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 
 interface OfferSignatureFieldsOptions {
   /** False withdraws the offer: the page stops outlining fields. */
   enabled: boolean;
-  file: StirlingFile | null;
+  file: NordPDFFile | null;
   layout: SignatureLayout | null;
   selected: string | null;
   onSelect: (fieldName: string) => void;

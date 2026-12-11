@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import FileGrid from "@editor/components/shared/FileGrid";
 import { FileContextProvider } from "@editor/contexts/FileContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 /**
@@ -29,8 +29,8 @@ const buildFile = (name: string, size: number, type: string): File => {
 
 const buildRecord = (
   id: string,
-  overrides: Partial<StirlingFileStub> = {},
-): StirlingFileStub => ({
+  overrides: Partial<NordPDFFileStub> = {},
+): NordPDFFileStub => ({
   id: id as FileId,
   name: overrides.name ?? "report.pdf",
   type: overrides.type ?? "application/pdf",

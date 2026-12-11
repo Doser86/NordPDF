@@ -26,7 +26,7 @@ async function signInSeededAdmin(
 }
 
 test.describe("Live-suite bootstrap", () => {
-  test("first-run setup: change default admin/stirling to admin/adminadmin", async ({
+  test("first-run setup: change default admin/nordpdf to admin/adminadmin", async ({
     page,
     request,
   }) => {

@@ -15,10 +15,10 @@ declares several (see [Preferred license](#preferred-license)).
 - `build.gradle` makes version 3.1.4 of the license report plugin available to the custom build
   logic. The root build applies that plugin without a second version declaration so both use the
   same classpath.
-- `src/main/groovy/stirling/software/gradle/ModuleLicenseOverrideFilter.groovy` implements the
+- `src/main/groovy/no/nordpdf/gradle/ModuleLicenseOverrideFilter.groovy` implements the
   plugin's `DependencyFilter` interface.
 - `../app/license-overrides.json` contains the actual module-specific fallback values.
-- `src/main/groovy/stirling/software/gradle/PreferredLicenseFilter.groovy` chooses the reported
+- `src/main/groovy/no/nordpdf/gradle/PreferredLicenseFilter.groovy` chooses the reported
   license and, for copyleft dependencies, the source link.
 - `../app/allowed-licenses.json` defines which detected or supplied licenses are accepted by
   `checkLicense`, and the category each one is reported under.

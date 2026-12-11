@@ -1,8 +1,8 @@
 {
-  "id": "stirling-mcp",
-  "realm": "stirling-mcp",
-  "displayName": "Stirling PDF MCP Test",
-  "displayNameHtml": "<div class=\"kc-logo-text\"><span>Stirling PDF MCP</span></div>",
+  "id": "nordpdf-mcp",
+  "realm": "nordpdf-mcp",
+  "displayName": "NordPDF MCP Test",
+  "displayNameHtml": "<div class=\"kc-logo-text\"><span>NordPDF MCP</span></div>",
   "enabled": true,
   "sslRequired": "none",
   "registrationAllowed": false,
@@ -21,8 +21,8 @@
   "offlineSessionIdleTimeout": 2592000,
   "users": [
     {
-      "username": "mcpuser@stirling.local",
-      "email": "mcpuser@stirling.local",
+      "username": "mcpuser@nordpdf.local",
+      "email": "mcpuser@nordpdf.local",
       "emailVerified": true,
       "firstName": "MCP",
       "lastName": "TestUser",
@@ -37,8 +37,8 @@
       "realmRoles": ["user", "offline_access"]
     },
     {
-      "username": "ghost@stirling.local",
-      "email": "ghost@stirling.local",
+      "username": "ghost@nordpdf.local",
+      "email": "ghost@nordpdf.local",
       "emailVerified": true,
       "firstName": "Ghost",
       "lastName": "NoAccount",
@@ -66,7 +66,7 @@
   "clients": [
     {
       "clientId": "mcp-test-client",
-      "name": "Stirling PDF MCP Test Client (confidential)",
+      "name": "NordPDF MCP Test Client (confidential)",
       "description": "Confidential client for scripted MCP testing: ROPC (direct grant) for the validation script and standard/PKCE flow for browser-based MCP clients.",
       "rootUrl": "http://localhost:8080",
       "baseUrl": "http://localhost:8080",
@@ -274,7 +274,7 @@
     },
     {
       "name": "mcp-audience",
-      "description": "Injects the MCP resource-server audience (RFC 8707) into access tokens. A default scope so even dynamically-registered clients produce tokens Stirling accepts.",
+      "description": "Injects the MCP resource-server audience (RFC 8707) into access tokens. A default scope so even dynamically-registered clients produce tokens NordPDF accepts.",
       "protocol": "openid-connect",
       "attributes": {
         "include.in.token.scope": "false",

@@ -213,7 +213,7 @@ async function openSample(): Promise<EditorDocument> {
 async function openChromePdf(): Promise<EditorDocument> {
   const file = path.join(
     import.meta.dirname,
-    "../../../tests/test-fixtures/stirling-marketing.pdf",
+    "../../../tests/test-fixtures/nordpdf-marketing.pdf",
   );
   return open(new Uint8Array(await readFile(file)));
 }
@@ -782,10 +782,10 @@ describe("tagging part of the text of an element the session added", () => {
   test("keeps an added paragraph whose text was all cut out, in its place", async () => {
     const { doc, history } = await taggedPage(
       "Opening line.",
-      "stirlingpdf.com",
+      "github.com/Doser86/NordPDF",
       "Closing line.",
     );
-    tagRange(doc, history, "stirlingpdf.com", "Span");
+    tagRange(doc, history, "github.com/Doser86/NordPDF", "Span");
 
     const bytes = await savedBytes(doc);
     const pdf = (await RawPdf.parse(bytes))!;
@@ -799,7 +799,7 @@ describe("tagging part of the text of an element the session added", () => {
     const textOf = (num: number) =>
       texts.get(Number(kidsOf(pdf, num)[0]))?.trim();
     expect(textOf(first)).toBe("Opening line.");
-    expect(textOf(kidNamed(pdf, middle, "Span"))).toBe("stirlingpdf.com");
+    expect(textOf(kidNamed(pdf, middle, "Span"))).toBe("github.com/Doser86/NordPDF");
     expect(textOf(last)).toBe("Closing line.");
   });
 

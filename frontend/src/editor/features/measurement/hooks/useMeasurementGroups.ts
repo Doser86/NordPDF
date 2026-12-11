@@ -28,7 +28,7 @@ export function useMeasurementGroups({
   const [activeMeasurementGroup, setActiveMeasurementGroup] = useState("default");
   const [savedGroupMembership, setSavedGroupMembership] = useState<Record<string, string>>({});
   const [restoredGroupKey, setRestoredGroupKey] = useState<string | null>(null);
-  const measurementGroupStorageKey = `stirling-measurement-groups-v3:${documentName ?? stableId ?? "unknown"}`;
+  const measurementGroupStorageKey = `nordpdf-measurement-groups-v3:${documentName ?? stableId ?? "unknown"}`;
 
   useEffect(() => {
     setRestoredGroupKey(null);
@@ -39,13 +39,13 @@ export function useMeasurementGroups({
     } = {};
     try {
       const raw = localStorage.getItem(measurementGroupStorageKey)
-        ?? localStorage.getItem(`stirling-measurement-groups-v2:${legacyFileId ?? "unknown"}`);
+        ?? localStorage.getItem(`nordpdf-measurement-groups-v2:${legacyFileId ?? "unknown"}`);
       if (raw) saved = JSON.parse(raw);
     } catch { /* Ignore corrupt or blocked local storage. */ }
     const validGroups = Array.isArray(saved.groups)
       ? saved.groups.filter(g => g && typeof g.id === "string" && typeof g.name === "string" && /^#[0-9a-fA-F]{6}$/.test(g.color))
       : [];
-    // The default group's colour used to be Stirling blue; follow the NordPDF accent unless the user picked another.
+    // The default group's colour used to be NordPDF blue; follow the NordPDF accent unless the user picked another.
     // The untouched default group is shown in the UI language rather than the stored English name.
     const migrated = validGroups.map(g => g.id !== "default" ? g : {
       ...g,

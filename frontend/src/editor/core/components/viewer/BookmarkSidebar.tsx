@@ -13,8 +13,8 @@ import { ActionIcon } from "@editor/ui/ActionIcon";
 import { useViewer } from "@editor/contexts/ViewerContext";
 import { useToolWorkflow } from "@editor/contexts/ToolWorkflowContext";
 import { useFileContext } from "@editor/contexts/FileContext";
-import { isStirlingFile } from "@editor/types/fileContext";
-import { createStirlingFilesAndStubs } from "@editor/services/fileStubHelpers";
+import { isNordPDFFile } from "@editor/types/fileContext";
+import { createNordPDFFilesAndStubs } from "@editor/services/fileStubHelpers";
 import apiClient from "@editor/services/apiClient";
 import { assertSignedPdfsEditable } from "@editor/services/pdfSessionUnlock";
 import { openExternalTab } from "@editor/platform/openExternalTab";
@@ -374,17 +374,17 @@ export const BookmarkSidebar = ({
     // upload.
     const allFiles = selectors.getFiles();
     const resolvedFile = activeFileId
-      ? allFiles.find((f) => isStirlingFile(f) && f.fileId === activeFileId)
+      ? allFiles.find((f) => isNordPDFFile(f) && f.fileId === activeFileId)
       : (allFiles[activeFileIndex] ?? allFiles[0]);
     const resolvedFileId =
-      resolvedFile && isStirlingFile(resolvedFile) ? resolvedFile.fileId : null;
+      resolvedFile && isNordPDFFile(resolvedFile) ? resolvedFile.fileId : null;
     if (!resolvedFileId) {
       handleFallbackToTool();
       return;
     }
     const fileId = resolvedFileId;
     const file = selectors.getFile(fileId);
-    const parentStub = selectors.getStirlingFileStub(fileId);
+    const parentStub = selectors.getNordPDFFileStub(fileId);
     if (!file || !parentStub) {
       handleFallbackToTool();
       return;
@@ -425,14 +425,14 @@ export const BookmarkSidebar = ({
       const newFile = new File([response.data as Blob], file.name, {
         type: "application/pdf",
       });
-      const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+      const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
         [newFile],
         parentStub,
         "editTableOfContents",
       );
       const outputFileIds = await fileActions.consumeFiles(
         [fileId],
-        stirlingFiles,
+        nordpdfFiles,
         stubs,
       );
 

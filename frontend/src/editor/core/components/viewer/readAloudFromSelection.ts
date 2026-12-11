@@ -6,7 +6,7 @@ import type { PdfPageGeometry } from "@embedpdf/models";
  * bar and no context exposes it, so the menu has nothing to call directly.
  */
 export const READ_ALOUD_FROM_SELECTION_EVENT =
-  "stirling:read-aloud-from-selection";
+  "nordpdf:read-aloud-from-selection";
 
 export interface ReadAloudFromSelectionDetail {
   /** 1-based. */

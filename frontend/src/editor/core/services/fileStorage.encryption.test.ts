@@ -2,15 +2,15 @@ import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   fileStorage,
-  type StoredStirlingFileRecord,
+  type StoredNordPDFFileRecord,
 } from "@editor/services/fileStorage";
 import {
   indexedDBManager,
   DATABASE_CONFIGS,
 } from "@editor/services/indexedDBManager";
 import {
-  createNewStirlingFileStub,
-  createStirlingFile,
+  createNewNordPDFFileStub,
+  createNordPDFFile,
 } from "@editor/types/fileContext";
 import {
   clearPdfAccess,
@@ -28,8 +28,8 @@ describe("stored PDF protection metadata", () => {
     const file = new File(["encrypted bytes"], "private.pdf", {
       type: "application/pdf",
     });
-    const stub = createNewStirlingFileStub(file);
-    const original = createStirlingFile(file, stub.id);
+    const stub = createNewNordPDFFileStub(file);
+    const original = createNordPDFFile(file, stub.id);
     rememberPdfAccess(original, {
       password: "secret",
       encrypted: true,
@@ -38,8 +38,8 @@ describe("stored PDF protection metadata", () => {
       permissions: -4,
       pageCount: 1,
     });
-    await fileStorage.storeStirlingFile(original, stub);
-    const copy = await fileStorage.getStirlingFile(stub.id);
+    await fileStorage.storeNordPDFFile(original, stub);
+    const copy = await fileStorage.getNordPDFFile(stub.id);
     expect(copy).not.toBe(original);
     expect(getPdfAccess(stub.id)?.password).toBe("secret");
     expect(getPdfAccess(copy)).toBeUndefined();
@@ -48,22 +48,22 @@ describe("stored PDF protection metadata", () => {
     const file = new File(["encrypted bytes"], "private.pdf", {
       type: "application/pdf",
     });
-    const stub = createNewStirlingFileStub(file);
+    const stub = createNewNordPDFFileStub(file);
     stub.processedFile = {
       pages: [],
       isEncrypted: true,
       requiresOpeningPassword: true,
     };
     stub.thumbnailUrl = "data:image/png;base64,private";
-    await fileStorage.storeStirlingFile(
-      createStirlingFile(file, stub.id),
+    await fileStorage.storeNordPDFFile(
+      createNordPDFFile(file, stub.id),
       stub,
     );
     clearPdfAccess();
     const reads = [
-      await fileStorage.getStirlingFileStub(stub.id),
-      ...(await fileStorage.getAllStirlingFileStubs()),
-      ...(await fileStorage.getLeafStirlingFileStubs()),
+      await fileStorage.getNordPDFFileStub(stub.id),
+      ...(await fileStorage.getAllNordPDFFileStubs()),
+      ...(await fileStorage.getLeafNordPDFFileStubs()),
     ];
     expect(reads).toHaveLength(3);
     for (const read of reads)
@@ -77,8 +77,8 @@ describe("stored PDF protection metadata", () => {
     const file = new File(["protected legacy bytes"], "legacy.pdf", {
       type: "application/pdf",
     });
-    const stub = createNewStirlingFileStub(file);
-    const record: StoredStirlingFileRecord = {
+    const stub = createNewNordPDFFileStub(file);
+    const record: StoredNordPDFFileRecord = {
       ...stub,
       fileId: stub.id,
       quickKey: "legacy",
@@ -94,9 +94,9 @@ describe("stored PDF protection metadata", () => {
       transaction.onerror = () => reject(transaction.error);
     });
     const reads = [
-      await fileStorage.getStirlingFileStub(stub.id),
-      ...(await fileStorage.getAllStirlingFileStubs()),
-      ...(await fileStorage.getLeafStirlingFileStubs()),
+      await fileStorage.getNordPDFFileStub(stub.id),
+      ...(await fileStorage.getAllNordPDFFileStubs()),
+      ...(await fileStorage.getLeafNordPDFFileStubs()),
     ];
     for (const read of reads) expect(read?.thumbnailUrl).toBeUndefined();
   });

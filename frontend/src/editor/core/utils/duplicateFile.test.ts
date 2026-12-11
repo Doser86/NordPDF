@@ -1,15 +1,15 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import type { FolderId } from "@editor/types/folder";
 
-const getStirlingFile = vi.fn();
+const getNordPDFFile = vi.fn();
 const updateFileMetadata = vi.fn();
 
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    getStirlingFile: (...args: unknown[]) => getStirlingFile(...args),
+    getNordPDFFile: (...args: unknown[]) => getNordPDFFile(...args),
     updateFileMetadata: (...args: unknown[]) => updateFileMetadata(...args),
   },
 }));
@@ -23,7 +23,7 @@ const { copyNameFor, duplicateStoredFile } =
  * is inherited rather than re-derived. These lock that contract.
  */
 
-const stub = (extra: Partial<StirlingFileStub> = {}): StirlingFileStub =>
+const stub = (extra: Partial<NordPDFFileStub> = {}): NordPDFFileStub =>
   ({
     id: "src-id" as FileId,
     name: "report.pdf",
@@ -31,9 +31,9 @@ const stub = (extra: Partial<StirlingFileStub> = {}): StirlingFileStub =>
     type: "application/pdf",
     lastModified: 1,
     ...extra,
-  }) as StirlingFileStub;
+  }) as NordPDFFileStub;
 
-const asStirlingFile = (name: string): StirlingFile =>
+const asNordPDFFile = (name: string): NordPDFFile =>
   Object.assign(new File(["%PDF-1.7"], name, { type: "application/pdf" }), {
     fileId: "new-id" as FileId,
     quickKey: "k",
@@ -46,14 +46,14 @@ type AddFilesOptions = {
   skipUploadTracking?: boolean;
 };
 const addFiles = vi.fn<
-  (files: File[], options: AddFilesOptions) => Promise<StirlingFile[]>
->(async () => [asStirlingFile("report (copy).pdf")]);
+  (files: File[], options: AddFilesOptions) => Promise<NordPDFFile[]>
+>(async () => [asNordPDFFile("report (copy).pdf")]);
 
 beforeEach(() => {
   vi.clearAllMocks();
-  getStirlingFile.mockResolvedValue(asStirlingFile("report.pdf"));
+  getNordPDFFile.mockResolvedValue(asNordPDFFile("report.pdf"));
   updateFileMetadata.mockResolvedValue(true);
-  addFiles.mockResolvedValue([asStirlingFile("report (copy).pdf")]);
+  addFiles.mockResolvedValue([asNordPDFFile("report (copy).pdf")]);
 });
 
 describe("copyNameFor", () => {
@@ -123,7 +123,7 @@ describe("duplicateStoredFile", () => {
   });
 
   it("returns null when the source bytes are gone", async () => {
-    getStirlingFile.mockResolvedValue(null);
+    getNordPDFFile.mockResolvedValue(null);
 
     expect(await duplicateStoredFile(stub(), [], addFiles)).toBeNull();
     expect(addFiles).not.toHaveBeenCalled();

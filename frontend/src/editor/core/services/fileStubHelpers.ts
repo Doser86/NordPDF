@@ -1,24 +1,24 @@
-import { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 import {
   createChildStub,
   generateProcessedFileMetadata,
 } from "@editor/contexts/file/fileActions";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import { ToolId } from "@editor/types/toolId";
 
 /**
- * Create StirlingFiles and StirlingFileStubs from exported files
+ * Create NordPDFFiles and NordPDFFileStubs from exported files
  * Used when saving page editor changes to create version history
  */
-export async function createStirlingFilesAndStubs(
+export async function createNordPDFFilesAndStubs(
   files: File[],
-  parentStub: StirlingFileStub,
+  parentStub: NordPDFFileStub,
   toolId: ToolId,
   /** Shown instead of the tool's name in version history (a policy passes its pipeline name). */
   label?: string,
-): Promise<{ stirlingFiles: StirlingFile[]; stubs: StirlingFileStub[] }> {
-  const stirlingFiles: StirlingFile[] = [];
-  const stubs: StirlingFileStub[] = [];
+): Promise<{ nordpdfFiles: NordPDFFile[]; stubs: NordPDFFileStub[] }> {
+  const nordpdfFiles: NordPDFFile[] = [];
+  const stubs: NordPDFFileStub[] = [];
 
   for (const file of files) {
     const processedFileMetadata = await generateProcessedFileMetadata(file);
@@ -30,10 +30,10 @@ export async function createStirlingFilesAndStubs(
       processedFileMetadata,
     );
 
-    const stirlingFile = createStirlingFile(file, childStub.id);
-    stirlingFiles.push(stirlingFile);
+    const nordpdfFile = createNordPDFFile(file, childStub.id);
+    nordpdfFiles.push(nordpdfFile);
     stubs.push(childStub);
   }
 
-  return { stirlingFiles, stubs };
+  return { nordpdfFiles, stubs };
 }

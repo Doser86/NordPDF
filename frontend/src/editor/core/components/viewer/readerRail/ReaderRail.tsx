@@ -17,7 +17,7 @@ import {
 } from "@editor/contexts/file/fileHooks";
 import { useFilesModalContext } from "@editor/contexts/FilesModalContext";
 import { truncateCenter } from "@editor/utils/textUtils";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 import "@editor/components/shared/quickNav/QuickNavRail.css";
 import "@editor/components/viewer/readerRail/ReaderRail.css";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
@@ -118,7 +118,7 @@ export function ReaderRail() {
   const documents = useMemo(
     () =>
       files
-        .filter((file) => isStirlingFile(file))
+        .filter((file) => isNordPDFFile(file))
         .map((file) => ({ id: file.fileId as string, name: file.name })),
     [files],
   );

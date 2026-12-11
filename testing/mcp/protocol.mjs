@@ -39,7 +39,7 @@ async function rpc(method, params = {}, { modern = true, version = MODERN_VERSIO
   return { status: res.status, json, result: json.result, error: json.error };
 }
 
-const describeArgs = { name: "stirling_describe_operation", arguments: { operation: "rotate-pdf" } };
+const describeArgs = { name: "nordpdf_describe_operation", arguments: { operation: "rotate-pdf" } };
 
 async function modernHappyPath() {
   const discover = await rpc("server/discover");
@@ -47,7 +47,7 @@ async function modernHappyPath() {
   r.check("server/discover lists 2026-07-28 first", discover.status === 200 && versions[0] === MODERN_VERSION, versions.join(","));
   r.check("server/discover still lists legacy versions", versions.includes("2025-06-18") && versions.includes("2025-11-25"));
   r.check("modern results carry resultType=complete", discover.result?.resultType === "complete");
-  r.check("modern results carry serverInfo in _meta", discover.result?._meta?.[SERVER_INFO_KEY]?.name === "stirling-pdf-mcp");
+  r.check("modern results carry serverInfo in _meta", discover.result?._meta?.[SERVER_INFO_KEY]?.name === "nordpdf-mcp");
 
   const list = await rpc("tools/list");
   r.check("tools/list carries private cache hints", list.result?.ttlMs > 0 && list.result?.cacheScope === "private", `ttlMs=${list.result?.ttlMs} cacheScope=${list.result?.cacheScope}`);
@@ -64,7 +64,7 @@ async function modernRejections() {
   const expectError = async (label, res, code, httpStatus = 400) =>
     r.check(label, res.status === httpStatus && res.error?.code === code, `HTTP ${res.status} ${JSON.stringify(res.error)}`);
 
-  await expectError("Mcp-Name mismatch is rejected", await rpc("tools/call", describeArgs, { name: "stirling_pages" }), HEADER_MISMATCH);
+  await expectError("Mcp-Name mismatch is rejected", await rpc("tools/call", describeArgs, { name: "nordpdf_pages" }), HEADER_MISMATCH);
   await expectError("missing Mcp-Method is rejected", await rpc("tools/list", {}, { headers: { "Mcp-Method": null } }), HEADER_MISMATCH);
   await expectError("Mcp-Method mismatch is rejected", await rpc("tools/list", {}, { headers: { "Mcp-Method": "resources/list" } }), HEADER_MISMATCH);
   await expectError("header and _meta version mismatch is rejected", await rpc("tools/list", {}, { headers: { "MCP-Protocol-Version": "2025-06-18" } }), HEADER_MISMATCH);
@@ -75,12 +75,12 @@ async function modernRejections() {
 
   await expectError("missing clientCapabilities is invalid params", await rpc("tools/list", {}, { caps: null }), INVALID_PARAMS);
   await expectError("initialize is not a 2026-07-28 method", await rpc("initialize", {}), -32601, 404);
-  await expectError("unknown resource is invalid params on 2026-07-28", await rpc("resources/read", { uri: "ui://stirling-pdf/missing.html" }), INVALID_PARAMS, 200);
+  await expectError("unknown resource is invalid params on 2026-07-28", await rpc("resources/read", { uri: "ui://nordpdf/missing.html" }), INVALID_PARAMS, 200);
 }
 
 async function passwordInParameters() {
   const caps = { elicitation: { form: {} } };
-  const args = { name: "stirling_security", arguments: { operation: "add-password", file: cfg.pdfBase64, fileName: "mrtr.pdf", parameters: { password: `raw-${Date.now()}` } } };
+  const args = { name: "nordpdf_security", arguments: { operation: "add-password", file: cfg.pdfBase64, fileName: "mrtr.pdf", parameters: { password: `raw-${Date.now()}` } } };
   const res = await rpc("tools/call", args, { caps });
   r.check("password in parameters completes without a form", res.result?.resultType === "complete" && !res.result?.isError && res.result?.inputRequests === undefined, JSON.stringify(res.result).slice(0, 160));
 }
@@ -92,7 +92,7 @@ async function legacy() {
   r.check("legacy initialize falls back to the preferred version", fallback.result?.protocolVersion === "2025-11-25", fallback.result?.protocolVersion);
   const list = await rpc("tools/list", {}, { modern: false });
   r.check("legacy tools/list has no modern decoration", Array.isArray(list.result?.tools) && list.result?.resultType === undefined);
-  const missing = await rpc("resources/read", { uri: "ui://stirling-pdf/missing.html" }, { modern: false });
+  const missing = await rpc("resources/read", { uri: "ui://nordpdf/missing.html" }, { modern: false });
   r.check("unknown resource is -32002 on legacy", missing.error?.code === -32002, JSON.stringify(missing.error));
   const res = await fetch(cfg.url, {
     method: "POST",

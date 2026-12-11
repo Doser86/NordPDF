@@ -9,7 +9,7 @@ import {
   useFileSelectors,
   useFileContext,
 } from "@editor/contexts/FileContext";
-import { createStirlingFilesAndStubs } from "@editor/services/fileStubHelpers";
+import { createNordPDFFilesAndStubs } from "@editor/services/fileStubHelpers";
 import {
   useNavigationState,
   useNavigationGuard,
@@ -87,15 +87,15 @@ export default function ViewerAnnotationControls({
       const file = new File([new Blob([arrayBuffer])], activeFiles[0].name, {
         type: "application/pdf",
       });
-      const parentStub = selectors.getStirlingFileStub(fileIds[0]);
+      const parentStub = selectors.getNordPDFFileStub(fileIds[0]);
       if (!parentStub) return;
 
-      const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+      const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
         [file],
         parentStub,
         "redact",
       );
-      await fileActions.consumeFiles([fileIds[0]], stirlingFiles, stubs);
+      await fileActions.consumeFiles([fileIds[0]], nordpdfFiles, stubs);
 
       // Clear unsaved changes flags after successful save
       setHasUnsavedChanges(false);

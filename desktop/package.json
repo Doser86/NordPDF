@@ -18,7 +18,7 @@
   "build": {
     "appId": "no.mtnreg.nordpdf",
     "productName": "NordPDF",
-    "copyright": "MIT – NordPDF, basert på Stirling-PDF",
+    "copyright": "Copyright © 2026 NordPDF (MIT)",
     "artifactName": "NordPDF-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "dist",

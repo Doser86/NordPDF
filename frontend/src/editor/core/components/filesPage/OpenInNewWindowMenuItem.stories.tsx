@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Menu } from "@mantine/core";
 import { knownA11yIssues } from "@editor/components/tools/toolPanelStory/toolPanelMeta";
 import { OpenInNewWindowMenuItem } from "@editor/components/filesPage/OpenInNewWindowMenuItem";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const mockFile: StirlingFileStub = {
+const mockFile: NordPDFFileStub = {
   id: "file-1" as FileId,
   name: "document.pdf",
   type: "application/pdf",

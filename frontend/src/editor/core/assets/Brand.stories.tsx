@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Visual catalogue of the shared brand assets (shared/assets/brand) — the single
-// source of truth for the Stirling logos used across the apps.
-import modernMarkDark from "@editor/assets/brand/modern-logo/StirlingPDFLogoNoTextDark.svg";
-import modernMarkLight from "@editor/assets/brand/modern-logo/StirlingPDFLogoNoTextLight.svg";
-import modernBlack from "@editor/assets/brand/modern-logo/StirlingPDFLogoBlackText.svg";
-import modernWhite from "@editor/assets/brand/modern-logo/StirlingPDFLogoWhiteText.svg";
-import modernGrey from "@editor/assets/brand/modern-logo/StirlingPDFLogoGreyText.svg";
+// source of truth for the NordPDF logos used across the apps.
+import modernMarkDark from "@editor/assets/brand/modern-logo/NordPDFLogoNoTextDark.svg";
+import modernMarkLight from "@editor/assets/brand/modern-logo/NordPDFLogoNoTextLight.svg";
+import modernBlack from "@editor/assets/brand/modern-logo/NordPDFLogoBlackText.svg";
+import modernWhite from "@editor/assets/brand/modern-logo/NordPDFLogoWhiteText.svg";
+import modernGrey from "@editor/assets/brand/modern-logo/NordPDFLogoGreyText.svg";
 
 // Fixed swatch so the light-on-dark mark variant previews on a dark
 // surface in either theme.

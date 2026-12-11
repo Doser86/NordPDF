@@ -5,10 +5,10 @@ import { AppConfigProvider } from "@editor/contexts/AppConfigContext";
 import { ViewerStoryProviders } from "@editor/components/viewer/viewerStoryProviders";
 import { fileStorage } from "@editor/services/fileStorage";
 import {
-  createNewStirlingFileStub,
-  createStirlingFile,
-  type StirlingFile,
-  type StirlingFileStub,
+  createNewNordPDFFileStub,
+  createNordPDFFile,
+  type NordPDFFile,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
 
 type FilesModalValue = ComponentProps<
@@ -67,12 +67,12 @@ function storyPdf(name: string): File {
   return new File(["%PDF-1.7"], name, { type: "application/pdf" });
 }
 
-export function storyFile(name: string): StirlingFile {
-  return createStirlingFile(storyPdf(name));
+export function storyFile(name: string): NordPDFFile {
+  return createNordPDFFile(storyPdf(name));
 }
 
-export function storyFileStub(name: string): StirlingFileStub {
-  return createNewStirlingFileStub(storyPdf(name));
+export function storyFileStub(name: string): NordPDFFileStub {
+  return createNewNordPDFFileStub(storyPdf(name));
 }
 
 /**
@@ -90,7 +90,7 @@ export async function clearRecentFiles(): Promise<void> {
 export async function seedRecentFile(): Promise<() => Promise<void>> {
   await clearRecentFiles();
   const file = storyPdf("recent.pdf");
-  const stub = createNewStirlingFileStub(file);
-  await fileStorage.storeStirlingFile(createStirlingFile(file, stub.id), stub);
-  return () => fileStorage.deleteStirlingFile(stub.id);
+  const stub = createNewNordPDFFileStub(file);
+  await fileStorage.storeNordPDFFile(createNordPDFFile(file, stub.id), stub);
+  return () => fileStorage.deleteNordPDFFile(stub.id);
 }

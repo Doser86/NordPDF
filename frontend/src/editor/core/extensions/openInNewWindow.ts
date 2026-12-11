@@ -1,10 +1,10 @@
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 
 export interface OpenInNewWindowApi {
   /** Whether this file can be opened in a separate window. */
-  canOpenInNewWindow: (file: StirlingFileStub) => boolean;
+  canOpenInNewWindow: (file: NordPDFFileStub) => boolean;
   /** Open the file in a separate window. */
-  openInNewWindow: (file: StirlingFileStub) => void;
+  openInNewWindow: (file: NordPDFFileStub) => void;
 }
 
 /**

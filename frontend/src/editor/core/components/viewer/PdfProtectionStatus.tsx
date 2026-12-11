@@ -14,7 +14,7 @@ import { Icon } from "@editor/ui/Icon";
 import { useFileActions } from "@editor/contexts/FileContext";
 import { useToolWorkflowActions } from "@editor/contexts/ToolWorkflowContext";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { Z_INDEX_OVER_FULLSCREEN_SURFACE } from "@editor/styles/zIndex";
 import { hasPdfPermissionOverride } from "@editor/services/pdfPermissions";
 import { signedPdfEditsBlocked } from "@editor/services/pdfAccessService";
@@ -54,7 +54,7 @@ function SignedPdfLockedStatus() {
 }
 
 /** Persistent document settings; authentication is requested only when an action needs it. */
-export function PdfProtectionStatus({ file }: { file: StirlingFile }) {
+export function PdfProtectionStatus({ file }: { file: NordPDFFile }) {
   const { t } = useTranslation();
   const access = usePdfAccess(file);
   const { actions: fileActions } = useFileActions();

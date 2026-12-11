@@ -11,7 +11,7 @@ import DocumentThumbnail from "@editor/components/shared/filePreview/DocumentThu
 import { PrivateContent } from "@editor/components/shared/PrivateContent";
 import {
   createQuickKey,
-  type StirlingFileStub,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
 import thumbnailStyles from "@editor/components/fileEditor/FileEditorThumbnail.module.css";
 import { privateContentClassName } from "@editor/components/shared/privateContentClassName";
@@ -177,7 +177,7 @@ function SigningDocumentCard({
   file,
   onSelect,
 }: {
-  file: StirlingFileStub;
+  file: NordPDFFileStub;
   onSelect: () => void;
 }) {
   return (
@@ -201,7 +201,7 @@ function SigningDocumentPreview({
   file,
   floating = false,
 }: {
-  file: StirlingFileStub;
+  file: NordPDFFileStub;
   floating?: boolean;
 }) {
   const { thumbnail, isEncrypted, isGenerating } = useFileThumbnail(file);

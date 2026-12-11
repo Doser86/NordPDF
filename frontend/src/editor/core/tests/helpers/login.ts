@@ -35,7 +35,7 @@ export async function skipOnboarding(page: Page): Promise<void> {
 }
 
 /** The live suite's admin: the bootstrap spec sets this password on setup's
- *  account card, replacing the backend's default admin/stirling. */
+ *  account card, replacing the backend's default admin/nordpdf. */
 export const DEFAULT_TEST_USERNAME = "admin";
 export const DEFAULT_TEST_PASSWORD = "adminadmin";
 

@@ -21,14 +21,14 @@ import {
 import { downloadFileWithPolicy } from "@editor/services/exportWithPolicy";
 import { enforceExportPolicies } from "@editor/services/policyExport";
 import {
-  isStirlingFile,
-  type StirlingFileStub,
+  isNordPDFFile,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 async function enforcedViewerFile(
   buffer: ArrayBuffer,
-  stub: StirlingFileStub,
+  stub: NordPDFFileStub,
 ): Promise<File> {
   const file = new File([buffer], stub.name, { type: "application/pdf" });
   const [enforced] = await enforceExportPolicies([file], [stub.id]);
@@ -39,7 +39,7 @@ export interface WorkbenchSave {
   /** What Save acts on: the viewer's open file, every page editor track, else
    *  the selection, or every file when nothing is selected. */
   targetIds: string[];
-  targetStubs: StirlingFileStub[];
+  targetStubs: NordPDFFileStub[];
   saver: SaveStoredFile;
   /** Commits the open editor's edits when the save goes home, then saves each
    *  target there. */
@@ -48,7 +48,7 @@ export interface WorkbenchSave {
   saveCopy: () => Promise<void>;
   /** The file as the viewer shows it, unapplied annotations included, with
    *  export policies run on it. Undefined outside the viewer. */
-  viewerFileFor: (stub: StirlingFileStub) => Promise<File | undefined>;
+  viewerFileFor: (stub: NordPDFFileStub) => Promise<File | undefined>;
 }
 
 /** The workbench's Save, shared by the toolbar and the keyboard shortcut so
@@ -64,13 +64,13 @@ export function useWorkbenchSave(): WorkbenchSave {
   const { files: activeFiles } = useAllFiles();
   const saver = useSaveStoredFile();
 
-  const allFileIds = activeFiles.filter(isStirlingFile).map((f) => f.fileId);
+  const allFileIds = activeFiles.filter(isNordPDFFile).map((f) => f.fileId);
   let targetIds: string[];
   if (currentView === "viewer") targetIds = activeFileId ? [activeFileId] : [];
   else if (currentView === "pageEditor" || selectedFileIds.length === 0)
     targetIds = allFileIds;
   else targetIds = selectedFileIds;
-  const targetStubs = selectors.getStirlingFileStubs(targetIds as FileId[]);
+  const targetStubs = selectors.getNordPDFFileStubs(targetIds as FileId[]);
   // A save to disk links the file to wherever it lands, so every one goes home.
   const savesHome =
     SAVES_TO_DISK ||
@@ -81,11 +81,11 @@ export function useWorkbenchSave(): WorkbenchSave {
       if (currentView === "viewer") {
         const fileToExport =
           activeFiles.find(
-            (file) => isStirlingFile(file) && file.fileId === activeFileId,
+            (file) => isNordPDFFile(file) && file.fileId === activeFileId,
           ) ?? activeFiles[0];
         if (!fileToExport) return;
-        const stub = isStirlingFile(fileToExport)
-          ? selectors.getStirlingFileStub(fileToExport.fileId)
+        const stub = isNordPDFFile(fileToExport)
+          ? selectors.getNordPDFFileStub(fileToExport.fileId)
           : undefined;
         // A save home has already committed the viewer's edits as a version, so
         // the stored file is what the viewer shows and needs no second export.
@@ -121,20 +121,20 @@ export function useWorkbenchSave(): WorkbenchSave {
       });
       if (viewExport === null) return;
       let filesToExport: File[];
-      let stubs: (StirlingFileStub | undefined)[];
+      let stubs: (NordPDFFileStub | undefined)[];
       if (viewExport) {
         filesToExport = viewExport.map((entry) => entry.file);
         stubs = viewExport.map((entry) => {
           if (entry.stub) return entry.stub;
           return entry.fileId
-            ? selectors.getStirlingFileStub(entry.fileId)
+            ? selectors.getNordPDFFileStub(entry.fileId)
             : undefined;
         });
       } else {
         filesToExport = selectedFiles.length > 0 ? selectedFiles : activeFiles;
         stubs = filesToExport.map((file) =>
-          isStirlingFile(file)
-            ? selectors.getStirlingFileStub(file.fileId)
+          isNordPDFFile(file)
+            ? selectors.getNordPDFFileStub(file.fileId)
             : undefined,
         );
       }
@@ -203,7 +203,7 @@ export function useWorkbenchSave(): WorkbenchSave {
   );
 
   const viewerFileFor = useCallback(
-    async (stub: StirlingFileStub): Promise<File | undefined> => {
+    async (stub: NordPDFFileStub): Promise<File | undefined> => {
       if (currentView !== "viewer") return undefined;
       const buffer = await viewerContext?.exportActions?.saveAsCopy?.();
       return buffer ? enforcedViewerFile(buffer, stub) : undefined;

@@ -26,7 +26,7 @@ import {
   useNavigationState,
 } from "@editor/contexts/NavigationContext";
 import { useFileSelection } from "@editor/contexts/FileContext";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 
 const extractBookmarks = async (file: File): Promise<BookmarkPayload[]> => {
   const formData = new FormData();
@@ -117,7 +117,7 @@ const EditTableOfContents = (props: BaseToolProps) => {
         const payload = await extractBookmarks(file);
         const bookmarks = hydrateBookmarkPayload(payload);
         setBookmarks(bookmarks);
-        setLastLoadedFileId(isStirlingFile(file) ? file.fileId : file.name);
+        setLastLoadedFileId(isNordPDFFile(file) ? file.fileId : file.name);
 
         if (showToast) {
           alert({

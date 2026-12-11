@@ -18,7 +18,7 @@ interface BrandMarkProps {
 export function BrandMark({ height = "1.6rem", className }: BrandMarkProps) {
   return (
     <Icon
-      name="stirling-mark"
+      name="nordpdf-mark"
       size={height}
       className={`sui-brandmark${className ? ` ${className}` : ""}`}
       title="NordPDF"

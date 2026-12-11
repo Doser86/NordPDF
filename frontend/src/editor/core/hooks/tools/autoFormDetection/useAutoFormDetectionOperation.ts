@@ -52,14 +52,14 @@ async function processAutoFormDetection(
     { responseType: "blob" },
   );
 
-  const summary = parseSummary(res.headers?.["x-stirling-detected-fields"]);
+  const summary = parseSummary(res.headers?.["x-nordpdf-detected-fields"]);
   if (summary) {
     emitSummary(summary);
   } else {
     // Not fatal - the PDF is still correct - but the results panel needs the header, so a
     // proxy that drops it would otherwise mean a silently missing summary.
     console.warn(
-      "[AutoFormDetection] no X-Stirling-Detected-Fields header; skipping the results summary",
+      "[AutoFormDetection] no X-NordPDF-Detected-Fields header; skipping the results summary",
     );
   }
   return { files: [asPdf(res.data as Blob, file)] };

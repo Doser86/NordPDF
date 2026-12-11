@@ -6,7 +6,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (_key: string, fallback: string) => fallback }),
 }));
 vi.mock("@editor/contexts/FileContext", () => ({
-  useFileSelectors: () => ({ getStirlingFileStubs: () => [] }),
+  useFileSelectors: () => ({ getNordPDFFileStubs: () => [] }),
 }));
 vi.mock("@editor/hooks/useFileHandler", () => ({
   useFileHandler: () => ({ addFiles: vi.fn() }),

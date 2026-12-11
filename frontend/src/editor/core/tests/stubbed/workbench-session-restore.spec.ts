@@ -96,13 +96,13 @@ test.describe("Workbench survives the editor/processor switch", () => {
         () =>
           page.evaluate(() => {
             const session = JSON.parse(
-              sessionStorage.getItem("stirling.workbench.session") ?? "{}",
+              sessionStorage.getItem("nordpdf.workbench.session") ?? "{}",
             );
             return {
               workbench: session.workbench,
               fileCount: session.fileIds?.length ?? 0,
               returnPath: sessionStorage.getItem(
-                "stirling.workbench.editorReturnPath",
+                "nordpdf.workbench.editorReturnPath",
               ),
             };
           }),

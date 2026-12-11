@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { CloudOrigin, FileId } from "@editor/types/file";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 const updateFileMetadata = vi.fn().mockResolvedValue(true);
 
@@ -28,7 +28,7 @@ const stub = (id: string, cloudOrigin?: CloudOrigin) =>
     name: `${id}.pdf`,
     isLeaf: false,
     ...(cloudOrigin ? { cloudOrigin } : {}),
-  }) as StirlingFileStub;
+  }) as NordPDFFileStub;
 
 describe("withLatestCloudOrigins", () => {
   it("takes the newer OneDrive version from the same item", () => {
@@ -70,7 +70,7 @@ describe("undoConsumeFiles", () => {
       null,
       [stub("v2", origin("item-1", "e2"))],
     );
-    const restored = dispatch.mock.calls[0][0].payload.inputStirlingFileStubs;
+    const restored = dispatch.mock.calls[0][0].payload.inputNordPDFFileStubs;
     expect(restored[0].cloudOrigin.eTag).toBe("e2");
     expect(updateFileMetadata).toHaveBeenCalledWith("v1", {
       isLeaf: true,

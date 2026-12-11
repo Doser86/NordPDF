@@ -34,7 +34,7 @@ import {
 import { useViewerReadAloud } from "@editor/components/viewer/useViewerReadAloud";
 import { RulerScaleSettingsButton } from "@editor/components/viewer/RulerScaleSettingsButton";
 import type { MeasureScale } from "@editor/utils/measurementTypes";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import {
   reviewMode,
   useReviewMode,
@@ -59,7 +59,7 @@ export function useViewerWorkbenchBarButtons(
   isScaleCalibrationActive?: boolean,
   startScaleCalibration?: () => void,
   cancelScaleCalibration?: () => void,
-  displayedFile?: StirlingFile | File | null,
+  displayedFile?: NordPDFFile | File | null,
 ) {
   const { t, i18n } = useTranslation();
   const viewer = useViewer();

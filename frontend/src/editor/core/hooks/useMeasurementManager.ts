@@ -18,8 +18,8 @@ import {
   validateMeasureScale,
   validateMeasurement,
 } from "@editor/utils/measurementUtils";
-import type { StirlingFile } from "@editor/types/fileContext";
-import { isStirlingFile, getFormFillFileId } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
+import { isNordPDFFile, getFormFillFileId } from "@editor/types/fileContext";
 import { extractPageMeasureScales } from "@editor/utils/pdfMeasurementExtraction";
 import type { ScaleCalibrationMeasurement } from "@editor/components/viewer/ScaleCalibrationDialog";
 
@@ -30,7 +30,7 @@ interface EffectiveFileLike {
   url: string | null;
 }
 
-type ViewerFile = StirlingFile | File | null | undefined;
+type ViewerFile = NordPDFFile | File | null | undefined;
 
 interface UseMeasurementManagerProps {
   currentFile: ViewerFile;
@@ -85,7 +85,7 @@ export function useMeasurementManager({
 
   const getStableFileKey = useCallback((file: ViewerFile): string | null => {
     if (!file) return null;
-    if (isStirlingFile(file)) {
+    if (isNordPDFFile(file)) {
       return file.fileId;
     }
     return getFormFillFileId(file);
@@ -107,7 +107,7 @@ export function useMeasurementManager({
   }
 
   function readStoredScale(fileKey: string): MeasureScale | null | undefined {
-    const storedMap = loadSessionMap("stirling_scales");
+    const storedMap = loadSessionMap("nordpdf_scales");
     if (!(fileKey in storedMap)) {
       return undefined;
     }
@@ -117,7 +117,7 @@ export function useMeasurementManager({
   }
 
   function readStoredMeasurements(fileKey: string): Measurement[] | undefined {
-    const storedMap = loadSessionMap("stirling_measurements");
+    const storedMap = loadSessionMap("nordpdf_measurements");
     if (!(fileKey in storedMap)) {
       return undefined;
     }
@@ -133,11 +133,11 @@ export function useMeasurementManager({
   }
 
   function persistScale(fileKey: string, scale: MeasureScale | null) {
-    persistSessionValue("stirling_scales", fileKey, scale, "scale");
+    persistSessionValue("nordpdf_scales", fileKey, scale, "scale");
     try {
       const name = currentFile?.name;
       if (name) {
-        const key = `stirling-measurement-scale-v1:${name}`;
+        const key = `nordpdf-measurement-scale-v1:${name}`;
         if (scale) {
           localStorage.setItem(key, JSON.stringify(scale));
         } else {
@@ -151,7 +151,7 @@ export function useMeasurementManager({
 
   function persistMeasurements(fileKey: string, value: Measurement[]) {
     persistSessionValue(
-      "stirling_measurements",
+      "nordpdf_measurements",
       fileKey,
       value,
       "measurements",
@@ -236,7 +236,7 @@ export function useMeasurementManager({
     try {
       const name = currentFile?.name;
       const raw = name
-        ? localStorage.getItem(`stirling-measurement-scale-v1:${name}`)
+        ? localStorage.getItem(`nordpdf-measurement-scale-v1:${name}`)
         : null;
       if (raw) {
         const parsed: unknown = JSON.parse(raw);

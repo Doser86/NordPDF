@@ -1,8 +1,8 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
-  createStirlingFile,
-  type StirlingFile,
+  createNordPDFFile,
+  type NordPDFFile,
 } from "@editor/types/fileContext";
 import {
   useAutoLoadFile,
@@ -10,8 +10,8 @@ import {
 } from "@editor/tools/pdfTextEditor/hooks/useAutoLoadFile";
 
 const files = vi.hoisted(() => ({
-  selected: [] as StirlingFile[],
-  all: [] as StirlingFile[],
+  selected: [] as NordPDFFile[],
+  all: [] as NordPDFFile[],
 }));
 const viewer = vi.hoisted(() => ({
   activeFileId: null as string | null,
@@ -38,7 +38,7 @@ const closed: EditorLoadState = {
 const open: EditorLoadState = { ...closed, hasDocument: true };
 
 beforeEach(() => {
-  files.selected = [createStirlingFile(new File(["pdf"], "first.pdf"))];
+  files.selected = [createNordPDFFile(new File(["pdf"], "first.pdf"))];
   files.all = files.selected;
   viewer.activeFileId = null;
   viewer.setActiveFileId.mockReset();
@@ -52,7 +52,7 @@ function render(currentFileId: string | null, editor: EditorLoadState) {
       useAutoLoadFile(
         load,
         vi.fn(),
-        id as StirlingFile["fileId"] | null,
+        id as NordPDFFile["fileId"] | null,
         false,
         state,
       ),
@@ -79,7 +79,7 @@ it("allows another selected file to load after cancelling a password prompt", ()
   const file = files.selected[0];
   const { load, view } = render(file.fileId, closed);
   act(() => view.result.current.cancel(file));
-  files.selected = [createStirlingFile(new File(["other"], "other.pdf"))];
+  files.selected = [createNordPDFFile(new File(["other"], "other.pdf"))];
   files.all = [...files.all, ...files.selected];
   view.rerender({ id: file.fileId, state: { ...closed } });
   expect(load).toHaveBeenLastCalledWith(files.selected[0]);
@@ -88,7 +88,7 @@ it("allows another selected file to load after cancelling a password prompt", ()
 
 it("follows the active file to another document", () => {
   const first = files.selected[0];
-  const second = createStirlingFile(new File(["two"], "second.pdf"));
+  const second = createNordPDFFile(new File(["two"], "second.pdf"));
   files.all = [first, second];
   viewer.activeFileId = first.fileId;
   const { load, view } = render(first.fileId, closed);
@@ -102,7 +102,7 @@ it("follows the active file to another document", () => {
 
 it("asks before leaving unsaved edits, and moves the viewer back on cancel", () => {
   const first = files.selected[0];
-  const second = createStirlingFile(new File(["two"], "second.pdf"));
+  const second = createNordPDFFile(new File(["two"], "second.pdf"));
   files.all = [first, second];
   viewer.activeFileId = first.fileId;
   const { load, view } = render(first.fileId, closed);
@@ -121,7 +121,7 @@ it("asks before leaving unsaved edits, and moves the viewer back on cancel", () 
 
 it("opens the pending file once its unsaved edits are dropped", () => {
   const first = files.selected[0];
-  const second = createStirlingFile(new File(["two"], "second.pdf"));
+  const second = createNordPDFFile(new File(["two"], "second.pdf"));
   files.all = [first, second];
   viewer.activeFileId = first.fileId;
   const { load, view } = render(first.fileId, closed);
@@ -137,7 +137,7 @@ it("ignores selection changes while a document is open", () => {
   const { load, view } = render(first.fileId, closed);
   view.rerender({ id: first.fileId, state: open });
 
-  files.selected = [createStirlingFile(new File(["other"], "other.pdf"))];
+  files.selected = [createNordPDFFile(new File(["other"], "other.pdf"))];
   files.all = [first, ...files.selected];
   view.rerender({ id: first.fileId, state: { ...open } });
   expect(load).toHaveBeenCalledOnce();

@@ -1,7 +1,7 @@
 {
-  "id": "stirling-oauth-adfs",
-  "realm": "stirling-oauth-adfs",
-  "displayName": "Stirling PDF AD FS Simulation",
+  "id": "nordpdf-oauth-adfs",
+  "realm": "nordpdf-oauth-adfs",
+  "displayName": "NordPDF AD FS Simulation",
   "enabled": true,
   "sslRequired": "none",
   "registrationAllowed": false,
@@ -52,18 +52,18 @@
   ],
   "clients": [
     {
-      "clientId": "stirling-pdf-adfs-client",
-      "name": "Stirling PDF AD FS simulation client",
+      "clientId": "nordpdf-adfs-client",
+      "name": "NordPDF AD FS simulation client",
       "enabled": true,
       "clientAuthenticatorType": "client-secret",
       "secret": "test-adfs-client-secret",
       "redirectUris": [
         "http://localhost:8080/*",
-        "http://stirling-pdf-oauth:8080/*"
+        "http://nordpdf-oauth:8080/*"
       ],
       "webOrigins": [
         "http://localhost:8080",
-        "http://stirling-pdf-oauth:8080"
+        "http://nordpdf-oauth:8080"
       ],
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,

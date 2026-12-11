@@ -116,7 +116,7 @@ describe("AppConfigContext", () => {
   it("should fetch and provide app config on non-auth pages", async () => {
     const mockConfig = {
       enableLogin: false,
-      appNameNavbar: "Stirling PDF",
+      appNameNavbar: "NordPDF",
       languages: ["en-US", "en-GB"],
     };
 
@@ -247,12 +247,12 @@ describe("AppConfigContext", () => {
   it("should refetch config when jwt-available event is triggered", async () => {
     const initialConfig = {
       enableLogin: true,
-      appNameNavbar: "Stirling PDF",
+      appNameNavbar: "NordPDF",
     };
 
     const updatedConfig = {
       enableLogin: true,
-      appNameNavbar: "Stirling PDF",
+      appNameNavbar: "NordPDF",
       isAdmin: true,
       enableAnalytics: true,
     };

@@ -11,7 +11,7 @@ import {
   meterAutomationRun,
   type AutomationMeterInput,
 } from "@editor/services/automationMeter";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 
 export function useAutomateOperation() {
   const { allTools } = useToolRegistry();
@@ -72,8 +72,8 @@ export function useAutomateOperation() {
       // Best-effort and post-success - never blocks the returned result.
       try {
         const inputs: AutomationMeterInput[] = files.map((file) => ({
-          pages: isStirlingFile(file)
-            ? (selectors.getStirlingFileStub(file.fileId)?.processedFile
+          pages: isNordPDFFile(file)
+            ? (selectors.getNordPDFFileStub(file.fileId)?.processedFile
                 ?.totalPages ?? 0)
             : 0,
           bytes: file.size ?? 0,

@@ -43,8 +43,8 @@ import { openFilesFromDisk } from "@editor/services/openFilesFromDisk";
 import { readDiskFile } from "@editor/services/localFolderContents";
 import { zipFileService } from "@editor/services/zipFileService";
 import {
-  createNewStirlingFileStub,
-  type StirlingFileStub,
+  createNewNordPDFFileStub,
+  type NordPDFFileStub,
 } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { folderKind, type FolderId } from "@editor/types/folder";
@@ -388,7 +388,7 @@ export function LibraryFilePicker({
       }
       // Deferred native paths stay attached to the File until editor ingestion.
       const localFilePath = pendingFilePathMappings.get(file);
-      const stub = createNewStirlingFileStub(file);
+      const stub = createNewNordPDFFileStub(file);
       if (typeof localFilePath === "string") stub.localFilePath = localFilePath;
       const item = { kind: "upload" as const, file, stub };
       uploadsByKey.set(key, item);
@@ -441,7 +441,7 @@ export function LibraryFilePicker({
     closeFilesModal();
     const errors: string[] = [];
     try {
-      const stored: StirlingFileStub[] = [];
+      const stored: NordPDFFileStub[] = [];
       const incoming: File[] = [];
       for (const item of eligible) {
         if (item.kind === "stored")
@@ -487,7 +487,7 @@ export function LibraryFilePicker({
     }
   };
 
-  const unzip = (stub: StirlingFileStub) =>
+  const unzip = (stub: NordPDFFileStub) =>
     run(async () => {
       const upload = uploads.get(stub.id);
       const [file] = upload ? [upload.file] : await loadFiles([stub]);
@@ -509,7 +509,7 @@ export function LibraryFilePicker({
       const extracted = result.extractedFiles.map((file) => ({
         kind: "upload" as const,
         file,
-        stub: createNewStirlingFileStub(file),
+        stub: createNewNordPDFFileStub(file),
       }));
       setUploads(
         (previous) =>

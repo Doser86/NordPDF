@@ -1,8 +1,8 @@
 version: '3'
 
 vars:
-  RUFF_THREADS: '{{if .STIRLING_CHECK_JOBS}}RAYON_NUM_THREADS={{.STIRLING_CHECK_JOBS}} {{end}}'
-  PYREFLY_THREADS: '{{if .STIRLING_CHECK_JOBS}} --threads={{.STIRLING_CHECK_JOBS}}{{end}}'
+  RUFF_THREADS: '{{if .NORDPDF_CHECK_JOBS}}RAYON_NUM_THREADS={{.NORDPDF_CHECK_JOBS}} {{end}}'
+  PYREFLY_THREADS: '{{if .NORDPDF_CHECK_JOBS}} --threads={{.NORDPDF_CHECK_JOBS}}{{end}}'
 
 tasks:
   install:
@@ -64,7 +64,7 @@ tasks:
     env:
       PYTHONUNBUFFERED: "1"
     cmds:
-      - uv run --locked --group engine uvicorn stirling.api.app:app --host 0.0.0.0 --port {{.PORT}} --workers "${STIRLING_ENGINE_WORKERS:-4}"
+      - uv run --locked --group engine uvicorn nordpdf.api.app:app --host 0.0.0.0 --port {{.PORT}} --workers "${NORDPDF_ENGINE_WORKERS:-4}"
 
   dev:
     desc: "Start engine dev server with hot reload"
@@ -76,7 +76,7 @@ tasks:
     env:
       PYTHONUNBUFFERED: "1"
     cmds:
-      - uv run --locked --group engine --group engine-dev uvicorn stirling.api.app:app --host 0.0.0.0 --port {{.PORT}} --reload
+      - uv run --locked --group engine --group engine-dev uvicorn nordpdf.api.app:app --host 0.0.0.0 --port {{.PORT}} --reload
 
   lint:
     desc: "Run linting"
@@ -133,19 +133,19 @@ tasks:
     desc: "Generate tool_models.py from Java OpenAPI spec (SwaggerDoc.json)"
     deps: [install, ":backend:swagger"]
     cmds:
-      - uv run --locked --group engine --group engine-dev python scripts/generate_tool_models.py --spec ../SwaggerDoc.json --output src/stirling/models/tool_models.py --io-output src/stirling/models/tool_io.py
+      - uv run --locked --group engine --group engine-dev python scripts/generate_tool_models.py --spec ../SwaggerDoc.json --output src/nordpdf/models/tool_models.py --io-output src/nordpdf/models/tool_io.py
     sources:
       - ../SwaggerDoc.json
       - scripts/generate_tool_models.py
     generates:
-      - src/stirling/models/tool_models.py
-      - src/stirling/models/tool_io.py
+      - src/nordpdf/models/tool_models.py
+      - src/nordpdf/models/tool_io.py
 
   tool-models:check:
     desc: "Fail if the committed tool models are out of date"
     deps: [install, ":backend:swagger"]
     cmds:
-      - uv run --locked --group engine --group engine-dev python scripts/generate_tool_models.py --spec ../SwaggerDoc.json --output src/stirling/models/tool_models.py --io-output src/stirling/models/tool_io.py --check
+      - uv run --locked --group engine --group engine-dev python scripts/generate_tool_models.py --spec ../SwaggerDoc.json --output src/nordpdf/models/tool_models.py --io-output src/nordpdf/models/tool_io.py --check
 
   clean:
     desc: "Clean build artifacts"

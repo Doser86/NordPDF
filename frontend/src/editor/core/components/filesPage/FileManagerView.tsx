@@ -41,7 +41,7 @@ import { LibraryTabs } from "@editor/components/filesPage/LibraryTabs";
 import { useLibraryScrollPosition } from "@editor/components/filesPage/useLibraryScrollPosition";
 
 import { FileId } from "@editor/types/file";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import {
   FolderId,
   FolderRecord,
@@ -110,11 +110,11 @@ export default function FileManagerView() {
   const detailsAsSheet = useMediaQuery("(max-width: 640px)") ?? false;
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const [saveToServerTarget, setSaveToServerTarget] = useState<
-    StirlingFileStub[] | null
+    NordPDFFileStub[] | null
   >(null);
 
   const [versionHistoryFile, setVersionHistoryFile] =
-    useState<StirlingFileStub | null>(null);
+    useState<NordPDFFileStub | null>(null);
   const folders = useFolders();
   const setFolderError = folders.setError;
   const { actions: fileActions } = useFileActions();
@@ -202,7 +202,7 @@ export default function FileManagerView() {
     () =>
       deleteDialogFileIds
         .map((id) => fileMap.get(id))
-        .filter((s): s is StirlingFileStub => Boolean(s)),
+        .filter((s): s is NordPDFFileStub => Boolean(s)),
     [deleteDialogFileIds, fileMap],
   );
 
@@ -645,7 +645,7 @@ export default function FileManagerView() {
     async (fileIds: FileId[]) => {
       const stubs = fileIds
         .map((id) => fileMap.get(id))
-        .filter((s): s is StirlingFileStub => Boolean(s));
+        .filter((s): s is NordPDFFileStub => Boolean(s));
       if (stubs.length === 0) return;
 
       const proceed = async () => {
@@ -663,7 +663,7 @@ export default function FileManagerView() {
         const { stubs: materialized, successfulSourceCount } =
           await materializeServerStubs(toOpen, {
             addFiles: fileActions.addFilesWithOptions,
-            updateStub: fileActions.updateStirlingFileStub,
+            updateStub: fileActions.updateNordPDFFileStub,
           });
         if (successfulSourceCount !== toOpen.length) {
           // Refresh successful imports even when another file fails.
@@ -672,7 +672,7 @@ export default function FileManagerView() {
         }
 
         if (materialized.length > 0) {
-          await fileActions.addStirlingFileStubs(materialized, {
+          await fileActions.addNordPDFFileStubs(materialized, {
             selectFiles: true,
           });
         }
@@ -713,7 +713,7 @@ export default function FileManagerView() {
   );
 
   const handleOpenFile = useCallback(
-    (file: StirlingFileStub) => {
+    (file: NordPDFFileStub) => {
       void handleAddToWorkspace([file.id]);
     },
     [handleAddToWorkspace],
@@ -896,10 +896,10 @@ export default function FileManagerView() {
 
   /** Cloud-only rows hold no bytes; pull them local before acting on them. */
   const localCopyOf = useCallback(
-    async (file: StirlingFileStub): Promise<StirlingFileStub | null> => {
+    async (file: NordPDFFileStub): Promise<NordPDFFileStub | null> => {
       const { stubs } = await materializeServerStubs([file], {
         addFiles: fileActions.addFilesWithOptions,
-        updateStub: fileActions.updateStirlingFileStub,
+        updateStub: fileActions.updateNordPDFFileStub,
       });
       return stubs[0] ?? null;
     },
@@ -907,7 +907,7 @@ export default function FileManagerView() {
   );
 
   const handleDownloadFile = useCallback(
-    async (file: StirlingFileStub) => {
+    async (file: NordPDFFileStub) => {
       try {
         const local = await localCopyOf(file);
         if (!local) return;
@@ -923,7 +923,7 @@ export default function FileManagerView() {
   );
 
   const handleDuplicateFile = useCallback(
-    async (file: StirlingFileStub) => {
+    async (file: NordPDFFileStub) => {
       try {
         const local = await localCopyOf(file);
         if (!local) return;
@@ -946,7 +946,7 @@ export default function FileManagerView() {
     [localCopyOf, allFiles, addFiles, refresh, folders, t],
   );
 
-  const [renameTarget, setRenameTarget] = useState<StirlingFileStub | null>(
+  const [renameTarget, setRenameTarget] = useState<NordPDFFileStub | null>(
     null,
   );
 
@@ -961,7 +961,7 @@ export default function FileManagerView() {
       const saved = await renameStoredFile(
         local,
         name,
-        fileActions.updateStirlingFileStub,
+        fileActions.updateNordPDFFileStub,
       );
       if (!saved) {
         throw new Error(
@@ -987,7 +987,7 @@ export default function FileManagerView() {
       selectedFiles
         .map((id) => fileMap.get(id))
         .filter(
-          (s): s is StirlingFileStub =>
+          (s): s is NordPDFFileStub =>
             Boolean(s) && s!.remoteStorageId == null,
         ),
     [selectedFiles, fileMap],

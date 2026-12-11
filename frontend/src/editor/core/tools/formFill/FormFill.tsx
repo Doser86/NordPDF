@@ -37,7 +37,7 @@ import { usePdfAccess } from "@editor/hooks/usePdfAccess";
 import { pdfEditingLocked } from "@editor/services/pdfPermissions";
 import { useAllFiles, useFileState } from "@editor/contexts/FileContext";
 import { Skeleton } from "@mantine/core";
-import { isStirlingFile, getFormFillFileId } from "@editor/types/fileContext";
+import { isNordPDFFile, getFormFillFileId } from "@editor/types/fileContext";
 import type { BaseToolProps } from "@editor/types/tool";
 import type { FormField } from "@editor/tools/formFill/types";
 import { FieldInput } from "@editor/tools/formFill/FieldInput";
@@ -247,12 +247,12 @@ const FormFill = (_props: BaseToolProps) => {
   const viewedFile = useMemo(() => {
     if (activeFiles.length === 0) return null;
     const viewed = activeFiles.find(
-      (file) => isStirlingFile(file) && file.fileId === activeFileId,
+      (file) => isNordPDFFile(file) && file.fileId === activeFileId,
     );
     if (viewed) return viewed;
     if (selectedFileIds.length > 0) {
       const sel = activeFiles.find(
-        (f) => isStirlingFile(f) && selectedFileIds.includes(f.fileId),
+        (f) => isNordPDFFile(f) && selectedFileIds.includes(f.fileId),
       );
       if (sel) return sel;
     }
@@ -326,7 +326,7 @@ const FormFill = (_props: BaseToolProps) => {
       savingRef.current ||
       formState.loading ||
       !currentFile ||
-      !isStirlingFile(currentFile)
+      !isNordPDFFile(currentFile)
     )
       return false;
     if (mode === "fill" && !validateForm()) {

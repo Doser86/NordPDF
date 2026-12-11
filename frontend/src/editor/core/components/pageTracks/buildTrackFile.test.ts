@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { rememberUnprotectedPdf } from "@editor/tests/utils/testFileHelpers";
 import { FileId } from "@editor/types/file";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import { PDFDocument } from "@editor/types/pageEditor";
 import {
   BlankTrackPage,
@@ -90,7 +90,7 @@ const workspace: TrackWorkspace = {
 
 const lookup = {
   getStub: (id: FileId) =>
-    ({ id, name: `${id}.pdf` }) as unknown as StirlingFileStub,
+    ({ id, name: `${id}.pdf` }) as unknown as NordPDFFileStub,
   getFile: (id: FileId) => rememberUnprotectedPdf(new File([id], `${id}.pdf`)),
 };
 
@@ -152,7 +152,7 @@ describe("buildTrackFile with images and protected PDFs", () => {
         {
           getFile: (id) => files.get(id),
           getStub: (id) =>
-            ({ id, name: files.get(id)!.name }) as StirlingFileStub,
+            ({ id, name: files.get(id)!.name }) as NordPDFFileStub,
         },
       );
 
@@ -254,7 +254,7 @@ describe("policyIdsForPages", () => {
     const ids = policyIdsForPages(
       workspace,
       new Set(["a1", "blank-b"]),
-      (id) => ({ id }) as unknown as StirlingFileStub,
+      (id) => ({ id }) as unknown as NordPDFFileStub,
     );
     expect(ids).toContain(A);
     expect(ids).not.toContain(B);

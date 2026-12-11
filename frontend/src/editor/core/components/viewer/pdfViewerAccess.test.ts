@@ -18,7 +18,7 @@ import {
   ensureLocalPdfAccess,
 } from "@editor/services/pdfAccessService";
 
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 
 vi.mock("@editor/services/pdfAccessService", async (importOriginal) => ({
   ...(await importOriginal<
@@ -216,7 +216,7 @@ describe("viewer permission readiness", () => {
     await task.toPromise();
     const saved = new File(["saved"], "sample.pdf");
     rememberPlainPdfExport(source, saved);
-    const assigned = createStirlingFile(saved);
+    const assigned = createNordPDFFile(saved);
     expect(getPdfAccess(assigned.fileId)?.encrypted).toBe(false);
     expect(getPdfAccess(new File(["saved"], "sample.pdf"))).toBeUndefined();
     rememberPdfAccess(source, protectedAccess);
@@ -228,7 +228,7 @@ describe("viewer permission readiness", () => {
   it.each(["close", "logout"])(
     "does not restore access after %s while PDFium is opening",
     async (action) => {
-      const file = createStirlingFile(new File(["PDF"], "sample.pdf"));
+      const file = createNordPDFFile(new File(["PDF"], "sample.pdf"));
       const { engine, opened, close, buffer } = viewer(file);
       const task = engine.openDocumentBuffer({ id: "opened", content: buffer });
       const rejected = expect(task.toPromise()).rejects.toBeDefined();

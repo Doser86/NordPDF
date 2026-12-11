@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import FilePreview from "@editor/components/shared/FilePreview";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const mockFile: StirlingFileStub = {
+const mockFile: NordPDFFileStub = {
   id: "file-1" as FileId,
   name: "annual-report.pdf",
   type: "application/pdf",

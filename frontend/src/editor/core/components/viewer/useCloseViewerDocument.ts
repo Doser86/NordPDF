@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useAllFiles, useFileActions } from "@editor/contexts/FileContext";
 import { useNavigationActions } from "@editor/contexts/NavigationContext";
 import { useViewer } from "@editor/contexts/ViewerContext";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 
 /**
  * Closes the document the viewer shows. The next file is picked before the
@@ -18,17 +18,17 @@ export function useCloseViewerDocument(): () => Promise<void> {
   return useCallback(async () => {
     const file =
       (activeFileId
-        ? files.find((f) => isStirlingFile(f) && f.fileId === activeFileId)
+        ? files.find((f) => isNordPDFFile(f) && f.fileId === activeFileId)
         : null) ?? files[0];
     const countBeforeRemove = files.length;
-    if (file && isStirlingFile(file)) {
+    if (file && isNordPDFFile(file)) {
       const nextFile =
-        files.find((f) => isStirlingFile(f) && f.fileId !== file.fileId) ??
+        files.find((f) => isNordPDFFile(f) && f.fileId !== file.fileId) ??
         null;
       await fileActions.removeFiles([file.fileId], false);
       if (countBeforeRemove <= 1) {
         navigation.setWorkbench("fileEditor");
-      } else if (nextFile && isStirlingFile(nextFile)) {
+      } else if (nextFile && isNordPDFFile(nextFile)) {
         setActiveFileId(nextFile.fileId);
       }
     } else if (countBeforeRemove <= 1) {

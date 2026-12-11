@@ -22,9 +22,9 @@ describe("useLogoAssets - Logo Asset Files", () => {
     "favicon.ico",
     "logo192.png",
     "logo512.png",
-    "StirlingPDFLogoWhiteText.svg",
-    "StirlingPDFLogoBlackText.svg",
-    "StirlingPDFLogoGreyText.svg",
+    "NordPDFLogoWhiteText.svg",
+    "NordPDFLogoBlackText.svg",
+    "NordPDFLogoGreyText.svg",
   ];
 
   test("logo folder should exist", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import type {
   FileContextState,
-  StirlingFileStub,
+  NordPDFFileStub,
 } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
@@ -12,13 +12,13 @@ import type { FileId } from "@editor/types/file";
  * state with the row showing as open, and clicks doing nothing.
  */
 
-const getStirlingFile = vi.hoisted(() => vi.fn());
+const getNordPDFFile = vi.hoisted(() => vi.fn());
 const generateThumbnailPairWithMetadata = vi.hoisted(() =>
   vi.fn(() => new Promise(() => {})),
 );
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    getStirlingFile,
+    getNordPDFFile,
     updateFileMetadata: vi.fn().mockResolvedValue(true),
   },
 }));
@@ -27,23 +27,23 @@ vi.mock("@editor/utils/thumbnailUtils", () => ({
   generateThumbnailPairWithMetadata,
 }));
 
-const stub = (id: string): StirlingFileStub =>
+const stub = (id: string): NordPDFFileStub =>
   ({
     id: id as FileId,
     name: `${id}.pdf`,
     type: "application/pdf",
     size: 10,
     lastModified: 0,
-  }) as StirlingFileStub;
+  }) as NordPDFFileStub;
 
 async function harness(ids: string[], encrypted = false) {
   vi.resetModules();
   generateThumbnailPairWithMetadata.mockClear();
-  getStirlingFile.mockImplementation(
+  getNordPDFFile.mockImplementation(
     async (id: FileId) =>
       new File(["%PDF-1.7"], `${id}.pdf`, { type: "application/pdf" }),
   );
-  const { addStirlingFileStubs } =
+  const { addNordPDFFileStubs } =
     await import("@editor/contexts/file/fileActions");
 
   const stubs = ids.map(stub);
@@ -62,14 +62,14 @@ async function harness(ids: string[], encrypted = false) {
   const stateRef = { current: state };
   const filesRef = { current: new Map<FileId, File>() };
   const published: FileId[] = [];
-  const updateStirlingFileStub = vi.fn();
+  const updateNordPDFFileStub = vi.fn();
   const lifecycleManager = {
-    updateStirlingFileStub,
+    updateNordPDFFileStub,
     removeFiles: () => {},
     trackBlobUrl: () => {},
   };
 
-  await addStirlingFileStubs(
+  await addNordPDFFileStubs(
     stubs,
     {},
     stateRef,
@@ -77,12 +77,12 @@ async function harness(ids: string[], encrypted = false) {
     (action) => {
       if (action.type === "ADD_FILES")
         published.push(
-          ...action.payload.stirlingFileStubs.map((stub) => stub.id),
+          ...action.payload.nordpdfFileStubs.map((stub) => stub.id),
         );
     },
     lifecycleManager as never,
   );
-  return { filesRef, published, updateStirlingFileStub };
+  return { filesRef, published, updateNordPDFFileStub };
 }
 
 describe("workbench hydration — a stalled parse can't hide the file", () => {
@@ -97,7 +97,7 @@ describe("workbench hydration — a stalled parse can't hide the file", () => {
   test("publishes every file's bytes while their parses hang", async () => {
     // Three, because the parse queue only runs two at a time: the third proves
     // loading isn't queued behind parses that never finish.
-    const { filesRef, published, updateStirlingFileStub } = await harness([
+    const { filesRef, published, updateNordPDFFileStub } = await harness([
       "a",
       "b",
       "c",
@@ -105,6 +105,6 @@ describe("workbench hydration — a stalled parse can't hide the file", () => {
 
     await vi.waitFor(() => expect(published).toHaveLength(3));
     expect([...filesRef.current.keys()]).toEqual(["a", "b", "c"]);
-    expect(updateStirlingFileStub).not.toHaveBeenCalled();
+    expect(updateNordPDFFileStub).not.toHaveBeenCalled();
   });
 });

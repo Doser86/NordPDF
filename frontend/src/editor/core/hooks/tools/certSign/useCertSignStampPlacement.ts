@@ -26,7 +26,7 @@ import {
   viewerRectToPdfBox,
   type SignatureLayout,
 } from "@editor/services/signatureFieldLayout";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 
 type ParameterChange = <K extends keyof CertSignParameters>(
   key: K,
@@ -34,7 +34,7 @@ type ParameterChange = <K extends keyof CertSignParameters>(
 ) => void;
 
 interface StampPlacementOptions {
-  file: StirlingFile | null;
+  file: NordPDFFile | null;
   parameters: CertSignParameters;
   onParameterChange: ParameterChange;
   /** False while results are shown: any parameter write would reset them. */
@@ -105,7 +105,7 @@ interface ScrollTarget {
   rect: StampGuideRect;
 }
 
-function useSignatureLayout(file: StirlingFile | null) {
+function useSignatureLayout(file: NordPDFFile | null) {
   const [layout, setLayout] = useState<SignatureLayout | null>(null);
   useEffect(() => {
     setLayout(null);

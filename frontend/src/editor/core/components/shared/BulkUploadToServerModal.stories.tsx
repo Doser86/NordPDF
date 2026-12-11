@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement } from "react";
 import BulkUploadToServerModal from "@editor/components/shared/BulkUploadToServerModal";
 import { FileContextProvider } from "@editor/contexts/FileContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const mockFiles: StirlingFileStub[] = [
+const mockFiles: NordPDFFileStub[] = [
   {
     id: "file-1" as FileId,
     name: "quarterly-report.pdf",
@@ -29,7 +29,7 @@ const mockFiles: StirlingFileStub[] = [
 ];
 
 /**
- * The modal dispatches updateStirlingFileStub on upload, so it needs
+ * The modal dispatches updateNordPDFFileStub on upload, so it needs
  * FileContext (also supplies IndexedDBContext) mounted above it.
  */
 function withProviders(Story: () => ReactElement) {

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PdfErrorCode } from "@embedpdf/models";
 import apiClient from "@editor/services/apiClient";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import { ToolType } from "@editor/hooks/tools/shared/useToolOperation";
 import type { ToolRegistry } from "@editor/data/toolsTaxonomy";
 import { executeToolOperation } from "@editor/utils/automationExecutor";
@@ -40,7 +40,7 @@ const signed: PdfAccess = {
 const ensure = vi.mocked(ensureLocalPdfAccess);
 const inspect = vi.mocked(inspectLocalPdfAccess);
 const unread = () =>
-  createStirlingFile(
+  createNordPDFFile(
     new File(["%PDF-1.7"], "signed.pdf", { type: "application/pdf" }),
   );
 

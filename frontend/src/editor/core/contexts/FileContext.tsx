@@ -30,9 +30,9 @@ import {
   FileContextActions,
   FileContextAction,
   FileId,
-  StirlingFileStub,
-  StirlingFile,
-  createStirlingFile,
+  NordPDFFileStub,
+  NordPDFFile,
+  createNordPDFFile,
 } from "@editor/types/fileContext";
 
 // Import modular components
@@ -44,7 +44,7 @@ import {
 import { createFileSelectors } from "@editor/contexts/file/fileSelectors";
 import {
   addFiles,
-  addStirlingFileStubs,
+  addNordPDFFileStubs,
   reconcileOpenFilesAt,
   consumeFiles,
   undoConsumeFiles,
@@ -172,16 +172,16 @@ function FileContextInner({
   );
   const observedFileIdsRef = useRef<Set<FileId>>(new Set());
   const admissionResults = useRef(
-    new Map<FileId, Promise<boolean | StirlingFile>>(),
+    new Map<FileId, Promise<boolean | NordPDFFile>>(),
   );
   const pendingAdmissions = useRef(
     new Map<
       FileId,
       {
-        stub: StirlingFileStub;
+        stub: NordPDFFileStub;
         publishOnUnlock: boolean;
-        admitted: Promise<boolean | StirlingFile>;
-        resolve: (admitted: boolean | StirlingFile) => void;
+        admitted: Promise<boolean | NordPDFFile>;
+        resolve: (admitted: boolean | NordPDFFile) => void;
       }
     >(),
   );
@@ -195,22 +195,22 @@ function FileContextInner({
       dispatch(action);
       return;
     }
-    const ready: StirlingFileStub[] = [];
+    const ready: NordPDFFileStub[] = [];
     const locked: FileId[] = [];
     const stubs =
       action.type === "ADD_FILES"
-        ? action.payload.stirlingFileStubs
+        ? action.payload.nordpdfFileStubs
         : action.type === "CONSUME_FILES"
-          ? action.payload.outputStirlingFileStubs
-          : action.payload.inputStirlingFileStubs;
+          ? action.payload.outputNordPDFFileStubs
+          : action.payload.inputNordPDFFileStubs;
     for (const stub of stubs) {
       if (!stub.processedFile?.isEncrypted || getPdfAccess(stub.id)) {
         ready.push(stub);
         continue;
       }
       if (pendingAdmissions.current.has(stub.id)) continue;
-      let resolve!: (admitted: boolean | StirlingFile) => void;
-      const admitted = new Promise<boolean | StirlingFile>((settle) => {
+      let resolve!: (admitted: boolean | NordPDFFile) => void;
+      const admitted = new Promise<boolean | NordPDFFile>((settle) => {
         resolve = settle;
       });
       pendingAdmissions.current.set(stub.id, {
@@ -250,19 +250,19 @@ function FileContextInner({
         }),
       ).then((results) => {
         const admitted = results.filter(
-          (stub): stub is StirlingFileStub =>
+          (stub): stub is NordPDFFileStub =>
             stub !== null && filesRef.current.has(stub.id),
         );
         if (admitted.length === results.length) {
           dispatch({
             ...action,
-            payload: { ...action.payload, outputStirlingFileStubs: admitted },
+            payload: { ...action.payload, outputNordPDFFileStubs: admitted },
           });
         } else if (admitted.length) {
           dispatch({
             type: "ADD_FILES",
             payload: {
-              stirlingFileStubs: admitted.map((stub) => ({
+              nordpdfFileStubs: admitted.map((stub) => ({
                 ...stub,
                 derivedFromTool: true,
                 sourceFileIds,
@@ -276,21 +276,21 @@ function FileContextInner({
     if (action.type === "UNDO_CONSUME_FILES") {
       dispatch({
         ...action,
-        payload: { ...action.payload, inputStirlingFileStubs: ready },
+        payload: { ...action.payload, inputNordPDFFileStubs: ready },
       });
     } else if (action.type === "CONSUME_FILES") {
       dispatch({
         ...action,
-        payload: { ...action.payload, outputStirlingFileStubs: ready },
+        payload: { ...action.payload, outputNordPDFFileStubs: ready },
       });
     } else if (ready.length)
       dispatch({
         ...action,
-        payload: { ...action.payload, stirlingFileStubs: ready },
+        payload: { ...action.payload, nordpdfFileStubs: ready },
       });
   }, []);
 
-  const awaitAdmissions = useCallback(async (files: StirlingFile[]) => {
+  const awaitAdmissions = useCallback(async (files: NordPDFFile[]) => {
     const admitted = await Promise.all(
       files.map(async (file) => {
         const admitted = admissionResults.current.get(file.fileId);
@@ -300,7 +300,7 @@ function FileContextInner({
       }),
     );
     return admitted.filter(
-      (file): file is StirlingFile =>
+      (file): file is NordPDFFile =>
         file !== null && filesRef.current.get(file.fileId) === file,
     );
   }, []);
@@ -538,11 +538,11 @@ function FileContextInner({
     dispatch({ type: "SET_UNSAVED_CHANGES", payload: { hasChanges } });
   }, []);
 
-  const selectFiles = (stirlingFiles: StirlingFile[]) => {
+  const selectFiles = (nordpdfFiles: NordPDFFile[]) => {
     dispatch({
       type: "ADD_SELECTED_FILES",
       payload: {
-        fileIds: stirlingFiles.map((stirlingFile) => stirlingFile.fileId),
+        fileIds: nordpdfFiles.map((nordpdfFile) => nordpdfFile.fileId),
       },
     });
   };
@@ -564,13 +564,13 @@ function FileContextInner({
         /** Classification computed outside the policy system (see AddFileOptions). */
         presetClassification?: {
           labels: string[];
-          confidence: StirlingFileStub["classificationConfidence"];
+          confidence: NordPDFFileStub["classificationConfidence"];
         };
         /** Bytes and stub only, no thumbnail parse (see AddFileOptions). */
         skipMetadataHydration?: boolean;
       },
-    ): Promise<StirlingFile[]> => {
-      const stirlingFiles = await addFiles(
+    ): Promise<NordPDFFile[]> => {
+      const nordpdfFiles = await addFiles(
         {
           files,
           ...options,
@@ -587,10 +587,10 @@ function FileContextInner({
         enablePersistence,
       );
 
-      if (stirlingFiles.length > 0) {
+      if (nordpdfFiles.length > 0) {
         indexedDB?.bumpRevision?.();
       }
-      const admitted = await awaitAdmissions(stirlingFiles);
+      const admitted = await awaitAdmissions(nordpdfFiles);
       if (options?.selectFiles && admitted.length > 0) selectFiles(admitted);
       return admitted;
     },
@@ -619,8 +619,8 @@ function FileContextInner({
         allowDuplicates?: boolean;
         skipUploadTracking?: boolean;
       },
-    ): Promise<StirlingFile[]> => {
-      const stirlingFiles = await addFiles(
+    ): Promise<NordPDFFile[]> => {
+      const nordpdfFiles = await addFiles(
         {
           files,
           ...options,
@@ -632,28 +632,28 @@ function FileContextInner({
         enablePersistence,
       );
 
-      if (stirlingFiles.length > 0) {
+      if (nordpdfFiles.length > 0) {
         indexedDB?.bumpRevision?.();
       }
-      const admitted = await awaitAdmissions(stirlingFiles);
+      const admitted = await awaitAdmissions(nordpdfFiles);
       if (options?.selectFiles && admitted.length > 0) selectFiles(admitted);
       return admitted;
     },
     [enablePersistence, indexedDB, dispatchWithUnlock, awaitAdmissions],
   );
 
-  const addStirlingFileStubsAction = useCallback(
+  const addNordPDFFileStubsAction = useCallback(
     async (
-      stirlingFileStubs: StirlingFileStub[],
+      nordpdfFileStubs: NordPDFFileStub[],
       options?: {
         insertAfterPageId?: string;
         selectFiles?: boolean;
         recordOpen?: boolean;
       },
-    ): Promise<StirlingFile[]> => {
-      // StirlingFileStubs preserve all metadata - perfect for FileManager use case!
-      const result = await addStirlingFileStubs(
-        stirlingFileStubs,
+    ): Promise<NordPDFFile[]> => {
+      // NordPDFFileStubs preserve all metadata - perfect for FileManager use case!
+      const result = await addNordPDFFileStubs(
+        nordpdfFileStubs,
         options,
         stateRef,
         filesRef,
@@ -684,20 +684,20 @@ function FileContextInner({
   const consumeFilesWrapper = useCallback(
     async (
       inputFileIds: FileId[],
-      outputStirlingFiles: StirlingFile[],
-      outputStirlingFileStubs: StirlingFileStub[],
+      outputNordPDFFiles: NordPDFFile[],
+      outputNordPDFFileStubs: NordPDFFileStub[],
       options?: { silent?: boolean },
     ): Promise<FileId[]> => {
-      for (const file of outputStirlingFiles) bindPdfAccess(file, file.fileId);
+      for (const file of outputNordPDFFiles) bindPdfAccess(file, file.fileId);
       await consumeFiles(
         inputFileIds,
-        outputStirlingFiles,
-        outputStirlingFileStubs,
+        outputNordPDFFiles,
+        outputNordPDFFileStubs,
         filesRef,
         dispatchWithUnlock,
         options,
       );
-      const admitted = await awaitAdmissions(outputStirlingFiles);
+      const admitted = await awaitAdmissions(outputNordPDFFiles);
       return admitted.map((file) => file.fileId);
     },
     [dispatchWithUnlock, awaitAdmissions],
@@ -712,7 +712,7 @@ function FileContextInner({
         pendingMetadataHydrations.current.delete(fileId);
         hydrateMetadataFor(
           fileId,
-          createStirlingFile(file, fileId),
+          createNordPDFFile(file, fileId),
           stateRef,
           lifecycleManager,
         );
@@ -761,7 +761,7 @@ function FileContextInner({
           ? createProcessedFile(access.pageCount)
           : await generateProcessedFileMetadata(file);
       if (signal?.aborted || filesRef.current.get(fileId) !== file) return;
-      const updates: Partial<StirlingFileStub> = {
+      const updates: Partial<NordPDFFileStub> = {
         processedFile: {
           ...metadata,
           pages: metadata?.pages ?? [],
@@ -779,7 +779,7 @@ function FileContextInner({
         if (pending.publishOnUnlock)
           dispatch({
             type: "ADD_FILES",
-            payload: { stirlingFileStubs: [pending.stub] },
+            payload: { nordpdfFileStubs: [pending.stub] },
           });
       } else {
         dispatch({
@@ -798,8 +798,8 @@ function FileContextInner({
   /** Whether opening the file starts with the empty-password check (inspectOpening). */
   const needsOpeningCheck = (
     fileId: FileId,
-    stub: StirlingFileStub | undefined,
-  ): stub is StirlingFileStub =>
+    stub: NordPDFFileStub | undefined,
+  ): stub is NordPDFFileStub =>
     !getPdfAccess(fileId) &&
     !ownerRequests.current.has(fileId) &&
     !!stub &&
@@ -900,7 +900,7 @@ function FileContextInner({
       stub.diskSyncedSize = undefined;
       stub.diskSyncedModifiedMs = undefined;
       stub.blobUrl = undefined;
-      const output = createStirlingFile(copy, stub.id);
+      const output = createNordPDFFile(copy, stub.id);
       await consumeFiles(
         [fileId],
         [output],
@@ -1181,12 +1181,12 @@ function FileContextInner({
   const undoConsumeFilesWrapper = useCallback(
     async (
       inputFiles: File[],
-      inputStirlingFileStubs: StirlingFileStub[],
+      inputNordPDFFileStubs: NordPDFFileStub[],
       outputFileIds: FileId[],
     ): Promise<void> => {
       return undoConsumeFiles(
         inputFiles,
-        inputStirlingFileStubs,
+        inputNordPDFFileStubs,
         outputFileIds,
         filesRef,
         dispatchWithUnlock,
@@ -1197,16 +1197,16 @@ function FileContextInner({
     [indexedDB, dispatchWithUnlock],
   );
 
-  // File pinning functions - use StirlingFile directly
+  // File pinning functions - use NordPDFFile directly
   const pinFileWrapper = useCallback(
-    (file: StirlingFile) => {
+    (file: NordPDFFile) => {
       baseActions.pinFile(file.fileId);
     },
     [baseActions],
   );
 
   const unpinFileWrapper = useCallback(
-    (file: StirlingFile) => {
+    (file: NordPDFFile) => {
       baseActions.unpinFile(file.fileId);
     },
     [baseActions],
@@ -1233,7 +1233,7 @@ function FileContextInner({
       ...baseActions,
       addFiles: addRawFiles,
       addFilesWithOptions,
-      addStirlingFileStubs: addStirlingFileStubsAction,
+      addNordPDFFileStubs: addNordPDFFileStubsAction,
       reconcileOpenFiles: reconcileOpenFilesAction,
       removeFiles: async (fileIds: FileId[], deleteFromStorage?: boolean) => {
         cancelPendingAdmissions(fileIds);
@@ -1256,10 +1256,10 @@ function FileContextInner({
           }
         }
       },
-      updateStirlingFileStub: (
+      updateNordPDFFileStub: (
         fileId: FileId,
-        updates: Partial<StirlingFileStub>,
-      ) => lifecycleManager.updateStirlingFileStub(fileId, updates, stateRef),
+        updates: Partial<NordPDFFileStub>,
+      ) => lifecycleManager.updateNordPDFFileStub(fileId, updates, stateRef),
       reorderFiles: (orderedFileIds: FileId[]) => {
         dispatch({ type: "REORDER_FILES", payload: { orderedFileIds } });
       },
@@ -1283,7 +1283,7 @@ function FileContextInner({
         // Re-read, since another tab may have filed a target into a folder or
         // built a newer version on it. A file not stored yet stays a target.
         const stored = new Map(
-          (await fileStorage.getAllStirlingFileStubs()).map((s) => [s.id, s]),
+          (await fileStorage.getAllNordPDFFileStubs()).map((s) => [s.id, s]),
         );
         const targets = fileIds.filter((id) => {
           const stub = stored.get(id);
@@ -1366,7 +1366,7 @@ function FileContextInner({
     [
       baseActions,
       addRawFiles,
-      addStirlingFileStubsAction,
+      addNordPDFFileStubsAction,
       reconcileOpenFilesAction,
       lifecycleManager,
       setHasUnsavedChanges,
@@ -1565,7 +1565,7 @@ export {
   useFileSelection,
   useFileManagement,
   useFileUI,
-  useStirlingFileStub,
+  useNordPDFFileStub,
   useAllFiles,
   useSelectedFiles,
   // Primary API hooks for tools

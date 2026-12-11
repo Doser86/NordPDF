@@ -30,7 +30,7 @@ vi.mock("@editor/contexts/FileContext", () => ({
     consumeFiles: fileContext.consumeFiles,
     selectors: {
       getFile: () => fileContext.file,
-      getStirlingFileStub: () =>
+      getNordPDFFileStub: () =>
         fileContext.file ? { id: "checked", sourceFileIds: [] } : undefined,
     },
   }),
@@ -40,8 +40,8 @@ vi.mock("@editor/contexts/ViewerContext", () => ({
 }));
 vi.mock("@editor/components/toast", () => toast);
 vi.mock("@editor/services/fileStubHelpers", () => ({
-  createStirlingFilesAndStubs: async (files: File[]) => ({
-    stirlingFiles: files,
+  createNordPDFFilesAndStubs: async (files: File[]) => ({
+    nordpdfFiles: files,
     stubs: [{ id: "written" }],
   }),
 }));

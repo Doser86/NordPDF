@@ -14,7 +14,7 @@ import {
   type ThumbnailRequest,
   planThumbnails,
 } from "@editor/components/easterEgg/collectThumbnails";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 
 // Its own chunk: nothing here is fetched unless somebody actually finds it.
 const BrickGame = lazy(
@@ -52,7 +52,7 @@ function decode(src: string): Promise<HTMLImageElement | null> {
  */
 async function renderPlan(
   plan: readonly ThumbnailRequest[],
-  files: readonly StirlingFile[],
+  files: readonly NordPDFFile[],
   onBatch: (images: HTMLImageElement[]) => void,
 ): Promise<void> {
   const sources = new Map<number, string>();
@@ -143,7 +143,7 @@ export function useBrandFlourish(): BrandFlourish {
       const run = ++runRef.current;
       const ids = fileStore.getState().files.ids;
       const plan = planThumbnails(
-        fileStore.selectors.getStirlingFileStubs(ids),
+        fileStore.selectors.getNordPDFFileStubs(ids),
       );
       void renderPlan(plan, fileStore.selectors.getFiles(ids), (loaded) => {
         // A game closed and reopened mid-render must not be fed the old pages.

@@ -17,9 +17,9 @@ const cert: HardwareCertificateInfo = {
   source: "WINDOWS_STORE",
   subject: "CN=Connor Yoh",
   displaySubject: "CN=Connor Yoh",
-  issuer: "CN=Stirling PDF Inc. Root CA",
+  issuer: "CN=NordPDF Root CA",
   subjectCommonName: "Connor Yoh",
-  issuerCommonName: "Stirling PDF Inc. Root CA",
+  issuerCommonName: "NordPDF Root CA",
   serialNumber: "01",
   keyAlgorithm: "EC",
   notBefore: "2026-11-27T21:22:02Z",
@@ -53,7 +53,7 @@ it("shows issuer, full expiry and storage after a hover pause", async () => {
   );
   const inTooltip = within(tooltip);
   expect(
-    inTooltip.getByText("Issued by Stirling PDF Inc. Root CA"),
+    inTooltip.getByText("Issued by NordPDF Root CA"),
   ).toBeTruthy();
   expect(inTooltip.getByText(`Expires ${expiry}`)).toBeTruthy();
   expect(inTooltip.getByText("On a security key or smart card")).toBeTruthy();
@@ -74,7 +74,7 @@ it.each(["connor", "Signing Certificate"])(
     );
     const card = screen.getByRole("radio");
     expect(card).toHaveAccessibleDescription(
-      expect.stringContaining("Issued by Stirling PDF Inc. Root CA"),
+      expect.stringContaining("Issued by NordPDF Root CA"),
     );
     expect(card).toHaveAccessibleDescription(
       expect.stringContaining("On a security key or smart card"),

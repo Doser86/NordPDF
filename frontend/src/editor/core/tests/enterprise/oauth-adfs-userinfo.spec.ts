@@ -4,7 +4,7 @@ import { bypassOnboarding } from "@editor/tests/helpers/api-stubs";
 
 /**
  * OIDC login against an AD FS-style provider: claims are issued in the ID token only and
- * /userinfo returns just `sub`. Uses the `stirling-oauth-adfs` realm from
+ * /userinfo returns just `sub`. Uses the `nordpdf-oauth-adfs` realm from
  * testing/compose/keycloak-realm-oauth-adfs.json, registered as the generic `adfs` provider.
  */
 async function signInViaAdfs(page: Page, username: string, password: string) {
@@ -17,7 +17,7 @@ async function signInViaAdfs(page: Page, username: string, password: string) {
   await adfsBtn.click();
 
   await page.waitForURL(
-    /\/realms\/stirling-oauth-adfs\/protocol\/openid-connect/,
+    /\/realms\/nordpdf-oauth-adfs\/protocol\/openid-connect/,
   );
   await page.locator("#username").fill(username);
   await page.locator("#password").fill(password);

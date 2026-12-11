@@ -2,7 +2,7 @@ import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { generateThumbnailForFile } from "@editor/utils/thumbnailUtils";
 import { useLazyThumbnail } from "@editor/hooks/useLazyThumbnail";
-import { createStirlingFile, type FileId } from "@editor/types/fileContext";
+import { createNordPDFFile, type FileId } from "@editor/types/fileContext";
 import {
   clearPdfAccess,
   forgetPdfAccess,
@@ -13,7 +13,7 @@ const storage = vi.hoisted(() => ({
   loadFile: vi.fn(),
   updateThumbnail: vi.fn(),
 }));
-const management = vi.hoisted(() => ({ updateStirlingFileStub: vi.fn() }));
+const management = vi.hoisted(() => ({ updateNordPDFFileStub: vi.fn() }));
 const selectors = vi.hoisted(() => ({ getFile: vi.fn() }));
 vi.mock("@editor/contexts/IndexedDBContext", () => ({
   useIndexedDB: () => storage,
@@ -45,7 +45,7 @@ afterEach(() => {
 
 describe("protected cached thumbnails", () => {
   it("requires this session's unlock, and hides the preview again on close or logout", () => {
-    const file = createStirlingFile(new File(["encrypted"], "private.pdf"), id);
+    const file = createNordPDFFile(new File(["encrypted"], "private.pdf"), id);
     const { result } = renderHook(() =>
       useLazyThumbnail(id, file.size, thumbnail, true),
     );
@@ -82,7 +82,7 @@ describe("protected cached thumbnails", () => {
   });
 
   it("starts thumbnail generation after unlocking when the locked row has no cache", async () => {
-    const file = createStirlingFile(new File(["encrypted"], "private.pdf"), id);
+    const file = createNordPDFFile(new File(["encrypted"], "private.pdf"), id);
     selectors.getFile.mockReturnValue(file);
     const { generateThumbnailForFile } =
       await import("@editor/utils/thumbnailUtils");
@@ -94,7 +94,7 @@ describe("protected cached thumbnails", () => {
     act(() => rememberPdfAccess(file, access));
     await waitFor(() => expect(result.current).toBe(thumbnail));
     expect(storage.loadFile).not.toHaveBeenCalled();
-    management.updateStirlingFileStub = vi.fn();
+    management.updateNordPDFFileStub = vi.fn();
     await act(async () => rerender());
     expect(generateThumbnailForFile).toHaveBeenCalledTimes(1);
     expect(storage.updateThumbnail).toHaveBeenCalledWith(id, thumbnail, true);

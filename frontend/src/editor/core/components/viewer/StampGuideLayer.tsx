@@ -4,7 +4,7 @@ import {
   useSignatureFieldPicker,
   type StampGuideRect,
 } from "@editor/contexts/SignatureFieldPickerContext";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 import { useInteractionManagerCapability } from "@embedpdf/plugin-interaction-manager/react";
 import "@editor/components/viewer/StampGuideLayer.css";
 
@@ -76,7 +76,7 @@ export function StampGuideLayer({
   }, [drag]);
 
   const fileId =
-    pdfSource && isStirlingFile(pdfSource) ? pdfSource.fileId : null;
+    pdfSource && isNordPDFFile(pdfSource) ? pdfSource.fileId : null;
   const page = guide?.pageSizes[pageIndex];
   if (!guide || guide.fileId !== fileId || !page) return null;
 

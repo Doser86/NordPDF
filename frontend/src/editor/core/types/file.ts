@@ -102,14 +102,14 @@ export interface CloudOrigin {
   eTag: string | null;
   webUrl: string | null;
   /** NordPDF created this item (a copy or a folder save), so Save may update it. */
-  stirlingCopy?: boolean;
+  nordpdfCopy?: boolean;
   /** The file version last read from or saved to OneDrive. */
   savedFileId?: string;
 }
 
 /**
  * Minimal file shape used by signing workflow components.
- * Both StirlingFile (extends File) and StirlingFileStub are assignable to this.
+ * Both NordPDFFile (extends File) and NordPDFFileStub are assignable to this.
  */
 export interface FileState {
   name: string;

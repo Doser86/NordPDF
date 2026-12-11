@@ -206,7 +206,7 @@ system:
   enableScarf: false # Enable Scarf tracking pixel: set to 'true' to enable, 'false' to disable, or 'null' to enable by default when analytics is enabled
   enableUrlToPDF: false # Set to 'true' to enable URL to PDF, INTERNAL ONLY, known security issues, should not be used externally
   disableSanitize: false # set to true to disable Sanitize HTML; (can lead to injections in HTML)
-  stirlingOfficeConversion: false # Unused since Office Convert replaced it; kept so a rollback keeps your value
+  nordpdfOfficeConversion: false # Unused since Office Convert replaced it; kept so a rollback keeps your value
   maxDPI: 500 # Maximum allowed DPI for PDF to image conversion
   maxPdfaConversionPages: 20000 # Most pages a PDF/A or PDF/X conversion accepts; larger documents are refused (0 = unlimited)
   maxImageMegapixels: 0 # Largest image one page render may create, in megapixels. 0 = automatic (a quarter of the Java heap, at most 1 GB)
@@ -481,7 +481,7 @@ mcp:
   resultTtlMinutes: 60 # How long stored results are kept and downloadable
   downloadLinks: private # Result download links: 'private' (user signs in to NordPDF), 'public' (anyone with the link until it expires) or 'off'. Needs storage.sharing.enabled and system.frontendUrl
   inlineResults: auto # Also return results as base64 up to maxInlineResponseBytes: 'auto' (only when results are not stored files), 'always' or 'never'. Large inline results break Claude and ChatGPT
-  syncWaitSeconds: 100 # Seconds to wait for an operation before returning a job id the client polls with stirling_job_status, so long jobs (OCR on big files) beat the chat app's tool timeout. 0 = always wait
+  syncWaitSeconds: 100 # Seconds to wait for an operation before returning a job id the client polls with nordpdf_job_status, so long jobs (OCR on big files) beat the chat app's tool timeout. 0 = always wait
   rateLimitPerMinute: 60 # Tool calls each user may make per minute, shared across nodes in a cluster. 0 = unlimited
   maxConcurrentCallsPerUser: 4 # Operations one user may have running at once on each node, including jobs still running after the chat app got a job id. 0 = unlimited
   automationsEnabled: true # Let chat apps run several operations in one call and use the team's saved pipelines. Saving a new one still needs an admin (or team leader)
@@ -537,7 +537,7 @@ cluster:
     username: "" # Valkey ACL user. Overrides any user in 'url'.
     password: "" # Valkey password. Overrides any password in 'url'. Never logged.
     commandTimeoutMs: 2000 # Per-command timeout, so a slow Valkey cannot stall request threads.
-    clientName: "" # CLIENT SETNAME, so monitoring can tell the NordPDF nodes apart. Blank = 'stirling-' + node id; 'off' sends none.
+    clientName: "" # CLIENT SETNAME, so monitoring can tell the NordPDF nodes apart. Blank = 'nordpdf-' + node id; 'off' sends none.
 
     # mode=sentinel: one Valkey primary plus replicas, with sentinels failing over between them.
     sentinel:

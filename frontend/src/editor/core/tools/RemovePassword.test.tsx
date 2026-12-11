@@ -10,12 +10,12 @@ import {
   type PdfAccess,
 } from "@editor/services/pdfAccessService";
 import {
-  createStirlingFile,
-  type StirlingFile,
+  createNordPDFFile,
+  type NordPDFFile,
 } from "@editor/types/fileContext";
 
 const state = vi.hoisted(() => ({
-  files: [] as StirlingFile[],
+  files: [] as NordPDFFile[],
   updateParameter: vi.fn(),
   execute: vi.fn(),
   requestOwner: vi.fn(),
@@ -93,7 +93,7 @@ beforeEach(() => {
   state.execute.mockReset();
   state.requestOwner.mockReset();
   state.ownerPassword = "owner";
-  state.files = [createStirlingFile(new File(["pdf"], "protected.pdf"))];
+  state.files = [createNordPDFFile(new File(["pdf"], "protected.pdf"))];
   rememberPdfAccess(state.files[0], local);
 });
 
@@ -152,7 +152,7 @@ describe("Remove Password protection status", () => {
 
   it("keeps removal selectable for a mixture of unencrypted and protected files", () => {
     rememberPdfAccess(state.files[0], { ...local, encrypted: false });
-    const other = createStirlingFile(new File(["second"], "second.pdf"));
+    const other = createNordPDFFile(new File(["second"], "second.pdf"));
     rememberPdfAccess(other, local);
     state.files.push(other);
     renderTool();

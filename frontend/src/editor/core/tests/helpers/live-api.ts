@@ -7,7 +7,7 @@ export async function liveApiHeaders(
   page: Page,
 ): Promise<Record<string, string>> {
   if (page.url() === "about:blank") return {};
-  const token = await page.evaluate(() => localStorage.getItem("stirling_jwt"));
+  const token = await page.evaluate(() => localStorage.getItem("nordpdf_jwt"));
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 

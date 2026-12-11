@@ -3,10 +3,10 @@ import type { ReactElement } from "react";
 import BulkShareModal from "@editor/components/shared/BulkShareModal";
 import { AppConfigProvider } from "@editor/contexts/AppConfigContext";
 import { FileContextProvider } from "@editor/contexts/FileContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const mockFiles: StirlingFileStub[] = [
+const mockFiles: NordPDFFileStub[] = [
   {
     id: "story-file-1" as FileId,
     name: "quarterly-report.pdf",

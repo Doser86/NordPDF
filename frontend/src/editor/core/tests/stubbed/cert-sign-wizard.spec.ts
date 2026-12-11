@@ -40,13 +40,13 @@ async function mockHardwareEndpoints(page: Page) {
       route.fulfill({
         json: [
           {
-            alias: "Anthony Stirling",
+            alias: "Anthony NordPDF",
             source: "WINDOWS_STORE",
-            subject: "CN=Anthony Stirling",
-            displaySubject: "CN=Anthony Stirling",
-            issuer: "CN=Anthony Stirling",
-            subjectCommonName: "Anthony Stirling",
-            issuerCommonName: "Anthony Stirling",
+            subject: "CN=Anthony NordPDF",
+            displaySubject: "CN=Anthony NordPDF",
+            issuer: "CN=Anthony NordPDF",
+            subjectCommonName: "Anthony NordPDF",
+            issuerCommonName: "Anthony NordPDF",
             serialNumber: "abc123",
             keyAlgorithm: "RSA",
             notBefore: "2026-01-01T00:00:00Z",
@@ -219,7 +219,7 @@ test.describe("CertSign tool - hardware signing (desktop)", () => {
 
     // The single enumerated cert is listed and auto-selected.
     await expect(
-      page.getByRole("radio", { name: /Anthony Stirling/ }),
+      page.getByRole("radio", { name: /Anthony NordPDF/ }),
     ).toBeChecked({ timeout: 10_000 });
 
     // The PKCS#11 route sits behind a link and can be backed out of.
@@ -227,7 +227,7 @@ test.describe("CertSign tool - hardware signing (desktop)", () => {
     await expect(page.getByText(/PKCS#11/i).first()).toBeVisible();
     await page.getByRole("button", { name: /back to digital ids/i }).click();
     await expect(
-      page.getByRole("radio", { name: /Anthony Stirling/ }),
+      page.getByRole("radio", { name: /Anthony NordPDF/ }),
     ).toBeVisible();
   });
 });

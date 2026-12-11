@@ -35,7 +35,7 @@ async function seedFiles(page: Page, files: SeedFile[]): Promise<void> {
   );
   await page.addInitScript(
     ({ records, dbVersion }) => {
-      const open = window.indexedDB.open("stirling-pdf-files", dbVersion);
+      const open = window.indexedDB.open("nordpdf-files", dbVersion);
       open.onupgradeneeded = (event) => {
         const db = (event.target as IDBOpenDBRequest).result;
         if (!db.objectStoreNames.contains("files")) {
@@ -199,7 +199,7 @@ test.describe("Files page screenshots", () => {
       .filter({ hasText: "alpha.pdf" });
     await card.getByRole("button", { name: /File actions/i }).click();
     await expect(
-      page.getByRole("menuitem", { name: /^Add to Stirling library/i }),
+      page.getByRole("menuitem", { name: /^Add to NordPDF library/i }),
     ).toBeVisible();
     await settle(page);
     await page.screenshot({ path: shotPath("04_kebab_add_to_library_local") });
@@ -435,8 +435,8 @@ test.describe("Files page screenshots", () => {
   async function enableRtl(page: Page): Promise<void> {
     await page.addInitScript(() => {
       localStorage.setItem("i18nextLng", "ar-AR");
-      localStorage.setItem("stirling-language", "ar-AR");
-      localStorage.setItem("stirling-language-source", "user");
+      localStorage.setItem("nordpdf-language", "ar-AR");
+      localStorage.setItem("nordpdf-language-source", "user");
       // WebKit init scripts may run before documentElement exists; defer so the IDB seed still runs.
       const applyDir = () => {
         document.documentElement.setAttribute("dir", "rtl");

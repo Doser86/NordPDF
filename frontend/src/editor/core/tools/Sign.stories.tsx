@@ -71,7 +71,7 @@ const PENDING_REQUEST: SignRequestSummary = {
 };
 
 /** Must match the storage key in useDefaultSignature. */
-const DEFAULT_SIGNATURE_KEY = "stirling:sign:default-signature-id";
+const DEFAULT_SIGNATURE_KEY = "nordpdf:sign:default-signature-id";
 
 function forgetDefaultSignature() {
   try {

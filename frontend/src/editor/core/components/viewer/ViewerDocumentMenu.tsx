@@ -44,7 +44,7 @@ export function ViewerDocumentMenu({ disabled }: { disabled?: boolean }) {
     const saved = await renameStoredFile(
       stub,
       name,
-      fileActions.updateStirlingFileStub,
+      fileActions.updateNordPDFFileStub,
     );
     if (!saved) {
       throw new Error(

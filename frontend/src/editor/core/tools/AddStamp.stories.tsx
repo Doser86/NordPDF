@@ -67,7 +67,7 @@ async function chooseQr(context: PlayContext) {
 async function enterQrContent(context: PlayContext) {
   await userEvent.type(
     await chooseQr(context),
-    "https://stirlingpdf.com/@filename",
+    "https://github.com/Doser86/NordPDF",
   );
 }
 

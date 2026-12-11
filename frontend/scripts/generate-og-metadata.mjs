@@ -195,14 +195,14 @@ const TOOL_SEO_TITLES = {
   showJS: "Show JavaScript in PDF",
 };
 
-// SaaS (stirling.com) link-preview cards. Only the SaaS build (`--mode saas`)
+// SaaS (github.com/Doser86/NordPDF) link-preview cards. Only the SaaS build (`--mode saas`)
 // uses og-metadata.saas.json; every other flavour keeps the tool-registry copy
 // above. `ogTitle` is the punchy social headline; `title` is the SEO <title>.
 // `home` overrides the site default (served at `/app`); the rest are extra
 // marketing landing routes prerendered so their links unfurl with bespoke art.
 const SAAS_DEFAULT = {
   image: "/og_images/saas/app.png",
-  title: "Stirling - Edit any PDF. Govern every PDF.",
+  title: "NordPDF - Edit any PDF. Govern every PDF.",
   ogTitle: "Edit any PDF. Govern every PDF.",
   description:
     "The free, open-source PDF Editor, plus a Processor that governs every PDF your organization touches. 1¢ per PDF.",
@@ -210,7 +210,7 @@ const SAAS_DEFAULT = {
 const SAAS_ROUTE_OVERRIDES = {
   "/processor": {
     image: "/og_images/saas/app-processor.png",
-    title: "Stirling Processor - Govern every PDF your organization touches",
+    title: "NordPDF Processor - Govern every PDF your organization touches",
     ogTitle: "Govern every PDF your organization touches",
     description:
       "Redaction, retention, and encryption policies enforced everywhere PDFs enter your org. Distribute the free Editor anywhere. 1¢ per PDF.",
@@ -219,7 +219,7 @@ const SAAS_ROUTE_OVERRIDES = {
   },
   "/editor": {
     image: "/og_images/saas/app-editor.png",
-    title: "Stirling - The world's most secure PDF editor",
+    title: "NordPDF - The world's most secure PDF editor",
     ogTitle: "The world's most secure PDF editor",
     description:
       "Edit, sign, redact, and convert PDFs in your browser. Free forever, open source, and self-hostable.",
@@ -470,7 +470,7 @@ const manifest = {
 };
 
 // SaaS manifest: same tool pages as above, but the home default and two extra
-// marketing routes carry the stirling.com cards. Keeps all per-tool OG intact.
+// marketing routes carry the github.com/Doser86/NordPDF cards. Keeps all per-tool OG intact.
 const saasManifest = {
   default: SAAS_DEFAULT,
   byTool: { ...byTool },

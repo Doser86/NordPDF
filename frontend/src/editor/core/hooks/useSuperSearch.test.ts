@@ -36,7 +36,7 @@ vi.mock("@editor/auth/UseSession", () => ({
 
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    getLeafStirlingFileStubs: vi.fn(),
+    getLeafNordPDFFileStubs: vi.fn(),
   },
 }));
 

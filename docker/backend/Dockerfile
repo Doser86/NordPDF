@@ -1,7 +1,7 @@
-# Stirling-PDF backend-only image — JAR built with -PbuildWithFrontend=false, UI ships separately.
+# NordPDF backend-only image — JAR built with -PbuildWithFrontend=false, UI ships separately.
 
 ARG BASE_VERSION=1.2.0@sha256:2e97e233a716a4f32acb14c6af93999d6d9735a4e4b711338a24c8574a8c409f
-ARG BASE_IMAGE=stirlingtools/stirling-pdf-base:${BASE_VERSION}
+ARG BASE_IMAGE=doser86/nordpdf-base:${BASE_VERSION}
 
 # Stage 1: Build the Java application (backend only, no frontend)
 FROM gradle:9.9.2-jdk25@sha256:a16370cdf4fab2bdec80810ba7f7d577fc2ce86eb1332b067031fcc19d947ed5 AS app-build
@@ -38,14 +38,14 @@ RUN gradle dependencies --no-daemon || true
 
 COPY . .
 
-ARG STIRLING_FLAVOR=proprietary
-ENV STIRLING_FLAVOR=${STIRLING_FLAVOR}
+ARG NORDPDF_FLAVOR=proprietary
+ENV NORDPDF_FLAVOR=${NORDPDF_FLAVOR}
 
 # buildWithFrontend=false → backend-only JAR with API landing page.
 # Bundle only the JPDFium native for this image's target arch.
 ARG TARGETARCH
 RUN JPDFIUM_PLATFORM="$([ "$TARGETARCH" = arm64 ] && echo linux-arm64 || echo linux-x64)" && \
-    STIRLING_FLAVOR=${STIRLING_FLAVOR} \
+    NORDPDF_FLAVOR=${NORDPDF_FLAVOR} \
     gradle clean build \
       -PbuildWithFrontend=false \
       -PjpdfiumPlatforms="$JPDFIUM_PLATFORM" \
@@ -83,7 +83,7 @@ COPY --link --from=app-build --chown=1000:1000 \
      /app/build/libs/restart-helper.jar /restart-helper.jar
 COPY --link --chown=1000:1000 scripts/ /scripts/
 
-COPY --link --from=app-build --chown=1000:1000 /preinstalled-models/ /opt/stirling/preinstalled-models/
+COPY --link --from=app-build --chown=1000:1000 /preinstalled-models/ /opt/nordpdf/preinstalled-models/
 
 # Fonts go to system dir, root ownership is correct (world-readable)
 COPY app/core/src/main/resources/static/fonts/*.ttf /usr/share/fonts/truetype/
@@ -96,43 +96,43 @@ RUN set -eux; \
     ln -s /customFiles /app/customFiles; \
     ln -s /pipeline /app/pipeline; \
     ln -s /storage /app/storage; \
-    chown -h stirlingpdfuser:stirlingpdfgroup /app/logs /app/configs /app/customFiles /app/pipeline /app/storage; \
-    chown stirlingpdfuser:stirlingpdfgroup /app; \
-    chmod 750 /tmp/stirling-pdf; \
-    chmod 750 /tmp/stirling-pdf/heap_dumps; \
+    chown -h nordpdfuser:nordpdfgroup /app/logs /app/configs /app/customFiles /app/pipeline /app/storage; \
+    chown nordpdfuser:nordpdfgroup /app; \
+    chmod 750 /tmp/nordpdf; \
+    chmod 750 /tmp/nordpdf/heap_dumps; \
     fc-cache -f
 
-# Version file for scripts (init-without-ocr.sh reads /etc/stirling_version).
-RUN echo "${VERSION_TAG:-dev}" > /etc/stirling_version
+# Version file for scripts (init-without-ocr.sh reads /etc/nordpdf_version).
+RUN echo "${VERSION_TAG:-dev}" > /etc/nordpdf_version
 
 # Environment variables
 ENV VERSION_TAG=$VERSION_TAG \
-    FORMDETECTION_PREINSTALLEDMODELDIR="/opt/stirling/preinstalled-models" \
+    FORMDETECTION_PREINSTALLEDMODELDIR="/opt/nordpdf/preinstalled-models" \
     ORT_DISABLE_TELEMETRY=1 \
-    STIRLING_AOT_ENABLE="false" \
+    NORDPDF_AOT_ENABLE="false" \
     _JVM_OPTS="-XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/configs/heap_dumps -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1PeriodicGCInterval=10000 -XX:G1PeriodicGCSystemLoadThreshold=0.0 -XX:+G1PeriodicGCInvokesConcurrent -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication -XX:+ExplicitGCInvokesConcurrent -XX:ReservedCodeCacheSize=96m -XX:CICompilerCount=2 -XX:-UseBASE64Intrinsics -Dspring.threads.virtual.enabled=true -Djava.awt.headless=true" \
     JAVA_CUSTOM_OPTS="" \
-    HOME=/home/stirlingpdfuser \
+    HOME=/home/nordpdfuser \
     PUID=1000 \
     PGID=1000 \
     UMASK=022 \
-    STIRLING_TEMPFILES_DIRECTORY=/tmp/stirling-pdf \
-    TMPDIR=/tmp/stirling-pdf \
-    TEMP=/tmp/stirling-pdf \
-    TMP=/tmp/stirling-pdf \
+    NORDPDF_TEMPFILES_DIRECTORY=/tmp/nordpdf \
+    TMPDIR=/tmp/nordpdf \
+    TEMP=/tmp/nordpdf \
+    TMP=/tmp/nordpdf \
     DBUS_SESSION_BUS_ADDRESS=/dev/null \
-    SAL_TMP=/tmp/stirling-pdf/libre
+    SAL_TMP=/tmp/nordpdf/libre
 
 # Metadata labels
-LABEL org.opencontainers.image.title="Stirling-PDF Backend" \
+LABEL org.opencontainers.image.title="NordPDF Backend" \
       org.opencontainers.image.description="Backend-only version (no embedded UI) with Tesseract, OCRmyPDF" \
-      org.opencontainers.image.source="https://github.com/Stirling-Tools/Stirling-PDF" \
+      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Stirling-Tools" \
-      org.opencontainers.image.url="https://www.stirlingpdf.com" \
-      org.opencontainers.image.documentation="https://docs.stirlingpdf.com" \
-      maintainer="Stirling-Tools" \
-      org.opencontainers.image.authors="Stirling-Tools" \
+      org.opencontainers.image.vendor="NordPDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
+      maintainer="NordPDF" \
+      org.opencontainers.image.authors="NordPDF" \
       org.opencontainers.image.version="${VERSION_TAG}" \
       org.opencontainers.image.keywords="PDF, manipulation, backend, API, Spring Boot"
 

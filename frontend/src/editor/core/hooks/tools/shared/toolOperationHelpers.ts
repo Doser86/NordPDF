@@ -1,42 +1,42 @@
 import {
-  StirlingFile,
+  NordPDFFile,
   FileId,
-  StirlingFileStub,
-  createStirlingFile,
+  NordPDFFileStub,
+  createNordPDFFile,
   ProcessedFileMetadata,
-  createNewStirlingFileStub,
+  createNewNordPDFFileStub,
 } from "@editor/types/fileContext";
 
 /**
- * Builds parallel inputFileIds and inputStirlingFileStubs arrays from the valid input files.
+ * Builds parallel inputFileIds and inputNordPDFFileStubs arrays from the valid input files.
  * Falls back to a fresh stub when the file is not found in the current context state
  * (e.g. it was removed between operation start and this point).
  */
 export function buildInputTracking(
-  validFiles: StirlingFile[],
+  validFiles: NordPDFFile[],
   selectors: {
-    getStirlingFileStub: (id: FileId) => StirlingFileStub | undefined;
+    getNordPDFFileStub: (id: FileId) => NordPDFFileStub | undefined;
   },
-): { inputFileIds: FileId[]; inputStirlingFileStubs: StirlingFileStub[] } {
+): { inputFileIds: FileId[]; inputNordPDFFileStubs: NordPDFFileStub[] } {
   const inputFileIds: FileId[] = [];
-  const inputStirlingFileStubs: StirlingFileStub[] = [];
+  const inputNordPDFFileStubs: NordPDFFileStub[] = [];
   for (const file of validFiles) {
     const fileId = file.fileId;
-    const record = selectors.getStirlingFileStub(fileId);
+    const record = selectors.getNordPDFFileStub(fileId);
     if (record) {
       inputFileIds.push(fileId);
-      inputStirlingFileStubs.push(record);
+      inputNordPDFFileStubs.push(record);
     } else {
       console.debug(`No file stub found for file: ${file.name}`);
       inputFileIds.push(fileId);
-      inputStirlingFileStubs.push(createNewStirlingFileStub(file, fileId));
+      inputNordPDFFileStubs.push(createNewNordPDFFileStub(file, fileId));
     }
   }
-  return { inputFileIds, inputStirlingFileStubs };
+  return { inputFileIds, inputNordPDFFileStubs };
 }
 
 /**
- * Creates parallel outputStirlingFileStubs and outputStirlingFiles arrays from processed files.
+ * Creates parallel outputNordPDFFileStubs and outputNordPDFFiles arrays from processed files.
  * The stubFactory determines how each stub is constructed (child version vs fresh root).
  */
 export function buildOutputPairs(
@@ -48,16 +48,16 @@ export function buildOutputPairs(
     thumbnail: string,
     metadata: ProcessedFileMetadata | undefined,
     index: number,
-  ) => StirlingFileStub,
+  ) => NordPDFFileStub,
 ): {
-  outputStirlingFileStubs: StirlingFileStub[];
-  outputStirlingFiles: StirlingFile[];
+  outputNordPDFFileStubs: NordPDFFileStub[];
+  outputNordPDFFiles: NordPDFFile[];
 } {
-  const outputStirlingFileStubs = processedFiles.map((file, index) =>
+  const outputNordPDFFileStubs = processedFiles.map((file, index) =>
     stubFactory(file, thumbnails[index], metadataArray[index], index),
   );
-  const outputStirlingFiles = processedFiles.map((file, index) =>
-    createStirlingFile(file, outputStirlingFileStubs[index].id),
+  const outputNordPDFFiles = processedFiles.map((file, index) =>
+    createNordPDFFile(file, outputNordPDFFileStubs[index].id),
   );
-  return { outputStirlingFileStubs, outputStirlingFiles };
+  return { outputNordPDFFileStubs, outputNordPDFFiles };
 }

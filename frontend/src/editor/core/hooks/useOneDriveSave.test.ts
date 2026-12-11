@@ -6,7 +6,7 @@ import {
   useOneDriveSave,
 } from "@editor/hooks/useOneDriveSave";
 import { OneDriveSaveError } from "@editor/services/oneDriveSave";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { CloudOrigin, FileId } from "@editor/types/file";
 
 const mocks = vi.hoisted(() => ({
@@ -27,7 +27,7 @@ vi.mock("@editor/components/toast", () => ({
 }));
 vi.mock("react-router-dom", () => ({ useNavigate: () => mocks.navigate }));
 vi.mock("@editor/contexts/FileContext", () => ({
-  useFileActions: () => ({ actions: { updateStirlingFileStub: vi.fn() } }),
+  useFileActions: () => ({ actions: { updateNordPDFFileStub: vi.fn() } }),
 }));
 vi.mock("@editor/hooks/useConnectedAccounts", () => ({
   useConnectedAccounts: () => ({
@@ -43,7 +43,7 @@ vi.mock("@editor/hooks/useOneDrivePicker", () => ({
 }));
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    getStirlingFile: async () => new File(["%PDF"], "Report.pdf"),
+    getNordPDFFile: async () => new File(["%PDF"], "Report.pdf"),
     updateFileMetadata: async () => true,
   },
 }));
@@ -79,7 +79,7 @@ const stub = {
   id: "file-1" as FileId,
   name: "Report.pdf",
   cloudOrigin: origin,
-} as StirlingFileStub;
+} as NordPDFFileStub;
 
 function lastToast(): Record<string, unknown> {
   return mocks.alert.mock.calls.at(-1)![0];

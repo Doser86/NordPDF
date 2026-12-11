@@ -35,7 +35,7 @@ async function open(bytes: Uint8Array): Promise<EditorDocument> {
 async function openChromePdf(): Promise<EditorDocument> {
   const file = path.join(
     import.meta.dirname,
-    "../../../tests/test-fixtures/stirling-marketing.pdf",
+    "../../../tests/test-fixtures/nordpdf-marketing.pdf",
   );
   return open(new Uint8Array(await readFile(file)));
 }

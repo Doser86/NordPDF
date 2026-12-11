@@ -4,7 +4,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
 import FileEditorFileName from "@editor/components/fileEditor/FileEditorFileName";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 vi.mock("react-i18next", () => ({
@@ -17,7 +17,7 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 
-const file: StirlingFileStub = {
+const file: NordPDFFileStub = {
   id: "file-1" as FileId,
   name: "report.pdf",
   type: "application/pdf",

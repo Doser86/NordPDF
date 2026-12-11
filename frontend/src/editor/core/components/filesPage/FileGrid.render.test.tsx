@@ -9,7 +9,7 @@ import { MantineProvider } from "@mantine/core";
 import { FileGrid } from "@editor/components/filesPage/FileGrid";
 import { FileContextProvider } from "@editor/contexts/FileContext";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 /**
  * The grid's items are memoized so a selection click re-renders the cards whose
@@ -30,7 +30,7 @@ vi.mock("@editor/components/shared/PolicyBadges", () => ({
     return null;
   },
 }));
-const buildStub = (id: string, name: string): StirlingFileStub => ({
+const buildStub = (id: string, name: string): NordPDFFileStub => ({
   id: id as FileId,
   name,
   type: "application/pdf",

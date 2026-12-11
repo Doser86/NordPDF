@@ -5,11 +5,11 @@ import { Button } from "@editor/ui/Button";
 import { Icon } from "@editor/ui/Icon";
 import { useTranslation } from "react-i18next";
 import {
-  createStirlingFile,
+  createNordPDFFile,
   createFileId,
-  createNewStirlingFileStub,
+  createNewNordPDFFileStub,
 } from "@editor/types/fileContext";
-import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 import { useAllFiles } from "@editor/contexts/FileContext";
 import { useFileContext } from "@editor/contexts/file/fileHooks";
 import { useFileManager } from "@editor/hooks/useFileManager";
@@ -75,7 +75,7 @@ function formatDate(ms: number | undefined): string {
   });
 }
 
-function buildMeta(stub: StirlingFileStub): string {
+function buildMeta(stub: NordPDFFileStub): string {
   const parts: string[] = [];
   const pages = stub.processedFile?.totalPages;
   if (pages) parts.push(`${pages} ${pages === 1 ? "page" : "pages"}`);
@@ -87,8 +87,8 @@ function buildMeta(stub: StirlingFileStub): string {
 }
 
 export interface FileSelectorResult {
-  stub: StirlingFileStub;
-  stirlingFile: StirlingFile;
+  stub: NordPDFFileStub;
+  nordpdfFile: NordPDFFile;
 }
 
 export interface FileSelectorPickerProps {
@@ -99,7 +99,7 @@ export interface FileSelectorPickerProps {
   /** Optional data-testid applied to the trigger box */
   testId?: string;
   /**
-   * Called with the stub (for display) and the ready-to-use StirlingFile (for processing).
+   * Called with the stub (for display) and the ready-to-use NordPDFFile (for processing).
    * Files are NOT added to the workbench — data is loaded inline.
    */
   onSelect: (result: FileSelectorResult) => void;
@@ -123,14 +123,14 @@ export function FileSelectorPicker({
   const [sortDir, setSortDir] = useState<"asc" | "desc">(() =>
     lsGet(LS_SORT_DIR, "desc", ["asc", "desc"]),
   );
-  const [savedStubs, setSavedStubs] = useState<StirlingFileStub[]>([]);
+  const [savedStubs, setSavedStubs] = useState<NordPDFFileStub[]>([]);
   const [savedLoading, setSavedLoading] = useState(false);
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [uploadBusy, setUploadBusy] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [hoveredStub, setHoveredStub] = useState<{
     rect: DOMRect;
-    stub: StirlingFileStub;
+    stub: NordPDFFileStub;
   } | null>(null);
   const { thumbnail: hoveredThumbnail } = useFileThumbnail(hoveredStub?.stub);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -212,7 +212,7 @@ export function FileSelectorPicker({
   ]);
 
   const loadAndSelect = useCallback(
-    async (stub: StirlingFileStub) => {
+    async (stub: NordPDFFileStub) => {
       if (loadingId) return;
       try {
         assertFilesNotBlocked(policySourceIds(stub));
@@ -225,13 +225,13 @@ export function FileSelectorPicker({
         return;
       }
 
-      // Workbench file — get StirlingFile directly from FileContext (no loading needed)
+      // Workbench file — get NordPDFFile directly from FileContext (no loading needed)
       if (workbenchIdSet.has(stub.id)) {
         const sf = selectors.getFile(stub.id);
         if (sf) {
           // Prefer the workbench stub (has thumbnail) over the saved stub (may not)
-          const workbenchStub = selectors.getStirlingFileStub(stub.id) ?? stub;
-          onSelect({ stub: workbenchStub, stirlingFile: sf });
+          const workbenchStub = selectors.getNordPDFFileStub(stub.id) ?? stub;
+          onSelect({ stub: workbenchStub, nordpdfFile: sf });
           setIsOpen(false);
         }
         return;
@@ -240,7 +240,7 @@ export function FileSelectorPicker({
       // Saved file — load bytes without touching the workbench
       setLoadingId(stub.id);
       try {
-        let stirlingFile: StirlingFile | null = null;
+        let nordpdfFile: NordPDFFile | null = null;
 
         if (stub.remoteShareToken) {
           const res = await apiClient.get(
@@ -259,7 +259,7 @@ export function FileSelectorPicker({
             ct,
           );
           if (files[0])
-            stirlingFile = createStirlingFile(files[0], createFileId());
+            nordpdfFile = createNordPDFFile(files[0], createFileId());
         } else if (stub.remoteStorageId) {
           const res = await apiClient.get(
             `/api/v1/storage/files/${stub.remoteStorageId}/download`,
@@ -276,24 +276,24 @@ export function FileSelectorPicker({
             parseContentDispositionFilename(disp) || stub.name,
             ct,
           );
-          if (files[0]) stirlingFile = createStirlingFile(files[0], stub.id);
+          if (files[0]) nordpdfFile = createNordPDFFile(files[0], stub.id);
         } else {
           // Local IndexedDB file
-          const localFile = await fileStorage.getStirlingFile(stub.id);
-          if (localFile) stirlingFile = localFile;
+          const localFile = await fileStorage.getNordPDFFile(stub.id);
+          if (localFile) nordpdfFile = localFile;
         }
 
-        if (stirlingFile) {
+        if (nordpdfFile) {
           // Generate thumbnail on-the-fly if the stub doesn't already have one
           let resolvedStub = stub;
           if (!resolvedStub.thumbnailUrl) {
             try {
-              const thumbnail = await generateThumbnailForFile(stirlingFile);
+              const thumbnail = await generateThumbnailForFile(nordpdfFile);
               if (thumbnail) {
                 resolvedStub = { ...stub, thumbnailUrl: thumbnail };
                 // Persist so subsequent opens don't regenerate
                 void fileStorage.updateThumbnail(
-                  stirlingFile.fileId,
+                  nordpdfFile.fileId,
                   thumbnail,
                 );
               }
@@ -302,7 +302,7 @@ export function FileSelectorPicker({
             }
           }
           assertFilesNotBlocked(policySourceIds(resolvedStub));
-          onSelect({ stub: resolvedStub, stirlingFile });
+          onSelect({ stub: resolvedStub, nordpdfFile });
           setIsOpen(false);
         }
       } catch (err) {
@@ -320,8 +320,8 @@ export function FileSelectorPicker({
       setUploadBusy(true);
       try {
         const id = createFileId();
-        let stub = createNewStirlingFileStub(file, id);
-        const stirlingFile = createStirlingFile(file, id);
+        let stub = createNewNordPDFFileStub(file, id);
+        const nordpdfFile = createNordPDFFile(file, id);
         // Generate a first-page thumbnail for the uploaded file
         try {
           const thumbnail = await generateThumbnailForFile(file);
@@ -329,12 +329,12 @@ export function FileSelectorPicker({
         } catch {
           // Non-fatal — thumbnail simply won't show
         }
-        await fileStorage.storeStirlingFile(stirlingFile, stub);
+        await fileStorage.storeNordPDFFile(nordpdfFile, stub);
         lsSet(LS_TAB, "saved");
         setActiveTab("saved");
         const refreshed = await loadRecentFiles();
         setSavedStubs(refreshed);
-        onSelect({ stub, stirlingFile });
+        onSelect({ stub, nordpdfFile });
         setIsOpen(false);
       } catch (err) {
         console.error("FileSelectorPicker: upload failed", err);

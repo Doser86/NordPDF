@@ -2,21 +2,21 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import type { FileContextState } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
-import { createNewStirlingFileStub } from "@editor/types/fileContext";
+import { createNewNordPDFFileStub } from "@editor/types/fileContext";
 import { expectConsole } from "@editor/tests/failOnConsole";
 
 // A bulk import the user is not looking at (the onboarding Downloads sweep) must not
 // parse every PDF a second time for a thumbnail, nor keep hundreds of Files in memory
 // for the rest of the session. skipMetadataHydration is the option that promises both.
 
-const storeStirlingFile = vi.hoisted(() => vi.fn());
-const getStirlingFile = vi.hoisted(() => vi.fn());
+const storeNordPDFFile = vi.hoisted(() => vi.fn());
+const getNordPDFFile = vi.hoisted(() => vi.fn());
 const generateThumbnailPairWithMetadata = vi.hoisted(() => vi.fn());
 const isPDFEncrypted = vi.hoisted(() => vi.fn());
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    storeStirlingFile,
-    getStirlingFile,
+    storeNordPDFFile,
+    getNordPDFFile,
     updateThumbnail: vi.fn(),
     updateFileMetadata: vi.fn().mockResolvedValue(true),
   },
@@ -31,7 +31,7 @@ vi.mock("@editor/services/fileAnalyzer", () => ({
 
 import {
   addFiles,
-  addStirlingFileStubs,
+  addNordPDFFileStubs,
 } from "@editor/contexts/file/fileActions";
 
 function harness() {
@@ -43,7 +43,7 @@ function harness() {
   const filesRef = { current: new Map<FileId, File>() };
   const dispatch = vi.fn();
   const lifecycleManager = {
-    updateStirlingFileStub: vi.fn(),
+    updateNordPDFFileStub: vi.fn(),
     removeFiles: vi.fn(),
     trackBlobUrl: vi.fn(),
   };
@@ -54,8 +54,8 @@ const pdf = (name: string) =>
   new File(["%PDF-1.7"], name, { type: "application/pdf" });
 
 beforeEach(() => {
-  storeStirlingFile.mockReset().mockResolvedValue(undefined);
-  getStirlingFile.mockReset();
+  storeNordPDFFile.mockReset().mockResolvedValue(undefined);
+  getNordPDFFile.mockReset();
   generateThumbnailPairWithMetadata.mockReset();
   isPDFEncrypted.mockReset().mockResolvedValue(false);
 });
@@ -87,13 +87,13 @@ describe("addFiles with skipMetadataHydration", () => {
       try {
         if (source === "import") await importFiles([duplicate]);
         else {
-          const stub = createNewStirlingFileStub(
+          const stub = createNewNordPDFFileStub(
             duplicate,
             "library-id" as FileId,
           );
           stub.processedFile = { pages: [], isEncrypted: true };
-          getStirlingFile.mockResolvedValue(duplicate);
-          await addStirlingFileStubs(
+          getNordPDFFile.mockResolvedValue(duplicate);
+          await addNordPDFFileStubs(
             [stub],
             {},
             h.stateRef,
@@ -120,16 +120,16 @@ describe("addFiles with skipMetadataHydration", () => {
     async (succeeds) => {
       const h = harness();
       const duplicate = pdf("duplicate.pdf");
-      const stub = createNewStirlingFileStub(duplicate, "library-id" as FileId);
+      const stub = createNewNordPDFFileStub(duplicate, "library-id" as FileId);
       stub.processedFile = { pages: [], isEncrypted: true };
       let finish!: (file: File | undefined) => void;
-      getStirlingFile.mockImplementationOnce(
+      getNordPDFFile.mockImplementationOnce(
         () =>
           new Promise<File | undefined>((resolve) => {
             finish = resolve;
           }),
       );
-      const restoring = addStirlingFileStubs(
+      const restoring = addNordPDFFileStubs(
         [stub],
         {},
         h.stateRef,
@@ -231,7 +231,7 @@ describe("addFiles with skipMetadataHydration", () => {
         expect.objectContaining({
           type: "ADD_FILES",
           payload: {
-            stirlingFileStubs: [expect.objectContaining({ name: "first.pdf" })],
+            nordpdfFileStubs: [expect.objectContaining({ name: "first.pdf" })],
           },
         }),
       );
@@ -294,8 +294,8 @@ describe("addFiles with skipMetadataHydration", () => {
       true,
     );
 
-    expect(storeStirlingFile).toHaveBeenCalledTimes(2);
-    const [, stub] = storeStirlingFile.mock.calls[0];
+    expect(storeNordPDFFile).toHaveBeenCalledTimes(2);
+    const [, stub] = storeNordPDFFile.mock.calls[0];
     expect(stub).toMatchObject({
       classificationLabels: ["invoice"],
       classificationLocked: true,

@@ -15,7 +15,7 @@ import { useFileContext, useFileSelection } from "@editor/contexts/FileContext";
 import { useViewer } from "@editor/contexts/ViewerContext";
 import { useToolWorkflowActions } from "@editor/contexts/ToolWorkflowContext";
 import { useNavigationState } from "@editor/contexts/NavigationContext";
-import { createStirlingFilesAndStubs } from "@editor/services/fileStubHelpers";
+import { createNordPDFFilesAndStubs } from "@editor/services/fileStubHelpers";
 import type { FileId } from "@editor/types/file";
 import type { ToolId } from "@editor/types/toolId";
 import type { BaseToolProps } from "@editor/types/tool";
@@ -235,7 +235,7 @@ export default function PdfTextEditor(_props: BaseToolProps) {
       const edited = new File([blob], filename, { type: "application/pdf" });
       const sourceId = sourceFileIdRef.current;
       const parentStub = sourceId
-        ? selectors.getStirlingFileStub(sourceId)
+        ? selectors.getNordPDFFileStub(sourceId)
         : null;
       const policyIds = parentStub
         ? policySourceIds(parentStub)
@@ -252,7 +252,7 @@ export default function PdfTextEditor(_props: BaseToolProps) {
           rememberPdfAccess(edited, sourceAccess);
         }
         if (sourceId && parentStub) {
-          const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+          const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
             [edited],
             parentStub,
             toolId,
@@ -261,15 +261,15 @@ export default function PdfTextEditor(_props: BaseToolProps) {
           assertFilesNotBlocked(policyIds);
           if (toolId === "ocr")
             assertEditorOcrAllowed(store.document, sourceId, t);
-          await consumeFiles([sourceId], stirlingFiles, stubs);
+          await consumeFiles([sourceId], nordpdfFiles, stubs);
           // A file opened meanwhile is not the one just written.
           if (!isCurrent()) return null;
           // Claim the replacement before releasing the hold, otherwise the
           // editor sees an unfamiliar selection and re-opens the file it just
           // wrote, throwing away undo history.
-          if (stirlingFiles[0]) adoptFile(stirlingFiles[0]);
+          if (nordpdfFiles[0]) adoptFile(nordpdfFiles[0]);
           setSourceFile(stubs[0]?.id ?? null);
-          return stirlingFiles[0] ?? null;
+          return nordpdfFiles[0] ?? null;
         }
         if (!isCurrent()) return null;
         const added = await addFiles([edited], {

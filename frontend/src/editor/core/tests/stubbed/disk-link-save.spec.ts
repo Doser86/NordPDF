@@ -40,7 +40,7 @@ const written = (page: Page) =>
 const savedLeaves = (page: Page) =>
   page.evaluate(async (reportPath) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open("stirling-pdf-files");
+      const req = indexedDB.open("nordpdf-files");
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });

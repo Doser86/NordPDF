@@ -1,2 +1,2 @@
 org.springframework.boot.EnvironmentPostProcessor=\
-stirling.software.common.config.LogNodeNamePostProcessor
+no.nordpdf.common.config.LogNodeNamePostProcessor

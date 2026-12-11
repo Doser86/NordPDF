@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { materializeServerStubs } from "@editor/services/fileSyncService";
-import { createStirlingFile } from "@editor/types/fileContext";
-import type { StirlingFile, StirlingFileStub } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
+import type { NordPDFFile, NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 const mocks = vi.hoisted(() => ({
@@ -31,8 +31,8 @@ vi.mock("@editor/services/shareBundleUtils", () => ({
   parseContentDispositionFilename: () => null,
 }));
 
-function ingestedFile(id: string, name: string): StirlingFile {
-  return createStirlingFile(
+function ingestedFile(id: string, name: string): NordPDFFile {
+  return createNordPDFFile(
     new File([id], name, {
       type: "application/pdf",
       lastModified: 100,
@@ -114,7 +114,7 @@ describe("materializeServerStubs", () => {
     ];
     const addFiles = vi.fn().mockResolvedValue(ingested);
     const updateStub = vi.fn();
-    const source: StirlingFileStub = {
+    const source: NordPDFFileStub = {
       id: "server-9" as FileId,
       originalFileId: "server-9",
       name: "shared-files.zip",

@@ -13,7 +13,7 @@ import { MantineProvider } from "@mantine/core";
 import ConvertToPdfUaSettings from "@editor/components/tools/convert/ConvertToPdfUaSettings";
 import { defaultParameters } from "@editor/hooks/tools/convert/useConvertParameters";
 import type { ConvertParameters } from "@editor/hooks/tools/convert/useConvertParameters";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 
 // Render the English fallbacks (the test i18n instance has no loaded locale).
 vi.mock("react-i18next", () => ({
@@ -39,7 +39,7 @@ vi.mock("@editor/hooks/usePdfSignatureDetection", () => ({
 }));
 
 const file = (name: string, content = "%PDF-1.7") =>
-  new File([content], name, { type: "application/pdf" }) as StirlingFile;
+  new File([content], name, { type: "application/pdf" }) as NordPDFFile;
 
 const parametersWith = (altText: string): ConvertParameters => ({
   ...defaultParameters,
@@ -48,7 +48,7 @@ const parametersWith = (altText: string): ConvertParameters => ({
   pdfUaOptions: { ...defaultParameters.pdfUaOptions, altText },
 });
 
-function renderPanel(selectedFiles: StirlingFile[], altText = "") {
+function renderPanel(selectedFiles: NordPDFFile[], altText = "") {
   const onParameterChange = vi.fn();
   const view = render(
     <MantineProvider>
@@ -59,7 +59,7 @@ function renderPanel(selectedFiles: StirlingFile[], altText = "") {
       />
     </MantineProvider>,
   );
-  const rerenderWith = (files: StirlingFile[], text = altText) =>
+  const rerenderWith = (files: NordPDFFile[], text = altText) =>
     view.rerender(
       <MantineProvider>
         <ConvertToPdfUaSettings

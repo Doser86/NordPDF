@@ -7,7 +7,7 @@ import {
 } from "@editor/utils/toolResponseProcessor";
 import { isEmptyOutput, serverErrorReason } from "@editor/services/errorUtils";
 import type { ProcessingProgress } from "@editor/hooks/tools/shared/useToolState";
-import type { StirlingFile, FileId } from "@editor/types/fileContext";
+import type { NordPDFFile, FileId } from "@editor/types/fileContext";
 import { isSignupRequiredError } from "@editor/utils/toolErrorHandler";
 import { combineAbortSignals } from "@editor/utils/combineAbortSignals";
 import {
@@ -44,7 +44,7 @@ export const useToolApiCalls = <TParams = void>() => {
   const processFiles = useCallback(
     async (
       params: TParams,
-      validFiles: StirlingFile[],
+      validFiles: NordPDFFile[],
       config: ApiCallsConfig<TParams>,
       onProgress: (progress: ProcessingProgress) => void,
       onStatus: (status: string) => void,

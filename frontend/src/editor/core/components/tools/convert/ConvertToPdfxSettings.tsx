@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { ConvertParameters } from "@editor/hooks/tools/convert/useConvertParameters";
-import { StirlingFile } from "@editor/types/fileContext";
+import { NordPDFFile } from "@editor/types/fileContext";
 
 interface ConvertToPdfxSettingsProps {
   parameters: ConvertParameters;
@@ -8,7 +8,7 @@ interface ConvertToPdfxSettingsProps {
     key: K,
     value: ConvertParameters[K],
   ) => void;
-  selectedFiles: StirlingFile[];
+  selectedFiles: NordPDFFile[];
   disabled?: boolean;
 }
 

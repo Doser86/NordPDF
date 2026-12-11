@@ -4,7 +4,7 @@ import axios from "axios";
 import apiClient from "@editor/services/apiClient";
 import { handleHttpError } from "@editor/services/httpErrorHandler";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { resolveToolErrorMessage } from "@editor/utils/toolErrorHandler";
 import type {
   AccessibilityReport,
@@ -57,7 +57,7 @@ export const useCheckAccessibilityOperation =
     const executeOperation = useCallback(
       async (
         params: CheckAccessibilityParameters,
-        selectedFiles: StirlingFile[],
+        selectedFiles: NordPDFFile[],
       ) => {
         if (selectedFiles.length === 0) {
           setErrorMessage(t("noFileSelected", "No file loaded"));

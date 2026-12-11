@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FileDetailsPanel } from "@editor/components/filesPage/FileDetailsPanel";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import type { FolderRecord } from "@editor/types/folder";
 
 const buildFileStub = (
-  overrides: Partial<StirlingFileStub> = {},
-): StirlingFileStub => ({
+  overrides: Partial<NordPDFFileStub> = {},
+): NordPDFFileStub => ({
   id: "file-1" as FileId,
   name: "report.pdf",
   type: "application/pdf",
@@ -34,7 +34,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const singleFile = buildFileStub();
-const fileMap = new Map<FileId, StirlingFileStub>([
+const fileMap = new Map<FileId, NordPDFFileStub>([
   [singleFile.id, singleFile],
 ]);
 
@@ -68,7 +68,7 @@ export const MultiSelect: Story = {
     });
     return {
       selectedFileIds: [fileA.id, fileB.id],
-      fileMap: new Map<FileId, StirlingFileStub>([
+      fileMap: new Map<FileId, NordPDFFileStub>([
         [fileA.id, fileA],
         [fileB.id, fileB],
       ]),

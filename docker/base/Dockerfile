@@ -1,4 +1,4 @@
-# Stirling-PDF Base Image
+# NordPDF Base Image
 # Pre-built tools: Ghostscript, QPDF, Python venv with OCR packages
 # This image is reused by Dockerfile and Dockerfile.fat to avoid rebuilding tools on every app release
 
@@ -270,15 +270,15 @@ ARG PUID=1000
 ARG PGID=1000
 
 RUN set -eux; \
-    if ! getent group stirlingpdfgroup >/dev/null 2>&1; then \
-      groupadd -g "${PGID}" stirlingpdfgroup 2>/dev/null \
-        || groupadd stirlingpdfgroup; \
+    if ! getent group nordpdfgroup >/dev/null 2>&1; then \
+      groupadd -g "${PGID}" nordpdfgroup 2>/dev/null \
+        || groupadd nordpdfgroup; \
     fi; \
-    if ! id -u stirlingpdfuser >/dev/null 2>&1; then \
-      useradd -m -u "${PUID}" -g stirlingpdfgroup \
-        -d /home/stirlingpdfuser -s /bin/bash stirlingpdfuser 2>/dev/null \
-        || useradd -m -g stirlingpdfgroup \
-          -d /home/stirlingpdfuser -s /bin/bash stirlingpdfuser; \
+    if ! id -u nordpdfuser >/dev/null 2>&1; then \
+      useradd -m -u "${PUID}" -g nordpdfgroup \
+        -d /home/nordpdfuser -s /bin/bash nordpdfuser 2>/dev/null \
+        || useradd -m -g nordpdfgroup \
+          -d /home/nordpdfuser -s /bin/bash nordpdfuser; \
     fi
 
 # Application directories
@@ -286,12 +286,12 @@ RUN set -eux; \
     mkdir -p /configs /configs/cache /configs/heap_dumps /logs /customFiles \
              /pipeline/watchedFolders /pipeline/finishedFolders \
              /storage \
-             /tmp/stirling-pdf/heap_dumps; \
-    chown -R stirlingpdfuser:stirlingpdfgroup \
-      /home/stirlingpdfuser /configs /logs /customFiles /pipeline /storage \
-      /tmp/stirling-pdf; \
-    chmod 750 /tmp/stirling-pdf; \
-    chmod 750 /tmp/stirling-pdf/heap_dumps
+             /tmp/nordpdf/heap_dumps; \
+    chown -R nordpdfuser:nordpdfgroup \
+      /home/nordpdfuser /configs /logs /customFiles /pipeline /storage \
+      /tmp/nordpdf; \
+    chmod 750 /tmp/nordpdf; \
+    chmod 750 /tmp/nordpdf/heap_dumps
 
 # Tool symlinks
 RUN set -eux; \
@@ -299,12 +299,12 @@ RUN set -eux; \
     fc-cache -f
 
 # Metadata labels - base image
-LABEL org.opencontainers.image.title="Stirling-PDF Base" \
+LABEL org.opencontainers.image.title="NordPDF Base" \
       org.opencontainers.image.description="Pre-built base image with Ghostscript, QPDF, OCRmyPDF and dependencies" \
-      org.opencontainers.image.source="https://github.com/Stirling-Tools/Stirling-PDF" \
+      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Stirling-Tools" \
-      org.opencontainers.image.url="https://www.stirlingpdf.com" \
-      org.opencontainers.image.documentation="https://docs.stirlingpdf.com" \
-      maintainer="Stirling-Tools" \
-      org.opencontainers.image.authors="Stirling-Tools"
+      org.opencontainers.image.vendor="NordPDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
+      maintainer="NordPDF" \
+      org.opencontainers.image.authors="NordPDF"

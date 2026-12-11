@@ -3,7 +3,7 @@ import { renderHook } from "@testing-library/react";
 import type { AxiosRequestConfig } from "axios";
 import { expectConsole } from "@editor/tests/failOnConsole";
 import { rememberUnprotectedPdf } from "@editor/tests/utils/testFileHelpers";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import {
   inspectLocalPdfAccess,
   clearPdfAccess,
@@ -47,15 +47,15 @@ vi.mock("@editor/utils/toolResponseProcessor", () => ({
 const { useToolApiCalls } =
   await import("@editor/hooks/tools/shared/useToolApiCalls");
 
-const file = (name: string, id: string): StirlingFile =>
+const file = (name: string, id: string): NordPDFFile =>
   Object.assign(
     rememberUnprotectedPdf(
       new File(["test"], name, { type: "application/pdf" }),
     ),
     { fileId: id },
-  ) as StirlingFile;
+  ) as NordPDFFile;
 
-function run(files: StirlingFile[]) {
+function run(files: NordPDFFile[]) {
   const { processFiles } = renderHook(() => useToolApiCalls()).result.current;
   return processFiles(
     undefined,
@@ -172,7 +172,7 @@ describe("processFiles failure reporting", () => {
       const requestOwner = vi.fn().mockResolvedValue(false);
       const nextInput = Object.assign(output.outputFiles[0], {
         fileId: "output",
-      }) as StirlingFile;
+      }) as NordPDFFile;
       expect(
         await preflightPdfOperation(
           [nextInput],

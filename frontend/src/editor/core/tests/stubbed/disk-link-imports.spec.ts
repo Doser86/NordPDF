@@ -24,7 +24,7 @@ async function storedLinks(page: Page) {
   return page.evaluate(
     () =>
       new Promise<unknown[]>((resolve, reject) => {
-        const request = indexedDB.open("stirling-pdf-files");
+        const request = indexedDB.open("nordpdf-files");
         request.onsuccess = () => {
           const db = request.result;
           if (!db.objectStoreNames.contains("files")) {
@@ -67,7 +67,7 @@ async function markStoredFileUnsaved(page: Page) {
   await page.evaluate(
     () =>
       new Promise<void>((resolve, reject) => {
-        const request = indexedDB.open("stirling-pdf-files");
+        const request = indexedDB.open("nordpdf-files");
         request.onsuccess = () => {
           const db = request.result;
           const store = db
@@ -127,7 +127,7 @@ test("the Files page upload uses the native picker", async ({ page }) => {
   // Recents is read-only; the upload CTA lives in the library view.
   await page
     .getByRole("navigation", { name: "File sources", exact: true })
-    .getByRole("button", { name: /^(Stirling library|Local files)$/ })
+    .getByRole("button", { name: /^(NordPDF library|Local files)$/ })
     .click();
   await page
     .getByRole("button", { name: "Upload files", exact: true })
@@ -175,7 +175,7 @@ for (const timing of ["reload", "running"] as const) {
         page.evaluate(
           () =>
             JSON.parse(
-              sessionStorage.getItem("stirling.workbench.session") ?? "{}",
+              sessionStorage.getItem("nordpdf.workbench.session") ?? "{}",
             ).fileIds?.length,
         ),
       )
@@ -214,7 +214,7 @@ for (const timing of ["reload", "running"] as const) {
         page.evaluate(
           () =>
             JSON.parse(
-              sessionStorage.getItem("stirling.workbench.session") ?? "{}",
+              sessionStorage.getItem("nordpdf.workbench.session") ?? "{}",
             ).fileIds?.length,
         ),
       )

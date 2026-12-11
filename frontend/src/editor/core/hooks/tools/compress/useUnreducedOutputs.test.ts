@@ -1,15 +1,15 @@
 import { describe, expect, test } from "vitest";
 import { countUnreducedOutputs } from "@editor/hooks/tools/compress/useUnreducedOutputs";
-import type { FileId, StirlingFileStub } from "@editor/types/fileContext";
+import type { FileId, NordPDFFileStub } from "@editor/types/fileContext";
 
 const id = (value: string) => value as FileId;
 
-const output = (parentFileId: string, size: number): StirlingFileStub =>
+const output = (parentFileId: string, size: number): NordPDFFileStub =>
   ({
     id: id(`out-${parentFileId}`),
     parentFileId: id(parentFileId),
     size,
-  }) as StirlingFileStub;
+  }) as NordPDFFileStub;
 
 describe("countUnreducedOutputs", () => {
   const inputSizes = new Map([

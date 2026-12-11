@@ -58,14 +58,14 @@ import type {
   SignaturePreview,
   SignatureOverlayAPI,
 } from "@editor/components/viewer/viewerTypes";
-import { createStirlingFilesAndStubs } from "@editor/services/fileStubHelpers";
+import { createNordPDFFilesAndStubs } from "@editor/services/fileStubHelpers";
 import { rememberPlainPdfExport } from "@editor/services/pdfAccessService";
 import { assertSignedPdfsEditable } from "@editor/services/pdfSessionUnlock";
 import { hasUnsavedWork } from "@editor/services/unsavedWork";
 import {
-  isStirlingFile,
+  isNordPDFFile,
   getFormFillFileId,
-  type StirlingFile,
+  type NordPDFFile,
   documentBytesReplaced,
   type DocumentIdentity,
 } from "@editor/types/fileContext";
@@ -133,7 +133,7 @@ export interface EmbedPdfViewerProps {
  *  replaces the bytes under an unchanged fileId, and an outline cached under the
  *  id alone would then describe a document nobody is looking at. Preload keys are
  *  matched against this, so both call sites must derive it the same way. */
-const documentCacheKey = (file: StirlingFile): string =>
+const documentCacheKey = (file: NordPDFFile): string =>
   `${file.fileId}|${file.quickKey}`;
 
 // Guards only; a restore completes on plugin events. A missed event costs a
@@ -162,7 +162,7 @@ function viewerFileName(
   effectiveFile: { file: File | Blob } | null,
 ): string | undefined {
   if (previewFile) return previewFile.name;
-  if (currentFile && isStirlingFile(currentFile)) return currentFile.name;
+  if (currentFile && isNordPDFFile(currentFile)) return currentFile.name;
   if (effectiveFile?.file instanceof File) return effectiveFile.file.name;
   return undefined;
 }
@@ -744,7 +744,7 @@ const EmbedPdfViewerContent = ({
     } else if (activeFiles.length > 0) {
       const byId = activeFileId
         ? activeFiles.find(
-            (f) => isStirlingFile(f) && f.fileId === activeFileId,
+            (f) => isNordPDFFile(f) && f.fileId === activeFileId,
           )
         : null;
       return byId || activeFiles[0];
@@ -763,7 +763,7 @@ const EmbedPdfViewerContent = ({
   // The workbench record to act on. Bare id, not the content key above: the
   // consume/undo paths below pass it back as a FileId.
   const currentFileStableId =
-    currentFile && isStirlingFile(currentFile) ? currentFile.fileId : null;
+    currentFile && isNordPDFFile(currentFile) ? currentFile.fileId : null;
   const previousActiveFileIdsRef = useRef(activeFileIds);
   // Follow removals, but do not overwrite a save's new id before its bytes enter FileContext.
   useEffect(() => {
@@ -792,7 +792,7 @@ const EmbedPdfViewerContent = ({
     if (previewFile) {
       return `preview-${previewFile.name}|${previewFile.size}|${previewFile.lastModified}`;
     }
-    if (currentFile && isStirlingFile(currentFile)) {
+    if (currentFile && isNordPDFFile(currentFile)) {
       const stub = activeFileStubs.find(({ id }) => id === currentFile.fileId);
       return stub?.originalFileId ?? stub?.id ?? currentFile.fileId;
     }
@@ -847,7 +847,7 @@ const EmbedPdfViewerContent = ({
 
   // Check if the current file is encrypted (gate the viewer to prevent PDFium crash)
   const isStoredFileEncrypted = useFileSelector((s) =>
-    currentFile && isStirlingFile(currentFile)
+    currentFile && isNordPDFFile(currentFile)
       ? s.files.byId[currentFile.fileId]?.processedFile?.isEncrypted === true
       : false,
   );
@@ -858,7 +858,7 @@ const EmbedPdfViewerContent = ({
   const canPrint = !isCurrentFileLocked && canPrintPdf(pdfAccess);
 
   const bookmarkCacheKey = React.useMemo(() => {
-    if (currentFile && isStirlingFile(currentFile)) {
+    if (currentFile && isNordPDFFile(currentFile)) {
       return documentCacheKey(currentFile);
     }
 
@@ -887,7 +887,7 @@ const EmbedPdfViewerContent = ({
 
     return activeFiles
       .map((file) =>
-        isStirlingFile(file) ? documentCacheKey(file) : undefined,
+        isNordPDFFile(file) ? documentCacheKey(file) : undefined,
       )
       .filter(Boolean) as string[];
   }, [activeFiles, previewFile, bookmarkCacheKey]);
@@ -1299,15 +1299,15 @@ const EmbedPdfViewerContent = ({
       const file = new File([blob], filename, { type: "application/pdf" });
       rememberPlainPdfExport(currentFile, file);
 
-      // Step 3: Create StirlingFiles and stubs for version history
+      // Step 3: Create NordPDFFiles and stubs for version history
       // Only consume the current file, not all active files
       const currentFileId = currentFileStableId;
       if (!currentFileId) throw new Error("Current file ID not found");
 
-      const parentStub = selectors.getStirlingFileStub(currentFileId);
+      const parentStub = selectors.getNordPDFFileStub(currentFileId);
       if (!parentStub) throw new Error("Parent stub not found");
 
-      const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+      const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
         [file],
         parentStub,
         selectedTool ?? "multiTool",
@@ -1315,7 +1315,7 @@ const EmbedPdfViewerContent = ({
 
       // The live document already renders what was exported, and a reopen would
       // reset the scroll, so the save must not reopen it.
-      const savedFile = stirlingFiles[0];
+      const savedFile = nordpdfFiles[0];
       if (savedFile) {
         skipReloadContentKeyRef.current = getFormFillFileId(savedFile);
       }
@@ -1325,7 +1325,7 @@ const EmbedPdfViewerContent = ({
       if (newFileId) setActiveFileId(newFileId);
 
       // Step 4: Consume only the current file (replace in context)
-      await actions.consumeFiles([currentFileId], stirlingFiles, stubs);
+      await actions.consumeFiles([currentFileId], nordpdfFiles, stubs);
 
       // The exported bytes cover everything up to this revision; an edit that
       // landed while the save was in flight stays unsaved.
@@ -1400,18 +1400,18 @@ const EmbedPdfViewerContent = ({
         const currentFileId = currentFileStableId;
         if (!currentFileId) throw new Error("Current file ID not found");
 
-        const parentStub = selectors.getStirlingFileStub(currentFileId);
+        const parentStub = selectors.getNordPDFFileStub(currentFileId);
         if (!parentStub) throw new Error("Parent stub not found");
 
-        // Create StirlingFiles and stubs for version history
-        const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+        // Create NordPDFFiles and stubs for version history
+        const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
           [file],
           parentStub,
           selectedTool ?? "multiTool",
         );
 
         const newFileId = stubs[0]?.id;
-        savedFileKey = getFormFillFileId(stirlingFiles[0]);
+        savedFileKey = getFormFillFileId(nordpdfFiles[0]);
         if (!newFileId || !savedFileKey)
           throw new Error("Saved file ID not found");
         const loaded = waitForDocument(savedFileKey);
@@ -1419,13 +1419,13 @@ const EmbedPdfViewerContent = ({
         // Replace the current file in context
         await Promise.all([
           actions
-            .consumeFiles([currentFileId], stirlingFiles, stubs)
+            .consumeFiles([currentFileId], nordpdfFiles, stubs)
             .then(() => {
               // Selecting an unpersisted ID falls back to another open PDF and remounts the viewer.
               setActiveFileId(newFileId);
               return fetchFormFields(
-                stirlingFiles[0],
-                getFormFillFileId(stirlingFiles[0]) ?? undefined,
+                nordpdfFiles[0],
+                getFormFillFileId(nordpdfFiles[0]) ?? undefined,
               );
             }),
           loaded,
@@ -1485,10 +1485,10 @@ const EmbedPdfViewerContent = ({
         const currentFileId = currentFileStableId;
         if (!currentFileId) throw new Error("Current file ID not found");
 
-        const parentStub = selectors.getStirlingFileStub(currentFileId);
+        const parentStub = selectors.getNordPDFFileStub(currentFileId);
         if (!parentStub) throw new Error("Parent stub not found");
 
-        const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+        const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
           [file],
           parentStub,
           selectedTool ?? "multiTool",
@@ -1497,7 +1497,7 @@ const EmbedPdfViewerContent = ({
         const newFileId = stubs[0]?.id;
         if (newFileId) setActiveFileId(newFileId);
 
-        await actions.consumeFiles([currentFileId], stirlingFiles, stubs);
+        await actions.consumeFiles([currentFileId], nordpdfFiles, stubs);
       } catch (error) {
         console.error("[Viewer] Apply layer changes failed:", error);
       } finally {
@@ -1544,14 +1544,14 @@ const EmbedPdfViewerContent = ({
       const file = new File([blob], filename, { type: "application/pdf" });
       rememberPlainPdfExport(currentFile, file);
 
-      // Create StirlingFiles and stubs for version history
+      // Create NordPDFFiles and stubs for version history
       const currentFileId = currentFileStableId;
       if (!currentFileId) throw new Error("Current file ID not found");
 
-      const parentStub = selectors.getStirlingFileStub(currentFileId);
+      const parentStub = selectors.getNordPDFFileStub(currentFileId);
       if (!parentStub) throw new Error("Parent stub not found");
 
-      const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+      const { nordpdfFiles, stubs } = await createNordPDFFilesAndStubs(
         [file],
         parentStub,
         selectedTool ?? "multiTool",
@@ -1561,7 +1561,7 @@ const EmbedPdfViewerContent = ({
       if (newFileId) setActiveFileId(newFileId);
 
       // Consume only the current file (replace in context)
-      await actions.consumeFiles([currentFileId], stirlingFiles, stubs);
+      await actions.consumeFiles([currentFileId], nordpdfFiles, stubs);
 
       // Clear flags
       hasAnnotationChangesRef.current = false;
@@ -2210,14 +2210,14 @@ const EmbedPdfViewerContent = ({
         <ViewerUnavailable
           hasFile={Boolean(effectiveFile)}
           onUnlock={() => {
-            if (currentFile && isStirlingFile(currentFile)) {
+            if (currentFile && isNordPDFFile(currentFile)) {
               actions.openEncryptedUnlockPrompt(currentFile.fileId);
             }
           }}
         />
       ) : (
         <>
-          {currentFile && isStirlingFile(currentFile) && (
+          {currentFile && isNordPDFFile(currentFile) && (
             <PdfProtectionStatus key={currentFile.fileId} file={currentFile} />
           )}
           {pageTool && <pageTool.Toolbar />}

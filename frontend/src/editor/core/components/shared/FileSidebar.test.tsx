@@ -4,13 +4,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import FileSidebar from "@editor/components/shared/FileSidebar";
 import type { FileItemProps } from "@editor/components/shared/FileSidebarFileItem";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 const sidebar = vi.hoisted(() => ({
-  library: [] as StirlingFileStub[],
+  library: [] as NordPDFFileStub[],
   revision: 0,
   rows: [] as FileItemProps[],
-  uploadTarget: null as StirlingFileStub[] | null,
+  uploadTarget: null as NordPDFFileStub[] | null,
 }));
 
 vi.mock("react-router-dom", async (importOriginal) => ({
@@ -81,7 +81,7 @@ vi.mock("@editor/components/shared/fileSidebarGrouping", () => ({
   useFileSidebarGroups: () => null,
 }));
 vi.mock("@editor/components/shared/BulkUploadToServerModal", () => ({
-  default: (props: { files: StirlingFileStub[] }) => {
+  default: (props: { files: NordPDFFileStub[] }) => {
     if (props.files.length > 0) sidebar.uploadTarget = props.files;
     return null;
   },
@@ -145,7 +145,7 @@ function stub(
   id: string,
   name: string,
   thumbnailUrl: string,
-): StirlingFileStub {
+): NordPDFFileStub {
   return {
     id: id as FileId,
     name,

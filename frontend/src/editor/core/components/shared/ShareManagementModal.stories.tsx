@@ -3,10 +3,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import ShareManagementModal from "@editor/components/shared/ShareManagementModal";
 import { AppConfigProvider } from "@editor/contexts/AppConfigContext";
 import { FileContextProvider } from "@editor/contexts/FileContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
-const mockFile: StirlingFileStub = {
+const mockFile: NordPDFFileStub = {
   id: "story-file-1" as FileId,
   name: "quarterly-report.pdf",
   type: "application/pdf",

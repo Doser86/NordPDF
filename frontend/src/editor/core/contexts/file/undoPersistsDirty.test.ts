@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { FileId, StirlingFileStub } from "@editor/types/fileContext";
+import type { FileId, NordPDFFileStub } from "@editor/types/fileContext";
 
 const updateFileMetadata = vi.fn().mockResolvedValue(true);
 const markFileAsLeaf = vi.fn().mockResolvedValue(true);
@@ -16,9 +16,9 @@ const stub = (id: string, localFilePath?: string) =>
     name: `${id}.pdf`,
     isLeaf: false,
     ...(localFilePath ? { localFilePath } : {}),
-  }) as StirlingFileStub;
+  }) as NordPDFFileStub;
 
-const runUndo = async (stubs: StirlingFileStub[]) => {
+const runUndo = async (stubs: NordPDFFileStub[]) => {
   const filesRef = { current: new Map<FileId, File>() };
   const files = stubs.map((s) => new File(["x"], s.name));
   await undoConsumeFiles(files, stubs, [], filesRef, vi.fn(), null);

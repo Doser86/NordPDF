@@ -44,7 +44,7 @@ describe("connectAccount", () => {
     );
     window.dispatchEvent(
       new MessageEvent("message", {
-        data: { source: "stirling-connected-account", status: "connected" },
+        data: { source: "nordpdf-connected-account", status: "connected" },
         source: popup as unknown as Window,
       }),
     );
@@ -67,7 +67,7 @@ describe("connectAccount", () => {
     await vi.waitFor(() => expect(popup.location.href).toBe("https://x"));
     window.dispatchEvent(
       new MessageEvent("message", {
-        data: { source: "stirling-connected-account", status: "connected" },
+        data: { source: "nordpdf-connected-account", status: "connected" },
       }),
     );
     popup.closed = true;

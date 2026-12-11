@@ -3,7 +3,7 @@ import {
   thumbnailGenerationService,
   type ThumbnailResult,
 } from "@editor/services/thumbnailGenerationService";
-import { createQuickKey, isStirlingFile } from "@editor/types/fileContext";
+import { createQuickKey, isNordPDFFile } from "@editor/types/fileContext";
 import { FileId } from "@editor/types/file";
 
 // Request queue to handle concurrent thumbnail requests
@@ -75,7 +75,7 @@ async function processRequestQueue() {
           const pageNumbers = requests.map((req) => req.pageNumber);
 
           // Use quickKey for PDF document caching (same metadata, consistent format)
-          const fileId = isStirlingFile(file)
+          const fileId = isNordPDFFile(file)
             ? file.fileId
             : (createQuickKey(file) as FileId);
 

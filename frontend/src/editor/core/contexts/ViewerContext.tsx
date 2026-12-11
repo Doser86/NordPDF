@@ -13,7 +13,7 @@ import {
   useFileSelector,
   useFileSelectors,
 } from "@editor/contexts/FileContext";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { enforceExportPolicies } from "@editor/services/policyExport";
 import { useTranslation } from "react-i18next";
@@ -150,7 +150,7 @@ export const ViewerProvider: React.FC<ViewerProviderProps> = ({ children }) => {
   const setActiveFileIndex = useCallback((index: number) => {
     const files = selectorsRef.current.getFiles();
     const file = files[index];
-    if (file && isStirlingFile(file)) setActiveFileId(file.fileId);
+    if (file && isNordPDFFile(file)) setActiveFileId(file.fileId);
   }, []);
   const [pdfRenderMode, setPdfRenderModeState] = useState<PdfRenderMode>(() =>
     preferencesService.getPreference("pdfRenderMode"),

@@ -7,7 +7,7 @@ import { downloadFile } from "@editor/services/downloadService";
 import { fileStorage } from "@editor/services/fileStorage";
 import { enforceExportPolicies } from "@editor/services/policyExport";
 import type { SaveOutcome, SaveTarget } from "@editor/services/saveTargets";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 export interface SaveOptions {
   /** Export policies already ran on the file passed in, so they do not run again. */
@@ -16,19 +16,19 @@ export interface SaveOptions {
 
 export interface SaveStoredFile {
   /** The target Save sends this file to, or undefined for disk and downloads. */
-  targetFor: (stub: StirlingFileStub) => SaveTarget | undefined;
+  targetFor: (stub: NordPDFFileStub) => SaveTarget | undefined;
   /** Unsaved against where Save sends this file. */
-  isUnsaved: (stub: StirlingFileStub) => boolean;
+  isUnsaved: (stub: NordPDFFileStub) => boolean;
   /** Save where the toolbar's Save would; nothing to do when that home already
    *  holds this version. */
   saveStoredFile: (
-    stub: StirlingFileStub,
+    stub: NordPDFFileStub,
     file?: File,
     options?: SaveOptions,
   ) => Promise<SaveOutcome>;
   /** A one-off copy (a download or a Save As) that keeps the file's home. */
   saveLocalCopy: (
-    stub: StirlingFileStub,
+    stub: NordPDFFileStub,
     file?: File,
     options?: SaveOptions,
   ) => Promise<SaveOutcome>;
@@ -41,12 +41,12 @@ export function useSaveStoredFile(): SaveStoredFile {
   const targets = useSaveTargets();
 
   const targetFor = useCallback(
-    (stub: StirlingFileStub) => targets.find((target) => target.handles(stub)),
+    (stub: NordPDFFileStub) => targets.find((target) => target.handles(stub)),
     [targets],
   );
 
   const isUnsaved = useCallback(
-    (stub: StirlingFileStub) => {
+    (stub: NordPDFFileStub) => {
       const target = targetFor(stub);
       return target
         ? target.isUnsaved(stub)
@@ -57,7 +57,7 @@ export function useSaveStoredFile(): SaveStoredFile {
 
   const write = useCallback(
     async (
-      stub: StirlingFileStub,
+      stub: NordPDFFileStub,
       file: File | undefined,
       local: "save" | "copy",
       { policiesEnforced = false }: SaveOptions = {},
@@ -82,7 +82,7 @@ export function useSaveStoredFile(): SaveStoredFile {
         !stub.diskConflictAt;
       if (homeCurrent) return "saved";
       try {
-        const source = file ?? (await fileStorage.getStirlingFile(stub.id));
+        const source = file ?? (await fileStorage.getNordPDFFile(stub.id));
         if (!source)
           return fail(
             t(
@@ -109,7 +109,7 @@ export function useSaveStoredFile(): SaveStoredFile {
         });
         if (result.cancelled) return "cancelled";
         if (linksToDisk && result.savedPath)
-          actions.updateStirlingFileStub(stub.id, {
+          actions.updateNordPDFFileStub(stub.id, {
             localFilePath: stub.localFilePath ?? result.savedPath,
             isDirty: false,
           });
@@ -122,12 +122,12 @@ export function useSaveStoredFile(): SaveStoredFile {
   );
 
   const saveStoredFile = useCallback(
-    (stub: StirlingFileStub, file?: File, options?: SaveOptions) =>
+    (stub: NordPDFFileStub, file?: File, options?: SaveOptions) =>
       write(stub, file, "save", options),
     [write],
   );
   const saveLocalCopy = useCallback(
-    (stub: StirlingFileStub, file?: File, options?: SaveOptions) =>
+    (stub: NordPDFFileStub, file?: File, options?: SaveOptions) =>
       write(stub, file, "copy", options),
     [write],
   );

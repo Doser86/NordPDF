@@ -5,7 +5,7 @@ import {
   removePasswordOperationConfig,
 } from "@editor/hooks/tools/removePassword/useRemovePasswordOperation";
 import type { RemovePasswordParameters } from "@editor/hooks/tools/removePassword/useRemovePasswordParameters";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import {
   clearPdfAccess,
   rememberPdfAccess,
@@ -69,7 +69,7 @@ describe("useRemovePasswordOperation", () => {
   });
 
   function protectedFile(opening: boolean, owner: boolean) {
-    const file = createStirlingFile(
+    const file = createNordPDFFile(
       new File(["PDF"], "test.pdf", { type: "application/pdf" }),
     );
     rememberPdfAccess(file, {

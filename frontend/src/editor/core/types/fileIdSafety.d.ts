@@ -2,7 +2,7 @@
  * Type safety declarations to prevent file.name/UUID confusion
  */
 
-import { FileId, StirlingFile } from "@editor/types/fileContext";
+import { FileId, NordPDFFile } from "@editor/types/fileContext";
 
 declare global {
   namespace FileIdSafety {
@@ -14,16 +14,16 @@ declare global {
           : T
         : T;
 
-    // Mark functions that should only accept StirlingFile, not regular File
-    type StirlingFileOnlyFunction<T extends (...args: never[]) => unknown> =
+    // Mark functions that should only accept NordPDFFile, not regular File
+    type NordPDFFileOnlyFunction<T extends (...args: never[]) => unknown> =
       T extends (...args: infer P) => infer _R
         ? P extends readonly [File, ...unknown[]]
-          ? never // Reject File parameters in first position for StirlingFile functions
+          ? never // Reject File parameters in first position for NordPDFFile functions
           : T
         : T;
 
-    // Utility type to enforce StirlingFile usage
-    type RequireStirlingFile<T> = T extends File ? StirlingFile : T;
+    // Utility type to enforce NordPDFFile usage
+    type RequireNordPDFFile<T> = T extends File ? NordPDFFile : T;
   }
 
   // Extend Window interface for debugging
@@ -32,25 +32,25 @@ declare global {
   }
 }
 
-// Augment FileContext types to prevent bypassing StirlingFile
+// Augment FileContext types to prevent bypassing NordPDFFile
 declare module "../contexts/FileContext" {
   export interface StrictFileContextActions {
-    pinFile: (file: StirlingFile) => void; // Must be StirlingFile
-    unpinFile: (file: StirlingFile) => void; // Must be StirlingFile
+    pinFile: (file: NordPDFFile) => void; // Must be NordPDFFile
+    unpinFile: (file: NordPDFFile) => void; // Must be NordPDFFile
     addFiles: (
       files: File[],
       options?: { insertAfterPageId?: string },
-    ) => Promise<StirlingFile[]>; // Returns StirlingFile
+    ) => Promise<NordPDFFile[]>; // Returns NordPDFFile
     consumeFiles: (
       inputFileIds: FileId[],
       outputFiles: File[],
-    ) => Promise<StirlingFile[]>; // Returns StirlingFile
+    ) => Promise<NordPDFFile[]>; // Returns NordPDFFile
   }
 
   export interface StrictFileContextSelectors {
-    getFile: (id: FileId) => StirlingFile | undefined; // Returns StirlingFile
-    getFiles: (ids?: FileId[]) => StirlingFile[]; // Returns StirlingFile[]
-    isFilePinned: (file: StirlingFile) => boolean; // Must be StirlingFile
+    getFile: (id: FileId) => NordPDFFile | undefined; // Returns NordPDFFile
+    getFiles: (ids?: FileId[]) => NordPDFFile[]; // Returns NordPDFFile[]
+    isFilePinned: (file: NordPDFFile) => boolean; // Must be NordPDFFile
   }
 }
 

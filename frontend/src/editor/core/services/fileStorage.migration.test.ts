@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import {
   legacyDerivedFromTool,
-  type StoredStirlingFileRecord,
+  type StoredNordPDFFileRecord,
 } from "@editor/services/fileStorage";
 import type { FileId } from "@editor/types/file";
 
@@ -12,8 +12,8 @@ import type { FileId } from "@editor/types/file";
  * helper only governs pre-upgrade records.
  */
 function record(
-  overrides: Partial<StoredStirlingFileRecord>,
-): StoredStirlingFileRecord {
+  overrides: Partial<StoredNordPDFFileRecord>,
+): StoredNordPDFFileRecord {
   return {
     id: "f" as FileId,
     fileId: "f" as FileId,

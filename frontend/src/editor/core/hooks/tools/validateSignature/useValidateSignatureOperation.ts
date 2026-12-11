@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
 import { useFileContext } from "@editor/contexts/file/fileHooks";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { extractErrorMessage } from "@editor/utils/toolErrorHandler";
 import {
   SignatureValidationBackendResult,
@@ -65,7 +65,7 @@ export const useValidateSignatureOperation =
     const executeOperation = useCallback(
       async (
         params: ValidateSignatureParameters,
-        selectedFiles: StirlingFile[],
+        selectedFiles: NordPDFFile[],
       ) => {
         if (selectedFiles.length === 0) {
           setErrorMessage(t("noFileSelected", "No files selected"));

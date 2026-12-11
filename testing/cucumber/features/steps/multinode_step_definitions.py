@@ -12,7 +12,7 @@ import requests
 from behave import given, then, when
 
 LB_URL = "http://localhost:8080"
-NODES = ["multinode-stirling-1", "multinode-stirling-2"]
+NODES = ["multinode-nordpdf-1", "multinode-nordpdf-2"]
 # Must match CLUSTER_NODE_ID in testing/compose/docker-compose-multinode.yml.
 NODE_IDS = ["multinode-1", "multinode-2"]
 PG = "multinode-postgres"
@@ -24,9 +24,9 @@ BUCKET = "policy-data"
 SOURCE_PREFIX = "incoming/"
 OUTPUT_PREFIX = "processed/"
 ADMIN_USER = "admin"
-ADMIN_PASS = "stirling"
+ADMIN_PASS = "nordpdf"
 # Seeded with ROLE_EXTRA_LIMITED_API_USER; admin and the other seeded users are unlimited.
-RATELIMIT_USER = "ratelimit@stirling.test"
+RATELIMIT_USER = "ratelimit@nordpdf.test"
 RATELIMIT_PASS = "Password123!"
 RATELIMIT_QUOTA = 20  # Role.EXTRA_LIMITED_API_USER.webCallsPerDay
 
@@ -46,7 +46,7 @@ def _sh(args, stdin=None, timeout=60):
 def _psql(query):
     """Run a query against the shared Postgres, return the raw tab/newline output (trimmed)."""
     rc, out, err = _sh(
-        ["docker", "exec", PG, "psql", "-U", "stirling", "-d", "stirling", "-tAc", query]
+        ["docker", "exec", PG, "psql", "-U", "nordpdf", "-d", "nordpdf", "-tAc", query]
     )
     assert rc == 0, f"psql failed: {err.strip() or out.strip()}"
     return out.strip()
@@ -62,7 +62,7 @@ def _network():
         ["docker", "inspect", "-f",
          "{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}", NODES[0]]
     )
-    return out.strip() or "compose_stirling-multinode"
+    return out.strip() or "compose_nordpdf-multinode"
 
 
 def _token(context):
@@ -364,7 +364,7 @@ def step_ledger_claim_atomic(context):
     insert = (f"insert into policy_processed_files (identity_hash, policy_id, status, attempts) "
               f"values ('{ihash}', '{pol}', 'PROCESSING', 1)")
     _psql(insert)  # first claim wins
-    rc, out, err = _sh(["docker", "exec", PG, "psql", "-U", "stirling", "-d", "stirling",
+    rc, out, err = _sh(["docker", "exec", PG, "psql", "-U", "nordpdf", "-d", "nordpdf",
                         "-tAc", insert])  # second claim must be rejected
     _psql(f"delete from policy_processed_files where identity_hash = '{ihash}'")
     assert rc != 0 and "duplicate key" in (out + err).lower(), (
@@ -410,7 +410,7 @@ def step_run_visible_every(context):
 
 
 # --------------------------------------------------------------------------- rate limiting
-# --cluster call prefixes each node's reply with 'host:port: '; a stirling: key never looks like that.
+# --cluster call prefixes each node's reply with 'host:port: '; a nordpdf: key never looks like that.
 _NODE_PREFIX = re.compile(r"^[A-Za-z0-9_.\-]+:\d+:\s?")
 
 
@@ -422,19 +422,19 @@ def _cluster_mode():
 
 
 def _backplane_keys():
-    """Every stirling:* key in the backplane, whatever the Valkey topology."""
+    """Every nordpdf:* key in the backplane, whatever the Valkey topology."""
     if _cluster_mode():
         # A fan-out failure must be loud: falling back to a single-shard KEYS would silently
         # report a fraction of the keyspace and every downstream count would be wrong.
         rc, out, err = _sh(["docker", "exec", VALKEY, "valkey-cli", "--cluster", "call",
-                            "--cluster-only-masters", "127.0.0.1:6379", "keys", "stirling:*"],
+                            "--cluster-only-masters", "127.0.0.1:6379", "keys", "nordpdf:*"],
                            timeout=60)
         assert rc == 0, f"valkey cluster fan-out failed: {err.strip() or out.strip()}"
     else:
-        rc, out, err = _sh(["docker", "exec", VALKEY, "valkey-cli", "keys", "stirling:*"], timeout=30)
+        rc, out, err = _sh(["docker", "exec", VALKEY, "valkey-cli", "keys", "nordpdf:*"], timeout=30)
         assert rc == 0, f"valkey probe failed: {err.strip() or out.strip()}"
     return [k for k in (_NODE_PREFIX.sub("", ln.strip()) for ln in out.splitlines())
-            if k.startswith("stirling:")]
+            if k.startswith("nordpdf:")]
 
 
 def _ratelimit_login():
@@ -472,9 +472,9 @@ def step_ratelimit_shared(context):
         f"{budget} POSTs through the LB never hit 429 although {RATELIMIT_USER} is capped at "
         f"{RATELIMIT_QUOTA}/day - each node is counting in its own process, so the effective "
         "limit multiplied by the node count")
-    buckets = [k for k in _backplane_keys() if k.startswith("stirling:rl:")]
+    buckets = [k for k in _backplane_keys() if k.startswith("nordpdf:rl:")]
     assert buckets, (
-        f"429 arrived after {made} requests but the backplane holds no stirling:rl: key - the "
+        f"429 arrived after {made} requests but the backplane holds no nordpdf:rl: key - the "
         "counters are not in Valkey")
 
 
@@ -483,10 +483,10 @@ def step_nodes_registered(context):
     # Assert the exact node ids: counting keys lets a stale heartbeat from an earlier run stand in
     # for a node that never registered.
     keys = set(_backplane_keys())
-    missing = [nid for nid in NODE_IDS if f"stirling:nodes:{nid}" not in keys]
+    missing = [nid for nid in NODE_IDS if f"nordpdf:nodes:{nid}" not in keys]
     assert not missing, (
-        f"no stirling:nodes: heartbeat for {missing}; the backplane holds "
-        f"{sorted(k for k in keys if k.startswith('stirling:nodes:'))}")
+        f"no nordpdf:nodes: heartbeat for {missing}; the backplane holds "
+        f"{sorted(k for k in keys if k.startswith('nordpdf:nodes:'))}")
 
 
 # --------------------------------------------------------------------------- failover
@@ -677,7 +677,7 @@ def step_conn_absent(context):
 
 
 MCP_ACCEPT = "application/json, text/event-stream"
-PURGE_LOCK_KEY = "stirling:lock:storage-expiry-purge"
+PURGE_LOCK_KEY = "nordpdf:lock:storage-expiry-purge"
 
 
 def _mcp_on_node(node, api_key, method, params):
@@ -731,7 +731,7 @@ def _valkey_cli(*args):
 
 @given("I have an MCP API key")
 def step_mcp_api_key(context):
-    # mcp.auth.mode=apikey on this stack, so the admin's own Stirling API key opens /mcp.
+    # mcp.auth.mode=apikey on this stack, so the admin's own NordPDF API key opens /mcp.
     for path in ("/api/v1/user/get-api-key", "/api/v1/user/update-api-key"):
         r = requests.post(f"{LB_URL}{path}", headers=_auth(context), timeout=15)
         key = r.json().get("apiKey") if r.status_code == 200 else None
@@ -745,7 +745,7 @@ def step_mcp_api_key(context):
 def step_mcp_rotate(context, idx):
     marker = uuid.uuid4().hex[:12]
     pdf = base64.b64encode(_pdf_bytes(marker)).decode()
-    result = _mcp_tool(context, idx, "stirling_pages", {
+    result = _mcp_tool(context, idx, "nordpdf_pages", {
         "operation": "rotate-pdf", "file": pdf, "fileName": f"mcp-{marker}.pdf", "parameters": {"angle": 90},
     })
     context._mcp_result = result.get("structuredContent") or {}
@@ -762,7 +762,7 @@ def step_mcp_result_in_db(context):
 @then('the MCP result should download over MCP on node "{idx}"')
 def step_mcp_download_on_node(context, idx):
     fid = _mcp_result_id(context)
-    result = _mcp_tool(context, idx, "stirling_download", {"fileId": str(fid)})
+    result = _mcp_tool(context, idx, "nordpdf_download", {"fileId": str(fid)})
     blob = next((c["resource"].get("blob") for c in result.get("content", []) if c.get("type") == "resource"), None)
     assert blob and base64.b64decode(blob)[:5] == b"%PDF-", f"{_node(idx)} did not return result {fid} as a PDF"
 
@@ -770,7 +770,7 @@ def step_mcp_download_on_node(context, idx):
 @then('the MCP result should feed another operation on node "{idx}"')
 def step_mcp_chain_on_node(context, idx):
     fid = _mcp_result_id(context)
-    result = _mcp_tool(context, idx, "stirling_misc", {
+    result = _mcp_tool(context, idx, "nordpdf_misc", {
         "operation": "compress-pdf", "fileId": str(fid), "parameters": {"optimizeLevel": 2},
     })
     new_id = (result.get("structuredContent") or {}).get("fileId")

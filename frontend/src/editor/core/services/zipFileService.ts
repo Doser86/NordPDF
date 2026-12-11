@@ -1,8 +1,8 @@
 import type JSZipClass from "jszip";
 import type { JSZipObject } from "jszip";
 import {
-  StirlingFileStub,
-  createStirlingFile,
+  NordPDFFileStub,
+  createNordPDFFile,
 } from "@editor/types/fileContext";
 import { generateThumbnailForFile } from "@editor/utils/thumbnailUtils";
 import { fileStorage } from "@editor/services/fileStorage";
@@ -330,7 +330,7 @@ export class ZipFileService {
   }
 
   /** Stub variant of {@link isZipFile}, for UI checks without loading the bytes. */
-  public isZipFileStub(stub: StirlingFileStub): boolean {
+  public isZipFileStub(stub: NordPDFFileStub): boolean {
     return ZipFileService.isZipArchiveName(stub.name);
   }
 
@@ -721,20 +721,20 @@ export class ZipFileService {
    * Note: HTML files will NOT be extracted - the ZIP is kept intact when HTML is detected
    *
    * @param zipFile - The ZIP file to extract from
-   * @param zipStub - The StirlingFileStub for the ZIP (contains metadata to preserve)
+   * @param zipStub - The NordPDFFileStub for the ZIP (contains metadata to preserve)
    * @returns Object with success status, extracted stubs, and any errors
    */
   async extractAndStoreFilesWithHistory(
     zipFile: File,
-    zipStub: StirlingFileStub,
+    zipStub: NordPDFFileStub,
   ): Promise<{
     success: boolean;
-    extractedStubs: StirlingFileStub[];
+    extractedStubs: NordPDFFileStub[];
     errors: string[];
   }> {
     const result = {
       success: false,
-      extractedStubs: [] as StirlingFileStub[],
+      extractedStubs: [] as NordPDFFileStub[],
       errors: [] as string[],
     };
 
@@ -765,17 +765,17 @@ export class ZipFileService {
           // Generate thumbnail (works for PDFs and images)
           const thumbnail = await generateThumbnailForFile(extractedFile);
 
-          // Create StirlingFile
-          const newStirlingFile = createStirlingFile(extractedFile);
+          // Create NordPDFFile
+          const newNordPDFFile = createNordPDFFile(extractedFile);
 
-          // Create StirlingFileStub with ZIP's history metadata
-          const stub: StirlingFileStub = {
-            id: newStirlingFile.fileId,
+          // Create NordPDFFileStub with ZIP's history metadata
+          const stub: NordPDFFileStub = {
+            id: newNordPDFFile.fileId,
             name: extractedFile.name,
             size: extractedFile.size,
             type: extractedFile.type,
             lastModified: extractedFile.lastModified,
-            quickKey: newStirlingFile.quickKey,
+            quickKey: newNordPDFFile.quickKey,
             createdAt: Date.now(),
             isLeaf: true,
             // Preserve ZIP's history - unzipping is NOT a tool operation
@@ -787,7 +787,7 @@ export class ZipFileService {
           };
 
           // Store in IndexedDB
-          await fileStorage.storeStirlingFile(newStirlingFile, stub);
+          await fileStorage.storeNordPDFFile(newNordPDFFile, stub);
 
           result.extractedStubs.push(stub);
         } catch (error) {

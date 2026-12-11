@@ -7,7 +7,7 @@ const CATALOG_KEY = PDFName.of("NordPDFMeasurementV2");
 /** Read-only: files saved by older test builds. */
 const OLD_CATALOG_KEY = PDFName.of(["Stirling", "MeasurementV2"].join(""));
 const SCHEMA = "nordpdf.measurements";
-const OLD_SCHEMA = ["stirling", "measurements"].join(".");
+const OLD_SCHEMA = ["nordpdf", "measurements"].join(".");
 const MAX_PAYLOAD_BYTES = 8 * 1024 * 1024;
 
 export type MeasurementPayload = {

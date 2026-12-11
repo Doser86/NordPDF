@@ -3,7 +3,7 @@ import { MantineProvider, Menu } from "@mantine/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OpenInNewWindowMenuItem } from "@editor/components/filesPage/OpenInNewWindowMenuItem";
 import type { FileId } from "@editor/types/file";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 const openInNewWindow = vi.fn();
 
@@ -23,7 +23,7 @@ const file = {
   isLeaf: true,
   originalFileId: "file-1",
   versionNumber: 1,
-} as StirlingFileStub;
+} as NordPDFFileStub;
 
 function renderItem(disabled: boolean) {
   render(

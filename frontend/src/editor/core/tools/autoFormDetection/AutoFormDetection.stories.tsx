@@ -38,7 +38,7 @@ type Play = NonNullable<Story["play"]>;
 
 function detectionResponse(summary: DetectionSummary) {
   return fixtureResponse(DETECT_ENDPOINT, "form-fields-sample.pdf", {
-    "X-Stirling-Detected-Fields": JSON.stringify(summary),
+    "X-NordPDF-Detected-Fields": JSON.stringify(summary),
   });
 }
 

@@ -425,42 +425,42 @@
         },
         {
             "moduleName": "com.stirling:jpdfium",
-            "moduleUrl": "https://github.com/Stirling-Tools/JPDFium",
+            "moduleUrl": "https://github.com/Doser86/JPDFium",
             "moduleVersion": "1.1.6",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:jpdfium-natives-linux-x64",
-            "moduleUrl": "https://github.com/Stirling-Tools/JPDFium",
+            "moduleUrl": "https://github.com/Doser86/JPDFium",
             "moduleVersion": "1.1.6",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert",
-            "moduleUrl": "https://github.com/Stirling-Tools/Stirling-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert-legacy",
-            "moduleUrl": "https://github.com/Stirling-Tools/Stirling-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert-pdfa",
-            "moduleUrl": "https://github.com/Stirling-Tools/Stirling-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert-topdf",
-            "moduleUrl": "https://github.com/Stirling-Tools/Stirling-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"

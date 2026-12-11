@@ -17,7 +17,7 @@ export function useMeasurementBackup({ documentName, stableId, overlayRef, sourc
   const [loadedPayload, setLoadedPayload] = useState<MeasurementPayload | null>(null);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [panelMeasurements, setPanelMeasurements] = useState<Measurement[]>([]);
-  const measurementBackupKey = `stirling-measurement-backup-v1:${documentName ?? stableId ?? "unknown"}`;
+  const measurementBackupKey = `nordpdf-measurement-backup-v1:${documentName ?? stableId ?? "unknown"}`;
   const backupKeyRef = useRef(measurementBackupKey);
   useEffect(() => { backupKeyRef.current = measurementBackupKey; }, [measurementBackupKey]);
 

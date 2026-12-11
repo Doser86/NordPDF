@@ -1,8 +1,8 @@
 {
-  "name": "stirling-mcp-conformance",
+  "name": "nordpdf-mcp-conformance",
   "private": true,
   "version": "1.0.0",
-  "description": "Conformance and output-correctness checks for the Stirling PDF MCP server using the official MCP clients.",
+  "description": "Conformance and output-correctness checks for the NordPDF MCP server using the official MCP clients.",
   "type": "module",
   "engines": {
     "node": ">=22.13.0 || >=24"

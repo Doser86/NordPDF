@@ -3,7 +3,7 @@ import apiClient from "@editor/services/apiClient";
 import axios from "axios";
 import JSZip from "jszip";
 import { zipFileService } from "@editor/services/zipFileService";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import {
   clearPdfAccess,
   forgetPdfAccess,
@@ -51,7 +51,7 @@ describe("session PDF access", () => {
   it.each([false, true])(
     "authenticates known encrypted input before changing protection, cancelled: %s",
     async (cancelled) => {
-      const file = createStirlingFile(new File(["encrypted"], "locked.pdf"));
+      const file = createNordPDFFile(new File(["encrypted"], "locked.pdf"));
       const requestOwner = vi.fn(async () => {
         if (cancelled) return false;
         rememberPdfAccess(file, {
@@ -92,7 +92,7 @@ describe("session PDF access", () => {
   ])(
     "lets %s validate unknown protection with preserveExisting=%s",
     async (operation, preserveExisting) => {
-      const file = createStirlingFile(new File(["pdf"], "unknown.pdf"));
+      const file = createNordPDFFile(new File(["pdf"], "unknown.pdf"));
       const endpoint = `/api/v1/security/${operation}`;
       const requestOwner = vi.fn();
       expect(
@@ -124,7 +124,7 @@ describe("session PDF access", () => {
   );
 
   it("submits both removal selections with incomplete local role information", async () => {
-    const file = createStirlingFile(new File(["pdf"], "protected.pdf"));
+    const file = createNordPDFFile(new File(["pdf"], "protected.pdf"));
     rememberPdfAccess(file, { ...access });
     const requestOwner = vi.fn();
     expect(
@@ -192,7 +192,7 @@ describe("session PDF access", () => {
   it.each([undefined, true, false])(
     "uses the server owner policy (%s) without changing authentication",
     async (honorOwnerPasswords) => {
-      const file = createStirlingFile(
+      const file = createNordPDFFile(
         new File(["encrypted"], "restricted.pdf"),
       );
       const reader = {
@@ -272,7 +272,7 @@ describe("session PDF access", () => {
   });
 
   it("does not infer removal from a cached owner credential or request an unrelated owner prompt", async () => {
-    const file = createStirlingFile(new File(["encrypted"], "restricted.pdf"));
+    const file = createNordPDFFile(new File(["encrypted"], "restricted.pdf"));
     rememberPdfAccess(file, { ...access, ownerAuthenticated: true });
     const requestOwner = vi.fn();
     expect(
@@ -293,7 +293,7 @@ describe("session PDF access", () => {
   });
 
   it("requests owner authority before a restricted operation and stops on cancellation", async () => {
-    const file = createStirlingFile(new File(["encrypted"], "restricted.pdf"));
+    const file = createNordPDFFile(new File(["encrypted"], "restricted.pdf"));
     rememberPdfAccess(file, { ...access, permissions: 0 });
     const requestOwner = vi.fn().mockResolvedValue(false);
     expect(
@@ -312,7 +312,7 @@ describe("session PDF access", () => {
 
   it("rejects an unsupported tool or protected merge before asking for a password", async () => {
     const files = ["first", "second"].map((name) =>
-      createStirlingFile(new File(["encrypted"], `${name}.pdf`)),
+      createNordPDFFile(new File(["encrypted"], `${name}.pdf`)),
     );
     files.forEach((file) =>
       rememberPdfAccess(file, { ...access, permissions: 0 }),
@@ -371,8 +371,8 @@ describe("session PDF access", () => {
   });
 
   it("isolates same-name files and drops access when a document closes", () => {
-    const first = createStirlingFile(new File(["one"], "locked.pdf"));
-    const second = createStirlingFile(new File(["two"], "locked.pdf"));
+    const first = createNordPDFFile(new File(["one"], "locked.pdf"));
+    const second = createNordPDFFile(new File(["two"], "locked.pdf"));
     rememberPdfAccess(first, access);
     expect(getPdfAccess(first.fileId)).toEqual({
       ...access,
@@ -386,7 +386,7 @@ describe("session PDF access", () => {
   });
 
   it("uses a temporary decrypted copy without transferring credentials to it", async () => {
-    const original = createStirlingFile(new File(["encrypted"], "locked.pdf"));
+    const original = createNordPDFFile(new File(["encrypted"], "locked.pdf"));
     rememberPdfAccess(original, access);
     post.mockResolvedValueOnce({ data: new Blob(["decrypted"]) });
     const navigation = new AbortController();
@@ -410,9 +410,9 @@ describe("session PDF access", () => {
   });
 
   it("requires a fresh unlock when different bytes replace an existing file identity", () => {
-    const original = createStirlingFile(new File(["old"], "locked.pdf"));
+    const original = createNordPDFFile(new File(["old"], "locked.pdf"));
     rememberPdfAccess(original, access);
-    const replacement = createStirlingFile(
+    const replacement = createNordPDFFile(
       new File(["new"], "locked.pdf"),
       original.fileId,
     );
@@ -428,7 +428,7 @@ describe("session PDF access", () => {
   ])(
     "rejects unsupported or restricted processing before decrypting",
     async (endpoint, permission, message) => {
-      const original = createStirlingFile(
+      const original = createNordPDFFile(
         new File(["encrypted"], "locked.pdf"),
       );
       rememberPdfAccess(original, permission);
@@ -440,8 +440,8 @@ describe("session PDF access", () => {
   );
 
   it("rejects mixed protected inputs without admitting an output", async () => {
-    const first = createStirlingFile(new File(["a"], "first.pdf"));
-    const second = createStirlingFile(new File(["b"], "second.pdf"));
+    const first = createNordPDFFile(new File(["a"], "first.pdf"));
+    const second = createNordPDFFile(new File(["b"], "second.pdf"));
     rememberPdfAccess(first, access);
     rememberPdfAccess(second, { ...access, password: "second-password" });
     post.mockResolvedValue({ data: new Blob(["result"]) });
@@ -475,7 +475,7 @@ describe("session PDF access", () => {
   });
 
   it("leaves explicit Remove Password output unprotected", async () => {
-    const original = createStirlingFile(new File(["encrypted"], "locked.pdf"));
+    const original = createNordPDFFile(new File(["encrypted"], "locked.pdf"));
     rememberPdfAccess(original, access);
     const endpoint = "/api/v1/security/remove-password";
     const outputs = [new File(["plain"], "plain.pdf")];
@@ -616,7 +616,7 @@ describe("signed PDF edit policy", () => {
   };
 
   function signedPdf() {
-    const file = createStirlingFile(new File(["%PDF-1.7"], "signed.pdf"));
+    const file = createNordPDFFile(new File(["%PDF-1.7"], "signed.pdf"));
     rememberPdfAccess(file, signedAccess);
     return file;
   }
@@ -679,7 +679,7 @@ describe("signed PDF edit policy", () => {
 
   it("does not block unsigned PDFs", async () => {
     setSignedPdfEditPolicy(true);
-    const file = createStirlingFile(new File(["%PDF-1.7"], "plain.pdf"));
+    const file = createNordPDFFile(new File(["%PDF-1.7"], "plain.pdf"));
     rememberPdfAccess(file, { ...signedAccess, signed: false });
     expect(await preflightPdfOperation([file], rotate, false, vi.fn())).toBe(
       true,

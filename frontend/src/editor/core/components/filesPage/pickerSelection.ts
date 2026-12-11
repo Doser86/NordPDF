@@ -1,9 +1,9 @@
 import type { DiskFileEntry } from "@editor/services/localFolderContents";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 export type PickerItem =
-  | { kind: "stored"; stub: StirlingFileStub }
-  | { kind: "upload"; stub: StirlingFileStub; file: File }
+  | { kind: "stored"; stub: NordPDFFileStub }
+  | { kind: "upload"; stub: NordPDFFileStub; file: File }
   | { kind: "disk"; entry: DiskFileEntry };
 
 /** Disk paths and stored IDs occupy separate namespaces in a cross-folder selection. */

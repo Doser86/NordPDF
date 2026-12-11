@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import {
   cachePdfAccess,
   readCachedPdfAccess,
@@ -26,7 +26,7 @@ async function stored(file: File) {
 
 describe("probe facts cache", () => {
   it("returns the facts of the same stored file after a reload", async () => {
-    const file = createStirlingFile(pdf(1));
+    const file = createNordPDFFile(pdf(1));
     cachePdfAccess(file, facts);
     await expect(stored(file)).resolves.toMatchObject({
       signed: true,
@@ -37,10 +37,10 @@ describe("probe facts cache", () => {
   });
 
   it("ignores the entry once the bytes under that id have changed", async () => {
-    const original = createStirlingFile(pdf(2));
+    const original = createNordPDFFile(pdf(2));
     cachePdfAccess(original, facts);
     await stored(original);
-    const reloaded = createStirlingFile(
+    const reloaded = createNordPDFFile(
       pdf(3, "%PDF-1.7 edited"),
       original.fileId,
     );
@@ -48,7 +48,7 @@ describe("probe facts cache", () => {
   });
 
   it("never stores encrypted files or files without an id", async () => {
-    const encrypted = createStirlingFile(pdf(4));
+    const encrypted = createNordPDFFile(pdf(4));
     cachePdfAccess(encrypted, { ...facts, encrypted: true });
     await expect(readCachedPdfAccess(encrypted)).resolves.toBeUndefined();
     expect(readCachedPdfAccess(pdf(5))).toBeUndefined();

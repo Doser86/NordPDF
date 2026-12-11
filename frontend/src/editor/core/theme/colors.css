@@ -68,7 +68,7 @@ html[data-app-theme="light"] {
   --c-page-colour-sepia: var(--p-page-sepia);
   /* Highlight/flash (search hits, compare jump-to) — same in both themes. */
   --c-highlight: var(--p-flash-yellow);
-  /* Stirling brand red (auth CTAs) — a fixed brand colour, same in both themes. */
+  /* NordPDF brand red (auth CTAs) — a fixed brand colour, same in both themes. */
   --c-brand: var(--p-brand-red);
   --c-brand-hover: var(--p-brand-red-600);
 
@@ -96,7 +96,7 @@ html[data-app-theme="light"] {
      and the multi-hue gradients on feature/upgrade/onboarding surfaces.
      Named here so components reference a --c-* token, never a raw --p-*. */
   --c-brand-mark: var(--p-nord-600);
-  --c-brand-mark-soft: var(--p-nord-400); /* Stirling logo mark fill */
+  --c-brand-mark-soft: var(--p-nord-400); /* NordPDF logo mark fill */
   --c-accent-stripe: var(--p-periwinkle-500); /* Stripe "connect" CTA */
 
   /* Feature-accent hues (fixed) used as stops in multi-hue gradients. */

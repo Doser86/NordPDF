@@ -10,7 +10,7 @@ vi.mock("@editor/contexts/IndexedDBContext", () => ({
   useIndexedDB: () => ({}),
 }));
 vi.mock("@editor/services/fileStorage", () => ({
-  fileStorage: { getLeafStirlingFileStubs: vi.fn(async () => []) },
+  fileStorage: { getLeafNordPDFFileStubs: vi.fn(async () => []) },
 }));
 vi.mock("@editor/services/pruneMissingRecentFiles", () => ({
   pruneMissingRecentFiles: vi.fn(async (stubs: unknown[]) => stubs),

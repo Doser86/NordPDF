@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import FileCard from "@editor/components/shared/FileCard";
 import { FileContextProvider } from "@editor/contexts/FileContext";
-import { StirlingFileStub, FileId } from "@editor/types/fileContext";
+import { NordPDFFileStub, FileId } from "@editor/types/fileContext";
 
 function makeFile(name: string, type = "application/pdf"): File {
   return new File(["%PDF-1.4 storybook fixture"], name, {
@@ -10,7 +10,7 @@ function makeFile(name: string, type = "application/pdf"): File {
   });
 }
 
-function makeStub(id: string): StirlingFileStub {
+function makeStub(id: string): NordPDFFileStub {
   return {
     id: id as FileId,
     name: "Annual-Report-2026.pdf",

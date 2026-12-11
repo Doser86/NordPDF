@@ -4,15 +4,15 @@ import { Button } from "@editor/ui/Button";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@editor/ui/Icon";
 import FileCard from "@editor/components/shared/FileCard";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import { FileId } from "@editor/types/file";
 
 interface FileGridProps {
-  files: Array<{ file: File; record?: StirlingFileStub }>;
+  files: Array<{ file: File; record?: NordPDFFileStub }>;
   onRemove?: (index: number) => void;
-  onDoubleClick?: (item: { file: File; record?: StirlingFileStub }) => void;
-  onView?: (item: { file: File; record?: StirlingFileStub }) => void;
-  onEdit?: (item: { file: File; record?: StirlingFileStub }) => void;
+  onDoubleClick?: (item: { file: File; record?: NordPDFFileStub }) => void;
+  onView?: (item: { file: File; record?: NordPDFFileStub }) => void;
+  onEdit?: (item: { file: File; record?: NordPDFFileStub }) => void;
   onSelect?: (fileId: FileId) => void;
   selectedFiles?: FileId[];
   showSearch?: boolean;
@@ -133,7 +133,7 @@ const FileGrid = ({
           .filter((item) => {
             if (!item.record?.id) {
               console.error(
-                "FileGrid: File missing StirlingFileStub with proper ID:",
+                "FileGrid: File missing NordPDFFileStub with proper ID:",
                 item.file.name,
               );
               return false;

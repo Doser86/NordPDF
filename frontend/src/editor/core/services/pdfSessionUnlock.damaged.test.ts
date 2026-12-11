@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { PdfErrorCode } from "@embedpdf/models";
-import { createStirlingFile } from "@editor/types/fileContext";
+import { createNordPDFFile } from "@editor/types/fileContext";
 import {
   ensureLocalPdfAccess,
   getPdfAccess,
@@ -25,7 +25,7 @@ const unparseable = () =>
     code: PdfErrorCode.WrongFormat,
   });
 const pdf = (body: string) =>
-  createStirlingFile(
+  createNordPDFFile(
     new File([body], "damaged.pdf", { type: "application/pdf" }),
   );
 

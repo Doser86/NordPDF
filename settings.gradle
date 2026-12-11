@@ -23,10 +23,10 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'Stirling PDF'
+rootProject.name = 'NordPDF'
 
 // Flavors: core | proprietary (default) | saas.
-// Selectable via STIRLING_FLAVOR or by setting DISABLE_ADDITIONAL_FEATURES/ENABLE_SAAS directly.
+// Selectable via NORDPDF_FLAVOR or by setting DISABLE_ADDITIONAL_FEATURES/ENABLE_SAAS directly.
 // Accepts env var, -D system property, or -P gradle property (camelCase alias too).
 
 def lookupEnvOrProperty = { String name ->
@@ -49,13 +49,13 @@ def lookupEnvOrProperty = { String name ->
 
 def asBool = { String value -> 'true'.equalsIgnoreCase(value) }
 
-def stirlingFlavor = lookupEnvOrProperty('STIRLING_FLAVOR')?.toLowerCase()
+def nordpdfFlavor = lookupEnvOrProperty('NORDPDF_FLAVOR')?.toLowerCase()
 
 boolean disableAdditional
 boolean enableSaas
 
-if (stirlingFlavor != null && !stirlingFlavor.isEmpty()) {
-    switch (stirlingFlavor) {
+if (nordpdfFlavor != null && !nordpdfFlavor.isEmpty()) {
+    switch (nordpdfFlavor) {
         case 'core':
             disableAdditional = true
             enableSaas = false
@@ -70,7 +70,7 @@ if (stirlingFlavor != null && !stirlingFlavor.isEmpty()) {
             break
         default:
             throw new GradleException(
-                "Unknown STIRLING_FLAVOR='${stirlingFlavor}'. Expected one of: core, proprietary, saas.")
+                "Unknown NORDPDF_FLAVOR='${nordpdfFlavor}'. Expected one of: core, proprietary, saas.")
     }
 } else {
     disableAdditional = asBool(lookupEnvOrProperty('DISABLE_ADDITIONAL_FEATURES'))
@@ -91,9 +91,9 @@ disableAdditional = true
 enableSaas = false
 gradle.ext.disableAdditional = true
 gradle.ext.enableSaas = false
-include 'stirling-pdf', 'common'
+include 'nordpdf', 'common'
 
-project(':stirling-pdf').projectDir = file('app/core')
+project(':nordpdf').projectDir = file('app/core')
 project(':common'      ).projectDir = file('app/common')
 
 

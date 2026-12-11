@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import apiClient from "@editor/services/apiClient";
 import { useFileContext } from "@editor/contexts/file/fileHooks";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { extractErrorMessage } from "@editor/utils/toolErrorHandler";
 import {
   PdfInfoReportEntry,
@@ -52,7 +52,7 @@ export const useGetPdfInfoOperation = (): GetPdfInfoOperationHook => {
   }, []);
 
   const executeOperation = useCallback(
-    async (_params: GetPdfInfoParameters, selectedFiles: StirlingFile[]) => {
+    async (_params: GetPdfInfoParameters, selectedFiles: NordPDFFile[]) => {
       if (selectedFiles.length === 0) {
         setErrorMessage(t("noFileSelected", "No file loaded"));
         return;
@@ -84,7 +84,7 @@ export const useGetPdfInfoOperation = (): GetPdfInfoOperationHook => {
               formData,
             );
 
-            const stub = selectors.getStirlingFileStub(file.fileId);
+            const stub = selectors.getNordPDFFileStub(file.fileId);
             const entry: PdfInfoReportEntry = {
               fileId: file.fileId,
               fileName: file.name,
@@ -97,7 +97,7 @@ export const useGetPdfInfoOperation = (): GetPdfInfoOperationHook => {
             };
             aggregated.push(entry);
           } catch (error) {
-            const stub = selectors.getStirlingFileStub(file.fileId);
+            const stub = selectors.getNordPDFFileStub(file.fileId);
             aggregated.push({
               fileId: file.fileId,
               fileName: file.name,

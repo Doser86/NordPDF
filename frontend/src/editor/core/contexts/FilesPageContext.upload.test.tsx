@@ -5,12 +5,12 @@ import {
   FilesPageProvider,
   useFilesPage,
 } from "@editor/contexts/FilesPageContext";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FolderId, FolderRecord } from "@editor/types/folder";
 import type { FileId } from "@editor/types/file";
 
 const state = vi.hoisted(() => ({
-  files: [] as StirlingFileStub[],
+  files: [] as NordPDFFileStub[],
   upload: vi.fn(),
   bulkMove: vi.fn(),
   cacheMove: vi.fn(),
@@ -21,13 +21,13 @@ const state = vi.hoisted(() => ({
     currentFolderId: null,
     setError: vi.fn(),
   },
-  actions: { updateStirlingFileStub: vi.fn() },
+  actions: { updateNordPDFFileStub: vi.fn() },
   disk: { openFileIdsRef: { current: [] }, onOpenFilesDetached: vi.fn() },
 }));
 vi.mock("@editor/services/fileStorage", () => ({
   fileStorage: {
-    getAllStirlingFileStubs: async () => state.files,
-    getStirlingFileStub: async (id: FileId) =>
+    getAllNordPDFFileStubs: async () => state.files,
+    getNordPDFFileStub: async (id: FileId) =>
       state.files.find((file) => file.id === id),
     updateFileMetadata: state.updateMetadata,
   },
@@ -39,10 +39,10 @@ vi.mock("@editor/services/folderSyncService", () => ({
   folderSyncService: { bulkMoveFiles: state.bulkMove },
 }));
 vi.mock("@editor/services/fileSyncService", () => ({
-  reconcileServerFiles: async (files: StirlingFileStub[]) => files,
+  reconcileServerFiles: async (files: NordPDFFileStub[]) => files,
 }));
 vi.mock("@editor/services/pruneMissingRecentFiles", () => ({
-  pruneMissingRecentFiles: async (files: StirlingFileStub[]) => files,
+  pruneMissingRecentFiles: async (files: NordPDFFileStub[]) => files,
 }));
 vi.mock("@editor/contexts/IndexedDBContext", () => ({
   useIndexedDB: () => ({ moveFilesToFolder: state.cacheMove }),
@@ -64,7 +64,7 @@ vi.mock("@editor/auth/UseSession", () => ({
   useAuth: () => ({ isAnonymous: false }),
 }));
 
-const stub = (id: string): StirlingFileStub => ({
+const stub = (id: string): NordPDFFileStub => ({
   id: id as FileId,
   originalFileId: id,
   name: `${id}.pdf`,
@@ -88,7 +88,7 @@ describe("adding browser files to the library", () => {
     vi.clearAllMocks();
     state.files = [stub("one"), stub("two"), stub("three")];
     state.updateMetadata.mockImplementation(
-      async (id: FileId, patch: Partial<StirlingFileStub>) => {
+      async (id: FileId, patch: Partial<NordPDFFileStub>) => {
         state.files = state.files.map((file) =>
           file.id === id ? { ...file, ...patch } : file,
         );

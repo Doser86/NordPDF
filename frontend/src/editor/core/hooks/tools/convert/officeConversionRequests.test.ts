@@ -78,7 +78,7 @@ describe("Office conversion requests", () => {
       expect(url).toBe(`/api/v1/convert/${path}`);
       expect(config.endpointName).toBe(endpointName);
       expect(form.getAll("fileInput")).toEqual([file]);
-      expect(form.get("useStirlingOfficeConvert")).toBeNull();
+      expect(form.get("useNordPDFOfficeConvert")).toBeNull();
       expect(
         convertFromApiParams(convertToApiParams(parameters)),
       ).toMatchObject({ fromExtension, toExtension });

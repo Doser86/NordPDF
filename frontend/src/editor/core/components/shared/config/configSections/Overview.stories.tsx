@@ -23,8 +23,8 @@ export const Loaded: Story = {
         autoFetch={false}
         bootstrapMode="non-blocking"
         initialConfig={{
-          appNameNavbar: "Stirling PDF",
-          baseUrl: "https://stirlingpdf.example.com",
+          appNameNavbar: "NordPDF",
+          baseUrl: "https://nordpdf.example.com",
           contextPath: "/",
           serverPort: 8080,
           enableLogin: true,
@@ -47,7 +47,7 @@ export const WithWarning: Story = {
         autoFetch={false}
         bootstrapMode="non-blocking"
         initialConfig={{
-          appNameNavbar: "Stirling PDF",
+          appNameNavbar: "NordPDF",
           enableLogin: true,
           error: "Failed to load some settings from disk; using defaults.",
         }}

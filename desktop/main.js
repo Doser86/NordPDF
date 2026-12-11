@@ -24,16 +24,22 @@ let splash = null;
 let port = 0;
 let avslutter = false;
 
-const ledigPort = () =>
+// The window's storage (settings, measurement groups, file library) is keyed by origin, port included,
+// so a fixed port is what keeps it across restarts. A random port is only the fallback when it is taken.
+const FAST_PORT = 47913;
+
+const provPort = (p) =>
   new Promise((ok, nei) => {
     const s = net.createServer();
     s.unref();
     s.on("error", nei);
-    s.listen(0, "127.0.0.1", () => {
-      const p = s.address().port;
-      s.close(() => ok(p));
+    s.listen(p, "127.0.0.1", () => {
+      const valgt = s.address().port;
+      s.close(() => ok(valgt));
     });
   });
+
+const ledigPort = () => provPort(FAST_PORT).catch(() => provPort(0));
 
 const svarer = (p) =>
   new Promise((ok) => {

@@ -499,11 +499,11 @@ test.describe("PDF text editor - whitespace preservation", () => {
     page,
   }) => {
     // Repro for the recurring "all spaces vanish when I delete a single letter"
-    // bug on the Stirling marketing PDF.
+    // bug on the NordPDF marketing PDF.
     await gotoEditor(page);
     await openInTextEditor(
       page,
-      path.join(import.meta.dirname, "../test-fixtures/stirling-marketing.pdf"),
+      path.join(import.meta.dirname, "../test-fixtures/nordpdf-marketing.pdf"),
     );
     await expect(page.getByTestId("pdf-editor-page-0")).toBeVisible({
       timeout: 30_000,

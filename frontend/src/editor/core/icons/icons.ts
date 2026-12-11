@@ -361,44 +361,44 @@ import Zap from "lucide-static/icons/zap.svg?react";
 import ZoomIn from "lucide-static/icons/zoom-in.svg?react";
 import ZoomOut from "lucide-static/icons/zoom-out.svg?react";
 
-import AnnotationOff from "@editor/icons/svg/stirling/annotation-off.svg?react";
-import Api from "@editor/icons/svg/stirling/api.svg?react";
-import Automate from "@editor/icons/svg/stirling/automate.svg?react";
-import Cpu from "@editor/icons/svg/stirling/cpu.svg?react";
-import Editor from "@editor/icons/svg/stirling/editor.svg?react";
-import FileConvert from "@editor/icons/svg/stirling/file-convert.svg?react";
-import FileDocArchive from "@editor/icons/svg/stirling/file-doc-archive.svg?react";
-import FileDocCode from "@editor/icons/svg/stirling/file-doc-code.svg?react";
-import FileDocImage from "@editor/icons/svg/stirling/file-doc-image.svg?react";
-import FileDocSheet from "@editor/icons/svg/stirling/file-doc-sheet.svg?react";
-import FileDocText from "@editor/icons/svg/stirling/file-doc-text.svg?react";
-import FileHtml from "@editor/icons/svg/stirling/file-html.svg?react";
-import FileLockOpen from "@editor/icons/svg/stirling/file-lock-open.svg?react";
-import FormScan from "@editor/icons/svg/stirling/form-scan.svg?react";
-import FilePdf from "@editor/icons/svg/stirling/file-pdf.svg?react";
-import Ftp from "@editor/icons/svg/stirling/ftp.svg?react";
-import ImageCompare from "@editor/icons/svg/stirling/image-compare.svg?react";
-import LineWeight from "@editor/icons/svg/stirling/line-weight.svg?react";
-import LockOpenPassword from "@editor/icons/svg/stirling/lock-open-password.svg?react";
-import LockPassword from "@editor/icons/svg/stirling/lock-password.svg?react";
-import MoveItemDown from "@editor/icons/svg/stirling/move-item-down.svg?react";
-import OverlayPages from "@editor/icons/svg/stirling/overlay-pages.svg?react";
-import Password from "@editor/icons/svg/stirling/password.svg?react";
-import Polyline from "@editor/icons/svg/stirling/polyline.svg?react";
-import QrCode from "@editor/icons/svg/stirling/qr-code.svg?react";
-import Redact from "@editor/icons/svg/stirling/redact.svg?react";
-import RadioChecked from "@editor/icons/svg/stirling/radio-checked.svg?react";
-import RemoveSelection from "@editor/icons/svg/stirling/remove-selection.svg?react";
-import ReplaceText from "@editor/icons/svg/stirling/replace-text.svg?react";
-import SelectAll from "@editor/icons/svg/stirling/select-all.svg?react";
-import Sftp from "@editor/icons/svg/stirling/sftp.svg?react";
-import SinglePage from "@editor/icons/svg/stirling/single-page.svg?react";
-import StirlingMark from "@editor/icons/svg/stirling/stirling-mark.svg?react";
-import StirlingMarkThinking from "@editor/icons/svg/stirling/stirling-mark-thinking.svg?react";
-import StirlingTile from "@editor/icons/svg/stirling/stirling-tile.svg?react";
-import UniversalAccess from "@editor/icons/svg/stirling/universal-access.svg?react";
-import UsersPlus from "@editor/icons/svg/stirling/users-plus.svg?react";
-import Watermark from "@editor/icons/svg/stirling/watermark.svg?react";
+import AnnotationOff from "@editor/icons/svg/nordpdf/annotation-off.svg?react";
+import Api from "@editor/icons/svg/nordpdf/api.svg?react";
+import Automate from "@editor/icons/svg/nordpdf/automate.svg?react";
+import Cpu from "@editor/icons/svg/nordpdf/cpu.svg?react";
+import Editor from "@editor/icons/svg/nordpdf/editor.svg?react";
+import FileConvert from "@editor/icons/svg/nordpdf/file-convert.svg?react";
+import FileDocArchive from "@editor/icons/svg/nordpdf/file-doc-archive.svg?react";
+import FileDocCode from "@editor/icons/svg/nordpdf/file-doc-code.svg?react";
+import FileDocImage from "@editor/icons/svg/nordpdf/file-doc-image.svg?react";
+import FileDocSheet from "@editor/icons/svg/nordpdf/file-doc-sheet.svg?react";
+import FileDocText from "@editor/icons/svg/nordpdf/file-doc-text.svg?react";
+import FileHtml from "@editor/icons/svg/nordpdf/file-html.svg?react";
+import FileLockOpen from "@editor/icons/svg/nordpdf/file-lock-open.svg?react";
+import FormScan from "@editor/icons/svg/nordpdf/form-scan.svg?react";
+import FilePdf from "@editor/icons/svg/nordpdf/file-pdf.svg?react";
+import Ftp from "@editor/icons/svg/nordpdf/ftp.svg?react";
+import ImageCompare from "@editor/icons/svg/nordpdf/image-compare.svg?react";
+import LineWeight from "@editor/icons/svg/nordpdf/line-weight.svg?react";
+import LockOpenPassword from "@editor/icons/svg/nordpdf/lock-open-password.svg?react";
+import LockPassword from "@editor/icons/svg/nordpdf/lock-password.svg?react";
+import MoveItemDown from "@editor/icons/svg/nordpdf/move-item-down.svg?react";
+import OverlayPages from "@editor/icons/svg/nordpdf/overlay-pages.svg?react";
+import Password from "@editor/icons/svg/nordpdf/password.svg?react";
+import Polyline from "@editor/icons/svg/nordpdf/polyline.svg?react";
+import QrCode from "@editor/icons/svg/nordpdf/qr-code.svg?react";
+import Redact from "@editor/icons/svg/nordpdf/redact.svg?react";
+import RadioChecked from "@editor/icons/svg/nordpdf/radio-checked.svg?react";
+import RemoveSelection from "@editor/icons/svg/nordpdf/remove-selection.svg?react";
+import ReplaceText from "@editor/icons/svg/nordpdf/replace-text.svg?react";
+import SelectAll from "@editor/icons/svg/nordpdf/select-all.svg?react";
+import Sftp from "@editor/icons/svg/nordpdf/sftp.svg?react";
+import SinglePage from "@editor/icons/svg/nordpdf/single-page.svg?react";
+import NordPDFMark from "@editor/icons/svg/nordpdf/nordpdf-mark.svg?react";
+import NordPDFMarkThinking from "@editor/icons/svg/nordpdf/nordpdf-mark-thinking.svg?react";
+import NordPDFTile from "@editor/icons/svg/nordpdf/nordpdf-tile.svg?react";
+import UniversalAccess from "@editor/icons/svg/nordpdf/universal-access.svg?react";
+import UsersPlus from "@editor/icons/svg/nordpdf/users-plus.svg?react";
+import Watermark from "@editor/icons/svg/nordpdf/watermark.svg?react";
 
 import Apple from "@editor/icons/svg/third-party/apple.svg?react";
 import Authentik from "@editor/icons/svg/third-party/authentik.svg?react";
@@ -440,8 +440,8 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 interface IconEntry {
   Component: IconComponent;
-  /** Where the drawing comes from: lucide, our own svg/stirling, or a brand mark that keeps its own colours. */
-  kind: "lucide" | "stirling" | "brand";
+  /** Where the drawing comes from: lucide, our own svg/nordpdf, or a brand mark that keeps its own colours. */
+  kind: "lucide" | "nordpdf" | "brand";
 }
 
 export const ICONS = {
@@ -810,45 +810,45 @@ export const ICONS = {
   zap: { Component: Zap, kind: "lucide" },
   "zoom-in": { Component: ZoomIn, kind: "lucide" },
   "zoom-out": { Component: ZoomOut, kind: "lucide" },
-  "annotation-off": { Component: AnnotationOff, kind: "stirling" },
-  api: { Component: Api, kind: "stirling" },
-  automate: { Component: Automate, kind: "stirling" },
-  cpu: { Component: Cpu, kind: "stirling" },
-  editor: { Component: Editor, kind: "stirling" },
-  "file-convert": { Component: FileConvert, kind: "stirling" },
-  "file-doc-archive": { Component: FileDocArchive, kind: "stirling" },
-  "file-doc-code": { Component: FileDocCode, kind: "stirling" },
-  "file-doc-image": { Component: FileDocImage, kind: "stirling" },
-  "file-doc-sheet": { Component: FileDocSheet, kind: "stirling" },
-  "file-doc-text": { Component: FileDocText, kind: "stirling" },
-  "file-html": { Component: FileHtml, kind: "stirling" },
-  "file-lock-open": { Component: FileLockOpen, kind: "stirling" },
-  "file-pdf": { Component: FilePdf, kind: "stirling" },
-  "form-scan": { Component: FormScan, kind: "stirling" },
-  ftp: { Component: Ftp, kind: "stirling" },
-  "image-compare": { Component: ImageCompare, kind: "stirling" },
-  "line-weight": { Component: LineWeight, kind: "stirling" },
-  "lock-open-password": { Component: LockOpenPassword, kind: "stirling" },
-  "lock-password": { Component: LockPassword, kind: "stirling" },
-  "move-item-down": { Component: MoveItemDown, kind: "stirling" },
-  "overlay-pages": { Component: OverlayPages, kind: "stirling" },
-  password: { Component: Password, kind: "stirling" },
-  polyline: { Component: Polyline, kind: "stirling" },
-  "qr-code": { Component: QrCode, kind: "stirling" },
-  redact: { Component: Redact, kind: "stirling" },
-  "radio-checked": { Component: RadioChecked, kind: "stirling" },
-  "remove-selection": { Component: RemoveSelection, kind: "stirling" },
-  "replace-text": { Component: ReplaceText, kind: "stirling" },
-  "select-all": { Component: SelectAll, kind: "stirling" },
-  sftp: { Component: Sftp, kind: "stirling" },
-  "single-page": { Component: SinglePage, kind: "stirling" },
+  "annotation-off": { Component: AnnotationOff, kind: "nordpdf" },
+  api: { Component: Api, kind: "nordpdf" },
+  automate: { Component: Automate, kind: "nordpdf" },
+  cpu: { Component: Cpu, kind: "nordpdf" },
+  editor: { Component: Editor, kind: "nordpdf" },
+  "file-convert": { Component: FileConvert, kind: "nordpdf" },
+  "file-doc-archive": { Component: FileDocArchive, kind: "nordpdf" },
+  "file-doc-code": { Component: FileDocCode, kind: "nordpdf" },
+  "file-doc-image": { Component: FileDocImage, kind: "nordpdf" },
+  "file-doc-sheet": { Component: FileDocSheet, kind: "nordpdf" },
+  "file-doc-text": { Component: FileDocText, kind: "nordpdf" },
+  "file-html": { Component: FileHtml, kind: "nordpdf" },
+  "file-lock-open": { Component: FileLockOpen, kind: "nordpdf" },
+  "file-pdf": { Component: FilePdf, kind: "nordpdf" },
+  "form-scan": { Component: FormScan, kind: "nordpdf" },
+  ftp: { Component: Ftp, kind: "nordpdf" },
+  "image-compare": { Component: ImageCompare, kind: "nordpdf" },
+  "line-weight": { Component: LineWeight, kind: "nordpdf" },
+  "lock-open-password": { Component: LockOpenPassword, kind: "nordpdf" },
+  "lock-password": { Component: LockPassword, kind: "nordpdf" },
+  "move-item-down": { Component: MoveItemDown, kind: "nordpdf" },
+  "overlay-pages": { Component: OverlayPages, kind: "nordpdf" },
+  password: { Component: Password, kind: "nordpdf" },
+  polyline: { Component: Polyline, kind: "nordpdf" },
+  "qr-code": { Component: QrCode, kind: "nordpdf" },
+  redact: { Component: Redact, kind: "nordpdf" },
+  "radio-checked": { Component: RadioChecked, kind: "nordpdf" },
+  "remove-selection": { Component: RemoveSelection, kind: "nordpdf" },
+  "replace-text": { Component: ReplaceText, kind: "nordpdf" },
+  "select-all": { Component: SelectAll, kind: "nordpdf" },
+  sftp: { Component: Sftp, kind: "nordpdf" },
+  "single-page": { Component: SinglePage, kind: "nordpdf" },
   // Brand: they paint with their own fills and CSS classes, so <Icon> must not restroke them.
-  "stirling-mark": { Component: StirlingMark, kind: "brand" },
-  "stirling-mark-thinking": { Component: StirlingMarkThinking, kind: "brand" },
-  "stirling-tile": { Component: StirlingTile, kind: "brand" },
-  "universal-access": { Component: UniversalAccess, kind: "stirling" },
-  "users-plus": { Component: UsersPlus, kind: "stirling" },
-  watermark: { Component: Watermark, kind: "stirling" },
+  "nordpdf-mark": { Component: NordPDFMark, kind: "brand" },
+  "nordpdf-mark-thinking": { Component: NordPDFMarkThinking, kind: "brand" },
+  "nordpdf-tile": { Component: NordPDFTile, kind: "brand" },
+  "universal-access": { Component: UniversalAccess, kind: "nordpdf" },
+  "users-plus": { Component: UsersPlus, kind: "nordpdf" },
+  watermark: { Component: Watermark, kind: "nordpdf" },
   apple: { Component: Apple, kind: "brand" },
   authentik: { Component: Authentik, kind: "brand" },
   box: { Component: Box, kind: "brand" },

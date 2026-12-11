@@ -13,7 +13,7 @@ import {
   useNavigationActions,
   useNavigationState,
 } from "@editor/contexts/NavigationContext";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 import { fileStorage } from "@editor/services/fileStorage";
 import { importShareBundle } from "@editor/services/shareBundleImportService";
@@ -49,11 +49,11 @@ interface FilesModalContextType {
   onFileUpload: (files: File[]) => Promise<void>;
   /** Imports readable selections before rejecting with unavailable filenames; leaves modal state unchanged. */
   onRecentFileSelect: (
-    stirlingFileStubs: StirlingFileStub[],
+    nordpdfFileStubs: NordPDFFileStub[],
     uploads?: File[],
   ) => Promise<void>;
   /** Reads inputs in selection order without changing the workspace; rejects if any file is unavailable. */
-  loadFiles: (stubs: StirlingFileStub[]) => Promise<File[]>;
+  loadFiles: (stubs: NordPDFFileStub[]) => Promise<File[]>;
   onModalClose?: () => void;
   setOnModalClose: (callback: () => void) => void;
 }
@@ -110,7 +110,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
                 skipAutoUnzip: false,
                 allowDuplicates: true,
               }),
-            updateStub: actions.updateStirlingFileStub,
+            updateStub: actions.updateNordPDFFileStub,
           },
           {
             remoteStorageId,
@@ -127,13 +127,13 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
       const file = new File([blob], filename, {
         type: contentType || blob.type,
       });
-      const stirlingFiles = await actions.addFilesWithOptions([file], {
+      const nordpdfFiles = await actions.addFilesWithOptions([file], {
         selectFiles: false,
         autoUnzip: false,
         skipAutoUnzip: false,
         allowDuplicates: true,
       });
-      const fileId = stirlingFiles[0]?.fileId as FileId | undefined;
+      const fileId = nordpdfFiles[0]?.fileId as FileId | undefined;
       if (fileId && remoteStorageId) {
         const remoteUpdatedAt = remoteStorageUpdatedAt ?? Date.now();
         const updates = {
@@ -144,7 +144,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
           remoteSharedViaLink,
           remoteShareToken,
         };
-        actions.updateStirlingFileStub(fileId, updates);
+        actions.updateNordPDFFileStub(fileId, updates);
         await fileStorage.updateFileMetadata(fileId, updates);
       }
       return fileId ? [fileId] : [];
@@ -152,7 +152,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
     [actions, fileStorage],
   );
 
-  const downloadRemoteFile = useCallback(async (stub: StirlingFileStub) => {
+  const downloadRemoteFile = useCallback(async (stub: NordPDFFileStub) => {
     const path = stub.remoteShareToken
       ? `/api/v1/storage/share-links/${stub.remoteShareToken}`
       : stub.remoteStorageId && stub.id.startsWith("server-")
@@ -191,9 +191,9 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [onModalClose]);
 
   const loadFiles = useCallback(
-    async (stirlingFileStubs: StirlingFileStub[]) => {
+    async (nordpdfFileStubs: NordPDFFileStub[]) => {
       const loadedFiles: File[] = [];
-      for (const stub of stirlingFileStubs) {
+      for (const stub of nordpdfFileStubs) {
         const remote = await downloadRemoteFile(stub);
         if (remote) {
           loadedFiles.push(
@@ -204,7 +204,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
             )),
           );
         } else {
-          const file = await fileStorage.getStirlingFile(stub.id);
+          const file = await fileStorage.getNordPDFFile(stub.id);
           if (!file) throw new Error(`${stub.name} is no longer available.`);
           loadedFiles.push(file);
         }
@@ -215,7 +215,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const handleRecentFileSelect = useCallback(
-    async (stirlingFileStubs: StirlingFileStub[], uploads: File[] = []) => {
+    async (nordpdfFileStubs: NordPDFFileStub[], uploads: File[] = []) => {
       const failedNames: string[] = [];
       const reportUnavailable = () => {
         if (failedNames.length)
@@ -227,7 +227,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
       };
       if (customHandler) {
         const loadedFiles: File[] = [];
-        for (const stub of stirlingFileStubs) {
+        for (const stub of nordpdfFileStubs) {
           try {
             loadedFiles.push(...(await loadFiles([stub])));
           } catch (cause) {
@@ -242,9 +242,9 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
       }
       const uploadedFiles = uploads.length > 0 ? await addFiles(uploads) : [];
 
-      const localStubs: StirlingFileStub[] = [];
+      const localStubs: NordPDFFileStub[] = [];
       const requestedIds: FileId[] = [];
-      for (const stub of stirlingFileStubs) {
+      for (const stub of nordpdfFileStubs) {
         try {
           const remote = await downloadRemoteFile(stub);
           if (!remote) {
@@ -270,7 +270,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       if (localStubs.length) {
-        const admitted = await actions.addStirlingFileStubs(localStubs, {
+        const admitted = await actions.addNordPDFFileStubs(localStubs, {
           selectFiles: false,
         });
         requestedIds.push(...admitted.map((file) => file.fileId));
@@ -278,7 +278,7 @@ export const FilesModalProvider: React.FC<{ children: React.ReactNode }> = ({
       // Adding an input must preserve a tool's existing selection.
       const uploadedIds = uploadedFiles.map((file) => file.fileId);
       const currentSelected = fileCtx.selectors
-        .getSelectedStirlingFileStubs()
+        .getSelectedNordPDFFileStubs()
         .map((s) => s.id);
       actions.setSelectedFiles(
         Array.from(

@@ -23,8 +23,8 @@ vi.mock("@editor/services/fileStorage", () => ({
   onRecordUnreadable: () => () => {},
   fileStorage: {
     init: vi.fn().mockResolvedValue(undefined),
-    deleteMultipleStirlingFiles: vi.fn().mockResolvedValue(undefined),
-    getAllStirlingFileStubs: vi.fn().mockResolvedValue([]),
+    deleteMultipleNordPDFFiles: vi.fn().mockResolvedValue(undefined),
+    getAllNordPDFFileStubs: vi.fn().mockResolvedValue([]),
   },
 }));
 

@@ -18,7 +18,7 @@ import { preferencesService } from "@editor/services/preferencesService";
 import apiClient from "@editor/services/apiClient";
 import type { AppConfig } from "@editor/types/appConfig";
 
-const STORAGE_KEY = "stirlingpdf_preferences";
+const STORAGE_KEY = "nordpdf_preferences";
 const originalGet = apiClient.get.bind(apiClient);
 
 function LaunchProbe() {

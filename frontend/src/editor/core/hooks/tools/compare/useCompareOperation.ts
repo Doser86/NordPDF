@@ -17,7 +17,7 @@ import {
 } from "@editor/services/pixelCompareService";
 import { CompareParameters } from "@editor/hooks/tools/compare/useCompareParameters";
 import { ToolOperationHook } from "@editor/hooks/tools/shared/useToolOperation";
-import type { StirlingFile } from "@editor/types/fileContext";
+import type { NordPDFFile } from "@editor/types/fileContext";
 import { useFileContext } from "@editor/contexts/file/fileHooks";
 import {
   aggregateTotals,
@@ -234,7 +234,7 @@ export const useCompareOperation = (): CompareOperationHook => {
   );
 
   const executeOperation = useCallback(
-    async (params: CompareParameters, selectedFiles: StirlingFile[]) => {
+    async (params: CompareParameters, selectedFiles: NordPDFFile[]) => {
       // start new run
       const runId = ++activeRunIdRef.current;
       cancelledRef.current = false;

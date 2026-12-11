@@ -6,7 +6,7 @@ import { usePreferences } from "@editor/contexts/PreferencesContext";
 import { preferencesService } from "@editor/services/preferencesService";
 import type { AppConfig } from "@editor/types/appConfig";
 
-const STORAGE_KEY = "stirlingpdf_preferences";
+const STORAGE_KEY = "nordpdf_preferences";
 
 function Probe() {
   const { preferences } = usePreferences();

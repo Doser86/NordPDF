@@ -47,10 +47,10 @@ test.beforeEach(async ({ page, context }) => {
 });
 
 for (const [path, action] of [
-  ["/settings/account-link", "Connect your Stirling account"],
-  ["/settings/billing", "Connect a Stirling account"],
+  ["/settings/account-link", "Connect your NordPDF account"],
+  ["/settings/billing", "Connect a NordPDF account"],
   ["/settings/billing", "Switch on the Processor"],
-  ["/processor/pipelines", "Link Stirling account"],
+  ["/processor/pipelines", "Link NordPDF account"],
 ]) {
   test(`dismissing ${action} on ${path} leaves one usable connection action`, async ({
     page,
@@ -61,7 +61,7 @@ for (const [path, action] of [
     await expect(dialog).toHaveCount(1);
     await expect(
       dialog.getByRole("button", {
-        name: "Connect Stirling account",
+        name: "Connect NordPDF account",
         exact: true,
       }),
     ).toBeVisible();
@@ -101,7 +101,7 @@ for (const path of ["/settings/account-link", "/settings/billing"]) {
       page.getByRole("button", { name: "Try again", exact: true }),
     ).toHaveCount(0);
     await expect(
-      page.getByText("This server has no Stirling account"),
+      page.getByText("This server has no NordPDF account"),
     ).toHaveCount(0);
   });
 }
@@ -109,16 +109,16 @@ for (const path of ["/settings/account-link", "/settings/billing"]) {
 test("the Enterprise address forwards to the hosted Enterprise page, without asking to connect", async ({
   page,
 }) => {
-  // Stands in for stirling.com, so the forward is checked without loading the live site.
+  // Stands in for github.com/Doser86/NordPDF, so the forward is checked without loading the live site.
   let forwardedTo: string | null = null;
-  await page.route(/^https:\/\/[^/]*stirling\.com\//, (route) => {
+  await page.route(/^https:\/\/[^/]*nordpdf\.com\//, (route) => {
     forwardedTo = route.request().url();
     return route.fulfill({ contentType: "text/html", body: "" });
   });
   await page.goto("/enterprise?source=sales");
   await expect
     .poll(() => forwardedTo)
-    .toMatch(/^https:\/\/[^/]*stirling\.com\/.*\/enterprise\?source=sales$/);
+    .toMatch(/^https:\/\/[^/]*nordpdf\.com\/.*\/enterprise\?source=sales$/);
   await expect(
     page.getByRole("button", { name: "Link account", exact: true }),
   ).toHaveCount(0);
@@ -157,10 +157,10 @@ test("late exhausted-credit responses do not reopen a dismissed dialog", async (
   await page.reload();
   await repeatedFailure;
   await expect(
-    page.getByRole("button", { name: "Link Stirling account" }),
+    page.getByRole("button", { name: "Link NordPDF account" }),
   ).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "Link Stirling account" }).click();
+  await page.getByRole("button", { name: "Link NordPDF account" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(1);
 });
 
@@ -198,12 +198,12 @@ for (const role of ["ROLE_ADMIN", "ROLE_TEAM_LEAD", "ROLE_USER"]) {
       });
       await expect(avatar).toBeVisible();
       await page.evaluate(() =>
-        window.dispatchEvent(new Event("stirling:portal-free-tier-exhausted")),
+        window.dispatchEvent(new Event("nordpdf:portal-free-tier-exhausted")),
       );
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(
         page.getByRole("button", {
-          name: /^(Connect your Stirling account|Connect a Stirling account|Link Stirling account|Sign in again)$/,
+          name: /^(Connect your NordPDF account|Connect a NordPDF account|Link NordPDF account|Sign in again)$/,
         }),
       ).toHaveCount(0);
       await expect(
@@ -342,7 +342,7 @@ for (const connectionState of [
       ).toBeVisible();
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(
-        page.getByText("Connect your Stirling account", { exact: true }),
+        page.getByText("Connect your NordPDF account", { exact: true }),
       ).toHaveCount(0);
       await expect(
         page.getByText("Renew billing access", { exact: true }),

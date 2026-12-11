@@ -8,7 +8,7 @@
 
 import { fileStorage } from "@editor/services/fileStorage";
 import { extractPDFMetadata } from "@editor/services/pdfMetadataService";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 
 export const CLASSIFICATION_METADATA_KEY = "NordPDFClassification";
 
@@ -56,11 +56,11 @@ export async function readClassificationLabelsFromFile(
  * non-PDF, or over the size cap.
  */
 export async function readStubClassificationLabels(
-  stub: StirlingFileStub,
+  stub: NordPDFFileStub,
 ): Promise<string[] | null> {
   if (stub.type && !stub.type.toLowerCase().includes("pdf")) return null;
   if (stub.size > MAX_READ_BYTES) return null;
-  const file = await fileStorage.getStirlingFile(stub.id).catch(() => null);
+  const file = await fileStorage.getNordPDFFile(stub.id).catch(() => null);
   if (!file) return null;
   return readClassificationLabelsFromFile(file);
 }

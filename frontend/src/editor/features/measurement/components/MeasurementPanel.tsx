@@ -40,12 +40,12 @@ interface Props {
 export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrating, onSetScale, unit, onUnitChange, tool, onToolChange, groups, onGroupsChange, activeGroup, onActiveGroupChange, onChangeMeasurementGroup, onDeleteMeasurement, onMoveMeasurement, onSelectMeasurement, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const [orientation, setOrientation] = useState<"vertical" | "horizontal">(
-    () => localStorage.getItem("stirling-measure-orientation") === "horizontal"
+    () => localStorage.getItem("nordpdf-measure-orientation") === "horizontal"
       ? "horizontal" : "vertical"
   );
   const [panelSizes, setPanelSizes] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("stirling-measure-sizes") || "{}");
+      const saved = JSON.parse(localStorage.getItem("nordpdf-measure-sizes") || "{}");
       return {
         vertical: saved.vertical ?? {width:300,height:540},
         horizontal: saved.horizontal ?? {width:760,height:300}
@@ -59,11 +59,11 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
   });
 
   useEffect(() => {
-    localStorage.setItem("stirling-measure-orientation", orientation);
+    localStorage.setItem("nordpdf-measure-orientation", orientation);
   }, [orientation]);
 
   useEffect(() => {
-    localStorage.setItem("stirling-measure-sizes", JSON.stringify(panelSizes));
+    localStorage.setItem("nordpdf-measure-sizes", JSON.stringify(panelSizes));
   }, [panelSizes]);
 
   const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
@@ -113,30 +113,30 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
   };
   type FloatItem = {key:string;kind:"group"|"measurement";id:string;x:number;y:number};
   const [floats,setFloats] = useState<FloatItem[]>(() => {
-    try { return JSON.parse(localStorage.getItem("stirling-measure-floating-v1") || "[]") as FloatItem[]; }
+    try { return JSON.parse(localStorage.getItem("nordpdf-measure-floating-v1") || "[]") as FloatItem[]; }
     catch { return []; }
   });
-  const [docked, setDocked] = useState(() => localStorage.getItem("stirling-measure-docked") !== "false");
-  useEffect(() => localStorage.setItem("stirling-measure-docked", String(docked)), [docked]);
+  const [docked, setDocked] = useState(() => localStorage.getItem("nordpdf-measure-docked") !== "false");
+  useEffect(() => localStorage.setItem("nordpdf-measure-docked", String(docked)), [docked]);
   const [nativeSlot, setNativeSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
-    const refresh = () => setNativeSlot(document.getElementById("stirling-measure-native-slot"));
+    const refresh = () => setNativeSlot(document.getElementById("nordpdf-measure-native-slot"));
     refresh();
     const observer = new MutationObserver(refresh);
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent("stirling-measure-dock-change", { detail: docked }));
-    return () => { window.dispatchEvent(new CustomEvent("stirling-measure-dock-change", { detail: false })); };
+    window.dispatchEvent(new CustomEvent("nordpdf-measure-dock-change", { detail: docked }));
+    return () => { window.dispatchEvent(new CustomEvent("nordpdf-measure-dock-change", { detail: false })); };
   }, [docked]);
 
   const [panelPosition,setPanelPosition] = useState<{x:number;y:number}|null>(() => {
-    try { return JSON.parse(localStorage.getItem("stirling-measure-panel-position-v1") || "null"); }
+    try { return JSON.parse(localStorage.getItem("nordpdf-measure-panel-position-v1") || "null"); }
     catch { return null; }
   });
-  useEffect(() => { localStorage.setItem("stirling-measure-floating-v1",JSON.stringify(floats)); },[floats]);
-  useEffect(() => { localStorage.setItem("stirling-measure-panel-position-v1",JSON.stringify(panelPosition)); },[panelPosition]);
+  useEffect(() => { localStorage.setItem("nordpdf-measure-floating-v1",JSON.stringify(floats)); },[floats]);
+  useEffect(() => { localStorage.setItem("nordpdf-measure-panel-position-v1",JSON.stringify(panelPosition)); },[panelPosition]);
   const detach=(kind:"group"|"measurement",id:string,e:React.MouseEvent)=>{
     e.stopPropagation();
     const key=`${kind}:${id}`;

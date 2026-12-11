@@ -12,7 +12,7 @@ import {
   draggable,
   dropTargetForElements,
 } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { StirlingFileStub } from "@editor/types/fileContext";
+import { NordPDFFileStub } from "@editor/types/fileContext";
 import { policyCategoryIcon } from "@editor/components/policies/policyCategoryIcon";
 import {
   PolicyBadges,
@@ -37,7 +37,7 @@ import { useAppConfig } from "@editor/contexts/AppConfigContext";
 import { useAuth } from "@editor/auth/UseSession";
 import { useFileThumbnail } from "@editor/hooks/useFileThumbnail";
 import { usePdfAccess } from "@editor/hooks/usePdfAccess";
-import { Tooltip as StirlingTooltip } from "@editor/components/shared/Tooltip";
+import { Tooltip as NordPDFTooltip } from "@editor/components/shared/Tooltip";
 import DocumentThumbnail from "@editor/components/shared/filePreview/DocumentThumbnail";
 import { LARGE_PDF_PARSE_LIMIT } from "@editor/utils/thumbnailUtils";
 import { FileEditorStatusDot } from "@editor/components/fileEditor/FileEditorStatusDot";
@@ -49,7 +49,7 @@ import { useToolEligibleFileIds } from "@editor/contexts/ToolFileEligibilityCont
 import { useDamagedFileRepair } from "@editor/contexts/DamagedFileRepairContext";
 
 interface FileEditorThumbnailProps {
-  file: StirlingFileStub;
+  file: NordPDFFileStub;
   index: number;
   totalFiles: number;
   onCloseFile: (fileId: FileId) => void;
@@ -249,7 +249,7 @@ const FileEditorThumbnail = ({
       const saved = await renameStoredFile(
         file,
         name,
-        fileActions.updateStirlingFileStub,
+        fileActions.updateNordPDFFileStub,
       );
       if (!saved) {
         throw new Error(
@@ -765,7 +765,7 @@ const FileEditorThumbnail = ({
             onRename={renameFile}
           />
           {pdfAccess?.encrypted && (
-            <StirlingTooltip
+            <NordPDFTooltip
               content={t(
                 "encryptedPdfUnlock.sessionSuccessBody",
                 "Unlocked for this session. Password protection is retained.",
@@ -786,7 +786,7 @@ const FileEditorThumbnail = ({
               >
                 <Icon name="lock-open" size={14} />
               </span>
-            </StirlingTooltip>
+            </NordPDFTooltip>
           )}
           <PolicyBadges policies={policies} className={styles.fileNameBadges} />
         </p>

@@ -19,7 +19,7 @@ import React, { useEffect, useMemo, useRef, useState, memo } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { useSignatureFieldPicker } from "@editor/contexts/SignatureFieldPickerContext";
-import { isStirlingFile } from "@editor/types/fileContext";
+import { isNordPDFFile } from "@editor/types/fileContext";
 import "@editor/components/viewer/SignatureFieldOverlay.css";
 import {
   renderSignatureFieldAppearances,
@@ -155,7 +155,7 @@ function SignatureFieldOverlayInner({
   const staleNames = useStaleBakedFieldNames();
   const { pick } = useSignatureFieldPicker();
   const sourceFileId =
-    pdfSource && isStirlingFile(pdfSource) ? pdfSource.fileId : null;
+    pdfSource && isNordPDFFile(pdfSource) ? pdfSource.fileId : null;
   const [fields, setFields] = useState<ResolvedSignatureField[]>([]);
 
   useEffect(() => {

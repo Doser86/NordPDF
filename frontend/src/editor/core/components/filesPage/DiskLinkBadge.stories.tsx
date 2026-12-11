@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DiskLinkBadge } from "@editor/components/filesPage/DiskLinkBadge";
-import type { StirlingFileStub } from "@editor/types/fileContext";
+import type { NordPDFFileStub } from "@editor/types/fileContext";
 import type { FileId } from "@editor/types/file";
 
 /** The healthy and never-on-disk cases are here because they must render nothing;
@@ -13,7 +13,7 @@ const meta: Meta<typeof DiskLinkBadge> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function stub(overrides: Partial<StirlingFileStub>): StirlingFileStub {
+function stub(overrides: Partial<NordPDFFileStub>): NordPDFFileStub {
   return {
     id: "story-file" as FileId,
     name: "quarterly-report.pdf",

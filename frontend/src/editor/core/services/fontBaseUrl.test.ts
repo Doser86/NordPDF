@@ -19,8 +19,8 @@ describe("getFontBaseUrl", () => {
   });
 
   it("keeps a context-path prefix", () => {
-    mockedApiBase.mockReturnValue("/stirling/");
-    expect(getFontBaseUrl()).toBe(`${window.location.origin}/stirling/fonts`);
+    mockedApiBase.mockReturnValue("/nordpdf/");
+    expect(getFontBaseUrl()).toBe(`${window.location.origin}/nordpdf/fonts`);
   });
 
   it("keeps an absolute API origin", () => {
