@@ -22,6 +22,7 @@ import type {
   PageMeasureScales,
   PagePoint,
 } from "../utils/measurementTypes";
+import { DEFAULT_GROUP_COLOR } from "../utils/measurementRows";
 import { polygonArea, polygonPerimeter, polylineLength, rectanglePoints } from "../utils/measurementArea";
 import { convertLength, formatMeasurement, type LengthUnit } from "@editor/utils/measurementUnits";
 import { validateMeasurement } from "@editor/utils/measurementUtils";
@@ -345,6 +346,8 @@ export const RulerOverlay = React.forwardRef<
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [menu, setMenu] = useState<{id:string;x:number;y:number}|null>(null);
+  const [menuShowsGroups, setMenuShowsGroups] = useState(false);
+  useEffect(() => { setMenuShowsGroups(false); }, [menu]);
   const [moveId, setMoveId] = useState<string | null>(null);
   const moveIdRef = useRef<string | null>(null);
   const [snapPoint, setSnapPoint] = useState<PagePoint | null>(null);
@@ -1349,7 +1352,7 @@ export const RulerOverlay = React.forwardRef<
     const d = Math.abs(nx) * w / 2 + Math.abs(ny) * h / 2 + 3 * textZoom;
     return { x: mx + nx * d, y: my + ny * d + h / 2 };
   };
-  const areaColor = (m: Measurement | null) => groups.find(g => g.id === (m?.groupId ?? activeGroup))?.color ?? "#299bff";
+  const areaColor = (m: Measurement | null) => groups.find(g => g.id === (m?.groupId ?? activeGroup))?.color ?? DEFAULT_GROUP_COLOR;
   const areaLineWidth = (m: Measurement | null) => m?.lineWidth ?? groups.find(g => g.id === (m?.groupId ?? activeGroup))?.lineWidth ?? 2;
   const areaScale = (m: Measurement | null) => {
     const pt = m?.start ?? previewPoints[0];
@@ -1357,7 +1360,7 @@ export const RulerOverlay = React.forwardRef<
   };
   const toDisplay = (pdfLength: number, scale: MeasureScale | null, area = false) => {
     // Never present PDF paper dimensions as real-world quantities.
-    if (!scale || !Number.isFinite(scale.factor) || scale.factor <= 0) return "Kalibrer";
+    if (!scale || !Number.isFinite(scale.factor) || scale.factor <= 0) return t("measurementWorkbench.calibrate");
     const source = (scale?.unit ?? "m") as LengthUnit;
     const target = (displayUnit ?? "m") as LengthUnit;
     const units = ["mm","cm","m","km","in","ft","yd","mi"];
@@ -1423,7 +1426,7 @@ export const RulerOverlay = React.forwardRef<
               const pos = segmentLabelPos(p, q, label, 10 * textZoom, { x: cx, y: cy });
               return <text key={j} x={pos.x} y={pos.y} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={2 * textZoom}>{label}</text>;
             })}
-            {!shape.preview && raw.length>=3 && <text x={cx} y={cy+14 * textZoom} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={2 * textZoom}>Omkrets {toDisplay(polygonPerimeter(raw),scale)}</text>}
+            {!shape.preview && raw.length>=3 && <text x={cx} y={cy+14 * textZoom} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={2 * textZoom}>{t("measurementWorkbench.perimeter")} {toDisplay(polygonPerimeter(raw),scale)}</text>}
           </g>;
         })}
       </g>
@@ -1481,11 +1484,22 @@ export const RulerOverlay = React.forwardRef<
         onCycleLabelVisibilityMode={cycleLabelVisibilityMode}
       />
     </svg>
-    {menu && createPortal(<div className="ruler-overlay__menu" style={{left:Math.min(menu.x,window.innerWidth-200),top:Math.min(menu.y,window.innerHeight-150)}}>
-      {[["Flytt",()=>{moveIdRef.current=menu.id;setMoveId(menu.id);setMenu(null);}],
-        ["Endre gruppe",()=>{const chosen=window.prompt("Gruppe: "+groups.map(g=>g.name+" ("+g.id+")").join(", "),activeGroup);if(chosen && groups.some(g=>g.id===chosen)){updateMeasurements(ms=>ms.map(m=>m.id===menu.id?{...m,groupId:chosen}:m),true);}setMenu(null);}],
-        ["Slett",()=>{updateMeasurements(ms=>ms.filter(m=>m.id!==menu.id),true);setSelectedId(null);setMenu(null);}]] .map(([label,fn])=><button key={label as string} type="button" onClick={fn as ()=>void} className="ruler-overlay__menu-item">{label as string}</button>)}
-      <button type="button" onClick={()=>setMenu(null)} className="ruler-overlay__menu-item ruler-overlay__menu-item--close">Lukk</button>
+    {menu && createPortal(<div className="ruler-overlay__menu" style={{left:Math.min(menu.x,window.innerWidth-200),top:Math.min(menu.y,window.innerHeight-(menuShowsGroups ? 60 + groups.length * 34 : 150))}}>
+      {menuShowsGroups ? (<>
+        {groups.map(g=>{
+          const current = measurementsRef.current.find(m=>m.id===menu.id)?.groupId ?? "default";
+          return <button key={g.id} type="button" className="ruler-overlay__menu-item" aria-current={g.id===current}
+            onClick={()=>{updateMeasurements(ms=>ms.map(m=>m.id===menu.id?{...m,groupId:g.id}:m),true);setMenuShowsGroups(false);setMenu(null);}}>
+            <span className="ruler-overlay__menu-swatch" style={{background:g.color}} />{g.name}
+          </button>;
+        })}
+        <button type="button" onClick={()=>setMenuShowsGroups(false)} className="ruler-overlay__menu-item ruler-overlay__menu-item--close">{t("measurementWorkbench.cancel")}</button>
+      </>) : (<>
+        <button type="button" className="ruler-overlay__menu-item" onClick={()=>{moveIdRef.current=menu.id;setMoveId(menu.id);setMenu(null);}}>{t("measurementWorkbench.move")}</button>
+        <button type="button" className="ruler-overlay__menu-item" onClick={()=>setMenuShowsGroups(true)}>{t("measurementWorkbench.changeGroup")} ▸</button>
+        <button type="button" className="ruler-overlay__menu-item" onClick={()=>{updateMeasurements(ms=>ms.filter(m=>m.id!==menu.id),true);setSelectedId(null);setMenu(null);}}>{t("measurementWorkbench.delete")}</button>
+        <button type="button" onClick={()=>setMenu(null)} className="ruler-overlay__menu-item ruler-overlay__menu-item--close">{t("measurementWorkbench.close")}</button>
+      </>)}
     </div>,document.body)}
     </>
   );

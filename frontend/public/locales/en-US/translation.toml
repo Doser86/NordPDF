@@ -15603,6 +15603,12 @@ message_other = "This ZIP contains {{count}} files. Extract anyway?"
 title = "Large ZIP File"
 
 [measurementWorkbench]
+addGroup = "Add"
+cancel = "Cancel"
+renameGroup = "Rename"
+renameHint = "Right-click to rename"
+move = "Move"
+changeGroup = "Change group"
 calibrate = "Calibrate"
 general = "General"
 scaleRequired = "Select or calibrate the scale before exporting to Excel."

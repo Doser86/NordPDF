@@ -47,4 +47,5 @@ export function calculateMeasurementRows(
 
 export const MEASURE_UNITS: LengthUnit[] = ["mm", "cm", "m", "km", "in", "ft", "yd", "mi"];
 export const SCALE_OPTIONS = [1, 2, 5, 10, 20, 25, 50, 75, 100, 200, 250, 500, 1000];
-export const GROUP_COLORS = ["#299bff", "#ff9e44", "#35d29a", "#c98cff", "#ff6584", "#e6cb42"];
+export const DEFAULT_GROUP_COLOR = "#6366f1";
+export const GROUP_COLORS = [DEFAULT_GROUP_COLOR, "#f59e0b", "#10b981", "#ec4899", "#0ea5e9", "#8b5cf6"];

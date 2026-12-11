@@ -118,22 +118,26 @@ function angleDeg(a: RulerPoint, b: RulerPoint): number {
   return Math.atan2(Math.abs(b.y - a.y), Math.abs(b.x - a.x)) * (180 / Math.PI);
 }
 
+// Same number style as the rest of the measurement module (formatMeasurement): Norwegian decimal comma.
+const tall = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt2 = (value: number) => tall.format(value);
+
 function formatDist(pts: number): string {
   const mm = (pts / 72) * 25.4;
-  if (mm < 100) return `${mm.toFixed(2)} mm`;
-  if (mm < 1000) return `${(mm / 10).toFixed(2)} cm`;
-  return `${(mm / 1000).toFixed(2)} m`;
+  if (mm < 100) return `${fmt2(mm)} mm`;
+  if (mm < 1000) return `${fmt2(mm / 10)} cm`;
+  return `${fmt2(mm / 1000)} m`;
 }
 
 function formatInches(pts: number): string {
   const inches = pts / 72;
-  if (inches < 12) return `${inches.toFixed(2)} in`;
-  return `${(inches / 12).toFixed(2)} ft`;
+  if (inches < 12) return `${fmt2(inches)} in`;
+  return `${fmt2(inches / 12)} ft`;
 }
 
 function formatScaled(pts: number, scale: MeasureScale): string {
   const val = pts * scale.factor;
-  return `${val.toFixed(2)} ${scale.unit}`;
+  return `${fmt2(val)} ${scale.unit}`;
 }
 
 function scaledCross(pts: number, scale: MeasureScale): string | null {
@@ -146,11 +150,11 @@ function scaledCross(pts: number, scale: MeasureScale): string | null {
   if (isImperialUnit(scale.unit)) {
     const meters = convertUnit(valueInUnit, scale.unit, "m");
     if (meters === null) return null;
-    return `${meters.toFixed(2)} m`;
+    return `${fmt2(meters)} m`;
   } else {
     const feet = convertUnit(valueInUnit, scale.unit, "ft");
     if (feet === null) return null;
-    return `${feet.toFixed(2)} ft`;
+    return `${fmt2(feet)} ft`;
   }
 }
 
@@ -345,7 +349,7 @@ interface MeasurementLineProps {
 
 function MeasurementLine({
   id,
-  lineColor = "#1e88e5",
+  lineColor = "#6366f1",
   startS,
   endS,
   distPts,
@@ -371,7 +375,7 @@ function MeasurementLine({
 
   const { nx, ny } = preferredPerpUnit(startS, endS);
   const ang = angleDeg(startS, endS);
-  const angLabel = `∠ ${ang.toFixed(2)}°`;
+  const angLabel = `∠ ${fmt2(ang)}°`;
 
   const imperialFirst = !!measureScale && isImperialUnit(measureScale.unit);
   const displayScale = measureScale && displayUnit
@@ -625,7 +629,7 @@ function MeasurementLine({
               cx={deleteCenter.x}
               cy={deleteCenter.y}
               r={DEL_R}
-              fill="#ef5350"
+              fill="#e11d48"
               stroke="white"
               strokeWidth={1.5}
             />
@@ -673,7 +677,7 @@ function LiveLine({ startS, endS, zoom, measureScale }: LiveLineProps) {
         y1={startS.y}
         x2={endS.x}
         y2={endS.y}
-        stroke={"#1e88e5"}
+        stroke={"#6366f1"}
         strokeWidth={2}
         strokeDasharray="7 4"
         strokeLinecap="round"
@@ -684,7 +688,7 @@ function LiveLine({ startS, endS, zoom, measureScale }: LiveLineProps) {
         y1={startS.y + (ny * TICK) / 2}
         x2={startS.x - (nx * TICK) / 2}
         y2={startS.y - (ny * TICK) / 2}
-        stroke={"#1e88e5"}
+        stroke={"#6366f1"}
         strokeWidth={2}
         strokeLinecap="round"
       />
@@ -696,7 +700,7 @@ function LiveLine({ startS, endS, zoom, measureScale }: LiveLineProps) {
             width={lw}
             height={lh}
             rx={5}
-            fill={"#1e88e5"}
+            fill={"#6366f1"}
             stroke="white"
             strokeWidth={1}
           />
@@ -724,7 +728,7 @@ function LiveLine({ startS, endS, zoom, measureScale }: LiveLineProps) {
             fontWeight={500}
             style={{ userSelect: "none" }}
           >
-            {`∠ ${ang.toFixed(2)}°`}
+            {`∠ ${fmt2(ang)}°`}
           </text>
         </g>
       )}
@@ -807,7 +811,7 @@ export function RulerMeasurementLayer({
             <MeasurementLine
               key={measurement.id}
               id={measurement.id}
-              lineColor={groupColors[measurement.groupId ?? "default"] ?? groupColors.default ?? "#1e88e5"}
+              lineColor={groupColors[measurement.groupId ?? "default"] ?? groupColors.default ?? "#6366f1"}
               startS={startS}
               endS={endS}
               distPts={distPts}
@@ -837,7 +841,7 @@ export function RulerMeasurementLayer({
             cx={firstPoint.x}
             cy={firstPoint.y}
             r={RULER_DOT_RADIUS}
-            fill="#1e88e5"
+            fill="#6366f1"
             stroke="white"
             strokeWidth={2}
           />
@@ -860,7 +864,7 @@ export function RulerMeasurementLayer({
             y1={cursor.y}
             x2={cursor.x + 12}
             y2={cursor.y}
-            stroke="#1e88e5"
+            stroke="#6366f1"
             strokeWidth={1.5}
           />
           <line
@@ -868,10 +872,10 @@ export function RulerMeasurementLayer({
             y1={cursor.y - 12}
             x2={cursor.x}
             y2={cursor.y + 12}
-            stroke="#1e88e5"
+            stroke="#6366f1"
             strokeWidth={1.5}
           />
-          <circle cx={cursor.x} cy={cursor.y} r={2} fill="#1e88e5" />
+          <circle cx={cursor.x} cy={cursor.y} r={2} fill="#6366f1" />
         </g>
       )}
 
@@ -892,7 +896,7 @@ export function RulerMeasurementLayer({
               width={88}
               height={26}
               rx={5}
-              fill="rgba(239,83,80,0.9)"
+              fill="rgba(225,29,72,0.9)"
               stroke="white"
               strokeWidth={1}
             />
@@ -924,7 +928,7 @@ export function RulerMeasurementLayer({
               width={LABEL_MODE_BUTTON_WIDTH}
               height={26}
               rx={5}
-              fill="rgba(30,136,229,0.9)"
+              fill="rgba(99,102,241,0.9)"
               stroke="white"
               strokeWidth={1}
             />

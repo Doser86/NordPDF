@@ -276,3 +276,13 @@
 }
 .measurement-panel__detached { z-index: 100001; max-height: 55vh; }
 .measurement-panel__results { z-index: 100003; max-height: 65vh; padding: 12px; }
+
+.measurement-panel__inline-form { display: flex; gap: 6px; margin-top: 6px; }
+.measurement-panel__inline-input { flex: 1; min-width: 0; }
+.measurement-panel__button--primary {
+  background: var(--c-primary) !important;
+  border-color: var(--c-primary) !important;
+  color: var(--c-text-on-primary, #fff) !important;
+  font-weight: 600;
+  padding: 0 10px;
+}

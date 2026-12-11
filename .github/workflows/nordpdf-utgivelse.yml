@@ -124,10 +124,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         working-directory: desktop/dist
+        run: gh release upload "$TAG" NordPDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
+
+  readme:
+    needs: pakke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pek nedlastingsknappene i README på den nye versjonen
         run: |
-          # Version-less copies keep the README's releases/latest/download links valid for every release.
           V="${TAG#v}"
-          for f in NordPDF-"$V"-*.exe NordPDF-"$V"-*.dmg NordPDF-"$V"-*.deb; do
-            [ -e "$f" ] && cp "$f" "${f/-$V/}"
-          done
-          gh release upload "$TAG" NordPDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
+          sed -E -i \
+            -e "s#releases/download/v[0-9.]+/NordPDF-[0-9.]+-#releases/download/$TAG/NordPDF-$V-#g" \
+            -e "s#<sub>Versjon [0-9.]+ ·#<sub>Versjon $V ·#" README.md
+          if git diff --quiet; then echo "README er allerede oppdatert."; exit 0; fi
+          git config user.name "NordPDF"
+          git config user.email "nordpdf@mtn-reg.no"
+          git commit -am "README: nedlasting for $TAG"
+          git push origin HEAD:main

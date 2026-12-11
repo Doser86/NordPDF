@@ -59,3 +59,12 @@
   padding: 6px;
   color: var(--mantine-color-dimmed);
 }
+.ruler-overlay__menu-item[aria-current="true"] { font-weight: 600; }
+.ruler-overlay__menu-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}

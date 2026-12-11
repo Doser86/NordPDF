@@ -76,6 +76,23 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
   const [exportSelection,setExportSelection] = useState("all");
   const [listMenu,setListMenu] = useState<{id:string;x:number;y:number}|null>(null);
   const [groupMenu, setGroupMenu] = useState<{id:string;x:number;y:number}|null>(null);
+  // Inline inputs: Electron does not implement window.prompt, so a prompt-based dialog silently does nothing.
+  const [newGroupName, setNewGroupName] = useState<string | null>(null);
+  const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
+  const addGroup = () => {
+    const name = newGroupName?.trim();
+    if (!name) { setNewGroupName(null); return; }
+    const id = `group-${Date.now()}`;
+    onGroupsChange([...groups,{id,name,color:GROUP_COLORS[groups.length % GROUP_COLORS.length],lineWidth:2}]);
+    onActiveGroupChange(id);
+    setNewGroupName(null);
+  };
+  const commitRename = () => {
+    if (!renaming) return;
+    const name = renaming.name.trim();
+    if (name) onGroupsChange(groups.map(g=>g.id===renaming.id?{...g,name}:g));
+    setRenaming(null);
+  };
   const beginDockDrag = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!docked || event.button !== 0) return;
     if ((event.target as HTMLElement).closest('button, select, input, a, [role="button"]')) return;
@@ -301,13 +318,18 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
           {groups.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}
         </select>
         <div style={{fontSize:11,color:"var(--c-text-muted)",marginTop:5}}>{t("measurementWorkbench.groupHelp")}</div>
-        <button className="measurement-panel__button" type="button" onClick={()=>{
-          const name = window.prompt(t("measurementWorkbench.newGroupName"));
-          if (!name?.trim()) return;
-          const id = `group-${Date.now()}`;
-          onGroupsChange([...groups,{id,name:name.trim(),color:GROUP_COLORS[groups.length % GROUP_COLORS.length],lineWidth:2}]);
-          onActiveGroupChange(id);
-        }}>{t("measurementWorkbench.newGroup")}</button>
+        {newGroupName === null ? (
+          <button className="measurement-panel__button" type="button" onClick={()=>setNewGroupName("")}>{t("measurementWorkbench.newGroup")}</button>
+        ) : (
+          <div className="measurement-panel__inline-form">
+            <input className="measurement-panel__select measurement-panel__inline-input" autoFocus value={newGroupName}
+              placeholder={t("measurementWorkbench.newGroupName")} aria-label={t("measurementWorkbench.newGroupName")}
+              onChange={e=>setNewGroupName(e.target.value)}
+              onKeyDown={e=>{ e.stopPropagation(); if(e.key==="Enter") addGroup(); if(e.key==="Escape") setNewGroupName(null); }}/>
+            <button className="measurement-panel__button measurement-panel__button--primary" type="button" onClick={addGroup}>{t("measurementWorkbench.addGroup")}</button>
+            <button className="measurement-panel__button" type="button" onClick={()=>setNewGroupName(null)}>{t("measurementWorkbench.cancel")}</button>
+          </div>
+        )}
       </div>
       {groups.map(group => {
         const own = rowsByGroup.get(group.id) ?? [];
@@ -315,13 +337,22 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
         return <div key={group.id} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData("text/measurement-id");if(id)onChangeMeasurementGroup(id,group.id);}} style={{marginBottom:12}}>
           <div className="measurement-panel__group-header">
             <input type="color" aria-label={`${t("measurementWorkbench.color")} ${group.name}`} value={group.color} onChange={e=>onGroupsChange(groups.map(g=>g.id===group.id?{...g,color:e.target.value}:g))} className="measurement-panel__color"/>
+            {renaming?.id === group.id ? (
+              <input className="measurement-panel__select measurement-panel__inline-input" autoFocus value={renaming.name}
+                aria-label={t("measurementWorkbench.renameGroup")}
+                onChange={e=>setRenaming({id:group.id,name:e.target.value})}
+                onBlur={commitRename}
+                onKeyDown={e=>{ e.stopPropagation(); if(e.key==="Enter") commitRename(); if(e.key==="Escape") setRenaming(null); }}/>
+            ) : (
             <button className="measurement-panel__button measurement-panel__group-toggle" type="button"
           onClick={()=>toggleGroup(group.id)}
+          onDoubleClick={()=>setRenaming({id:group.id,name:group.name})}
           onContextMenu={e=>{e.preventDefault();e.stopPropagation();setGroupMenu({id:group.id,x:e.clientX,y:e.clientY});}}
-          title="Høyreklikk for å endre gruppenavn"
+          title={t("measurementWorkbench.renameHint")}
           >
           {collapsedGroups.includes(group.id)?"▸":"▾"} {group.name}
-        </button><button className="measurement-panel__button measurement-panel__detach" type="button" title={t("measurementWorkbench.detachGroup")} onClick={e=>detach("group",group.id,e)}>↗</button><span style={{opacity:.65}}>({own.length})</span>
+        </button>
+            )}<button className="measurement-panel__button measurement-panel__detach" type="button" title={t("measurementWorkbench.detachGroup")} onClick={e=>detach("group",group.id,e)}>↗</button><span style={{opacity:.65}}>({own.length})</span>
             <select className="measurement-panel__select measurement-panel__line-width" aria-label={`${t("measurementWorkbench.lineWidth")} ${group.name}`} title={t("measurementWorkbench.lineWidth")} value={group.lineWidth ?? 2}
               onChange={e=>onGroupsChange(groups.map(g=>g.id===group.id?{...g,lineWidth:Number(e.target.value)}:g))}
 >
@@ -337,7 +368,8 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
             {row.area && <div style={{opacity:.75}}>{t("measurementWorkbench.perimeter")}: {showLength(row.meters)}</div>}
             <select className="measurement-panel__select" aria-label={`${t("measurementWorkbench.groupFor")} ${row.label}`} value={row.groupId} onChange={e=>onChangeMeasurementGroup(row.id,e.target.value)} style={{background:"var(--c-surface-raised)",opacity:1,color:"var(--c-text-muted)",border:"none",fontSize:11}}>{groups.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select>
           </div>)}
-          {!!own.length && <div style={{fontSize:12,marginTop:5}}>{t("measurementWorkbench.areaSum")}: <b>{showArea(own.reduce((v,r)=>v+r.squareMeters,0))}</b></div>}
+          {own.some(r=>r.area) && <div style={{fontSize:12,marginTop:5}}>{t("measurementWorkbench.areaSum")}: <b>{showArea(own.filter(r=>r.area).reduce((v,r)=>v+r.squareMeters,0))}</b></div>}
+          {own.some(r=>!r.area) && <div style={{fontSize:12,marginTop:5}}>{t("measurementWorkbench.lengthTotal")}: <b>{showLength(own.filter(r=>!r.area).reduce((v,r)=>v+r.meters,0))}</b></div>}
         </div>;
       })}
       </div>
@@ -362,14 +394,10 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
             onClick={()=>{
               const target = groups.find(g=>g.id===groupMenu.id);
               setGroupMenu(null);
-              if (!target) return;
-              const next = window.prompt("Nytt gruppenavn",target.name);
-              if (next?.trim() && next.trim()!==target.name) {
-                onGroupsChange(groups.map(g=>g.id===target.id?{...g,name:next.trim()}:g));
-              }
-            }}>Endre navn</button>
+              if (target) setRenaming({id:target.id,name:target.name});
+            }}>{t("measurementWorkbench.renameGroup")}</button>
           <button type="button" className="measurement-panel__button" style={{width:"100%",textAlign:"left",marginTop:4}}
-            onClick={()=>setGroupMenu(null)}>Avbryt</button>
+            onClick={()=>setGroupMenu(null)}>{t("measurementWorkbench.cancel")}</button>
         </div>,document.body
       )}
       {listMenu && createPortal(<div role="menu" onContextMenu={e=>e.preventDefault()} onMouseDown={e=>e.stopPropagation()} style={{position:"fixed",left:Math.max(0,Math.min(listMenu.x,window.innerWidth-240)),top:Math.max(0,Math.min(listMenu.y,window.innerHeight-245)),zIndex:2147483647,backgroundColor:"var(--c-surface)",opacity:1,color:"var(--c-text)",border:"1px solid var(--c-border)",padding:9,borderRadius:7,boxShadow:"0 8px 28px #000c",width:220}}>

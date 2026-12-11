@@ -23,6 +23,8 @@ html:not(#nordpdf) {
   --p-nord-700: #4338ca;
   --nord-secondary: #8b5cf6;
   --nord-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+  /* Filled accent controls (active tool, toggles) in NordPDF indigo instead of the inherited blue */
+  --c-accent-solid: #6366f1;
 
   /* Rutenett på tegningsflaten – nøytralt og svakt */
   --nord-grid-minor: rgba(99, 102, 241, 0.05);

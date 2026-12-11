@@ -6,12 +6,12 @@
 <p align="center"><b>Gratis, privat PDF-verktøy med måling i tegninger.</b><br>Free, private PDF tool with measurement in drawings – for Windows, Mac and Linux.</p>
 
 <p align="center">
-  <a href="https://github.com/Doser86/NordPDF/releases/latest/download/NordPDF-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Last%20ned%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Last ned for Windows"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/latest/download/NordPDF-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac med Apple-prosessor"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/latest/download/NordPDF-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac med Intel"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/latest/download/NordPDF-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Last%20ned%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned for Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.0/NordPDF-0.6.0-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Last%20ned%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Last ned for Windows"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.0/NordPDF-0.6.0-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac med Apple-prosessor"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.0/NordPDF-0.6.0-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac med Intel"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.0/NordPDF-0.6.0-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Last%20ned%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned for Linux (.deb)"></a>
 </p>
-<p align="center"><sub><a href="https://github.com/Doser86/NordPDF/releases/latest">Siste versjon og hva som er nytt</a> · <a href="https://github.com/Doser86/NordPDF/releases">Alle versjoner</a> · <a href="#installering">Installering</a> · <a href="#english">English</a></sub></p>
+<p align="center"><sub>Versjon 0.6.0 · <a href="https://github.com/Doser86/NordPDF/releases/latest">Hva er nytt</a> · <a href="https://github.com/Doser86/NordPDF/releases">Alle versjoner</a> · <a href="#installering">Installering</a> · <a href="#english">English</a></sub></p>
 
 ![NordPDF – måling i en tegning](docs/skjermbilder/maling.png)
 
