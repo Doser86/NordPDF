@@ -6,77 +6,77 @@
   },
   "byTool": {
     "certSign": {
-      "image": "/og_images/certSign.png",
+      "image": "/og_images/home.png",
       "title": "Sign PDF with a Certificate - NordPDF",
       "description": "Sign PDF documents using digital certificates"
     },
     "sign": {
-      "image": "/og_images/sign.png",
+      "image": "/og_images/home.png",
       "title": "Sign PDF - NordPDF",
       "description": "Adds signature to PDF by drawing, text or image"
     },
     "addText": {
-      "image": "/og_images/add-text.png",
+      "image": "/og_images/home.png",
       "title": "Add Text to PDF - NordPDF",
       "description": "Add custom text anywhere in your PDF"
     },
     "addPassword": {
-      "image": "/og_images/add-password.png",
+      "image": "/og_images/home.png",
       "title": "Password Protect PDF - NordPDF",
       "description": "Add password protection and restrictions to PDF files"
     },
     "removePassword": {
-      "image": "/og_images/remove-password.png",
+      "image": "/og_images/home.png",
       "title": "Remove PDF Password - NordPDF",
       "description": "Remove the opening password, permissions password, or both."
     },
     "removePages": {
-      "image": "/og_images/remove.png",
+      "image": "/og_images/home.png",
       "title": "Delete Pages from PDF - NordPDF",
       "description": "Remove specific pages from a PDF document"
     },
     "removeBlanks": {
-      "image": "/og_images/remove-blank-pages.png",
+      "image": "/og_images/home.png",
       "title": "Remove Blank Pages from PDF - NordPDF",
       "description": "Remove blank pages from PDF documents"
     },
     "removeAnnotations": {
-      "image": "/og_images/remove-annotations.png",
+      "image": "/og_images/home.png",
       "title": "Remove Annotations from PDF - NordPDF",
       "description": "Remove annotations and comments from PDF documents"
     },
     "removeImage": {
-      "image": "/og_images/remove-image.png",
+      "image": "/og_images/home.png",
       "title": "Remove Images from PDF - NordPDF",
       "description": "Remove all images from a PDF document"
     },
     "changePermissions": {
-      "image": "/og_images/change-permissions.png",
+      "image": "/og_images/home.png",
       "title": "Change PDF Permissions - NordPDF",
       "description": "Change document restrictions and permissions"
     },
     "watermark": {
-      "image": "/og_images/add-watermark.png",
+      "image": "/og_images/home.png",
       "title": "Add Watermark to PDF - NordPDF",
       "description": "Add a custom watermark to your PDF document."
     },
     "sanitize": {
-      "image": "/og_images/sanitize.png",
+      "image": "/og_images/home.png",
       "title": "Sanitize PDF - NordPDF",
       "description": "Remove potentially harmful elements from PDF files"
     },
     "split": {
-      "image": "/og_images/split.png",
+      "image": "/og_images/home.png",
       "title": "Split PDF - NordPDF",
       "description": "Split PDFs into multiple documents"
     },
     "merge": {
-      "image": "/og_images/mergePdfs.png",
+      "image": "/og_images/home.png",
       "title": "Merge PDF - NordPDF",
       "description": "Merge multiple PDFs into a single document"
     },
     "convert": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF Converter - NordPDF",
       "description": "Convert files to and from PDF format"
     },
@@ -86,17 +86,17 @@
       "description": "Convert PDFs to the PDF/A archival standard for long-term preservation"
     },
     "ocr": {
-      "image": "/og_images/ocr.png",
+      "image": "/og_images/home.png",
       "title": "OCR PDF - NordPDF",
       "description": "Extract text from scanned PDFs using Optical Character Recognition"
     },
     "addImage": {
-      "image": "/og_images/add-image.png",
+      "image": "/og_images/home.png",
       "title": "Add Image to PDF - NordPDF",
       "description": "Add images anywhere in your PDF"
     },
     "rotate": {
-      "image": "/og_images/rotate.png",
+      "image": "/og_images/home.png",
       "title": "Rotate PDF - NordPDF",
       "description": "Easily rotate your PDFs."
     },
@@ -106,87 +106,87 @@
       "description": "Detect each page's orientation and rotate it upright automatically."
     },
     "annotate": {
-      "image": "/og_images/annotate.png",
+      "image": "/og_images/home.png",
       "title": "Annotate PDF - NordPDF",
       "description": "Highlight, draw, add notes, and shapes directly in the viewer"
     },
     "scannerImageSplit": {
-      "image": "/og_images/detect-split-scanned-photos.png",
+      "image": "/og_images/home.png",
       "title": "Split Scanned Photos - NordPDF",
       "description": "Detect and split scanned photos into separate pages"
     },
     "editTableOfContents": {
-      "image": "/og_images/edit-table-of-contents.png",
+      "image": "/og_images/home.png",
       "title": "Edit PDF Bookmarks - NordPDF",
       "description": "Add or edit bookmarks and table of contents in PDF documents"
     },
     "autoRename": {
-      "image": "/og_images/auto-rename-pdf-file.png",
+      "image": "/og_images/home.png",
       "title": "Auto Rename PDF Files - NordPDF",
       "description": "Automatically rename PDF files based on their content"
     },
     "pageLayout": {
-      "image": "/og_images/multi-page-layout.png",
+      "image": "/og_images/home.png",
       "title": "PDF Multi-Page Layout - NordPDF",
       "description": "Merge multiple pages of a PDF document into a single page"
     },
     "scalePages": {
-      "image": "/og_images/adjust-page-size-scale.png",
+      "image": "/og_images/home.png",
       "title": "Resize PDF Pages - NordPDF",
       "description": "Change the size/scale of a page and/or its contents."
     },
     "adjustContrast": {
-      "image": "/og_images/adjust-colors-contrast.png",
+      "image": "/og_images/home.png",
       "title": "Adjust PDF Colors and Contrast - NordPDF",
       "description": "Adjust colors and contrast of PDF documents"
     },
     "crop": {
-      "image": "/og_images/cropPdf.png",
+      "image": "/og_images/home.png",
       "title": "Crop PDF - NordPDF",
       "description": "Crop a PDF to reduce its size (maintains text!)"
     },
     "pdfToSinglePage": {
-      "image": "/og_images/single-large-page.png",
+      "image": "/og_images/home.png",
       "title": "Combine PDF into a Single Page - NordPDF",
       "description": "Merges all PDF pages into one large single page"
     },
     "repair": {
-      "image": "/og_images/repair.png",
+      "image": "/og_images/home.png",
       "title": "Repair PDF - NordPDF",
       "description": "Repair corrupted or damaged PDF files"
     },
     "compare": {
-      "image": "/og_images/compare.png",
+      "image": "/og_images/home.png",
       "title": "Compare PDF Files - NordPDF",
       "description": "Compare two PDF documents and highlight differences"
     },
     "addPageNumbers": {
-      "image": "/og_images/add-page-numbers.png",
+      "image": "/og_images/home.png",
       "title": "Add Page Numbers to PDF - NordPDF",
       "description": "Add Page numbers throughout a document in a set location"
     },
     "redact": {
-      "image": "/og_images/redact.png",
+      "image": "/og_images/home.png",
       "title": "Redact PDF - NordPDF",
       "description": "Permanently remove sensitive information from PDF documents"
     },
     "flatten": {
-      "image": "/og_images/flatten.png",
+      "image": "/og_images/home.png",
       "title": "Flatten PDF - NordPDF",
       "description": "Remove all interactive elements and forms from a PDF"
     },
     "removeCertSign": {
-      "image": "/og_images/remove-certificate-sign.png",
+      "image": "/og_images/home.png",
       "title": "Remove PDF Certificate Signature - NordPDF",
       "description": "Remove digital signature from PDF documents"
     },
     "unlockPDFForms": {
-      "image": "/og_images/unlock-pdf-forms.png",
+      "image": "/og_images/home.png",
       "title": "Unlock PDF Forms - NordPDF",
       "description": "Remove read-only property of form fields in a PDF document."
     },
     "compress": {
-      "image": "/og_images/compress.png",
+      "image": "/og_images/home.png",
       "title": "Compress PDF - NordPDF",
       "description": "Compress PDFs to reduce their file size."
     },
@@ -196,27 +196,27 @@
       "description": "Identify what kind of document this is and tag it."
     },
     "extractPages": {
-      "image": "/og_images/extract-pages.png",
+      "image": "/og_images/home.png",
       "title": "Extract PDF Pages - NordPDF",
       "description": "Extract specific pages from a PDF document"
     },
     "reorganizePages": {
-      "image": "/og_images/reorganize-pages.png",
+      "image": "/og_images/home.png",
       "title": "Organize PDF Pages - NordPDF",
       "description": "Rearrange, duplicate, or delete PDF pages with visual drag-and-drop control."
     },
     "extractImages": {
-      "image": "/og_images/extract-images.png",
+      "image": "/og_images/home.png",
       "title": "Extract Images from PDF - NordPDF",
       "description": "Extract images from PDF documents"
     },
     "addStamp": {
-      "image": "/og_images/add-stamp.png",
+      "image": "/og_images/home.png",
       "title": "Add Stamp to PDF - NordPDF",
       "description": "Add text or add image stamps at set locations"
     },
     "addAttachments": {
-      "image": "/og_images/add-attachments.png",
+      "image": "/og_images/home.png",
       "title": "Manage PDF Attachments - NordPDF",
       "description": "View, add, extract, rename, or delete embedded PDF attachments"
     },
@@ -226,17 +226,17 @@
       "description": "Bundle multiple files into an Adobe PDF Portfolio"
     },
     "changeMetadata": {
-      "image": "/og_images/change-metadata.png",
+      "image": "/og_images/home.png",
       "title": "Edit PDF Metadata - NordPDF",
       "description": "Change/Remove/Add metadata from a PDF document"
     },
     "overlayPdfs": {
-      "image": "/og_images/overlay-pdfs.png",
+      "image": "/og_images/home.png",
       "title": "Overlay PDFs - NordPDF",
       "description": "A free, private PDF editor you can run on any infrastructure."
     },
     "getPdfInfo": {
-      "image": "/og_images/get-all-info-on-pdf.png",
+      "image": "/og_images/home.png",
       "title": "PDF Info and Metadata Viewer - NordPDF",
       "description": "Grabs any and all information possible on PDFs"
     },
@@ -246,37 +246,37 @@
       "description": "Check a PDF against PDF/UA, then tag and describe what screen readers miss"
     },
     "validateSignature": {
-      "image": "/og_images/validate-pdf-signature.png",
+      "image": "/og_images/home.png",
       "title": "Validate PDF Signature - NordPDF",
       "description": "Verify digital signatures and certificates in PDF documents"
     },
     "timestampPdf": {
-      "image": "/og_images/timestamp-pdf.png",
+      "image": "/og_images/home.png",
       "title": "Timestamp PDF - NordPDF",
       "description": "Add an RFC 3161 document timestamp to prove when your PDF existed"
     },
     "replaceColor": {
-      "image": "/og_images/replace-and-invert-color.png",
+      "image": "/og_images/home.png",
       "title": "Replace and Invert PDF Colors - NordPDF",
       "description": "Replace or invert colors in PDF documents"
     },
     "showJS": {
-      "image": "/og_images/show-javascript.png",
+      "image": "/og_images/home.png",
       "title": "Show JavaScript in PDF - NordPDF",
       "description": "Extract and display JavaScript code from PDF documents"
     },
     "bookletImposition": {
-      "image": "/og_images/booklet-imposition.png",
+      "image": "/og_images/home.png",
       "title": "Create a PDF Booklet - NordPDF",
       "description": "Create booklets with proper page ordering and multi-page layout for printing and binding"
     },
     "pdfTextEditor": {
-      "image": "/og_images/pdf-text-editor.png",
+      "image": "/og_images/home.png",
       "title": "Edit PDF Text - NordPDF",
       "description": "Review and edit text and images in PDFs with grouped text editing and PDF regeneration"
     },
     "formFill": {
-      "image": "/og_images/form-fill.png",
+      "image": "/og_images/home.png",
       "title": "Fill PDF Forms - NordPDF",
       "description": "Fill, create, edit, and delete PDF form fields with a visual editor"
     },
@@ -286,40 +286,40 @@
       "description": "Automatically detect form fields with AI and make your PDF fillable."
     },
     "multiTool": {
-      "image": "/og_images/multi-tool.png",
+      "image": "/og_images/home.png",
       "title": "PDF Page Editor - NordPDF",
       "description": "Use multiple tools on a single PDF document"
     },
     "read": {
-      "image": "/og_images/read.png",
+      "image": "/og_images/home.png",
       "title": "PDF Viewer - NordPDF",
       "description": "View and annotate PDFs. Highlight text, draw, or insert comments for review and collaboration."
     },
     "automate": {
-      "image": "/og_images/automate.png",
+      "image": "/og_images/home.png",
       "title": "PDF Workflow Automation - NordPDF",
       "description": "Build multi-step workflows by chaining together PDF actions. Ideal for recurring tasks."
     },
     "devApi": {
-      "image": "/og_images/dev-api.png",
+      "image": "/og_images/home.png",
       "title": "API - NordPDF",
       "description": "Link to API documentation",
       "noindex": true
     },
     "devFolderScanning": {
-      "image": "/og_images/dev-folder-scanning.png",
+      "image": "/og_images/home.png",
       "title": "Automated Folder Scanning - NordPDF",
       "description": "Link to automated folder scanning guide",
       "noindex": true
     },
     "devSsoGuide": {
-      "image": "/og_images/dev-sso-guide.png",
+      "image": "/og_images/home.png",
       "title": "SSO Guide - NordPDF",
       "description": "Link to SSO guide",
       "noindex": true
     },
     "devAirgapped": {
-      "image": "/og_images/dev-airgapped.png",
+      "image": "/og_images/home.png",
       "title": "Air-gapped Setup - NordPDF",
       "description": "Link to air-gapped setup guide",
       "noindex": true
@@ -703,92 +703,92 @@
       "noindex": true
     },
     "/pdf-to-word": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to Word Converter - NordPDF",
       "description": "Convert PDF files into editable Microsoft Word (DOCX) documents. Free, fast, and private - no signup or email required."
     },
     "/pdf-to-xlsx": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to Excel Converter - NordPDF",
       "description": "Convert PDF tables into editable Microsoft Excel (XLSX) spreadsheets. Free, fast, and private."
     },
     "/pdf-to-csv": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to CSV Converter - NordPDF",
       "description": "Extract tables from PDF files into CSV data. Free, fast, and private - no signup required."
     },
     "/pdf-to-img": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to Image Converter - NordPDF",
       "description": "Convert PDF pages into high-quality JPG or PNG images. Free and private, right in your browser."
     },
     "/pdf-to-presentation": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to PowerPoint Converter - NordPDF",
       "description": "Convert PDF files into editable PowerPoint (PPTX) presentations. Free, fast, and private."
     },
     "/pdf-to-text": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to Text Converter - NordPDF",
       "description": "Extract plain text from PDF documents. Free, fast, and private - no signup or email required."
     },
     "/pdf-to-markdown": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to Markdown Converter - NordPDF",
       "description": "Convert PDF documents into clean Markdown text. Free and private, right in your browser."
     },
     "/pdf-to-html": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to HTML Converter - NordPDF",
       "description": "Convert PDF documents into HTML web pages. Free and private, right in your browser."
     },
     "/pdf-to-xml": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to XML Converter - NordPDF",
       "description": "Convert PDF documents into structured XML. Free, fast, and private."
     },
     "/img-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "Image to PDF Converter - NordPDF",
       "description": "Convert JPG, PNG, and other images into a single PDF document. Free, fast, and private."
     },
     "/html-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "HTML to PDF Converter - NordPDF",
       "description": "Convert HTML files and web pages into PDF documents. Free, fast, and private."
     },
     "/markdown-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "Markdown to PDF Converter - NordPDF",
       "description": "Convert Markdown files into polished PDF documents. Free and private, right in your browser."
     },
     "/eml-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "Email (EML) to PDF Converter - NordPDF",
       "description": "Convert email (EML) files into PDF documents. Free, fast, and private - no signup required."
     },
     "/file-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "File to PDF Converter - NordPDF",
       "description": "Convert Word, Excel, PowerPoint, and more into PDF documents. Free, fast, and private."
     },
     "/cbr-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "CBR to PDF Converter - NordPDF",
       "description": "Convert CBR comic book archives into PDF documents. Free and private, right in your browser."
     },
     "/pdf-to-cbr": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to CBR Converter - NordPDF",
       "description": "Convert PDF documents into CBR comic book archives. Free and private."
     },
     "/cbz-to-pdf": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "CBZ to PDF Converter - NordPDF",
       "description": "Convert CBZ comic book archives into PDF documents. Free and private."
     },
     "/pdf-to-cbz": {
-      "image": "/og_images/convert.png",
+      "image": "/og_images/home.png",
       "title": "PDF to CBZ Converter - NordPDF",
       "description": "Convert PDF documents into CBZ comic book archives. Free and private."
     }

@@ -670,9 +670,9 @@ description = "Nakonfigurujte úložiště dočasných souborů a chování či�
 label = "Správa dočasných souborů"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Základní adresář pro dočasné soubory (ponechte prázdné pro výchozí: java.io.tmpdir/stirling-pdf)"
+description = "Základní adresář pro dočasné soubory (ponechte prázdné pro výchozí: java.io.tmpdir/nordpdf)"
 label = "Základní dočasný adresář"
-placeholder = "Výchozí: java.io.tmpdir/stirling-pdf"
+placeholder = "Výchozí: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Jak často spouštět čištění (v minutách)"
@@ -861,7 +861,7 @@ description = "Časový limit pro standardní AI požadavky na engine."
 label = "Časový limit požadavku (sekundy)"
 
 [admin.settings.ai.general.url]
-description = "Interní URL Python AI enginu, např. http://stirling-pdf-engine:5001."
+description = "Interní URL Python AI enginu, např. http://nordpdf-engine:5001."
 label = "URL AI enginu"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Nepodařilo se otevřít prohlížeč. Chcete-li propojit účet, 
 [portal.accountLink.panel]
 instancesSub = "Self-hosted servery připojené ke stejnému týmu."
 instancesTitle = "Připojené instance"
-manageCloud = "Spravovat na stirling.com"
+manageCloud = "Spravovat na NordPDF"
 otherInstancesSub = "Další samostatně hostované servery připojené ke stejnému týmu ve NordPDF Cloud."
 otherInstancesTitle = "Další připojené instance"
 revokeError = "Instanci se nepodařilo odvolat"
@@ -9230,7 +9230,7 @@ label = "Klíč služebního účtu (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Volitelné. S delegováním na úrovni domény jde o uživatele, jehož Drive se používá (vyhrazený bot uživatel funguje dál, i když lidé odcházejí). Prázdné zpřístupní pouze sdílené disky a složky sdílené se služebním účtem."
 label = "Jednat jako uživatel"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Self-hosted v síti bez přístupu k internetu."
 
 [portal.enterprise.options.cloud]
 more = "Dokumentace ke NordPDF Cloud"
-point1 = "Váš tým se přihlašuje na stirling.com/app"
+point1 = "Váš tým se přihlašuje na NordPDF"
 point2 = "Běží na AWS, uložené soubory jsou šifrované při uložení"
 point3 = "Jednotné přihlášení přes vašeho poskytovatele identity vyžaduje self-hosting"
 tagline = "Hostované pro vás, bez potřeby cokoliv instalovat."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Vytvořte účty na <code>/settings/people</code>, nebo připo
 title = "Přidejte své lidi"
 
 [portal.enterprise.setup.signIn]
-body = "Otevřete <code>http://your-server:8080</code> a přihlaste se pomocí <code>admin</code> / <code>stirling</code>. Hned budete vyzváni ke změně hesla."
-bodyAirgap = "Otevřete <code>http://your-server:8080</code> a přihlaste se pomocí <code>admin</code> / <code>stirling</code>, změňte heslo a poté zkontrolujte, že <code>/settings/adminPlan</code> ukazuje vaši licenci jako aktivní."
+body = "Otevřete <code>http://your-server:8080</code> a přihlaste se pomocí <code>admin</code> / <code>nordpdf</code>. Hned budete vyzváni ke změně hesla."
+bodyAirgap = "Otevřete <code>http://your-server:8080</code> a přihlaste se pomocí <code>admin</code> / <code>nordpdf</code>, změňte heslo a poté zkontrolujte, že <code>/settings/adminPlan</code> ukazuje vaši licenci jako aktivní."
 title = "Přihlaste se jako admin"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "Nainstalovat NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Spusťte oficiální image na svém serveru."
-note = "Otevře se na :8080. Výchozí přihlášení: admin / stirling."
+note = "Otevře se na :8080. Výchozí přihlášení: admin / nordpdf."
 tagline = "Spusťte server v kontejneru"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Spusťte .jar na bare metal serveru."
 downloadBtn = "Stáhnout .jar"
-note = "Vyžaduje Java 21+. Otevře se na :8080; výchozí přihlášení admin / stirling."
+note = "Vyžaduje Java 21+. Otevře se na :8080; výchozí přihlášení admin / nordpdf."
 runLabel = "Poté jej spusťte"
 tagline = "Spusťte .jar na bare metal serveru"
 title = "Ruční nastavení serveru"
@@ -10754,7 +10754,7 @@ label = "Hlavičky"
 
 [portal.policies.operations.fields.index]
 label = "Index"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Klíč issue"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Uživatelské jméno Nextcloud"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Informuje prostor, že zásada zpracovala dokument."

@@ -38,8 +38,8 @@ export default function Footer({
   const { showCookiePreferences } = useCookieConsent();
 
   // Default URLs
-  const defaultTermsUrl = "https://www.stirling.com/terms-conditions";
-  const defaultPrivacyUrl = "https://www.stirling.com/privacy-policy";
+  const defaultTermsUrl = "";
+  const defaultPrivacyUrl = "";
 
   // Use provided URLs or fall back to defaults
   const finalTermsUrl = finalTermsAndConditions || defaultTermsUrl;
@@ -88,15 +88,7 @@ export default function Footer({
           className="footer-link px-3"
           target="_blank"
           rel="noopener noreferrer"
-          href="https://discord.gg/Cn8pWhQRxZ"
-        >
-          {t("footer.discord", "Discord")}
-        </a>
-        <a
-          className="footer-link px-3"
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://github.com/Stirling-Tools/Stirling-PDF"
+          href="https://github.com/Doser86/NordPDF"
         >
           {t("footer.issues", "GitHub")}
         </a>

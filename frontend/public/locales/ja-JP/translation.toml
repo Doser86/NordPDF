@@ -670,9 +670,9 @@ description = "一時ファイルの保存場所とクリーンアップ動作�
 label = "一時ファイル管理"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "一時ファイルのベースディレクトリ（空欄で既定: java.io.tmpdir/stirling-pdf）"
+description = "一時ファイルのベースディレクトリ（空欄で既定: java.io.tmpdir/nordpdf）"
 label = "ベース一時ディレクトリ"
-placeholder = "既定: java.io.tmpdir/stirling-pdf"
+placeholder = "既定: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "クリーンアップを実行する頻度（分）"
@@ -861,7 +861,7 @@ description = "エンジンへの標準 AI リクエストのタイムアウト�
 label = "リクエストタイムアウト（秒）"
 
 [admin.settings.ai.general.url]
-description = "Python AI エンジンの内部 URL。例: http://stirling-pdf-engine:5001。"
+description = "Python AI エンジンの内部 URL。例: http://nordpdf-engine:5001。"
 label = "AI エンジン URL"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "ブラウザーを開けませんでした。アカウントをリ
 [portal.accountLink.panel]
 instancesSub = "同じチームに接続されたセルフホストサーバー。"
 instancesTitle = "接続済みインスタンス"
-manageCloud = "stirling.com で管理"
+manageCloud = "NordPDF で管理"
 otherInstancesSub = "NordPDF Cloud で同じチームに接続されている他のセルフホストサーバー。"
 otherInstancesTitle = "他の接続済みインスタンス"
 revokeError = "インスタンスを取り消せませんでした"
@@ -9230,7 +9230,7 @@ label = "サービスアカウントキー (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "任意。ドメイン全体の委任がある場合、この接続が動作する Drive のユーザー（人の異動に影響されない専用ボットユーザー推奨）。空欄の場合はサービスアカウントに共有された共有ドライブとフォルダのみに到達します。"
 label = "代理ユーザー"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "インターネット非接続ネットワークでのセルフホス
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud のドキュメント"
-point1 = "stirling.com/app でチームがサインイン"
+point1 = "NordPDF でチームがサインイン"
 point2 = "AWS 上で稼働し、保管ファイルは暗号化"
 point3 = "自社の IdP でのシングルサインオンはセルフホストが必要"
 tagline = "インストール不要でホスティング提供。"
@@ -9735,8 +9735,8 @@ bodySelfHosted = "<code>/settings/people</code> でアカウントを作成す�
 title = "メンバーを追加"
 
 [portal.enterprise.setup.signIn]
-body = "<code>http://your-server:8080</code> を開き、<code>admin</code> / <code>stirling</code> でサインインします。すぐに新しいパスワードの設定を求められます。"
-bodyAirgap = "<code>http://your-server:8080</code> を開き、<code>admin</code> / <code>stirling</code> でサインインして新しいパスワードを設定し、<code>/settings/adminPlan</code> にライセンスが有効と表示されることを確認してください。"
+body = "<code>http://your-server:8080</code> を開き、<code>admin</code> / <code>nordpdf</code> でサインインします。すぐに新しいパスワードの設定を求められます。"
+bodyAirgap = "<code>http://your-server:8080</code> を開き、<code>admin</code> / <code>nordpdf</code> でサインインして新しいパスワードを設定し、<code>/settings/adminPlan</code> にライセンスが有効と表示されることを確認してください。"
 title = "管理者としてサインイン"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "NordPDF Editor をインストール"
 
 [portal.home.download.docker]
 detailBody = "公式イメージをサーバーで実行します。"
-note = ":8080 で開きます。デフォルトログイン: admin / stirling。"
+note = ":8080 で開きます。デフォルトログイン: admin / nordpdf。"
 tagline = "コンテナでサーバーを実行"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = ".jar をベアメタルサーバーで実行します。"
 downloadBtn = ".jar をダウンロード"
-note = "Java 21+ が必要です。:8080 で開きます。デフォルトログインは admin / stirling です。"
+note = "Java 21+ が必要です。:8080 で開きます。デフォルトログインは admin / nordpdf です。"
 runLabel = "次に実行"
 tagline = ".jar をベアメタルサーバーで実行"
 title = "手動サーバーセットアップ"
@@ -10754,7 +10754,7 @@ label = "ヘッダー"
 
 [portal.policies.operations.fields.index]
 label = "インデックス"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "課題キー"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud ユーザー名"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "ポリシーがドキュメントを処理したことをスペースに通知します。"

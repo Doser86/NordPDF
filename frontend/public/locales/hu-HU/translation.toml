@@ -670,9 +670,9 @@ description = "Ideiglenes fájltárolás és takarítási viselkedés konfigurá
 label = "Ideiglenes fájlok kezelése"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Alapkönyvtár az ideiglenes fájlokhoz (hagyja üresen az alapértelmezettért: java.io.tmpdir/stirling-pdf)"
+description = "Alapkönyvtár az ideiglenes fájlokhoz (hagyja üresen az alapértelmezettért: java.io.tmpdir/nordpdf)"
 label = "Alap ideiglenes könyvtár"
-placeholder = "Alapértelmezett: java.io.tmpdir/stirling-pdf"
+placeholder = "Alapértelmezett: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "A takarítás futtatásának gyakorisága (percekben)"
@@ -861,7 +861,7 @@ description = "Időtúllépés a motorhoz intézett szabványos AI-kérésekhez.
 label = "Kérés időtúllépése (másodperc)"
 
 [admin.settings.ai.general.url]
-description = "A Python AI-motor belső URL-je, pl. http://stirling-pdf-engine:5001."
+description = "A Python AI-motor belső URL-je, pl. http://nordpdf-engine:5001."
 label = "AI-motor URL"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Nem sikerült megnyitni a böngészőt. Nyissa meg a Használat é
 [portal.accountLink.panel]
 instancesSub = "Ugyanahhoz a csapathoz csatlakoztatott saját üzemeltetésű szerverek."
 instancesTitle = "Csatlakoztatott példányok"
-manageCloud = "Kezelés a stirling.com oldalon"
+manageCloud = "Kezelés a NordPDF oldalon"
 otherInstancesSub = "Ugyanahhoz a csapathoz csatlakoztatott más saját üzemeltetésű szerverek a NordPDF Cloudban."
 otherInstancesTitle = "Más csatlakoztatott példányok"
 revokeError = "Nem sikerült visszavonni a példányt"
@@ -9230,7 +9230,7 @@ label = "Szolgáltatásfiók kulcs (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Opcionális. Domain-wide delegation esetén az a felhasználó, akinek a Drive-jaként működik (egy dedikált botfelhasználó akkor is működik, ha valaki kilép). Üresen hagyva csak megosztott meghajtókat és a szolgáltatásfiókkal megosztott mappákat éri el."
 label = "Eljár mint felhasználó"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Önálló hosztolás internetkapcsolat nélküli hálózaton."
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud dokumentáció"
-point1 = "A csapata a stirling.com/app címen jelentkezik be"
+point1 = "A csapata a NordPDF címen jelentkezik be"
 point2 = "AWS-en fut, a tárolt fájlok titkosítva vannak nyugalmi állapotban"
 point3 = "A saját identitásszolgáltatón át történő single sign-on önálló hosztolást igényel"
 tagline = "Ön helyett hosztolva, telepítés nélkül."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Hozzon létre fiókokat a <code>/settings/people</code> oldalo
 title = "Emberek hozzáadása"
 
 [portal.enterprise.setup.signIn]
-body = "Nyissa meg a <code>http://your-server:8080</code> címet, és jelentkezzen be a <code>admin</code> / <code>stirling</code> adatokkal. Azonnal új jelszót kell választania."
-bodyAirgap = "Nyissa meg a <code>http://your-server:8080</code> címet, jelentkezzen be a <code>admin</code> / <code>stirling</code> adatokkal, válasszon új jelszót, majd ellenőrizze, hogy a <code>/settings/adminPlan</code> az aktív licencet mutatja."
+body = "Nyissa meg a <code>http://your-server:8080</code> címet, és jelentkezzen be a <code>admin</code> / <code>nordpdf</code> adatokkal. Azonnal új jelszót kell választania."
+bodyAirgap = "Nyissa meg a <code>http://your-server:8080</code> címet, jelentkezzen be a <code>admin</code> / <code>nordpdf</code> adatokkal, válasszon új jelszót, majd ellenőrizze, hogy a <code>/settings/adminPlan</code> az aktív licencet mutatja."
 title = "Jelentkezzen be adminisztrátorként"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "A NordPDF Editor telepítése"
 
 [portal.home.download.docker]
 detailBody = "Futtassa a hivatalos image-et a szerverén."
-note = "Megnyílik a :8080 címen. Alapértelmezett bejelentkezés: admin / stirling."
+note = "Megnyílik a :8080 címen. Alapértelmezett bejelentkezés: admin / nordpdf."
 tagline = "A szerver futtatása konténerben"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Futtassa a .jar fájlt bare metal szerveren."
 downloadBtn = "A .jar letöltése"
-note = "Java 21+ szükséges. A :8080 címen nyílik meg; alapértelmezett bejelentkezés: admin / stirling."
+note = "Java 21+ szükséges. A :8080 címen nyílik meg; alapértelmezett bejelentkezés: admin / nordpdf."
 runLabel = "Ezután futtassa"
 tagline = "Futtassa a .jar fájlt bare metal szerveren"
 title = "Manuális szerverbeállítás"
@@ -10754,7 +10754,7 @@ label = "Fejlécek"
 
 [portal.policies.operations.fields.index]
 label = "Index"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Ügykulcs"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud felhasználónév"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Értesít egy space-t, hogy a házirend kezelt egy dokumentumot."

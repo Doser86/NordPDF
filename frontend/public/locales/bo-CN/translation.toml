@@ -670,9 +670,9 @@ description = "གནས་སྐབས་ཀྱི་ཡིག་ཆ་གས�
 label = "ཊེམ་པི་ཡིག་ཆ་དོ་དམ།"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "གནས་སྐབས་ཡིག་ཆའི་གཞི་རྩའི་སྣོད་ཐོ། (སྔོན་སྒྲིག་ཆེད་དུ་སྟོང་པར་བཞག་པ་: java.io.tmpdir/stirling-pdf)"
+description = "གནས་སྐབས་ཡིག་ཆའི་གཞི་རྩའི་སྣོད་ཐོ། (སྔོན་སྒྲིག་ཆེད་དུ་སྟོང་པར་བཞག་པ་: java.io.tmpdir/nordpdf)"
 label = "གཞི་རྟེན་ཊེམ་པི་སྣོད་ཐོ།"
-placeholder = "སོར་བཞག: java.io.tmpdir/stirling-pdf"
+placeholder = "སོར་བཞག: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "གཙང་སྦྲ་བྱེད་ཐེངས་མང་དག་ཐེངས་མང་།(སྐར་མ་ཁ་ཤས་ནང་)"
@@ -861,7 +861,7 @@ description = "engine ལ་སྐྱེལ་བའི་ཚད་ལྡན AI 
 label = "Request timeout (སྐར་ཆ)"
 
 [admin.settings.ai.general.url]
-description = "Python AI engine གི་ནང་ཁུལ URL, དཔེར་ན http://stirling-pdf-engine:5001."
+description = "Python AI engine གི་ནང་ཁུལ URL, དཔེར་ན http://nordpdf-engine:5001."
 label = "AI འཕྲུལ་ཆས URL"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "ཁྱེད་ཀྱི browser ཁ་ཕྱེ་མ་ཐུབ
 [portal.accountLink.panel]
 instancesSub = "ཚོགས་པ་གཅིག་པར་སྦྲེལ་ཡོད་ self-hosted servers།"
 instancesTitle = "སྦྲེལ་ཡོད instances"
-manageCloud = "stirling.com སྟེང་དོ་དམ"
+manageCloud = "NordPDF སྟེང་དོ་དམ"
 otherInstancesSub = "NordPDF Cloud ནང་ཚོགས་པ་གཅིག་པར་སྦྲེལ་ཡོད་ self-hosted servers གཞན།"
 otherInstancesTitle = "སྦྲེལ་ཡོད instances གཞན"
 revokeError = "དཔེ་མཚོན་ཕྱིར་འཐེན་མ་ཐུབ"
@@ -9230,7 +9230,7 @@ label = "Service account key (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "གདམ་ཁ་ཅན། ཁྱེད་ཀྱི་ཁོངས་ཁྲོད་ཆེས་ཆེ་བའི་དོ་དམ་ནང་ domain-wide delegation ཡོད་ན་ ཡིག་ཆ་ལ་བྱེད་མཁན་གཞན་སྤྱོད་བྱེད། (bot མི་སྒེར་མཚམས་འགྲོས་གྲོལ་རྗེས་ཀྱང་ལས་ཀ་ཡོད) སྟོང་བ་ཡིན་ན་སྤྱིའི་སྣོད་དང་ service account ལ་མཉམ་སྤྱོད་བྱས་པའི་སྣོད་ཁང་ཁོངས་ཙམ་ལས་འགྲོ།"
 label = "བྱེད་མཁན"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "དྲ་ལམ་མེད་པའི་སྐབས་སུ་ར
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud ཡི་ཡིག་ཚགས"
-point1 = "ཁྱེད་ཀྱི་སྡེ་ཚན་ནི stirling.com/app ནས་ཐོ་འགོད།"
+point1 = "ཁྱེད་ཀྱི་སྡེ་ཚན་ནི NordPDF ནས་ཐོ་འགོད།"
 point2 = "AWS སྟེང་དུ་སྒྲིག ཡིག་ཆ་ཉར་ཚགས་དེར་གསང་སྡོམ་ཡོད།"
 point3 = "ཁྱེད་རང་གི identity provider ཡི single sign-on དགོས་ན་ self-hosting དགོས།"
 tagline = "ཁྱེད་ལ་གསར་སྒྲིག་མེད་པར་བཙུགས་ཟིན།"
@@ -9735,8 +9735,8 @@ bodySelfHosted = "<code>/settings/people</code> ནས་རྩིས་ཐོ�
 title = "ཁྱེད་ཀྱི་མི་ཚོ་ཁ་སྣོན"
 
 [portal.enterprise.setup.signIn]
-body = "<code>http://your-server:8080</code> ཕྱེ་ནས <code>admin</code> / <code>stirling</code> ཡིས་ནང་འཛུལ། དེ་འཕྲོས་རྗེས་ གསང་ཚིག་གསར་པ་ཞིག་འདེམས་དགོས་པ་བསྐུལ་བྱེད་ཐེབས།"
-bodyAirgap = "<code>http://your-server:8080</code> ཕྱེ་ནས <code>admin</code> / <code>stirling</code> ཡིས་ནང་འཛུལ། གསང་ཚིག་གསར་པ་འདེམས་རྗེས་ <code>/settings/adminPlan</code> ནས་ཁྱེད་ཀྱི་ཆོག་མཆན་ཤུགས་ལྡན་ཡོད་པ་ཞིབ་བཤེར་བྱོས།"
+body = "<code>http://your-server:8080</code> ཕྱེ་ནས <code>admin</code> / <code>nordpdf</code> ཡིས་ནང་འཛུལ། དེ་འཕྲོས་རྗེས་ གསང་ཚིག་གསར་པ་ཞིག་འདེམས་དགོས་པ་བསྐུལ་བྱེད་ཐེབས།"
+bodyAirgap = "<code>http://your-server:8080</code> ཕྱེ་ནས <code>admin</code> / <code>nordpdf</code> ཡིས་ནང་འཛུལ། གསང་ཚིག་གསར་པ་འདེམས་རྗེས་ <code>/settings/adminPlan</code> ནས་ཁྱེད་ཀྱི་ཆོག་མཆན་ཤུགས་ལྡན་ཡོད་པ་ཞིབ་བཤེར་བྱོས།"
 title = "དོ་དམ་པའི་ཁོང་དུ་ནང་འཛུལ"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "NordPDF Editor སྒྲིག་འཇུག"
 
 [portal.home.download.docker]
 detailBody = "ཁྱེད་ཀྱི server ཐོག་དངོས་སུ་འགྲེམས་པའི image འཁོར་སྐྱོད་བྱོས།"
-note = " :8080 ལ་ཁ་ཕྱེ། སྔོན་སྒྲིག་ནང་འཛུལ: admin / stirling."
+note = " :8080 ལ་ཁ་ཕྱེ། སྔོན་སྒྲིག་ནང་འཛུལ: admin / nordpdf."
 tagline = "server དེ container ནང་འཁོར་སྐྱོད་བྱོས"
 title = "Docker"
 variantFat = "ཆེན་པོ"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "bare metal server ཐོག .jar འཁོར་སྐྱོད་བྱོས།"
 downloadBtn = ".jar ཕབ་ལེན"
-note = "Java 21+ དགོས། :8080 ལ་ཁ་ཕྱེ། སྔོན་སྒྲིག་ནང་འཛུལ admin / stirling།"
+note = "Java 21+ དགོས། :8080 ལ་ཁ་ཕྱེ། སྔོན་སྒྲིག་ནང་འཛུལ admin / nordpdf།"
 runLabel = "དེ་ནས་འཁོར་སྐྱོད་བྱོས"
 tagline = "bare metal server ཐོག .jar འཁོར་སྐྱོད་བྱོས"
 title = "ལག་སྒྲིག server སྒྲིག་འགོད"
@@ -10754,7 +10754,7 @@ label = "མགོ་ཡིག"
 
 [portal.policies.operations.fields.index]
 label = "དཀར་ཆག"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Issue key"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud སྤྱོད་མཁན་མིང"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "སྲིད་ཇུས་ཀྱིས་ཡིག་ཆ་ཞིག་ལས་སྣོན་བྱས་པ་སྟོང་ཆ་ཞིག་ལ་བརྡ་སྤྲོད།"

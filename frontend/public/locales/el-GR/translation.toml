@@ -670,9 +670,9 @@ description = "Ρυθμίστε την αποθήκευση και τον καθ
 label = "Διαχείριση προσωρινών αρχείων"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Βασικός κατάλογος για προσωρινά αρχεία (αφήστε κενό για προεπιλογή: java.io.tmpdir/stirling-pdf)"
+description = "Βασικός κατάλογος για προσωρινά αρχεία (αφήστε κενό για προεπιλογή: java.io.tmpdir/nordpdf)"
 label = "Βασικός κατάλογος προσωρινών"
-placeholder = "Προεπιλογή: java.io.tmpdir/stirling-pdf"
+placeholder = "Προεπιλογή: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Συχνότητα εκτέλεσης καθαρισμού (σε λεπτά)"
@@ -861,7 +861,7 @@ description = "Χρονικό όριο για τυπικά αιτήματα AI �
 label = "Χρονικό όριο αιτήματος (δευτερόλεπτα)"
 
 [admin.settings.ai.general.url]
-description = "Εσωτερικό URL της μηχανής Python AI, π.χ. http://stirling-pdf-engine:5001."
+description = "Εσωτερικό URL της μηχανής Python AI, π.χ. http://nordpdf-engine:5001."
 label = "URL μηχανής AI"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Δεν ήταν δυνατό το άνοιγμα του προγρ
 [portal.accountLink.panel]
 instancesSub = "Self-hosted servers συνδεδεμένοι στην ίδια ομάδα."
 instancesTitle = "Συνδεδεμένες εγκαταστάσεις"
-manageCloud = "Διαχείριση στο stirling.com"
+manageCloud = "Διαχείριση στο NordPDF"
 otherInstancesSub = "Άλλοι αυτοφιλοξενούμενοι διακομιστές συνδεδεμένοι στην ίδια ομάδα στο NordPDF Cloud."
 otherInstancesTitle = "Άλλες συνδεδεμένες παρουσίες"
 revokeError = "Δεν ήταν δυνατή η ανάκληση του instance"
@@ -9230,7 +9230,7 @@ label = "Κλειδί λογαριασμού υπηρεσίας (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Προαιρετικό. Με καθολική εκχώρηση domain, ο χρήστης του οποίου το Drive χρησιμοποιεί αυτή η σύνδεση (ένας αποκλειστικός bot-χρήστης συνεχίζει να λειτουργεί όταν οι άνθρωποι φεύγουν). Κενό φτάνει μόνο σε κοινόχρηστους δίσκους και φακέλους που έχουν κοινοποιηθεί στον λογαριασμό υπηρεσίας."
 label = "Ενέργεια ως χρήστης"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Self-hosted σε δίκτυο χωρίς πρόσβαση στο δι
 
 [portal.enterprise.options.cloud]
 more = "Τεκμηρίωση NordPDF Cloud"
-point1 = "Η ομάδα σας συνδέεται στο stirling.com/app"
+point1 = "Η ομάδα σας συνδέεται στο NordPDF"
 point2 = "Τρέχει στο AWS, με αποθηκευμένα αρχεία κρυπτογραφημένα εν ηρεμία"
 point3 = "Το Single sign-on μέσω του δικού σας παρόχου ταυτότητας χρειάζεται self-hosting"
 tagline = "Φιλοξενούμενο για εσάς, χωρίς να εγκαταστήσετε τίποτα."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Δημιουργήστε λογαριασμούς στο <code
 title = "Προσθέστε τους ανθρώπους σας"
 
 [portal.enterprise.setup.signIn]
-body = "Ανοίξτε το <code>http://your-server:8080</code> και συνδεθείτε με <code>admin</code> / <code>stirling</code>. Θα σας ζητηθεί να επιλέξετε νέο κωδικό αμέσως."
-bodyAirgap = "Ανοίξτε το <code>http://your-server:8080</code> και συνδεθείτε με <code>admin</code> / <code>stirling</code>, επιλέξτε νέο κωδικό, μετά ελέγξτε ότι το <code>/settings/adminPlan</code> δείχνει την άδειά σας ως ενεργή."
+body = "Ανοίξτε το <code>http://your-server:8080</code> και συνδεθείτε με <code>admin</code> / <code>nordpdf</code>. Θα σας ζητηθεί να επιλέξετε νέο κωδικό αμέσως."
+bodyAirgap = "Ανοίξτε το <code>http://your-server:8080</code> και συνδεθείτε με <code>admin</code> / <code>nordpdf</code>, επιλέξτε νέο κωδικό, μετά ελέγξτε ότι το <code>/settings/adminPlan</code> δείχνει την άδειά σας ως ενεργή."
 title = "Συνδεθείτε ως διαχειριστής"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "Εγκατάσταση του NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Εκτελέστε την επίσημη image στον server σας."
-note = "Ανοίγει στο :8080. Προεπιλεγμένη σύνδεση: admin / stirling."
+note = "Ανοίγει στο :8080. Προεπιλεγμένη σύνδεση: admin / nordpdf."
 tagline = "Εκτελέστε τον server σε container"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Εκτελέστε το .jar σε bare metal server."
 downloadBtn = "Λήψη του .jar"
-note = "Απαιτεί Java 21+. Ανοίγει στο :8080· προεπιλεγμένη σύνδεση admin / stirling."
+note = "Απαιτεί Java 21+. Ανοίγει στο :8080· προεπιλεγμένη σύνδεση admin / nordpdf."
 runLabel = "Έπειτα εκτελέστε το"
 tagline = "Εκτελέστε το .jar σε bare metal server"
 title = "Χειροκίνητη ρύθμιση server"
@@ -10754,7 +10754,7 @@ label = "Headers"
 
 [portal.policies.operations.fields.index]
 label = "Index"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Κλειδί ζητήματος"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Όνομα χρήστη Nextcloud"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Ενημερώνει έναν χώρο ότι η πολιτική χειρίστηκε ένα έγγραφο."

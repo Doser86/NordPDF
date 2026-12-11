@@ -316,11 +316,9 @@ function prerenderOgPlugin(options: {
   canonicalOrigin: string;
 }): PluginOption {
   const { isSaas, precompress, canonicalOrigin } = options;
-  // SaaS (stirling.com) prerenders the marketing cards from a dedicated
-  // manifest; every other flavour uses the tool-registry manifest.
-  const manifestFile = isSaas
-    ? "public/og-metadata.saas.json"
-    : "public/og-metadata.json";
+  // NordPDF: one manifest for every flavour.
+  void isSaas;
+  const manifestFile = "public/og-metadata.json";
   return {
     name: "prerender-og",
     apply: "build" as const,

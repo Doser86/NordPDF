@@ -670,9 +670,9 @@ description = "Configura l'archiviazione e la pulizia dei file temporanei"
 label = "Gestione file temporanei"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Directory base per i file temporanei (lascia vuoto per default: java.io.tmpdir/stirling-pdf)"
+description = "Directory base per i file temporanei (lascia vuoto per default: java.io.tmpdir/nordpdf)"
 label = "Directory temporanea base"
-placeholder = "Predefinito: java.io.tmpdir/stirling-pdf"
+placeholder = "Predefinito: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Frequenza di esecuzione della pulizia (in minuti)"
@@ -861,7 +861,7 @@ description = "Timeout per le richieste IA standard al motore."
 label = "Timeout richiesta (secondi)"
 
 [admin.settings.ai.general.url]
-description = "URL interno del motore AI Python, es. http://stirling-pdf-engine:5001."
+description = "URL interno del motore AI Python, es. http://nordpdf-engine:5001."
 label = "URL motore IA"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Impossibile aprire il browser. Apri Utilizzo e fatturazione sul se
 [portal.accountLink.panel]
 instancesSub = "Server self-hosted connessi allo stesso team."
 instancesTitle = "Istanze connesse"
-manageCloud = "Gestisci su stirling.com"
+manageCloud = "Gestisci su NordPDF"
 otherInstancesSub = "Altri server self-hosted connessi allo stesso team in NordPDF Cloud."
 otherInstancesTitle = "Altre istanze connesse"
 revokeError = "Impossibile revocare l'istanza"
@@ -9230,7 +9230,7 @@ label = "Chiave account di servizio (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Opzionale. Con la delega a livello di dominio, l'utente il cui Drive questo impersona (un utente bot dedicato continua a funzionare quando le persone lasciano). Se vuoto, raggiunge solo drive e cartelle condivisi con l'account di servizio."
 label = "Agisci come utente"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Self-hosted su una rete senza accesso a Internet."
 
 [portal.enterprise.options.cloud]
 more = "Documentazione NordPDF Cloud"
-point1 = "Il tuo team accede su stirling.com/app"
+point1 = "Il tuo team accede su NordPDF"
 point2 = "Esegue su AWS, con file archiviati crittografati a riposo"
 point3 = "Single sign-on tramite il tuo identity provider richiede il self-hosting"
 tagline = "Ospitato per te, senza nulla da installare."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Crea account su <code>/settings/people</code>, oppure collega 
 title = "Aggiungi le tue persone"
 
 [portal.enterprise.setup.signIn]
-body = "Apri <code>http://your-server:8080</code> e accedi con <code>admin</code> / <code>stirling</code>. Ti verrà chiesto subito di scegliere una nuova password."
-bodyAirgap = "Apri <code>http://your-server:8080</code> e accedi con <code>admin</code> / <code>stirling</code>, scegli una nuova password, poi verifica che <code>/settings/adminPlan</code> mostri la tua licenza come attiva."
+body = "Apri <code>http://your-server:8080</code> e accedi con <code>admin</code> / <code>nordpdf</code>. Ti verrà chiesto subito di scegliere una nuova password."
+bodyAirgap = "Apri <code>http://your-server:8080</code> e accedi con <code>admin</code> / <code>nordpdf</code>, scegli una nuova password, poi verifica che <code>/settings/adminPlan</code> mostri la tua licenza come attiva."
 title = "Accedi come admin"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "Installa NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Esegui l'immagine ufficiale sul tuo server."
-note = "Si apre su :8080. Accesso predefinito: admin / stirling."
+note = "Si apre su :8080. Accesso predefinito: admin / nordpdf."
 tagline = "Esegui il server in un container"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Esegui il .jar su un server bare metal."
 downloadBtn = "Scarica il .jar"
-note = "Richiede Java 21+. Si apre su :8080; accesso predefinito admin / stirling."
+note = "Richiede Java 21+. Si apre su :8080; accesso predefinito admin / nordpdf."
 runLabel = "Poi eseguilo"
 tagline = "Esegui il .jar su un server bare metal"
 title = "Configurazione manuale del server"
@@ -10754,7 +10754,7 @@ label = "Header"
 
 [portal.policies.operations.fields.index]
 label = "Indice"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Chiave issue"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nome utente Nextcloud"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Informa uno spazio che la policy ha gestito un documento."

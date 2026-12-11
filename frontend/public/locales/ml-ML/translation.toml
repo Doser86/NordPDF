@@ -670,9 +670,9 @@ description = "താൽക്കാലിക ഫയൽ സംഭരണവും
 label = "ടെംപ് ഫയൽ മാനേജ്മെന്റ്"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "താൽക്കാലിക ഫയലുകളുടെ അടിസ്ഥാന ഡയറക്ടറി (ഡീഫാൾട്ട് ഉപയോഗിക്കാൻ ശൂന്യം വിടുക: java.io.tmpdir/stirling-pdf)"
+description = "താൽക്കാലിക ഫയലുകളുടെ അടിസ്ഥാന ഡയറക്ടറി (ഡീഫാൾട്ട് ഉപയോഗിക്കാൻ ശൂന്യം വിടുക: java.io.tmpdir/nordpdf)"
 label = "ബേസ് ടെംപ് ഡയറക്ടറി"
-placeholder = "സ്വതേ: java.io.tmpdir/stirling-pdf"
+placeholder = "സ്വതേ: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "എത്ര ഇടവിട്ട് ക്ലീൻ‌അപ്പ് നടത്തണം (മിനിറ്റിൽ)"
@@ -861,7 +861,7 @@ description = "engine-ലേക്കുള്ള സാധാരണ AI requests
 label = "അഭ്യർത്ഥന ടൈംഔട്ട് (സെക്കൻഡ്)"
 
 [admin.settings.ai.general.url]
-description = "Python AI engine-ന്റെ internal URL, ഉദാ. http://stirling-pdf-engine:5001."
+description = "Python AI engine-ന്റെ internal URL, ഉദാ. http://nordpdf-engine:5001."
 label = "AI എഞ്ചിൻ URL"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "നിങ്ങളുടെ ബ്രൗസർ തുറക്ക�
 [portal.accountLink.panel]
 instancesSub = "അതേ ടീമിലേക്ക് ബന്ധിപ്പിച്ച self-hosted സർവറുകൾ."
 instancesTitle = "ബന്ധിപ്പിച്ച ഇൻസ്റ്റൻസുകൾ"
-manageCloud = "stirling.com-ൽ നിയന്ത്രിക്കുക"
+manageCloud = "NordPDF-ൽ നിയന്ത്രിക്കുക"
 otherInstancesSub = "NordPDF Cloud-ൽ അതേ ടീമുമായി ബന്ധിപ്പിച്ചിരിക്കുന്ന മറ്റ് self-hosted സർവറുകൾ."
 otherInstancesTitle = "മറ്റ് ബന്ധിപ്പിച്ച instances"
 revokeError = "Instance റദ്ദാക്കാനായില്ല"
@@ -9230,7 +9230,7 @@ label = "സർവീസ് അക്കൗണ്ട് കീ (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "ഐച്ഛികം. ഡൊമെയ്ൻ-വൈഡ് ഡെലിഗേഷനോടെ, പ്രവർത്തിക്കാൻ പോകുന്ന ഉപയോക്താവിന്റെ Drive ഇതായി സജ്ജമാക്കുക (ആൾ പോകുമ്പോഴും പ്രവർത്തിക്കുന്ന സമർപ്പിത ബോട്ട് ഉപയോക്താവ്). ശൂന്യമാക്കിയാൽ സർവീസ് അക്കൗണ്ടുമായി പങ്കിട്ട ഷെയർഡ് ഡ്രൈവുകളും ഫോൾഡറുകളും മാത്രം ലഭിക്കും."
 label = "ഉപയോക്താവായി പ്രവർത്തിക്കുക"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "ഇന്റർനെറ്റ് ആക്സസ് ഇല്ലാ�
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud ഡോക്‌സ്"
-point1 = "നിങ്ങളുടെ ടീം stirling.com/app-ൽ സൈൻ ഇൻ ചെയ്യുന്നു"
+point1 = "നിങ്ങളുടെ ടീം NordPDF-ൽ സൈൻ ഇൻ ചെയ്യുന്നു"
 point2 = "AWS-ൽ പ്രവർത്തിക്കുന്നു; സംഭരിച്ച ഫയലുകൾ at rest എൻക്രിപ്റ്റ് ചെയ്തിരിക്കുന്നു"
 point3 = "നിങ്ങളുടെ സ്വന്തം ഐഡന്റിറ്റി പ്രൊവൈഡർ വഴിയുള്ള single sign-on-ന് self-hosting ആവശ്യമാണ്"
 tagline = "നിങ്ങൾക്കായി ഹോസ്റ്റ് ചെയ്തത്; ഇൻസ്റ്റാൾ ഒന്നും വേണ്ട."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "<code>/settings/people</code> ൽ അക്കൗണ്ടു�
 title = "നിങ്ങളുടെ ആളുകളെ ചേർക്കുക"
 
 [portal.enterprise.setup.signIn]
-body = "<code>http://your-server:8080</code> തുറന്ന് <code>admin</code> / <code>stirling</code> ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക. ഉടൻ തന്നെ പുതിയ ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കാൻ നിങ്ങളോട് ചോദിക്കും."
-bodyAirgap = "<code>http://your-server:8080</code> തുറന്ന് <code>admin</code> / <code>stirling</code> ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്ത് പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക, തുടർന്ന് <code>/settings/adminPlan</code> ൽ നിങ്ങളുടെ ലൈസൻസ് Active ആയി കാണുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക."
+body = "<code>http://your-server:8080</code> തുറന്ന് <code>admin</code> / <code>nordpdf</code> ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക. ഉടൻ തന്നെ പുതിയ ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കാൻ നിങ്ങളോട് ചോദിക്കും."
+bodyAirgap = "<code>http://your-server:8080</code> തുറന്ന് <code>admin</code> / <code>nordpdf</code> ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്ത് പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക, തുടർന്ന് <code>/settings/adminPlan</code> ൽ നിങ്ങളുടെ ലൈസൻസ് Active ആയി കാണുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക."
 title = "അഡ്മിനായി സൈൻ ഇൻ ചെയ്യുക"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "NordPDF Editor install ചെയ്യുക"
 
 [portal.home.download.docker]
 detailBody = "നിങ്ങളുടെ server-ൽ official image run ചെയ്യുക."
-note = ":8080-ൽ തുറക്കും. Default login: admin / stirling."
+note = ":8080-ൽ തുറക്കും. Default login: admin / nordpdf."
 tagline = "server ഒരു container-ൽ run ചെയ്യുക"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "bare metal server-ൽ .jar പ്രവർത്തിപ്പിക്കുക."
 downloadBtn = ".jar ഡൗൺലോഡ് ചെയ്യുക"
-note = "Java 21+ ആവശ്യമാണ്. :8080-ൽ തുറക്കും; default login admin / stirling."
+note = "Java 21+ ആവശ്യമാണ്. :8080-ൽ തുറക്കും; default login admin / nordpdf."
 runLabel = "തുടർന്ന് ഇത് പ്രവർത്തിപ്പിക്കുക"
 tagline = "bare metal server-ൽ .jar പ്രവർത്തിപ്പിക്കുക"
 title = "മാനുവൽ server setup"
@@ -10754,7 +10754,7 @@ label = "ഹെഡറുകൾ"
 
 [portal.policies.operations.fields.index]
 label = "ഇൻഡെക്സ്"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "ഇഷ്യൂ കീ"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud ഉപയോക്തൃനാമം"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "policy ഒരു ഡോക്യുമെന്റ് കൈകാര്യം ചെയ്തതായി space-നെ അറിയിക്കുന്നു."

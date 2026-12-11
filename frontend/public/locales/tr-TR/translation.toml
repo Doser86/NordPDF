@@ -670,9 +670,9 @@ description = "Geçici dosya depolama ve temizleme davranışını yapılandır�
 label = "Geçici Dosya Yönetimi"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Geçici dosyalar için temel dizin (varsayılan için boş bırakın: java.io.tmpdir/stirling-pdf)"
+description = "Geçici dosyalar için temel dizin (varsayılan için boş bırakın: java.io.tmpdir/nordpdf)"
 label = "Temel Geçici Dizin"
-placeholder = "Varsayılan: java.io.tmpdir/stirling-pdf"
+placeholder = "Varsayılan: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Temizlemenin ne sıklıkta çalıştırılacağı (dakika cinsinden)"
@@ -861,7 +861,7 @@ description = "Engine'e yapılan standart AI istekleri için zaman aşımı."
 label = "İstek zaman aşımı (saniye)"
 
 [admin.settings.ai.general.url]
-description = "Python AI engine'in dahili URL'si, örn. http://stirling-pdf-engine:5001."
+description = "Python AI engine'in dahili URL'si, örn. http://nordpdf-engine:5001."
 label = "AI engine URL'si"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Tarayıcınız açılamadı. Bir hesap bağlamak için bağlı sun
 [portal.accountLink.panel]
 instancesSub = "Aynı ekibe bağlı kendi barındırılan sunucular."
 instancesTitle = "Bağlı örnekler"
-manageCloud = "stirling.com üzerinde yönet"
+manageCloud = "NordPDF üzerinde yönet"
 otherInstancesSub = "NordPDF Cloud'da aynı ekibe bağlı diğer self-hosted sunucular."
 otherInstancesTitle = "Diğer bağlı örnekler"
 revokeError = "Örnek iptal edilemedi"
@@ -9230,7 +9230,7 @@ label = "Hizmet hesabı anahtarı (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "İsteğe bağlı. Etki alanı genelinde yetkilendirme ile, bunun adına hareket edeceği Drive kullanıcısı (özel bir bot kullanıcısı insanlar ayrıldığında da çalışmaya devam eder). Boş bırakılırsa yalnızca paylaşılan sürücülere ve hizmet hesabıyla paylaşılan klasörlere erişir."
 label = "Şu kullanıcı olarak davran"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "İnternet erişimi olmayan bir ağda kendi barındırmanız."
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud dokümanları"
-point1 = "Ekibiniz stirling.com/app adresinde oturum açar"
+point1 = "Ekibiniz NordPDF adresinde oturum açar"
 point2 = "AWS üzerinde çalışır, depolanan dosyalar diskte şifrelidir"
 point3 = "Kendi kimlik sağlayıcınızla tek oturum açma için kendi barındırma gerekir"
 tagline = "Sizin için barındırılır; kurulum gerekmez."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Hesapları <code>/settings/people</code> adresinde oluşturun 
 title = "Kişilerinizi ekleyin"
 
 [portal.enterprise.setup.signIn]
-body = "<code>http://your-server:8080</code> adresini açın ve <code>admin</code> / <code>stirling</code> ile oturum açın. Hemen yeni bir parola seçmeniz istenecektir."
-bodyAirgap = "<code>http://your-server:8080</code> adresini açın ve <code>admin</code> / <code>stirling</code> ile oturum açın, yeni bir parola seçin, sonra <code>/settings/adminPlan</code> altında lisansınızın etkin göründüğünü kontrol edin."
+body = "<code>http://your-server:8080</code> adresini açın ve <code>admin</code> / <code>nordpdf</code> ile oturum açın. Hemen yeni bir parola seçmeniz istenecektir."
+bodyAirgap = "<code>http://your-server:8080</code> adresini açın ve <code>admin</code> / <code>nordpdf</code> ile oturum açın, yeni bir parola seçin, sonra <code>/settings/adminPlan</code> altında lisansınızın etkin göründüğünü kontrol edin."
 title = "Yönetici olarak oturum açın"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "NordPDF Editor'ı yükleyin"
 
 [portal.home.download.docker]
 detailBody = "Resmi image'ı sunucunuzda çalıştırın."
-note = ":8080 üzerinde açılır. Varsayılan giriş: admin / stirling."
+note = ":8080 üzerinde açılır. Varsayılan giriş: admin / nordpdf."
 tagline = "Sunucuyu bir container içinde çalıştırın"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = ".jar dosyasını bare metal bir sunucuda çalıştırın."
 downloadBtn = ".jar dosyasını indir"
-note = "Java 21+ gerektirir. :8080'de açılır; varsayılan giriş admin / stirling."
+note = "Java 21+ gerektirir. :8080'de açılır; varsayılan giriş admin / nordpdf."
 runLabel = "Ardından çalıştırın"
 tagline = ".jar dosyasını bare metal bir sunucuda çalıştırın"
 title = "Manuel sunucu kurulumu"
@@ -10754,7 +10754,7 @@ label = "Başlıklar"
 
 [portal.policies.operations.fields.index]
 label = "Dizin"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Issue anahtarı"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud kullanıcı adı"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Politikanın bir belgeyi işlediğini bir alana bildirir."

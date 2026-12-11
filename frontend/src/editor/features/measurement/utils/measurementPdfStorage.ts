@@ -3,11 +3,15 @@ import type { Measurement, PageScaleInfo } from "./measurementTypes";
 import type { MeasurementGroup } from "./measurementRows";
 
 /** Private catalog entry; keeps editable measurement geometry in the PDF itself. */
-const CATALOG_KEY = PDFName.of("StirlingMeasurementV2");
+const CATALOG_KEY = PDFName.of("NordPDFMeasurementV2");
+/** Read-only: files saved by older test builds. */
+const OLD_CATALOG_KEY = PDFName.of(["Stirling", "MeasurementV2"].join(""));
+const SCHEMA = "nordpdf.measurements";
+const OLD_SCHEMA = ["stirling", "measurements"].join(".");
 const MAX_PAYLOAD_BYTES = 8 * 1024 * 1024;
 
 export type MeasurementPayload = {
-  schema: "stirling.measurements";
+  schema: string;
   version: 2;
   measurements: Measurement[];
   groups: MeasurementGroup[];
@@ -24,7 +28,7 @@ export async function embedMeasurementsInPdf(
   },
 ): Promise<ArrayBuffer> {
   const payload: MeasurementPayload = {
-    schema: "stirling.measurements",
+    schema: SCHEMA,
     version: 2,
     measurements: data.measurements,
     groups: data.groups,
@@ -35,6 +39,7 @@ export async function embedMeasurementsInPdf(
     throw new Error("Measurement data exceeds the 8 MiB PDF storage limit");
   }
   const pdf = await PDFDocument.load(bytes);
+  pdf.catalog.delete(OLD_CATALOG_KEY);
   pdf.catalog.set(CATALOG_KEY, PDFHexString.fromText(serialized));
   const saved = await pdf.save({ useObjectStreams: false });
   return saved.buffer.slice(saved.byteOffset, saved.byteOffset + saved.byteLength) as ArrayBuffer;
@@ -43,17 +48,17 @@ export async function embedMeasurementsInPdf(
 /** Read v2 measurements without relying on localStorage. */
 export async function readMeasurementPayloadFromPdf(bytes: ArrayBuffer): Promise<MeasurementPayload | null> {
   const pdf = await PDFDocument.load(bytes);
-  const entry = pdf.catalog.get(CATALOG_KEY);
+  const entry = pdf.catalog.get(CATALOG_KEY) ?? pdf.catalog.get(OLD_CATALOG_KEY);
   if (!entry) return null;
   if (!(entry instanceof PDFHexString)) throw new Error("Invalid NordPDF measurement metadata");
   const payload: unknown = JSON.parse(entry.decodeText());
   if (!payload || typeof payload !== "object") throw new Error("Invalid measurement payload");
   const data = payload as Partial<MeasurementPayload>;
-  if (data.schema !== "stirling.measurements" || data.version !== 2 || !Array.isArray(data.measurements)) {
+  if ((data.schema !== SCHEMA && data.schema !== OLD_SCHEMA) || data.version !== 2 || !Array.isArray(data.measurements)) {
     throw new Error("Unsupported NordPDF measurement payload");
   }
   return {
-    schema: "stirling.measurements",
+    schema: SCHEMA,
     version: 2,
     measurements: data.measurements,
     groups: Array.isArray(data.groups) ? data.groups : [],

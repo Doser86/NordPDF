@@ -41,7 +41,7 @@ export interface MachineInfo {
 
 export class UpdateService {
   private readonly baseUrl =
-    "https://supabase.stirling.com/functions/v1/updates";
+    ""; // NordPDF: no update server yet (GitHub releases later)
 
   /**
    * Compare two version strings
@@ -82,8 +82,8 @@ export class UpdateService {
       return (
         DOWNLOAD_BASE_URL +
         (machineInfo.activeSecurity
-          ? "Stirling-PDF-with-login.jar"
-          : "Stirling-PDF.jar")
+          ? "NordPDF.jar"
+          : "NordPDF.jar")
       );
     }
 
@@ -119,6 +119,7 @@ export class UpdateService {
       type = "enterprise";
     }
 
+    if (!this.baseUrl) return null;
     const url = `${this.baseUrl}?from=${currentVersion}&type=${type}&login=${machineInfo.activeSecurity}&summary=true`;
     console.log("Fetching update summary from:", url);
 
@@ -157,6 +158,7 @@ export class UpdateService {
       type = "enterprise";
     }
 
+    if (!this.baseUrl) return null;
     const url = `${this.baseUrl}?from=${currentVersion}&type=${type}&login=${machineInfo.activeSecurity}&summary=false`;
     console.log("Fetching full update info from:", url);
 
@@ -185,7 +187,7 @@ export class UpdateService {
    */
   async getCurrentVersionFromGitHub(): Promise<string> {
     const url =
-      "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/release/build.gradle";
+      "https://raw.githubusercontent.com/Doser86/NordPDF/main/build.gradle";
 
     try {
       const response = await fetch(url);

@@ -670,9 +670,9 @@ description = "Cumraigh stóráil agus iompar glanta comhad sealadach"
 label = "Bainistíocht Comhad Sealadach"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Bun‑chomhadlann do chomhaid shealadacha (fág folamh don réamhshocrú: java.io.tmpdir/stirling-pdf)"
+description = "Bun‑chomhadlann do chomhaid shealadacha (fág folamh don réamhshocrú: java.io.tmpdir/nordpdf)"
 label = "Bun‑Chomhadlann Shealadach"
-placeholder = "Réamhshocrú: java.io.tmpdir/stirling-pdf"
+placeholder = "Réamhshocrú: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Cé chomh minic is a rithfear an glanadh (i nóiméid)"
@@ -861,7 +861,7 @@ description = "Teorainn ama d'iarratais chaighdeánacha AI chuig an inneall."
 label = "Teorainn ama iarratais (soicindí)"
 
 [admin.settings.ai.general.url]
-description = "URL inmheánach an innill Python AI, m.sh. http://stirling-pdf-engine:5001."
+description = "URL inmheánach an innill Python AI, m.sh. http://nordpdf-engine:5001."
 label = "URL innill AI"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Níorbh fhéidir do bhrabhsálaí a oscailt. Oscail Úsáid & bill
 [portal.accountLink.panel]
 instancesSub = "Freastalaithe self-hosted ceangailte leis an bhfoireann chéanna."
 instancesTitle = "Instances nasctha"
-manageCloud = "Bainistigh ar stirling.com"
+manageCloud = "Bainistigh ar NordPDF"
 otherInstancesSub = "Freastalaithe féinóstáilte eile ceangailte leis an bhfoireann chéanna in NordPDF Cloud."
 otherInstancesTitle = "Áisc cheangailte eile"
 revokeError = "Níorbh fhéidir an áis a chúlghairm"
@@ -9230,7 +9230,7 @@ label = "Eochair chuntais seirbhíse (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Roghnach. Le tarmligean ar fud an fhearainn, an t-úsáideoir a ngníomhóidh an Drive seo mar a c(h)uid (coimeádann úsáideoir bota tiomnaithe ag obair nuair a fhágann daoine). Má fhágtar bán, ní bhainfear ach le tiomántáin chomhroinnte agus le fillteáin a roinneadh leis an gcuntas seirbhíse."
 label = "Gníomhú mar úsáideoir"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Féinóstáilte ar líonra gan rochtain idirlín."
 
 [portal.enterprise.options.cloud]
 more = "Doiciméid NordPDF Cloud"
-point1 = "Síníonn do fhoireann isteach ag stirling.com/app"
+point1 = "Síníonn do fhoireann isteach ag NordPDF"
 point2 = "Ritheann ar AWS, le comhaid stóráilte criptithe"
 point3 = "Teastaíonn féinóstáil le haghaidh comhshínithe aonair tríd do sholáthraí aitheantais féin"
 tagline = "Óstáilte duit, gan aon rud le suiteáil."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Cruthaigh cuntais ag <code>/settings/people</code>, nó ceanga
 title = "Cuir do dhaoine leis"
 
 [portal.enterprise.setup.signIn]
-body = "Oscail <code>http://your-server:8080</code> agus sínigh isteach le <code>admin</code> / <code>stirling</code>. Iarrfar ort pasfhocal nua a roghnú láithreach."
-bodyAirgap = "Oscail <code>http://your-server:8080</code> agus sínigh isteach le <code>admin</code> / <code>stirling</code>, roghnaigh pasfhocal nua, ansin seiceáil go dtaispeánann <code>/settings/adminPlan</code> do cheadúnas mar ghníomhach."
+body = "Oscail <code>http://your-server:8080</code> agus sínigh isteach le <code>admin</code> / <code>nordpdf</code>. Iarrfar ort pasfhocal nua a roghnú láithreach."
+bodyAirgap = "Oscail <code>http://your-server:8080</code> agus sínigh isteach le <code>admin</code> / <code>nordpdf</code>, roghnaigh pasfhocal nua, ansin seiceáil go dtaispeánann <code>/settings/adminPlan</code> do cheadúnas mar ghníomhach."
 title = "Sínigh isteach mar an riarthóir"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "Suiteáil an NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Rith an íomhá oifigiúil ar do fhreastalaí."
-note = "Osclaíonn ag :8080. Logáil isteach réamhshocraithe: admin / stirling."
+note = "Osclaíonn ag :8080. Logáil isteach réamhshocraithe: admin / nordpdf."
 tagline = "Rith an freastalaí i gcoimeádán"
 title = "Docker"
 variantFat = "Iomlán"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Rith an .jar ar fhreastalaí bare metal."
 downloadBtn = "Íoslódáil an .jar"
-note = "Teastaíonn Java 21+. Osclaíonn ag :8080; logáil isteach réamhshocraithe admin / stirling."
+note = "Teastaíonn Java 21+. Osclaíonn ag :8080; logáil isteach réamhshocraithe admin / nordpdf."
 runLabel = "Ansin rith é"
 tagline = "Rith an .jar ar fhreastalaí bare metal"
 title = "Socrú freastalaí láimhe"
@@ -10754,7 +10754,7 @@ label = "Ceanntásca"
 
 [portal.policies.operations.fields.index]
 label = "Innéacs"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Eochair eisiúna"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Ainm úsáideora Nextcloud"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Insíonn sé do spás gur láimhseáil an polasaí doiciméad."

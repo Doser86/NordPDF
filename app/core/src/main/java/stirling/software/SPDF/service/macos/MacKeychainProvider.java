@@ -9,7 +9,7 @@ import java.security.Provider;
  */
 public final class MacKeychainProvider extends Provider {
 
-    public static final String NAME = "StirlingMacKeychain";
+    public static final String NAME = "NordPDFMacKeychain";
     public static final String KEYSTORE_TYPE = "MacKeychain";
 
     private static final MacKeychainProvider INSTANCE = new MacKeychainProvider();

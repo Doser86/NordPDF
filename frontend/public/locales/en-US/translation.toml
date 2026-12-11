@@ -686,9 +686,9 @@ description = "Configure temporary file storage and cleanup behavior"
 label = "Temp File Management"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Base directory for temporary files (leave empty for default: java.io.tmpdir/stirling-pdf)"
+description = "Base directory for temporary files (leave empty for default: java.io.tmpdir/nordpdf)"
 label = "Base Temp Directory"
-placeholder = "Default: java.io.tmpdir/stirling-pdf"
+placeholder = "Default: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "How often to run cleanup (in minutes)"
@@ -877,7 +877,7 @@ description = "Timeout for standard AI requests to the engine."
 label = "Request timeout (seconds)"
 
 [admin.settings.ai.general.url]
-description = "Internal URL of the Python AI engine, e.g. http://stirling-pdf-engine:5001."
+description = "Internal URL of the Python AI engine, e.g. http://nordpdf-engine:5001."
 label = "AI engine URL"
 
 [admin.settings.ai.limits]
@@ -8927,7 +8927,7 @@ openFailed = "Could not open your browser. Open Usage & billing on your connecte
 [portal.accountLink.panel]
 instancesSub = "Self-hosted servers connected to the same team."
 instancesTitle = "Connected instances"
-manageCloud = "Manage on stirling.com"
+manageCloud = "Manage on NordPDF"
 otherInstancesSub = "Other self-hosted servers connected to the same team in NordPDF Cloud."
 otherInstancesTitle = "Other connected instances"
 revokeError = "Couldn't revoke instance"
@@ -9600,7 +9600,7 @@ label = "Service account key (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Optional. With domain-wide delegation, the user whose Drive this acts as (a dedicated bot user keeps working when people leave). Blank reaches only shared drives and folders shared with the service account."
 label = "Act as user"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -10021,7 +10021,7 @@ tagline = "Self-hosted on a network with no internet access."
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud docs"
-point1 = "Your team signs in at stirling.com/app"
+point1 = "Your team signs in at NordPDF"
 point2 = "Runs on AWS, with stored files encrypted at rest"
 point3 = "Single sign-on through your own identity provider needs self-hosting"
 tagline = "Hosted for you, with nothing to install."
@@ -10105,8 +10105,8 @@ bodySelfHosted = "Create accounts at <code>/settings/people</code>, or connect y
 title = "Add your people"
 
 [portal.enterprise.setup.signIn]
-body = "Open <code>http://your-server:8080</code> and sign in with <code>admin</code> / <code>stirling</code>. You'll be asked to choose a new password straight away."
-bodyAirgap = "Open <code>http://your-server:8080</code> and sign in with <code>admin</code> / <code>stirling</code>, choose a new password, then check <code>/settings/adminPlan</code> shows your licence as active."
+body = "Open <code>http://your-server:8080</code> and sign in with <code>admin</code> / <code>nordpdf</code>. You'll be asked to choose a new password straight away."
+bodyAirgap = "Open <code>http://your-server:8080</code> and sign in with <code>admin</code> / <code>nordpdf</code>, choose a new password, then check <code>/settings/adminPlan</code> shows your licence as active."
 title = "Sign in as the admin"
 
 [portal.errorBoundary]
@@ -10270,7 +10270,7 @@ title = "Install the NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Run the official image on your server."
-note = "Opens at :8080. Default login: admin / stirling."
+note = "Opens at :8080. Default login: admin / nordpdf."
 tagline = "Run the server in a container"
 title = "Docker"
 variantFat = "Fat"
@@ -10302,7 +10302,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Run the .jar on a bare metal server."
 downloadBtn = "Download the .jar"
-note = "Requires Java 21+. Opens at :8080; default login admin / stirling."
+note = "Requires Java 21+. Opens at :8080; default login admin / nordpdf."
 runLabel = "Then run it"
 tagline = "Run the .jar on a bare metal server"
 title = "Manual server setup"
@@ -11111,7 +11111,7 @@ label = "Headers"
 
 [portal.policies.operations.fields.index]
 label = "Index"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Issue key"
@@ -11160,7 +11160,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud username"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Tells a space that the policy handled a document."

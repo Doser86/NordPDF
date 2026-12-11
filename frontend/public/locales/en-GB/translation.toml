@@ -655,9 +655,9 @@ description = "Configure temporary file storage and cleanup behaviour"
 label = "Temp File Management"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Base directory for temporary files (leave empty for default: java.io.tmpdir/stirling-pdf)"
+description = "Base directory for temporary files (leave empty for default: java.io.tmpdir/nordpdf)"
 label = "Base Temp Directory"
-placeholder = "Default: java.io.tmpdir/stirling-pdf"
+placeholder = "Default: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "How often to run cleanup (in minutes)"
@@ -846,7 +846,7 @@ description = "Timeout for standard AI requests to the engine."
 label = "Request timeout (seconds)"
 
 [admin.settings.ai.general.url]
-description = "Internal URL of the Python AI engine, e.g. http://stirling-pdf-engine:5001."
+description = "Internal URL of the Python AI engine, e.g. http://nordpdf-engine:5001."
 label = "AI engine URL"
 
 [admin.settings.ai.limits]
@@ -7674,7 +7674,7 @@ openFailed = "Could not open your browser. Open Usage & billing on your connecte
 [portal.accountLink.panel]
 instancesSub = "Self-hosted servers connected to the same team."
 instancesTitle = "Connected instances"
-manageCloud = "Manage on stirling.com"
+manageCloud = "Manage on NordPDF"
 otherInstancesSub = "Other self-hosted servers connected to the same team in NordPDF Cloud."
 otherInstancesTitle = "Other connected instances"
 revokeError = "Couldn't revoke instance"
@@ -8820,7 +8820,7 @@ title = "Install the NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Run the official image on your server."
-note = "Opens at :8080. Default login: admin / stirling."
+note = "Opens at :8080. Default login: admin / nordpdf."
 tagline = "Run the server in a container"
 title = "Docker"
 variantFat = "Fat"
@@ -8849,7 +8849,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Run the .jar on a bare metal server."
 downloadBtn = "Download the .jar"
-note = "Requires Java 21+. Opens at :8080; default login admin / stirling."
+note = "Requires Java 21+. Opens at :8080; default login admin / nordpdf."
 runLabel = "Then run it"
 tagline = "Run the .jar on a bare metal server"
 title = "Manual server set-up"
@@ -9671,7 +9671,7 @@ label = "Headers"
 
 [portal.policies.operations.fields.index]
 label = "Index"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Issue key"
@@ -9720,7 +9720,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud username"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Tells a space that the policy handled a document."

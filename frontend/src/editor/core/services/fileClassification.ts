@@ -1,6 +1,6 @@
 /**
  * Read a file's classification labels from the PDF metadata the classify policy
- * writes (the `StirlingPDFClassification` Info-dict key). Loading PDF bytes is
+ * writes (the `NordPDFClassification` Info-dict key). Loading PDF bytes is
  * expensive, so callers read once and cache the result on the file's stub
  * (`classificationLabels`); the Files sidebar then groups by label without
  * re-reading. Returns null for non-PDF / oversized / unclassified files.
@@ -10,7 +10,7 @@ import { fileStorage } from "@editor/services/fileStorage";
 import { extractPDFMetadata } from "@editor/services/pdfMetadataService";
 import type { StirlingFileStub } from "@editor/types/fileContext";
 
-export const CLASSIFICATION_METADATA_KEY = "StirlingPDFClassification";
+export const CLASSIFICATION_METADATA_KEY = "NordPDFClassification";
 
 /** Cap the auto-read by size — never pull a multi-GB file into memory for a label. */
 const MAX_READ_BYTES = 25 * 1024 * 1024;

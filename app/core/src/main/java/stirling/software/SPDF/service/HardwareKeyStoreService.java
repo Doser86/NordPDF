@@ -804,7 +804,7 @@ public class HardwareKeyStoreService {
         if (base.isEmpty()) {
             base = "token";
         }
-        return "StirlingHW" + base;
+        return "NordPDFHW" + base;
     }
 
     private static String fileName(String path) {

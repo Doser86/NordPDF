@@ -670,9 +670,9 @@ description = "Podesite skladištenje privremenih datoteka i ponašanje čišće
 label = "Upravljanje privremenim datotekama"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Osnovni direktorijum za privremene datoteke (ostavite prazno za podrazumevano: java.io.tmpdir/stirling-pdf)"
+description = "Osnovni direktorijum za privremene datoteke (ostavite prazno za podrazumevano: java.io.tmpdir/nordpdf)"
 label = "Osnovni direktorijum za privremene datoteke"
-placeholder = "Podrazumevano: java.io.tmpdir/stirling-pdf"
+placeholder = "Podrazumevano: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Koliko često pokretati čišćenje (u minutima)"
@@ -861,7 +861,7 @@ description = "Vremensko ograničenje za standardne AI zahteve ka mehanizmu."
 label = "Vremensko ograničenje zahteva (sekunde)"
 
 [admin.settings.ai.general.url]
-description = "Interni URL Python AI mehanizma, npr. http://stirling-pdf-engine:5001."
+description = "Interni URL Python AI mehanizma, npr. http://nordpdf-engine:5001."
 label = "URL AI mehanizma"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Nije bilo moguće otvoriti vaš pregledač. Otvorite Korišćenje 
 [portal.accountLink.panel]
 instancesSub = "Svaka self-hosted instanca registrovana za ovu organizaciju. Opozovite akreditiv da biste odmah prekinuli njen nenadzirani pristup."
 instancesTitle = "Povezane instance"
-manageCloud = "Upravljaj na stirling.com"
+manageCloud = "Upravljaj na NordPDF"
 otherInstancesSub = "Drugi samostalno hostovani serveri povezani sa istim timom u NordPDF Cloud-u."
 otherInstancesTitle = "Druge povezane instance"
 revokeError = "Nije moguće opozvati instancu"
@@ -9230,7 +9230,7 @@ label = "Ključ servisnog naloga (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Opcionalno. Sa ovlašćenjem za ceo domen, korisnik čiji Drive ovo predstavlja (posvećeni bot korisnik nastavlja da radi i kad ljudi odu). Prazno doseže samo deljene diskove i foldere podeljene sa servisnim nalogom."
 label = "Deluj kao korisnik"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Self-hosted na mreži bez pristupa internetu."
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud dokumentacija"
-point1 = "Vaš tim se prijavljuje na stirling.com/app"
+point1 = "Vaš tim se prijavljuje na NordPDF"
 point2 = "Radi na AWS-u, sa datotekama šifrovanim u mirovanju"
 point3 = "Single sign-on preko vašeg identity providera zahteva self-hosting"
 tagline = "Hostovano za vas, bez instalacije."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Kreirajte naloge na <code>/settings/people</code>, ili poveži
 title = "Dodajte svoje ljude"
 
 [portal.enterprise.setup.signIn]
-body = "Otvorite <code>http://your-server:8080</code> i prijavite se sa <code>admin</code> / <code>stirling</code>. Odmah ćete biti upitani da izaberete novu lozinku."
-bodyAirgap = "Otvorite <code>http://your-server:8080</code> i prijavite se sa <code>admin</code> / <code>stirling</code>, izaberite novu lozinku, zatim proverite da <code>/settings/adminPlan</code> prikazuje vašu licencu kao aktivnu."
+body = "Otvorite <code>http://your-server:8080</code> i prijavite se sa <code>admin</code> / <code>nordpdf</code>. Odmah ćete biti upitani da izaberete novu lozinku."
+bodyAirgap = "Otvorite <code>http://your-server:8080</code> i prijavite se sa <code>admin</code> / <code>nordpdf</code>, izaberite novu lozinku, zatim proverite da <code>/settings/adminPlan</code> prikazuje vašu licencu kao aktivnu."
 title = "Prijavite se kao admin"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "Instalirajte NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Pokrenite zvaničnu sliku na svom serveru."
-note = "Otvara se na :8080. Podrazumevana prijava: admin / stirling."
+note = "Otvara se na :8080. Podrazumevana prijava: admin / nordpdf."
 tagline = "Pokrenite server u kontejneru"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Pokrenite .jar na bare metal serveru."
 downloadBtn = "Preuzmi .jar"
-note = "Zahteva Java 21+. Otvara se na :8080; podrazumevana prijava admin / stirling."
+note = "Zahteva Java 21+. Otvara se na :8080; podrazumevana prijava admin / nordpdf."
 runLabel = "Zatim ga pokrenite"
 tagline = "Pokrenite .jar na bare metal serveru"
 title = "Ručno podešavanje servera"
@@ -10754,7 +10754,7 @@ label = "Zaglavlja"
 
 [portal.policies.operations.fields.index]
 label = "Indeks"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Ključ zadatka"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud korisničko ime"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Obaveštava prostor da je politika obradila dokument."

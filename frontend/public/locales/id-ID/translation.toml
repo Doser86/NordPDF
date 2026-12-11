@@ -670,9 +670,9 @@ description = "Konfigurasikan penyimpanan file sementara dan perilaku pembersiha
 label = "Manajemen File Temp"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "Direktori dasar untuk file sementara (biarkan kosong untuk default: java.io.tmpdir/stirling-pdf)"
+description = "Direktori dasar untuk file sementara (biarkan kosong untuk default: java.io.tmpdir/nordpdf)"
 label = "Direktori Temp Dasar"
-placeholder = "Bawaan: java.io.tmpdir/stirling-pdf"
+placeholder = "Bawaan: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "Seberapa sering menjalankan pembersihan (dalam menit)"
@@ -861,7 +861,7 @@ description = "Batas waktu untuk permintaan AI standar ke mesin."
 label = "Batas waktu permintaan (detik)"
 
 [admin.settings.ai.general.url]
-description = "URL internal mesin AI Python, mis. http://stirling-pdf-engine:5001."
+description = "URL internal mesin AI Python, mis. http://nordpdf-engine:5001."
 label = "URL mesin AI"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "Tidak dapat membuka browser Anda. Buka Penggunaan & penagihan di s
 [portal.accountLink.panel]
 instancesSub = "Server self-hosted yang terhubung ke tim yang sama."
 instancesTitle = "Instance terhubung"
-manageCloud = "Kelola di stirling.com"
+manageCloud = "Kelola di NordPDF"
 otherInstancesSub = "Server self-hosted lain yang terhubung ke tim yang sama di NordPDF Cloud."
 otherInstancesTitle = "Instance terhubung lainnya"
 revokeError = "Tidak dapat mencabut instans"
@@ -9230,7 +9230,7 @@ label = "Kunci akun layanan (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "Opsional. Dengan pendelegasian seluruh domain, pengguna yang Drive-nya diwakili oleh ini (pengguna bot khusus tetap bekerja saat orang keluar). Kosong hanya menjangkau drive bersama dan folder yang dibagikan dengan akun layanan."
 label = "Bertindak sebagai pengguna"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "Self-hosted pada jaringan tanpa akses internet."
 
 [portal.enterprise.options.cloud]
 more = "Dokumentasi NordPDF Cloud"
-point1 = "Tim Anda masuk di stirling.com/app"
+point1 = "Tim Anda masuk di NordPDF"
 point2 = "Berjalan di AWS, dengan file tersimpan dienkripsi saat tersimpan"
 point3 = "Single sign-on melalui identity provider Anda sendiri memerlukan self-hosting"
 tagline = "Di-host untuk Anda, tanpa perlu menginstal apa pun."
@@ -9735,8 +9735,8 @@ bodySelfHosted = "Buat akun di <code>/settings/people</code>, atau hubungkan ide
 title = "Tambahkan orang Anda"
 
 [portal.enterprise.setup.signIn]
-body = "Buka <code>http://your-server:8080</code> dan masuk dengan <code>admin</code> / <code>stirling</code>. Anda akan diminta untuk segera memilih kata sandi baru."
-bodyAirgap = "Buka <code>http://your-server:8080</code> dan masuk dengan <code>admin</code> / <code>stirling</code>, pilih kata sandi baru, lalu periksa bahwa <code>/settings/adminPlan</code> menampilkan lisensi Anda sebagai aktif."
+body = "Buka <code>http://your-server:8080</code> dan masuk dengan <code>admin</code> / <code>nordpdf</code>. Anda akan diminta untuk segera memilih kata sandi baru."
+bodyAirgap = "Buka <code>http://your-server:8080</code> dan masuk dengan <code>admin</code> / <code>nordpdf</code>, pilih kata sandi baru, lalu periksa bahwa <code>/settings/adminPlan</code> menampilkan lisensi Anda sebagai aktif."
 title = "Masuk sebagai admin"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "Instal NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Jalankan image resmi di server Anda."
-note = "Terbuka di :8080. Login default: admin / stirling."
+note = "Terbuka di :8080. Login default: admin / nordpdf."
 tagline = "Jalankan server dalam container"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "Jalankan .jar di server bare metal."
 downloadBtn = "Unduh .jar"
-note = "Memerlukan Java 21+. Dibuka di :8080; login default admin / stirling."
+note = "Memerlukan Java 21+. Dibuka di :8080; login default admin / nordpdf."
 runLabel = "Lalu jalankan"
 tagline = "Jalankan .jar di server bare metal"
 title = "Penyiapan server manual"
@@ -10754,7 +10754,7 @@ label = "Header"
 
 [portal.policies.operations.fields.index]
 label = "Indeks"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Kunci issue"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Username Nextcloud"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "Memberi tahu space bahwa kebijakan telah menangani dokumen."

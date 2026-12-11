@@ -23,7 +23,7 @@ describe("Measurement PDF persistence", () => {
       pageScales: [[0, { pageHeight: 842, viewports: [{ bbox: null, scale: { factor: 0.1, ratio: 100, unit: "m" } }] }]] as Array<[number, { pageHeight: number; viewports: Array<{ bbox: null; scale: { factor: number; ratio: number; unit: string } }> }]>,
     };
     const output = await embedMeasurementsInPdf(input, data);
-    expect(await readMeasurementPayloadFromPdf(output)).toEqual({ schema: "stirling.measurements", version: 2, ...data });
+    expect(await readMeasurementPayloadFromPdf(output)).toEqual({ schema: "nordpdf.measurements", version: 2, ...data });
     expect(await readMeasurementsFromPdf(output)).toEqual(data.measurements);
     expect((await PDFDocument.load(output)).getPageCount()).toBe(1);
     expect(await readMeasurementPayloadFromPdf(input)).toBeNull();

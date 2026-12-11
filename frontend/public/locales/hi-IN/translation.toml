@@ -670,9 +670,9 @@ description = "अस्थायी फ़ाइल स्टोरेज औ�
 label = "अस्थायी फ़ाइल प्रबंधन"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "अस्थायी फ़ाइलों के लिए बेस डायरेक्टरी (डिफ़ॉल्ट हेतु खाली छोड़ें: java.io.tmpdir/stirling-pdf)"
+description = "अस्थायी फ़ाइलों के लिए बेस डायरेक्टरी (डिफ़ॉल्ट हेतु खाली छोड़ें: java.io.tmpdir/nordpdf)"
 label = "बेस टेम्प डायरेक्टरी"
-placeholder = "डिफ़ॉल्ट: java.io.tmpdir/stirling-pdf"
+placeholder = "डिफ़ॉल्ट: java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "क्लीनअप कितनी बार चलाना है (मिनटों में)"
@@ -861,7 +861,7 @@ description = "engine के लिए standard AI requests का timeout।"
 label = "Request timeout (सेकंड)"
 
 [admin.settings.ai.general.url]
-description = "Python AI engine का internal URL, जैसे http://stirling-pdf-engine:5001।"
+description = "Python AI engine का internal URL, जैसे http://nordpdf-engine:5001।"
 label = "AI इंजन URL"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "आपका browser नहीं खोल सके। खात
 [portal.accountLink.panel]
 instancesSub = "उसी team से connected self-hosted servers।"
 instancesTitle = "कनेक्टेड इंस्टेंस"
-manageCloud = "stirling.com पर प्रबंधित करें"
+manageCloud = "NordPDF पर प्रबंधित करें"
 otherInstancesSub = "NordPDF Cloud में उसी टीम से जुड़े अन्य self-hosted सर्वर।"
 otherInstancesTitle = "अन्य कनेक्टेड instances"
 revokeError = "instance रद्द नहीं किया जा सका"
@@ -9230,7 +9230,7 @@ label = "सेवा खाता कुंजी (JSON)"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "वैकल्पिक। डोमेन-वाइड डेलीगेशन के साथ, वह उपयोगकर्ता जिसका Drive यह बनकर काम करता है (लोगों के छोड़ने पर भी समर्पित बॉट उपयोगकर्ता काम करता रहता है)। खाली छोड़ने पर केवल साझा ड्राइव और सेवा खाते के साथ साझा फ़ोल्डर तक पहुँचा जा सकता है।"
 label = "उपयोगकर्ता के रूप में कार्य करें"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "ऐसे नेटवर्क पर सेल्फ-होस्�
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud दस्तावेज़"
-point1 = "आपकी टीम stirling.com/app पर साइन इन करती है"
+point1 = "आपकी टीम NordPDF पर साइन इन करती है"
 point2 = "AWS पर चलता है, संग्रहीत फ़ाइलें एट-रेस्ट एन्क्रिप्टेड रहती हैं"
 point3 = "आपके अपने आइडेंटिटी प्रोवाइडर के जरिए सिंगल साइन-ऑन के लिए सेल्फ-होस्टिंग आवश्यक है"
 tagline = "आपके लिए होस्टेड, कुछ भी इंस्टॉल नहीं करना।"
@@ -9735,8 +9735,8 @@ bodySelfHosted = "<code>/settings/people</code> पर खाते बनाए
 title = "अपने लोग जोड़ें"
 
 [portal.enterprise.setup.signIn]
-body = "<code>http://your-server:8080</code> खोलें और <code>admin</code> / <code>stirling</code> से साइन इन करें। आपसे तुरंत नया पासवर्ड चुनने के लिए कहा जाएगा।"
-bodyAirgap = "<code>http://your-server:8080</code> खोलें और <code>admin</code> / <code>stirling</code> से साइन इन करें, नया पासवर्ड चुनें, फिर जाँचें कि <code>/settings/adminPlan</code> आपका लाइसेंस सक्रिय दिखाता है।"
+body = "<code>http://your-server:8080</code> खोलें और <code>admin</code> / <code>nordpdf</code> से साइन इन करें। आपसे तुरंत नया पासवर्ड चुनने के लिए कहा जाएगा।"
+bodyAirgap = "<code>http://your-server:8080</code> खोलें और <code>admin</code> / <code>nordpdf</code> से साइन इन करें, नया पासवर्ड चुनें, फिर जाँचें कि <code>/settings/adminPlan</code> आपका लाइसेंस सक्रिय दिखाता है।"
 title = "एडमिन के रूप में साइन इन करें"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "NordPDF Editor install करें"
 
 [portal.home.download.docker]
 detailBody = "अपने server पर official image चलाएँ।"
-note = ":8080 पर खुलता है। Default login: admin / stirling।"
+note = ":8080 पर खुलता है। Default login: admin / nordpdf।"
 tagline = "server को container में चलाएँ"
 title = "Docker"
 variantFat = "Fat"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "bare metal server पर .jar चलाएँ।"
 downloadBtn = ".jar डाउनलोड करें"
-note = "Java 21+ आवश्यक है। :8080 पर खुलता है; डिफ़ॉल्ट लॉगिन admin / stirling।"
+note = "Java 21+ आवश्यक है। :8080 पर खुलता है; डिफ़ॉल्ट लॉगिन admin / nordpdf।"
 runLabel = "फिर इसे चलाएँ"
 tagline = "bare metal server पर .jar चलाएँ"
 title = "मैन्युअल server setup"
@@ -10754,7 +10754,7 @@ label = "हेडर्स"
 
 [portal.policies.operations.fields.index]
 label = "इंडेक्स"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "Issue key"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud उपयोगकर्ता नाम"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "एक space को बताता है कि नीति ने दस्तावेज़ संभाला।"

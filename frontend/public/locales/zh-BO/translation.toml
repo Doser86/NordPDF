@@ -670,9 +670,9 @@ description = "配置临时文件存储和清理行为"
 label = "临时文件管理"
 
 [admin.settings.advanced.tempFileManagement.baseTmpDir]
-description = "临时文件的基础目录（留空使用默认：java.io.tmpdir/stirling-pdf）"
+description = "临时文件的基础目录（留空使用默认：java.io.tmpdir/nordpdf）"
 label = "基础临时目录"
-placeholder = "默认：java.io.tmpdir/stirling-pdf"
+placeholder = "默认：java.io.tmpdir/nordpdf"
 
 [admin.settings.advanced.tempFileManagement.cleanupIntervalMinutes]
 description = "运行清理的频率（分钟）"
@@ -861,7 +861,7 @@ description = "发送到引擎的标准 AI 请求的超时时间。"
 label = "请求超时（秒）"
 
 [admin.settings.ai.general.url]
-description = "Python AI 引擎的内部 URL，例如 http://stirling-pdf-engine:5001。"
+description = "Python AI 引擎的内部 URL，例如 http://nordpdf-engine:5001。"
 label = "AI 引擎 URL"
 
 [admin.settings.ai.limits]
@@ -8567,7 +8567,7 @@ openFailed = "无法打开您的浏览器。请在已连接的服务器上打开
 [portal.accountLink.panel]
 instancesSub = "连接到同一团队的自托管服务器。"
 instancesTitle = "已连接实例"
-manageCloud = "在 stirling.com 上管理"
+manageCloud = "在 NordPDF 上管理"
 otherInstancesSub = "在 NordPDF Cloud 中连接到同一团队的其他自托管服务器。"
 otherInstancesTitle = "其他已连接实例"
 revokeError = "无法撤销实例"
@@ -9230,7 +9230,7 @@ label = "服务账户密钥（JSON）"
 [portal.connections.types.googleworkspace.fields.subject]
 helperText = "可选。启用域范围委派后，此处为其所扮演的 Drive 用户（专用机器人用户可在人员离职后继续工作）。留空则仅可访问共享云端硬盘以及与服务账户共享的文件夹。"
 label = "以该用户身份操作"
-placeholder = "stirling-bot@contoso.com"
+placeholder = "nordpdf-bot@contoso.com"
 
 [portal.connections.types.jira]
 baseUrlPlaceholder = "https://your-site.atlassian.net"
@@ -9651,7 +9651,7 @@ tagline = "在无互联网接入的网络上自托管。"
 
 [portal.enterprise.options.cloud]
 more = "NordPDF Cloud 文档"
-point1 = "你的团队在 stirling.com/app 登录"
+point1 = "你的团队在 NordPDF 登录"
 point2 = "运行在 AWS 上，存储的文件静态加密"
 point3 = "通过你的身份提供商进行单点登录需要自托管"
 tagline = "我们代为托管，无需安装。"
@@ -9735,8 +9735,8 @@ bodySelfHosted = "在 <code>/settings/people</code> 创建账户，或连接你�
 title = "添加你的人员"
 
 [portal.enterprise.setup.signIn]
-body = "打开 <code>http://your-server:8080</code>，使用 <code>admin</code> / <code>stirling</code> 登录。系统会立刻要求你设置新密码。"
-bodyAirgap = "打开 <code>http://your-server:8080</code>，使用 <code>admin</code> / <code>stirling</code> 登录，设置新密码，然后检查 <code>/settings/adminPlan</code> 显示你的许可为有效。"
+body = "打开 <code>http://your-server:8080</code>，使用 <code>admin</code> / <code>nordpdf</code> 登录。系统会立刻要求你设置新密码。"
+bodyAirgap = "打开 <code>http://your-server:8080</code>，使用 <code>admin</code> / <code>nordpdf</code> 登录，设置新密码，然后检查 <code>/settings/adminPlan</code> 显示你的许可为有效。"
 title = "以管理员身份登录"
 
 [portal.errorBoundary]
@@ -9900,7 +9900,7 @@ title = "安装 NordPDF Editor"
 
 [portal.home.download.docker]
 detailBody = "在你的服务器上运行官方镜像。"
-note = "在 :8080 打开。默认登录：admin / stirling。"
+note = "在 :8080 打开。默认登录：admin / nordpdf。"
 tagline = "在容器中运行服务器"
 title = "Docker"
 variantFat = "完整版"
@@ -9932,7 +9932,7 @@ title = "macOS"
 [portal.home.download.manual]
 detailBody = "在裸机服务器上运行 .jar。"
 downloadBtn = "下载 .jar"
-note = "需要 Java 21+。在 :8080 打开；默认登录 admin / stirling。"
+note = "需要 Java 21+。在 :8080 打开；默认登录 admin / nordpdf。"
 runLabel = "然后运行它"
 tagline = "在裸机服务器上运行 .jar"
 title = "手动服务器设置"
@@ -10754,7 +10754,7 @@ label = "请求头"
 
 [portal.policies.operations.fields.index]
 label = "索引"
-placeholder = "stirling-audit"
+placeholder = "nordpdf-audit"
 
 [portal.policies.operations.fields.issueKey]
 label = "问题键"
@@ -10803,7 +10803,7 @@ placeholder = "records@acme.com"
 
 [portal.policies.operations.fields.username]
 label = "Nextcloud 用户名"
-placeholder = "svc-stirling"
+placeholder = "svc-nordpdf"
 
 [portal.policies.operations.googlechatNotify]
 description = "通知空间该策略已处理一个文档。"
