@@ -28,6 +28,15 @@ export function polygonPerimeter(points: PagePoint[]): number {
   return total;
 }
 
+/** Open polyline length in PDF points (sum of all segments). */
+export function polylineLength(points: PagePoint[]): number {
+  if (points.length < 2) return 0;
+  if (points.some((p) => p.pageIndex !== points[0].pageIndex)) return 0;
+  let total = 0;
+  for (let i = 1; i < points.length; i++) total += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+  return total;
+}
+
 /** Four corners from two diagonally opposite points. */
 export function rectanglePoints(a: PagePoint, b: PagePoint): PagePoint[] {
   if (a.pageIndex !== b.pageIndex) return [];

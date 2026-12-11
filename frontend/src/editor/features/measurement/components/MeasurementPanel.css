@@ -251,6 +251,7 @@
 /* Shared workbench controls: avoid duplicated inline declarations. */
 .measurement-panel__tools { display:flex; gap:5px; margin-bottom:8px; }
 .measurement-panel__tool { flex:1; padding:5px 3px; }
+.measurement-panel__tool-hint { margin:0 0 8px; font-size:12px; line-height:1.35; color:var(--c-text-muted, inherit); opacity:.85; }
 .measurement-panel__calibrate, .measurement-panel__export { width:100%; }
 .measurement-panel__scale { margin-bottom:12px; }
 .measurement-panel__scale label { display:block; font-size:12px; margin-bottom:6px; }

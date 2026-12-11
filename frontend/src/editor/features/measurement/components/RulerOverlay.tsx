@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import "../styles/RulerOverlay.css";
 import React, {
   useCallback,
@@ -21,7 +22,7 @@ import type {
   PageMeasureScales,
   PagePoint,
 } from "../utils/measurementTypes";
-import { polygonArea, polygonPerimeter, rectanglePoints } from "../utils/measurementArea";
+import { polygonArea, polygonPerimeter, polylineLength, rectanglePoints } from "../utils/measurementArea";
 import { convertLength, formatMeasurement, type LengthUnit } from "@editor/utils/measurementUnits";
 import { validateMeasurement } from "@editor/utils/measurementUtils";
 import type { ScaleCalibrationMeasurement } from "@editor/components/viewer/ScaleCalibrationDialog";
@@ -71,7 +72,7 @@ interface RulerOverlayProps {
   pageMeasureScales?: PageMeasureScales | null;
   customScale?: MeasureScale | null;
   displayUnit?: string;
-  tool?: "length" | "rectangle" | "polygon";
+  tool?: "length" | "polyline" | "rectangle" | "polygon";
   groups?: {id: string; name: string; color: string; lineWidth?: number}[];
   activeGroup?: string;
   isCalibrationActive?: boolean;
@@ -334,6 +335,7 @@ export const RulerOverlay = React.forwardRef<
   }: RulerOverlayProps,
   ref,
 ) {
+  const { t } = useTranslation();
   const [measurements, setMeasurements] = useState<Measurement[]>([]);
   const [firstPt, setFirstPt] = useState<PagePoint | null>(null);
   /** Current cursor in SVG screen-space — for live crosshair and live line rendering. */
@@ -842,6 +844,37 @@ export const RulerOverlay = React.forwardRef<
         start: points[0], end: points[points.length - 1], groupId: activeGroup,
       }], true);
     };
+    // Distance in screen pixels between two points on the same page (for closing/finishing by clicking a point).
+    const screenDist = (a: PagePoint, b: PagePoint): number => {
+      if (a.pageIndex !== b.pageIndex) return Infinity;
+      const pageEl = el.querySelector(`[data-page-index="${a.pageIndex}"]`) as HTMLElement | null;
+      if (!pageEl) return Infinity;
+      const rect = pageEl.getBoundingClientRect();
+      const rot = getEffectivePageRotation(pageEl, rotationRef.current);
+      const sa = pagePointToDisplayPoint(pageEl, rect, a, zoomRef.current, rot);
+      const sb = pagePointToDisplayPoint(pageEl, rect, b, zoomRef.current, rot);
+      return Math.hypot(sa.x - sb.x, sa.y - sb.y);
+    };
+    // A double-click also fires two clicks: drop points that land (almost) on top of the previous one.
+    const withoutDuplicates = (points: PagePoint[]): PagePoint[] =>
+      points.filter((p, i) => i === 0 || screenDist(points[i - 1], p) > 4);
+    const resetDrawing = () => { areaPointsRef.current = []; setAreaPoints([]); };
+    const finishPolygon = (): boolean => {
+      if (!areaPointsRef.current.length) return false;
+      saveArea("area", withoutDuplicates(areaPointsRef.current));
+      resetDrawing(); return true;
+    };
+    const finishPolyline = (): boolean => {
+      if (!areaPointsRef.current.length) return false;
+      const points = withoutDuplicates(areaPointsRef.current);
+      if (points.length >= 2 && polylineLength(points) > 0) {
+        updateMeasurements(m => [...m, {
+          id: createRulerMeasurementId(), kind: "polyline", points,
+          start: points[0], end: points[points.length - 1], groupId: activeGroup,
+        }], true);
+      }
+      resetDrawing(); return true;
+    };
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0) return;
       const target = e.target as Element;
@@ -871,6 +904,17 @@ export const RulerOverlay = React.forwardRef<
           saveArea("rectangle",rectanglePoints(start,pt));
           rectStartRef.current=null; setRectStart(null);
         }
+        e.preventDefault(); return;
+      }
+      if (!isCalibrationActive && tool === "polyline") {
+        const pt = toDocPagePt(e);
+        if (!pt) return;
+        const prev = areaPointsRef.current;
+        if (prev.length && pt.pageIndex !== prev[0].pageIndex) return;
+        // Clicking the last point again finishes the line.
+        if (prev.length >= 2 && screenDist(prev[prev.length - 1], pt) <= 12) { finishPolyline(); e.preventDefault(); return; }
+        areaPointsRef.current = [...prev, pt];
+        setAreaPoints(areaPointsRef.current);
         e.preventDefault(); return;
       }
       if (!isCalibrationActive && tool === "polygon") {
@@ -1005,6 +1049,10 @@ export const RulerOverlay = React.forwardRef<
       if (firstPtRef.current === null) clearCursor();
     };
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Enter" && !isCalibrationActive && (tool === "polygon" || tool === "polyline") && areaPointsRef.current.length && !isEditableKeyboardTarget(e.target)) {
+        if (tool === "polygon") finishPolygon(); else finishPolyline();
+        e.preventDefault(); return;
+      }
       if (e.key === "Enter" &&
           firstPtRef.current && pendingEndRef.current &&
           !isCalibrationActive) {
@@ -1025,7 +1073,7 @@ export const RulerOverlay = React.forwardRef<
         e.preventDefault();
         return;
       }
-      if (tool === "polygon" && !isCalibrationActive && e.key === "Backspace" && areaPointsRef.current.length) {
+      if ((tool === "polygon" || tool === "polyline") && !isCalibrationActive && e.key === "Backspace" && areaPointsRef.current.length && !isEditableKeyboardTarget(e.target)) {
         areaPointsRef.current = areaPointsRef.current.slice(0, -1);
         setAreaPoints(areaPointsRef.current);
         e.preventDefault(); return;
@@ -1044,13 +1092,26 @@ export const RulerOverlay = React.forwardRef<
       }
     };
 
+    const onDoubleClick = (e: MouseEvent) => {
+      if (isCalibrationActive) return;
+      const done = tool === "polygon" ? finishPolygon() : tool === "polyline" ? finishPolyline() : false;
+      if (done) { e.preventDefault(); e.stopPropagation(); }
+    };
+    const onRightClick = (e: MouseEvent) => {
+      if (isCalibrationActive || tool !== "polygon" || !areaPointsRef.current.length) return;
+      e.preventDefault(); e.stopPropagation(); finishPolygon();
+    };
     el.addEventListener("mousemove", onMove);
     el.addEventListener("click", onClick, true);
+    el.addEventListener("dblclick", onDoubleClick, true);
+    el.addEventListener("contextmenu", onRightClick, true);
     el.addEventListener("mouseleave", onLeave);
     document.addEventListener("keydown", onKey);
     return () => {
       el.removeEventListener("mousemove", onMove);
       el.removeEventListener("click", onClick, true);
+      el.removeEventListener("dblclick", onDoubleClick, true);
+      el.removeEventListener("contextmenu", onRightClick, true);
       el.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("keydown", onKey);
       el.style.cursor = "";
@@ -1136,7 +1197,7 @@ export const RulerOverlay = React.forwardRef<
   const firstPtS = firstPt ? pagePointToScreen(firstPt) : null;
   const renderedMeasurements = measurements.reduce<RulerRenderedMeasurement[]>(
     (items, measurement) => {
-      if (measurement.kind === "area" || measurement.kind === "rectangle") return items;
+      if (measurement.kind === "area" || measurement.kind === "rectangle" || measurement.kind === "polyline") return items;
       const startS = pagePointToScreen(measurement.start);
       const endS = pagePointToScreen(measurement.end);
       if (!startS || !endS) {
@@ -1263,6 +1324,14 @@ export const RulerOverlay = React.forwardRef<
     : tool === "polygon" && areaPoints.length
       ? [...areaPoints, ...(cursorDoc && cursorDoc.pageIndex === areaPoints[0].pageIndex ? [cursorDoc] : [])]
       : [];
+  // Polylines: saved ones plus the one being drawn (points so far + cursor)
+  const polylinePreview = tool === "polyline" && areaPoints.length
+    ? [...areaPoints, ...(cursorDoc && cursorDoc.pageIndex === areaPoints[0].pageIndex ? [cursorDoc] : [])]
+    : [];
+  const polylineShapes = [
+    ...measurements.filter(m => m.kind === "polyline" && (m.points?.length ?? 0) >= 2).map(m => ({ m, raw: m.points! })),
+    ...(polylinePreview.length > 1 ? [{ m: null as Measurement | null, raw: polylinePreview }] : []),
+  ].map(v => ({ ...v, pts: v.raw.map(pagePointToScreen) })).filter((v): v is { m: Measurement | null; raw: PagePoint[]; pts: Point[] } => v.pts.every(Boolean));
   const previewScreen = previewPoints.map(pagePointToScreen).filter((p): p is Point => !!p);
   const areaShapes = [...areaRender.map(v => ({points: v.points as Point[], m: v.m, preview: false})), ...(previewScreen.length > 1 ? [{points: previewScreen, m: null, preview: true}] : [])];
   const textZoom = Math.max(0.25, zoom);
@@ -1338,6 +1407,25 @@ export const RulerOverlay = React.forwardRef<
               return <text key={j} x={(p.x+q.x)/2} y={(p.y+q.y)/2-5 * textZoom} fill={color} fontSize={11 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>{toDisplay(len,scale)}</text>;
             })}
             {!shape.preview && raw.length>=3 && <text x={cx} y={cy+18 * textZoom} fill={color} fontSize={11 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>Omkrets {toDisplay(polygonPerimeter(raw),scale)}</text>}
+          </g>;
+        })}
+      </g>
+      <g className="ruler-overlay__polylines">
+        {polylineShapes.map(({ m, raw, pts }) => {
+          const color = areaColor(m);
+          const scale = pickScale(raw[0], raw[0], pageMeasureScales, customScale);
+          const last = pts[pts.length - 1];
+          return <g key={m?.id ?? "polyline-preview"} data-ruler-interactive={m ? "true" : undefined}
+            className={m ? "ruler-overlay__shape ruler-overlay__shape--interactive" : "ruler-overlay__shape"}
+            onClick={e => { if (!m) return; e.stopPropagation(); setSelectedId(m.id); }}
+            onContextMenu={e => { if (!m) return; e.preventDefault(); e.stopPropagation(); setSelectedId(m.id); setMenu({ id: m.id, x: e.clientX, y: e.clientY }); }}>
+            <polyline points={pts.map(p => `${p.x},${p.y}`).join(" ")} fill="none" stroke={color} strokeWidth={areaLineWidth(m) + (m?.id === selectedId ? 1.5 : 0)} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={m ? undefined : "6 4"} />
+            {pts.map((p, j) => <circle key={`p${j}`} cx={p.x} cy={p.y} r={m ? 2.5 : 3} fill={color} />)}
+            {pts.slice(1).map((q, j) => {
+              const p0 = pts[j];
+              return <text key={`s${j}`} x={(p0.x + q.x) / 2} y={(p0.y + q.y) / 2 - 5 * textZoom} fill={color} fontSize={11 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>{toDisplay(Math.hypot(raw[j + 1].x - raw[j].x, raw[j + 1].y - raw[j].y), scale)}</text>;
+            })}
+            {raw.length > 2 && <text x={last.x + 8 * textZoom} y={last.y + 16 * textZoom} fill={color} fontSize={13 * textZoom} fontWeight={700} className="ruler-overlay__label" strokeWidth={3 * textZoom}>{t("measurementWorkbench.polylineTotal", { length: toDisplay(polylineLength(raw), scale) })}</text>}
           </g>;
         })}
       </g>

@@ -1,4 +1,4 @@
-import { polygonArea, polygonPerimeter } from "./measurementArea";
+import { polygonArea, polygonPerimeter, polylineLength } from "./measurementArea";
 import { convertLength, convertArea, type LengthUnit } from "@editor/utils/measurementUnits";
 import type { Measurement, MeasureScale } from "./measurementTypes";
 
@@ -31,7 +31,8 @@ export function calculateMeasurementRows(
     const dx = measurement.end.x - measurement.start.x;
     const dy = measurement.end.y - measurement.start.y;
     const points = measurement.points ?? [];
-    const length = area ? polygonPerimeter(points) : Math.hypot(dx, dy);
+    const polyline = measurement.kind === "polyline" && points.length >= 2;
+    const length = area ? polygonPerimeter(points) : polyline ? polylineLength(points) : Math.hypot(dx, dy);
     const surface = area ? polygonArea(points) : 0;
     return {
       id: measurement.id,

@@ -6,6 +6,7 @@ import { Rnd } from "react-rnd";
 import { PanelHeader } from "@editor/ui/PanelHeader";
 import { Icon } from "@editor/ui/Icon";
 import "./MeasurementPanel.css";
+import type { MeasurementTool } from "../hooks/useMeasurementControls";
 import type { Measurement, MeasureScale } from "../utils/measurementTypes";
 import { calculateMeasurementRows, MEASURE_UNITS, SCALE_OPTIONS, GROUP_COLORS, type MeasurementGroup } from "../utils/measurementRows";
 import {
@@ -25,8 +26,8 @@ interface Props {
   onDeleteMeasurement: (id: string) => void;
   onMoveMeasurement: (id: string) => void;
   onSelectMeasurement: (id: string) => void;
-  tool: "length" | "rectangle" | "polygon";
-  onToolChange: (tool: "length" | "rectangle" | "polygon") => void;
+  tool: MeasurementTool;
+  onToolChange: (tool: MeasurementTool) => void;
   unit: LengthUnit;
   onUnitChange: (unit: LengthUnit) => void;
   scale: MeasureScale | null;
@@ -221,6 +222,7 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
       <div className="measurement-panel__tools">
         {([
           ["length", t("measurementWorkbench.length")],
+          ["polyline", t("measurementWorkbench.polyline")],
           ["rectangle", t("measurementWorkbench.rectangle")],
           ["polygon", t("measurementWorkbench.polygon")],
         ] as const).map(([value, label]) => (
@@ -236,6 +238,9 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
           </button>
         ))}
       </div>
+      {(tool === "polygon" || tool === "polyline") && (
+        <p className="measurement-panel__tool-hint">{t(tool === "polygon" ? "measurementWorkbench.polygonHint" : "measurementWorkbench.polylineHint")}</p>
+      )}
 
       <button
         className="measurement-panel__control measurement-panel__calibrate"

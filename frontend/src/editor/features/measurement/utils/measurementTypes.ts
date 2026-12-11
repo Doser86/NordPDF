@@ -28,6 +28,7 @@ export type MeasurementKind =
   | "length"
   | "rectangle"
   | "area"
+  | "polyline"
   | "perimeter"
   | "count";
 

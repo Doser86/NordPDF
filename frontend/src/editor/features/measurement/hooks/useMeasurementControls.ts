@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { LengthUnit } from "@editor/utils/measurementUnits";
 
-export type MeasurementTool = "length" | "rectangle" | "polygon";
+export type MeasurementTool = "length" | "polyline" | "rectangle" | "polygon";
 
 /** Measurement-specific UI selections; NordPDF still owns the PDF viewer. */
 export function useMeasurementControls() {
