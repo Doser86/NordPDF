@@ -1,6 +1,7 @@
 # Builds NordPDF installers for Linux (.deb), Windows (.exe) and macOS (.dmg, Apple silicon and Intel) and
 # attaches them, with the latest*.yml feeds the in-app updater reads, to the GitHub Release for the tag.
-# A pushed vX.Y.Z tag creates that release from utgivelser/vX.Y.Z.md; a release published in the web UI is used as is.
+# A pushed tag or a manual run (Actions → Run workflow) creates the release, and its tag on the checked-out commit,
+# from utgivelser/vX.Y.Z.md; a release published in the web UI is used as is.
 name: NordPDF utgivelse
 
 on:
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Utgivelse som skal bygges på nytt (f.eks. v0.6.0)"
+        description: "Versjon som skal bygges og publiseres (f.eks. v0.6.0)"
         required: true
 
 permissions:
@@ -30,8 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.TAG }}
       - name: Opprett utgivelsen hvis den ikke finnes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,7 +40,7 @@ jobs:
           else
             NOTATER="utgivelser/$TAG.md"
             [ -f "$NOTATER" ] || { echo "NordPDF ${TAG#v}" > /tmp/notater.md; NOTATER=/tmp/notater.md; }
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "NordPDF ${TAG#v}" --notes-file "$NOTATER" --verify-tag
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "NordPDF ${TAG#v}" --notes-file "$NOTATER" --target "$GITHUB_SHA"
           fi
 
   frontend:
