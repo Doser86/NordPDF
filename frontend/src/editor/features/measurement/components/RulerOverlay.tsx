@@ -1335,6 +1335,19 @@ export const RulerOverlay = React.forwardRef<
   const previewScreen = previewPoints.map(pagePointToScreen).filter((p): p is Point => !!p);
   const areaShapes = [...areaRender.map(v => ({points: v.points as Point[], m: v.m, preview: false})), ...(previewScreen.length > 1 ? [{points: previewScreen, m: null, preview: true}] : [])];
   const textZoom = Math.max(0.25, zoom);
+  // NordPDF: legg tallet like utenfor streken (vannrett tekst som aldri krysser linja).
+  // Uten "away" havner tallet over streken; med "away" (f.eks. midten av en flate) havner det på motsatt side.
+  const segmentLabelPos = (p: { x: number; y: number }, q: { x: number; y: number }, text: string, fontSize: number, away?: { x: number; y: number }) => {
+    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+    let nx = -dy / len, ny = dx / len;
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+    if (away) {
+      if (Math.hypot(mx + nx - away.x, my + ny - away.y) < Math.hypot(mx - nx - away.x, my - ny - away.y)) { nx = -nx; ny = -ny; }
+    } else if (ny > 0 || (ny === 0 && nx < 0)) { nx = -nx; ny = -ny; }
+    const w = text.length * fontSize * 0.56, h = fontSize * 0.72;
+    const d = Math.abs(nx) * w / 2 + Math.abs(ny) * h / 2 + 3 * textZoom;
+    return { x: mx + nx * d, y: my + ny * d + h / 2 };
+  };
   const areaColor = (m: Measurement | null) => groups.find(g => g.id === (m?.groupId ?? activeGroup))?.color ?? "#299bff";
   const areaLineWidth = (m: Measurement | null) => m?.lineWidth ?? groups.find(g => g.id === (m?.groupId ?? activeGroup))?.lineWidth ?? 2;
   const areaScale = (m: Measurement | null) => {
@@ -1397,16 +1410,19 @@ export const RulerOverlay = React.forwardRef<
             onContextMenu={e => {if (!shape.m) return; e.preventDefault(); e.stopPropagation(); setSelectedId(shape.m.id); setMenu({id:shape.m.id,x:e.clientX,y:e.clientY});}}>
 
             <polygon points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill={color} fillOpacity={0.12} stroke={color} strokeWidth={areaLineWidth(shape.m)+(shape.m?.id===selectedId?1.5:0)} strokeDasharray={shape.preview ? "6 4" : undefined}/>
-            {raw.length >= 3 && <text x={cx} y={cy} fill={color} fontSize={14 * textZoom} fontWeight={700} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>{toDisplay(polygonArea(raw), scale, true)}</text>}
+            {raw.length >= 3 && <text x={cx} y={cy} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label ruler-overlay__label--total" strokeWidth={2 * textZoom}>{toDisplay(polygonArea(raw), scale, true)}</text>}
             {pts.map((p,j) => {
               if (shape.preview && j === pts.length-1) return null;
               const q = pts[(j+1)%pts.length];
               const a = raw[j], b = raw[(j+1)%raw.length];
               if (!a || !b) return null;
               const len = Math.hypot(a.x-b.x,a.y-b.y);
-              return <text key={j} x={(p.x+q.x)/2} y={(p.y+q.y)/2-5 * textZoom} fill={color} fontSize={11 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>{toDisplay(len,scale)}</text>;
+              if (len <= 0) return null;
+              const label = toDisplay(len,scale);
+              const pos = segmentLabelPos(p, q, label, 10 * textZoom, { x: cx, y: cy });
+              return <text key={j} x={pos.x} y={pos.y} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={2 * textZoom}>{label}</text>;
             })}
-            {!shape.preview && raw.length>=3 && <text x={cx} y={cy+18 * textZoom} fill={color} fontSize={11 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>Omkrets {toDisplay(polygonPerimeter(raw),scale)}</text>}
+            {!shape.preview && raw.length>=3 && <text x={cx} y={cy+14 * textZoom} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={2 * textZoom}>Omkrets {toDisplay(polygonPerimeter(raw),scale)}</text>}
           </g>;
         })}
       </g>
@@ -1423,9 +1439,13 @@ export const RulerOverlay = React.forwardRef<
             {pts.map((p, j) => <circle key={`p${j}`} cx={p.x} cy={p.y} r={m ? 2.5 : 3} fill={color} />)}
             {pts.slice(1).map((q, j) => {
               const p0 = pts[j];
-              return <text key={`s${j}`} x={(p0.x + q.x) / 2} y={(p0.y + q.y) / 2 - 5 * textZoom} fill={color} fontSize={11 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={3 * textZoom}>{toDisplay(Math.hypot(raw[j + 1].x - raw[j].x, raw[j + 1].y - raw[j].y), scale)}</text>;
+              const segLen = Math.hypot(raw[j + 1].x - raw[j].x, raw[j + 1].y - raw[j].y);
+              if (segLen <= 0) return null;
+              const label = toDisplay(segLen, scale);
+              const pos = segmentLabelPos(p0, q, label, 10 * textZoom);
+              return <text key={`s${j}`} x={pos.x} y={pos.y} fill={color} fontSize={10 * textZoom} textAnchor="middle" className="ruler-overlay__label" strokeWidth={2 * textZoom}>{label}</text>;
             })}
-            {raw.length > 2 && <text x={last.x + 8 * textZoom} y={last.y + 16 * textZoom} fill={color} fontSize={13 * textZoom} fontWeight={700} className="ruler-overlay__label" strokeWidth={3 * textZoom}>{t("measurementWorkbench.polylineTotal", { length: toDisplay(polylineLength(raw), scale) })}</text>}
+            {raw.length > 2 && <text x={last.x + 8 * textZoom} y={last.y + 16 * textZoom} fill={color} fontSize={10 * textZoom} className="ruler-overlay__label ruler-overlay__label--total" strokeWidth={2 * textZoom}>{t("measurementWorkbench.polylineTotal", { length: toDisplay(polylineLength(raw), scale) })}</text>}
           </g>;
         })}
       </g>

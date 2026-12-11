@@ -562,7 +562,7 @@ function MeasurementLine({
       />
 
       {showLabel && (
-        <g transform={`rotate(${labelAngle} ${labelCenter.x} ${labelCenter.y})`} style={{ pointerEvents: "none" }}>
+        <g transform={isCompactIdle ? undefined : `rotate(${labelAngle} ${labelCenter.x} ${labelCenter.y})`} style={{ pointerEvents: "none" }}>
           <rect
             x={labelCenter.x - lw / 2 - 4}
             y={labelCenter.y - lh / 2 - 4}
@@ -591,8 +591,10 @@ function MeasurementLine({
             dominantBaseline="middle"
             fill={lineColor}
             fontSize={(isCompactIdle ? 10 : 12) * zoomScale}
-            fontFamily={mono}
-            fontWeight={600}
+            className={isCompactIdle ? "ruler-overlay__label" : undefined}
+            strokeWidth={isCompactIdle ? 2 * zoomScale : undefined}
+            fontFamily={isCompactIdle ? undefined : mono}
+            fontWeight={isCompactIdle ? undefined : 600}
             style={{ userSelect: "none" }}
           >
             {distLabel}
