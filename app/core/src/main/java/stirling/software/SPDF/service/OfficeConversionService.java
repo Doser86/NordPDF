@@ -36,7 +36,7 @@ import stirling.software.officeconvert.OfficeConvert;
 import stirling.software.officeconvert.PdfToPptx;
 import stirling.software.officeconvert.legacy.PdfToPpt;
 
-/** PDF to Office in process through Stirling Office Convert, under the configured timeout. */
+/** PDF to Office in process through NordPDF Office Convert, under the configured timeout. */
 @Service
 @RequiredArgsConstructor
 public class OfficeConversionService {

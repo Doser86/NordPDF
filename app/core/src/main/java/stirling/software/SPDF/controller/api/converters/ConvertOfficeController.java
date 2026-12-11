@@ -147,7 +147,7 @@ public class ConvertOfficeController {
             summary = "Convert office documents (Word, Excel, PowerPoint, OpenDocument) to PDF",
             description =
                     "Converts Word, Excel, PowerPoint, OpenDocument, RTF, CSV and text"
-                            + " files with Stirling Office Convert. For web pages use"
+                            + " files with NordPDF Office Convert. For web pages use"
                             + " html-to-pdf.")
     public ResponseEntity<Resource> processFileToPDF(@ModelAttribute GeneralFile generalFile)
             throws Exception {

@@ -52,7 +52,7 @@ public class TempFileCleanupService {
     // File patterns that identify our temp files
     private static final Predicate<String> IS_OUR_TEMP_FILE =
             fileName ->
-                    fileName.startsWith("stirling-pdf-")
+                    fileName.startsWith("nordpdf-")
                             || fileName.startsWith("output_")
                             || fileName.startsWith("compressedPDF")
                             || fileName.startsWith("pdf-save-")

@@ -5,14 +5,27 @@
  */
 // Imported as a raw string (not a JSON module) so tsc doesn't infer a ~half-MB
 // literal type; parsed once here into the typed manifest.
-import manifestRaw from "@editor/generated/docsManifest.json?raw";
+import manifestEnRaw from "@editor/generated/docsManifest.json?raw";
+import manifestNbRaw from "@editor/generated/docsManifest.nb.json?raw";
+import i18n from "i18next";
 import type {
   DocEntry,
   DocsManifest,
   DocsNavSection,
 } from "@editor/docs/manifest/transform";
 
-const manifest = JSON.parse(manifestRaw) as DocsManifest;
+// NordPDF: own help pages in Norwegian and English (hjelp/, built by scripts/lag-hjelp.py)
+const manifests = {
+  en: JSON.parse(manifestEnRaw) as DocsManifest,
+  nb: JSON.parse(manifestNbRaw) as DocsManifest,
+};
+const manifest = new Proxy({} as DocsManifest, {
+  get: (_t, key) => {
+    const lang = (i18n.resolvedLanguage ?? i18n.language ?? "").toLowerCase();
+    const m = /^(no|nb|nn)/.test(lang) ? manifests.nb : manifests.en;
+    return m[key as keyof DocsManifest];
+  },
+});
 
 /** The auto-sorted nav tree (sections → items). */
 export function loadDocsNav(): DocsNavSection[] {

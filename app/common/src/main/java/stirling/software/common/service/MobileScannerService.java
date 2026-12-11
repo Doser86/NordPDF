@@ -45,7 +45,7 @@ public class MobileScannerService {
     public MobileScannerService() throws IOException {
         // Create temp directory for mobile scanner uploads
         this.tempDirectory =
-                Path.of(System.getProperty("java.io.tmpdir"), "stirling-mobile-scanner");
+                Path.of(System.getProperty("java.io.tmpdir"), "nordpdf-mobile-scanner");
         Files.createDirectories(tempDirectory);
         log.debug("Mobile scanner temp directory: {}", tempDirectory);
     }

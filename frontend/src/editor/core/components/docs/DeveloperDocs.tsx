@@ -16,7 +16,7 @@ import "@editor/components/docs/DeveloperDocs.css";
 
 /**
  * Developer Docs — a markdown browser over the docs manifest generated from the
- * NordPDF docs repo (see scripts/sync-portal-docs.mts). The nav is auto-sorted
+ * NordPDF help pages (hjelp/, built by scripts/lag-hjelp.py). The nav is auto-sorted
  * from the repo's folders + frontmatter; content is the repo markdown. Full-text
  * search across docs lives in the global super search (Cmd/Ctrl+K).
  */
@@ -98,11 +98,13 @@ export function DeveloperDocs() {
             lead={doc.description}
           >
             <MarkdownDoc markdown={doc.markdown} onNavigate={onSelect} />
-            <div className="portal-docs__source">
-              <a href={doc.editUrl} target="_blank" rel="noopener noreferrer">
-                {t("portal.docs.viewSource")}
-              </a>
-            </div>
+            {doc.editUrl && (
+              <div className="portal-docs__source">
+                <a href={doc.editUrl} target="_blank" rel="noopener noreferrer">
+                  {t("portal.docs.viewSource")}
+                </a>
+              </div>
+            )}
           </DocsSection>
         </div>
       </main>

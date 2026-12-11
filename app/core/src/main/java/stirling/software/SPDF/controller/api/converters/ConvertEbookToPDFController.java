@@ -66,7 +66,7 @@ public class ConvertEbookToPDFController {
             summary = "Convert an eBook file to PDF",
             description =
                     "This endpoint converts common eBook formats (EPUB, MOBI, AZW3, FB2, TXT, DOCX)"
-                            + " to PDF using Stirling Office Convert.")
+                            + " to PDF using NordPDF Office Convert.")
     public ResponseEntity<Resource> convertEbookToPdf(
             @ModelAttribute ConvertEbookToPdfRequest request) throws Exception {
         MultipartFile inputFile = request.getFileInput();

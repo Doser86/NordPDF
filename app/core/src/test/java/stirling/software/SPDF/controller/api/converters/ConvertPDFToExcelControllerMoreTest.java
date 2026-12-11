@@ -50,7 +50,7 @@ import stirling.software.common.util.TempFile;
 import stirling.software.common.util.TempFileManager;
 
 /**
- * Additional coverage for {@link ConvertPDFToExcelController}. Stirling Office Convert runs
+ * Additional coverage for {@link ConvertPDFToExcelController}. NordPDF Office Convert runs
  * in-process, so documents are built in-memory: an empty page exercises the no-content branch, a
  * multi-page document drives the page loop, and tables drawn with full, outer-only and no borders
  * drive the workbook-writing path. The managed temp file is a real file so the workbook is written

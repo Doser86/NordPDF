@@ -1,0 +1,12 @@
+{"nb": [
+  {"id": "kom-i-gang", "label": "Kom i gang", "icon": "▶", "items": ["velkommen", "filer"]},
+  {"id": "verktoy", "label": "Verktøy", "icon": "🛠", "items": ["verktoy", "redigere"]},
+  {"id": "maling", "label": "Måling", "icon": "📐", "items": ["maling-skala", "maling-lengde", "maling-areal", "maling-grupper"]},
+  {"id": "om", "label": "Om NordPDF", "icon": "ℹ", "items": ["om"]}
+],
+"en": [
+  {"id": "kom-i-gang", "label": "Getting started", "icon": "▶", "items": ["velkommen", "filer"]},
+  {"id": "verktoy", "label": "Tools", "icon": "🛠", "items": ["verktoy", "redigere"]},
+  {"id": "maling", "label": "Measuring", "icon": "📐", "items": ["maling-skala", "maling-lengde", "maling-areal", "maling-grupper"]},
+  {"id": "om", "label": "About NordPDF", "icon": "ℹ", "items": ["om"]}
+]}

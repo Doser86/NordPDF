@@ -235,7 +235,7 @@ public class ConvertPDFToPDFA {
     @Operation(
             summary = "Convert a PDF to a PDF/A or PDF/X",
             description =
-                    "This endpoint converts a PDF file to PDF/A using Stirling Office Convert, or to"
+                    "This endpoint converts a PDF file to PDF/A using NordPDF Office Convert, or to"
                             + " PDF/X using Ghostscript. PDF/A is a format designed for long-term"
                             + " archiving, while PDF/X is optimized for print production.")
     public ResponseEntity<Resource> pdfToPdfA(@ModelAttribute PdfToPdfARequest request)
@@ -1465,7 +1465,7 @@ public class ConvertPDFToPDFA {
             }
         }
 
-        info.setProducer("Stirling-PDF Sanitizer");
+        info.setProducer("NordPDF Sanitizer");
     }
 
     private void removeForbiddenActions(PDDocument doc) {

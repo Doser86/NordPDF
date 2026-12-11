@@ -89,7 +89,7 @@
     "use-sync-external-store": "^1.6.0"
   },
   "scripts": {
-    "docs:sync": "tsx scripts/sync-portal-docs.mts",
+    "docs:sync": "python3 scripts/lag-hjelp.py",
     "update:minor": "node scripts/update-minor.js",
     "update:major": "npx npm-check-updates -u && npm install",
     "update:interactive": "npx npm-check-updates -i",

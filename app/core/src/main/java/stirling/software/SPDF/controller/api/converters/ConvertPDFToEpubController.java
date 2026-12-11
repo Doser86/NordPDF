@@ -41,7 +41,7 @@ public class ConvertPDFToEpubController {
     @Operation(
             summary = "Convert PDF to EPUB/AZW3",
             description =
-                    "Convert a PDF file to an EPUB or AZW3 ebook using Stirling Office Convert.")
+                    "Convert a PDF file to an EPUB or AZW3 ebook using NordPDF Office Convert.")
     public ResponseEntity<Resource> convertPdfToEpub(
             @ModelAttribute ConvertPdfToEpubRequest request) throws Exception {
 

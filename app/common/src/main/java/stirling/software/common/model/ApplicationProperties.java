@@ -1142,7 +1142,7 @@ public class ApplicationProperties {
             private Boolean enabled = false;
             private Boolean autoCreateUser = true;
             private Boolean blockRegistration = false;
-            private String registrationId = "stirling";
+            private String registrationId = "nordpdf";
 
             // Opt-in public URL for SAML endpoints; wins over system.backendUrl when set.
             private String redirectBaseUrl;
@@ -1277,8 +1277,7 @@ public class ApplicationProperties {
                                 throw new UnsupportedProviderException(
                                         "Logout from the provider "
                                                 + registrationId
-                                                + " is not supported. Report it at"
-                                                + " https://github.com/Stirling-Tools/Stirling-PDF/issues");
+                                                + " is not supported.");
                     };
                 }
             }
@@ -1492,7 +1491,7 @@ public class ApplicationProperties {
         @Data
         public static class ServerCertificate {
             private boolean enabled =
-                    true; // Enable server-side "Sign with Stirling-PDF" certificate
+                    true; // Enable server-side "Sign with NordPDF" certificate
             private String organizationName = "NordPDF";
             private int validity = 365; // Certificate validity in days
             private boolean regenerateOnStartup =
@@ -1653,7 +1652,7 @@ public class ApplicationProperties {
         private String baseTmpDir = "";
 
         private String systemTempDir = "";
-        private String prefix = "stirling-pdf-";
+        private String prefix = "nordpdf-";
         private long maxAgeHours = 24;
         private long cleanupIntervalMinutes = 30;
         private boolean startupCleanup = true;
@@ -1665,7 +1664,7 @@ public class ApplicationProperties {
                 return baseTmpDir;
             }
             String tmp = java.lang.System.getProperty("java.io.tmpdir");
-            return new File(tmp, "stirling-pdf").getPath();
+            return new File(tmp, "nordpdf").getPath();
         }
     }
 

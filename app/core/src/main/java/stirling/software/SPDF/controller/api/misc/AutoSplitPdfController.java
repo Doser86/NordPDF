@@ -278,7 +278,7 @@ public class AutoSplitPdfController {
     @MultiFileResponse
     @ToolIO(produces = ToolFormat.PDF, arity = ToolArity.SIMO)
     @Operation(
-            summary = "Split a PDF at Stirling QR-code divider pages",
+            summary = "Split a PDF at QR-code divider pages",
             description =
                     "Splits at each divider page and returns a zip of the parts. Divider"
                             + " pages are dropped except a divider on page 1, which is retained."

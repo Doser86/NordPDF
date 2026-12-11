@@ -27,7 +27,7 @@ import stirling.software.officeconvert.memory.Admission;
 import stirling.software.officeconvert.topdf.OfficeToPdf;
 import stirling.software.officeconvert.topdf.io.PoiXml;
 
-/** Office to PDF in process through Stirling Office Convert. */
+/** Office to PDF in process through NordPDF Office Convert. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -95,7 +95,7 @@ public class OfficeToPdfService {
                                         OfficeToPdf.Format.DOCX, OfficeToPdf.Format.XLSX));
     }
 
-    /** Whether Stirling Office Convert reads files with this extension. */
+    /** Whether NordPDF Office Convert reads files with this extension. */
     public static boolean handles(String extension) {
         return OfficeToPdf.Format.recognises(Path.of("file." + extension));
     }

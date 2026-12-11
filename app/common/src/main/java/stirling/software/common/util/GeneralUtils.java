@@ -84,13 +84,13 @@ public class GeneralUtils {
             if (!Files.exists(tempDir)) {
                 Files.createDirectories(tempDir);
             }
-            tempFile = Files.createTempFile(tempDir, "stirling-pdf-", null).toFile();
+            tempFile = Files.createTempFile(tempDir, "nordpdf-", null).toFile();
         } else {
-            Path tempDir = Path.of(System.getProperty("java.io.tmpdir"), "stirling-pdf");
+            Path tempDir = Path.of(System.getProperty("java.io.tmpdir"), "nordpdf");
             if (!Files.exists(tempDir)) {
                 Files.createDirectories(tempDir);
             }
-            tempFile = Files.createTempFile(tempDir, "stirling-pdf-", null).toFile();
+            tempFile = Files.createTempFile(tempDir, "nordpdf-", null).toFile();
         }
 
         try (InputStream inputStream = multipartFile.getInputStream();

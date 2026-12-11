@@ -51,17 +51,17 @@ security:
     useAsUsername: email # default is 'email'; custom fields can be used as the username
     scopes: openid, profile, email # specify the scopes for which the application will request permissions
     provider: google # set this to your OAuth Provider's name, e.g., 'google' or 'keycloak'
-    redirectBaseUrl: "" # optional public URL users open Stirling-PDF at, e.g. 'https://pdf.example.com' (include any context path). Set it when a reverse proxy (e.g. Azure App Proxy) hides https or the public host, so OAuth callbacks become <redirectBaseUrl>/login/oauth2/code/<provider>. Leave blank to build them from each request
+    redirectBaseUrl: "" # optional public URL users open NordPDF at, e.g. 'https://pdf.example.com' (include any context path). Set it when a reverse proxy (e.g. Azure App Proxy) hides https or the public host, so OAuth callbacks become <redirectBaseUrl>/login/oauth2/code/<provider>. Leave blank to build them from each request
   saml2:
     enabled: false # Only enabled for paid enterprise clients (enterpriseEdition.enabled must be true)
     provider: "" # The name of your Provider
     autoCreateUser: true # set to 'true' to allow auto-creation of non-existing users
     blockRegistration: false # set to 'true' to deny login with SSO without prior registration by an admin
-    registrationId: stirling # The name of your Service Provider (SP) app name. Should match the name in the path for your SSO & SLO URLs
-    redirectBaseUrl: "" # optional public URL users open Stirling-PDF at, e.g. 'https://pdf.example.com' (include any context path). Overrides system.backendUrl for the SAML entity ID, ACS and logout URLs. Leave blank to use system.backendUrl
+    registrationId: nordpdf # The name of your Service Provider (SP) app name. Should match the name in the path for your SSO & SLO URLs
+    redirectBaseUrl: "" # optional public URL users open NordPDF at, e.g. 'https://pdf.example.com' (include any context path). Overrides system.backendUrl for the SAML entity ID, ACS and logout URLs. Leave blank to use system.backendUrl
     idpMetadataUri: https://dev-XXXXXXXX.okta.com/app/externalKey/sso/saml/metadata # The uri for your Provider's metadata
-    idpSingleLoginUrl: https://dev-XXXXXXXX.okta.com/app/dev-XXXXXXXX_stirlingpdf_1/externalKey/sso/saml # The URL for initiating SSO. Provided by your Provider
-    idpSingleLogoutUrl: https://dev-XXXXXXXX.okta.com/app/dev-XXXXXXXX_stirlingpdf_1/externalKey/slo/saml # The URL for initiating SLO. Provided by your Provider
+    idpSingleLoginUrl: https://dev-XXXXXXXX.okta.com/app/dev-XXXXXXXX_nordpdf_1/externalKey/sso/saml # The URL for initiating SSO. Provided by your Provider
+    idpSingleLogoutUrl: https://dev-XXXXXXXX.okta.com/app/dev-XXXXXXXX_nordpdf_1/externalKey/slo/saml # The URL for initiating SLO. Provided by your Provider
     idpIssuer: "" # The ID of your Provider
     idpCert: classpath:okta.cert # The certificate your Provider will use to authenticate your app's SAML authentication requests. Provided by your Provider
     privateKey: classpath:saml-private-key.key # Your private key. Generated from your keypair
@@ -103,8 +103,8 @@ premium:
     customMetadata:
       autoUpdateMetadata: false
       author: username
-      creator: Stirling-PDF
-      producer: Stirling-PDF
+      creator: NordPDF
+      producer: NordPDF
     googleDrive:
       enabled: false # Enable Google Drive file picker integration
       clientId: "" # Google OAuth 2.0 client ID (obtain from Google Cloud Console)
@@ -112,7 +112,7 @@ premium:
       appId: "" # Google Drive app ID
       clientSecret: "" # OAuth client secret; lets users connect their Google account so pipelines can use their Drive (redirect URI <server>/api/v1/connected-accounts/callback/google)
       allowAccountConnections: true # set to 'false' to stop users connecting their own Google account
-      accountScope: drive # Drive scope requested when a user connects: 'drive' (every file) or 'drive.file' (only files they pick or Stirling creates)
+      accountScope: drive # Drive scope requested when a user connects: 'drive' (every file) or 'drive.file' (only files they pick or NordPDF creates)
     microsoft:
       enabled: false # Enable OneDrive and SharePoint (editor picker, connected accounts, pipeline locations)
       clientId: "" # Application (client) ID of the Microsoft Entra app registration
@@ -177,8 +177,8 @@ telegram:
       processing: true # set to 'false' to hide/suppress processing messages to users (to avoid spam)
 
 legal:
-  termsAndConditions: https://www.stirling.com/terms-conditions # URL to the terms and conditions of your application (e.g. https://example.com/terms). Empty string to disable or filename to load from local file in static folder
-  privacyPolicy: https://www.stirling.com/privacy-policy # URL to the privacy policy of your application (e.g. https://example.com/privacy). Empty string to disable or filename to load from local file in static folder
+  termsAndConditions: "" # URL to the terms and conditions of your application (e.g. https://example.com/terms). Empty string to disable or filename to load from local file in static folder
+  privacyPolicy: "" # URL to the privacy policy of your application (e.g. https://example.com/privacy). Empty string to disable or filename to load from local file in static folder
   accessibilityStatement: "" # URL to the accessibility statement of your application (e.g. https://example.com/accessibility). Empty string to disable or filename to load from local file in static folder
   cookiePolicy: "" # URL to the cookie policy of your application (e.g. https://example.com/cookie). Empty string to disable or filename to load from local file in static folder
   impressum: "" # URL to the impressum of your application (e.g. https://example.com/impressum). Empty string to disable or filename to load from local file in static folder
@@ -200,7 +200,7 @@ system:
   setupCompleted: false # 'true' once an admin has finished or skipped the first-run setup wizard. An existing settings file without this key is marked 'true' on upgrade, so the wizard only appears on new servers
   enableDesktopInstallSlide: false # Set to 'false' to hide the desktop app installation slide in the onboarding flow
   enableEasterEggs: true # Set to 'false' to remove the app's hidden novelty features
-  enableFeedback: false # Set to 'false' to disable ability to send feedback to Stirling from the app
+  enableFeedback: false # Set to 'false' to disable ability to send feedback to NordPDF from the app
   logFormat: text # 'text' for readable logs, or 'json' for one JSON object per line (Elastic Common Schema) on the console and in logs/info.log. Takes effect on restart
   enablePosthog: false # Enable PostHog analytics (open-source product analytics): set to 'true' to enable, 'false' to disable, or 'null' to enable by default when analytics is enabled
   enableScarf: false # Enable Scarf tracking pixel: set to 'true' to enable, 'false' to disable, or 'null' to enable by default when analytics is enabled
@@ -221,8 +221,8 @@ system:
     pageFormat: A4 # Page format for converted PDFs: 'keep' (original image dimensions), 'A4' (A4 page size), or 'letter' (US Letter page size). Only applies when convertToPdf is true.
     stretchToFit: false # Whether to stretch images to fill the entire page (may distort aspect ratio). If false, images are centered with preserved aspect ratio. Only applies when convertToPdf is true.
   serverCertificate:
-    enabled: true # Enable server-side certificate for "Sign with Stirling-PDF" option
-    organizationName: Stirling PDF Inc # Organization name for generated certificates
+    enabled: true # Enable server-side certificate for "Sign with NordPDF" option
+    organizationName: NordPDF # Organization name for generated certificates
     validity: 365 # Certificate validity in days
     regenerateOnStartup: false # Generate new certificate on each startup
   html:
@@ -259,10 +259,10 @@ system:
       soffice: "" # Unused since Office Convert replaced it; kept so a rollback keeps your value
   fileUploadLimit: "" # Defaults to "". No limit when string is empty. Set a number, between 0 and 999, followed by one of the following strings to set a limit. "KB", "MB", "GB".
   tempFileManagement:
-    baseTmpDir: "" # Defaults to java.io.tmpdir/stirling-pdf
+    baseTmpDir: "" # Defaults to java.io.tmpdir/nordpdf
     libreofficeDir: "" # Unused since Office Convert replaced it; kept so a rollback keeps your value
     systemTempDir: "" # Only used if cleanupSystemTemp is true
-    prefix: stirling-pdf- # Prefix for temp file names
+    prefix: nordpdf- # Prefix for temp file names
     maxAgeHours: 24 # Maximum age in hours before temp files are cleaned up
     cleanupIntervalMinutes: 30 # How often to run cleanup (in minutes)
     startupCleanup: true # Clean up old temp files on startup
@@ -337,7 +337,7 @@ autoPipeline:
     allowedExtensions: [] # Optional extension allow-list (case-insensitive, without the leading dot). Empty list = accept all extensions. Example: ["pdf", "tiff"]
 
 ui:
-  appNameNavbar: "NordPDF" # custom app/brand name. NOTE: no longer shown in the navbar (the navbar renders the logo). It IS used as the browser tab title and as the TOTP/2FA issuer label in authenticator apps. Empty falls back to "Stirling PDF"
+  appNameNavbar: "NordPDF" # custom app/brand name. NOTE: no longer shown in the navbar (the navbar renders the logo). It IS used as the browser tab title and as the TOTP/2FA issuer label in authenticator apps. Empty falls back to "NordPDF"
   languages: [] # If empty, all languages are enabled. To restrict to specific languages, use a whitelist like ["de_DE", "pl_PL", "sv_SE"]. Empty list or not restricting any languages will enable all available languages.
   defaultToolPanelMode: sidebar # Default user preference: open the tool picker in 'sidebar' or 'fullscreen' mode
   defaultStartupView: tools # Default user preference: first view on launch. Options: 'tools', 'read', or 'automate'
@@ -400,13 +400,13 @@ processExecutor:
 
 aiEngine:
   enabled: false # Set to 'true' to enable the AI engine integration
-  mode: SELF_HOSTED # 'SELF_HOSTED' uses the url below; 'CLOUD' runs AI on Stirling Cloud via the account link
+  mode: SELF_HOSTED # 'SELF_HOSTED' uses the url below; 'CLOUD' runs AI on NordPDF Cloud via the account link
   url: http://localhost:5001 # URL of the Python AI engine (SELF_HOSTED only)
   timeoutSeconds: 120 # Timeout in seconds for AI engine requests
   longRunningTimeoutSeconds: 600 # Timeout (seconds) for heavy operations like RAG ingestion of large documents
   streamTimeoutSeconds: 1800 # SSE stream timeout (seconds) for long-running orchestrator runs
   pushConfigToEngine: true # Push admin AI config to the engine on startup + save; false = engine stays fully env-controlled
-  cloudDocumentIndexing: false # CLOUD only: let Stirling Cloud keep document text so document questions work
+  cloudDocumentIndexing: false # CLOUD only: let NordPDF Cloud keep document text so document questions work
   models:
     provider: anthropic # Model provider: 'anthropic', 'openai', 'ollama', or 'custom' (OpenAI-compatible)
     smartModel: claude-haiku-4-5 # High-quality tier model name (no provider prefix)
@@ -452,7 +452,7 @@ policies:
   # files in place - so only list directories all users may touch.
   # Leave allowedFolderRoots empty (default) to disable folder sources/outputs.
   # List absolute directories to permit folder access within them.
-  # Stirling's own config directory, the server file-storage directory and the pipeline watched
+  # NordPDF's own config directory, the server file-storage directory and the pipeline watched
   # folders are always off-limits, even inside an allowed root, and folder access is always
   # disabled in SaaS mode.
   allowedFolderRoots: [] # e.g. ["/data/inbox", "/data/outbox"]
@@ -465,7 +465,7 @@ policies:
   maxSteps: 50 # Most steps a pipeline or policy run may have (0 = unlimited)
   maxFilesPerStep: 10000 # Abort a pipeline or policy run when one step produces more files than this (0 = unlimited)
 
-# Model Context Protocol (MCP) server. Exposes Stirling's PDF tools (grouped by namespace)
+# Model Context Protocol (MCP) server. Exposes NordPDF's PDF tools (grouped by namespace)
 # plus the AI agents to MCP clients (Inspector, Claude Desktop, custom). OAuth-protected.
 # Disabled by default - enable explicitly per deployment after configuring mcp.auth.
 mcp:
@@ -479,7 +479,7 @@ mcp:
   blockedOperations: [] # Tool deny-list (operation ids). Always removed from MCP even if otherwise allowed. url-to-pdf is never available over MCP, whatever these lists say
   storeResults: true # Keep results as the user's hidden temporary files (needs storage.enabled and security.enableLogin; falls back to the shared temp store otherwise). 'false' = always the shared temp store
   resultTtlMinutes: 60 # How long stored results are kept and downloadable
-  downloadLinks: private # Result download links: 'private' (user signs in to Stirling), 'public' (anyone with the link until it expires) or 'off'. Needs storage.sharing.enabled and system.frontendUrl
+  downloadLinks: private # Result download links: 'private' (user signs in to NordPDF), 'public' (anyone with the link until it expires) or 'off'. Needs storage.sharing.enabled and system.frontendUrl
   inlineResults: auto # Also return results as base64 up to maxInlineResponseBytes: 'auto' (only when results are not stored files), 'always' or 'never'. Large inline results break Claude and ChatGPT
   syncWaitSeconds: 100 # Seconds to wait for an operation before returning a job id the client polls with stirling_job_status, so long jobs (OCR on big files) beat the chat app's tool timeout. 0 = always wait
   rateLimitPerMinute: 60 # Tool calls each user may make per minute, shared across nodes in a cluster. 0 = unlimited
@@ -491,7 +491,7 @@ mcp:
   fileUrlAllowedHosts: ['oaiusercontent.com', 'openai.com', 'chatgpt.com', 'oaisdmntpr*.blob.core.windows.net'] # Hosts chat apps may pass file download URLs from (ChatGPT attachments live on regional Azure blob hosts). HTTPS only; suffix match, * within one label, or '*' alone for any public host. Empty = disabled
   maxFileUrlBytes: 104857600 # Max size (bytes) of a file fetched from a chat app download URL (default 100 MB)
   auth:
-    mode: oauth # 'builtin' (Stirling's own OAuth 2.1 server: registration + PKCE + consent screen, no external IdP - works with OAuth-only clients such as ChatGPT and the claude.ai connector), 'oauth' (resource server validating an external IdP's tokens), or 'apikey' (Stirling per-user API key via X-API-KEY header; publishes no OAuth metadata, so OAuth-only clients cannot connect)
+    mode: oauth # 'builtin' (NordPDF's own OAuth 2.1 server: registration + PKCE + consent screen, no external IdP - works with OAuth-only clients such as ChatGPT and the claude.ai connector), 'oauth' (resource server validating an external IdP's tokens), or 'apikey' (NordPDF per-user API key via X-API-KEY header; publishes no OAuth metadata, so OAuth-only clients cannot connect)
     issuerUri: "" # OAuth2 issuer URI (e.g. http://localhost:9000). Required when mode=oauth.
     jwksUri: "" # JWKS URI. Blank -> derived from issuer's /.well-known/openid-configuration.
     resourceId: "" # RFC 8707 resource identifier of THIS MCP server (e.g. http://localhost:8080/mcp).
@@ -499,8 +499,8 @@ mcp:
     acceptedAudiences: [] # Extra `aud` values accepted on top of resourceId. Empty = strict RFC 8707.
                           # For IdPs that cannot mint resource audiences (Supabase OAuth server always
                           # issues aud=authenticated) list that audience here, e.g. ['authenticated'].
-    usernameClaim: sub # JWT claim matched against a Stirling username (e.g. 'sub', 'email', 'preferred_username')
-    requireExistingAccount: true # Reject tokens whose subject has no enabled Stirling account (recommended)
+    usernameClaim: sub # JWT claim matched against a NordPDF username (e.g. 'sub', 'email', 'preferred_username')
+    requireExistingAccount: true # Reject tokens whose subject has no enabled NordPDF account (recommended)
     matchUnlinkedByUsername: true # Bind a token to an account with no IdP link when the username claim matches its username
     autoProvisionUsers: false # Create a DISABLED account for an unknown IdP subject instead of returning 403, so an admin can enable it. Only used when requireExistingAccount=true. Disabled accounts count toward licence seats, so leave this off if the IdP allows self sign-up
     builtin: # Only used when mode=builtin
@@ -512,24 +512,24 @@ mcp:
       authorizationCodeSeconds: 300 # Authorization-code lifetime, which also bounds the consent screen
       registrationsPerHourPerIp: 20 # Per-IP cap on dynamic client registrations
 
-# Multi-node Stirling PDF. Two different things are called "nodes" here: cluster.node.* is THIS
-# Stirling PDF instance, cluster.valkey.* is the shared Valkey - so 'mode: cluster' is Valkey's own.
+# Multi-node NordPDF. Two different things are called "nodes" here: cluster.node.* is THIS
+# NordPDF instance, cluster.valkey.* is the shared Valkey - so 'mode: cluster' is Valkey's own.
 cluster:
-  enabled: false # Run more than one Stirling PDF node. 'false' (default) = single instance; nothing below applies.
-  backplane: inprocess # How Stirling PDF nodes share state: 'inprocess' (one JVM) or 'valkey'.
+  enabled: false # Run more than one NordPDF node. 'false' (default) = single instance; nothing below applies.
+  backplane: inprocess # How NordPDF nodes share state: 'inprocess' (one JVM) or 'valkey'.
   artifactStore: local # Job artifacts: 'local' (per-node disk) or 's3'. Multi-node MUST use 's3'.
   s3:
     keyPrefix: transient/ # Prefix for job artifacts, so one bucket can also hold storage.s3.* uploads.
 
-  # This Stirling PDF instance's own identity.
+  # This NordPDF instance's own identity.
   node:
     id: "" # Blank = fresh UUID each boot. Set it for a stable name in monitoring.
     role: both # 'web' (serves HTTP), 'worker' (runs jobs), or 'both'.
-    internalAddress: "" # host:port other Stirling PDF nodes reach this one on. Blank = derived at startup.
+    internalAddress: "" # host:port other NordPDF nodes reach this one on. Blank = derived at startup.
     scheme: http # Scheme peers use for this node's /internal/cluster/** endpoints.
     heartbeatIntervalMs: 5000 # How often this node publishes its heartbeat.
 
-  # The Valkey/Redis server every Stirling PDF node shares. Must run with maxmemory-policy=noeviction: every key here has a TTL, so any eviction policy can drop live locks and node registrations.
+  # The Valkey/Redis server every NordPDF node shares. Must run with maxmemory-policy=noeviction: every key here has a TTL, so any eviction policy can drop live locks and node registrations.
   valkey:
     mode: "" # 'standalone' | 'sentinel' | 'cluster'. Blank = inferred from whichever block below is filled in. 'standalone' is a SPOF: no node starts while it is down.
     url: "" # e.g. 'redis://valkey:6379', optionally '/2' to pick a database. STANDALONE ONLY - sentinel and cluster ignore it, so a 'rediss://' url there refuses to boot unless tls.enabled is true.
@@ -537,7 +537,7 @@ cluster:
     username: "" # Valkey ACL user. Overrides any user in 'url'.
     password: "" # Valkey password. Overrides any password in 'url'. Never logged.
     commandTimeoutMs: 2000 # Per-command timeout, so a slow Valkey cannot stall request threads.
-    clientName: "" # CLIENT SETNAME, so monitoring can tell the Stirling PDF nodes apart. Blank = 'stirling-' + node id; 'off' sends none.
+    clientName: "" # CLIENT SETNAME, so monitoring can tell the NordPDF nodes apart. Blank = 'stirling-' + node id; 'off' sends none.
 
     # mode=sentinel: one Valkey primary plus replicas, with sentinels failing over between them.
     sentinel:
