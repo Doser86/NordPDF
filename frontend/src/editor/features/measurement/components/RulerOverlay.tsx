@@ -1334,7 +1334,8 @@ export const RulerOverlay = React.forwardRef<
   ].map(v => ({ ...v, pts: v.raw.map(pagePointToScreen) })).filter((v): v is { m: Measurement | null; raw: PagePoint[]; pts: Point[] } => v.pts.every(Boolean));
   const previewScreen = previewPoints.map(pagePointToScreen).filter((p): p is Point => !!p);
   const areaShapes = [...areaRender.map(v => ({points: v.points as Point[], m: v.m, preview: false})), ...(previewScreen.length > 1 ? [{points: previewScreen, m: null, preview: true}] : [])];
-  const textZoom = Math.max(0.25, zoom);
+  // Labels grow with zoom but never shrink below 10 px: zoomed out to fit a sheet, smaller text is unreadable.
+  const textZoom = Math.max(1, zoom);
   // NordPDF: legg tallet like utenfor streken (vannrett tekst som aldri krysser linja).
   // Uten "away" havner tallet over streken; med "away" (f.eks. midten av en flate) havner det på motsatt side.
   const segmentLabelPos = (p: { x: number; y: number }, q: { x: number; y: number }, text: string, fontSize: number, away?: { x: number; y: number }) => {

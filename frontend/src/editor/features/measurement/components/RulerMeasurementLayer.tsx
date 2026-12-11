@@ -590,9 +590,9 @@ function MeasurementLine({
             textAnchor="middle"
             dominantBaseline="middle"
             fill={lineColor}
-            fontSize={(isCompactIdle ? 10 : 12) * zoomScale}
+            fontSize={isCompactIdle ? 10 : 12 * zoomScale}
             className={isCompactIdle ? "ruler-overlay__label" : undefined}
-            strokeWidth={isCompactIdle ? 2 * zoomScale : undefined}
+            strokeWidth={isCompactIdle ? 2 : undefined}
             fontFamily={isCompactIdle ? undefined : mono}
             fontWeight={isCompactIdle ? undefined : 600}
             style={{ userSelect: "none" }}

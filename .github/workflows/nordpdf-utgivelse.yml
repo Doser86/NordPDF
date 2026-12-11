@@ -123,4 +123,11 @@ jobs:
       - name: Legg filene på utgivelsen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" desktop/dist/NordPDF-* desktop/dist/latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
+        working-directory: desktop/dist
+        run: |
+          # Version-less copies keep the README's releases/latest/download links valid for every release.
+          V="${TAG#v}"
+          for f in NordPDF-"$V"-*.exe NordPDF-"$V"-*.dmg NordPDF-"$V"-*.deb; do
+            [ -e "$f" ] && cp "$f" "${f/-$V/}"
+          done
+          gh release upload "$TAG" NordPDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
