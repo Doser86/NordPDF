@@ -33,9 +33,23 @@ public class ConfigInitializer {
                     List.of("legal", "termsAndConditions"),
                     List.of(
                             "https://www.stirlingpdf.com/terms",
-                            "https://www.stirlingpdf.com/terms-and-conditions"),
+                            "https://www.stirlingpdf.com/terms-and-conditions",
+                            "https://www.stirling.com/terms-conditions"),
                     List.of("legal", "privacyPolicy"),
-                    List.of("https://www.stirlingpdf.com/privacy-policy"));
+                    List.of(
+                            "https://www.stirlingpdf.com/privacy-policy",
+                            "https://www.stirling.com/privacy-policy"),
+                    // NordPDF: settings files from earlier builds still carry the old brand
+                    List.of("premium", "proFeatures", "customMetadata", "creator"),
+                    List.of("Stirling-PDF"),
+                    List.of("premium", "proFeatures", "customMetadata", "producer"),
+                    List.of("Stirling-PDF"),
+                    List.of("system", "serverCertificate", "organizationName"),
+                    List.of("Stirling PDF Inc"),
+                    List.of("system", "tempFileManagement", "prefix"),
+                    List.of("stirling-pdf-"),
+                    List.of("security", "saml2", "registrationId"),
+                    List.of("stirling"));
 
     public void ensureConfigExists() throws IOException, URISyntaxException {
         // 1) If settings file doesn't exist, create from template
