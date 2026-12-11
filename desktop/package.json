@@ -1,0 +1,120 @@
+{
+  "name": "nordpdf",
+  "productName": "NordPDF",
+  "version": "0.6.0",
+  "description": "NordPDF – gratis, privat PDF-verktøy med måling i tegninger",
+  "author": "NordPDF <nordpdf@mtn-reg.no>",
+  "homepage": "https://github.com/Doser86/NordPDF",
+  "license": "MIT",
+  "main": "main.js",
+  "private": true,
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "no.mtnreg.nordpdf",
+    "productName": "NordPDF",
+    "copyright": "MIT – NordPDF, basert på Stirling-PDF",
+    "artifactName": "NordPDF-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "oppdatering.js",
+      "splash.html",
+      "ikon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../desktop-bygg/jre",
+        "to": "jre"
+      },
+      {
+        "from": "../desktop-bygg/NordPDF.jar",
+        "to": "NordPDF.jar"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE"
+      }
+    ],
+    "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Doser86",
+        "repo": "NordPDF",
+        "releaseType": "release"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "executableName": "nordpdf",
+      "category": "Office",
+      "mimeTypes": [
+        "application/pdf"
+      ],
+      "synopsis": "Gratis, privat PDF-verktøy med måling i tegninger",
+      "desktop": {
+        "entry": {
+          "Name": "NordPDF",
+          "GenericName": "PDF-verktøy",
+          "Comment": "Gratis, privat PDF-verktøy med måling i tegninger",
+          "StartupWMClass": "NordPDF"
+        }
+      },
+      "maintainer": "NordPDF <nordpdf@mtn-reg.no>",
+      "vendor": "NordPDF"
+    },
+    "deb": {
+      "packageName": "nordpdf"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "NordPDF"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "fileAssociations": [
+        {
+          "ext": "pdf",
+          "name": "PDF",
+          "role": "Viewer"
+        }
+      ]
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF-dokument",
+        "mimeType": "application/pdf"
+      }
+    ]
+  },
+  "scripts": {
+    "dist": "electron-builder --publish never"
+  }
+}

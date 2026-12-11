@@ -1,0 +1,131 @@
+/* NordPDF – samme familieuttrykk som Nordmail («Your mail. Your way.»):
+   Inter, avrundede hjørner (8 px), indigo #6366F1 + lilla #8B5CF6, mørk bakgrunn #161925 / lys #F8FAFC.
+   Tegningsflaten i midten holdes nøytral (hvitt papir, svakt rutenett) slik at strekene og målene leses rent.
+   :not(#nordpdf) gir høy nok prioritet til å slå Stirling-temaene uansett lasterekkefølge.
+   Forrige stil («Teknisk tegning», IBM Plex, skarpe hjørner) ligger i git før commit «NordPDF: Nordmail-stil». */
+html:not(#nordpdf) {
+  --font-sans: "Inter Variable", "Inter", "Cantarell", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --font-brand: "Inter Variable", "Inter", sans-serif;
+
+  /* Avrunding som i Nordmail */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-nav: 8px;
+
+  /* Nordmail-indigo (hovedfarge) og lilla (sekundær) */
+  --p-nord-400: #818cf8;
+  --p-nord-500: #6366f1;
+  --p-nord-600: #4f46e5;
+  --p-nord-700: #4338ca;
+  --nord-secondary: #8b5cf6;
+  --nord-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+  /* Rutenett på tegningsflaten – nøytralt og svakt */
+  --nord-grid-minor: rgba(99, 102, 241, 0.05);
+  --nord-grid-major: rgba(99, 102, 241, 0.1);
+}
+
+/* Lys (Nordmail lys) */
+html:not(#nordpdf) {
+  --c-bg: #f8fafc;
+  --c-bg-raised: #ffffff;
+  --c-surface: #ffffff;
+  --c-surface-raised: #ffffff;
+  --c-surface-sunken: #f1f3fb;
+  --c-modal-surface: #ffffff;
+  --c-input-bg: #ffffff;
+  --c-hover: #f1f3fb;
+  --c-active: #e7e9fb;
+  --c-border: #e2e6f0;
+  --c-border-subtle: #eceff6;
+  --c-border-strong: #c3c9d9;
+  --c-text: #161925;
+  --c-text-muted: #475069;
+  --c-text-subtle: #7c869c;
+  --c-accent-text: #5558e8;
+}
+
+/* Mørk (Nordmail mørk) */
+html:not(#nordpdf)[data-mantine-color-scheme="dark"],
+html:not(#nordpdf)[data-theme="dark"] {
+  --c-bg: #161925;
+  --c-bg-raised: #1d2030;
+  --c-surface: #1d2030;
+  --c-surface-raised: #232638;
+  --c-surface-sunken: #131521;
+  --c-modal-surface: #1d2030;
+  --c-input-bg: #232638;
+  --c-hover: #292d42;
+  --c-active: #31354f;
+  --c-border: #2b2f44;
+  --c-border-subtle: rgba(255, 255, 255, 0.05);
+  --c-border-strong: #3d4260;
+  --c-text: #f1f5f9;
+  --c-text-muted: #b4bbd0;
+  --c-text-subtle: #7d859d;
+  --c-accent-text: #8b8ff8;
+  --c-btn-secondary: #232638;
+  --c-btn-secondary-border: #2b2f44;
+  --nord-grid-minor: rgba(139, 143, 248, 0.05);
+  --nord-grid-major: rgba(139, 143, 248, 0.1);
+}
+
+html:not(#nordpdf),
+html:not(#nordpdf) body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tegneflaten (midten): svakt rutenett, ellers nøytral */
+html:not(#nordpdf) [data-tour="workbench"] {
+  background-image:
+    linear-gradient(var(--nord-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nord-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--nord-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nord-grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+}
+
+/* «Legg til filer»: Nordmail-knapp (indigo → lilla) */
+html:not(#nordpdf) .landing-actions-enter button {
+  border-radius: var(--radius-md);
+}
+html:not(#nordpdf) .landing-actions-enter button:first-of-type {
+  background: var(--nord-gradient);
+  color: #fff;
+  font-weight: 600;
+}
+html:not(#nordpdf) .landing-actions-enter button:first-of-type:hover {
+  background: var(--nord-gradient);
+  filter: brightness(1.1);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Seksjonstitler som i Nordmail: halvfet, dempet farge */
+html:not(#nordpdf) .nordpdf-seksjonstittel,
+html:not(#nordpdf) .tool-subcategory-title {
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: var(--c-text-subtle) !important;
+}
+
+/* Valgt knapp i venstremenyen: som i Nordmail (myk indigo bakgrunn, indigo ikon) */
+html:not(#nordpdf) .quick-nav-rail-item[aria-current="true"],
+html:not(#nordpdf) .quick-nav-rail-item[aria-current="true"]:hover,
+html:not(#nordpdf) .quick-nav-rail-item[aria-pressed="true"],
+html:not(#nordpdf) .quick-nav-rail-item[aria-pressed="true"]:hover {
+  background: var(--c-primary-subtle);
+  color: var(--c-accent-text);
+  border-radius: var(--radius-md);
+}
