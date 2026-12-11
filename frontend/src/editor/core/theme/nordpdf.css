@@ -1,0 +1,115 @@
+/* NordPDF – «Teknisk tegning»: IBM Plex, skarpe hjørner, tynne linjer og rutenett som i en byggtegning.
+   :not(#nordpdf) gir høy nok prioritet til å slå Stirling-temaene uansett lasterekkefølge. */
+html:not(#nordpdf) {
+  --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --font-brand: "IBM Plex Sans", sans-serif;
+
+  /* Skarpe hjørner */
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-nav: 2px;
+
+  /* Rutenett (byggtegning) */
+  --nord-grid-minor: rgba(79, 70, 229, 0.06);
+  --nord-grid-major: rgba(79, 70, 229, 0.12);
+}
+
+/* Lys: tegningspapir med blåtonede linjer */
+/* :not(#nordpdf) gir høy nok prioritet til å slå Stirling-temaene */
+html:not(#nordpdf) {
+  --c-bg: #f3f5fa;
+  --c-bg-raised: #ffffff;
+  --c-surface: #fafbfd;
+  --c-surface-raised: #ffffff;
+  --c-surface-sunken: #eceff6;
+  --c-border: #d5dbe8;
+  --c-border-subtle: #e3e7f0;
+  --c-border-strong: #9aa5c0;
+  --c-input-bg: #ffffff;
+  --c-hover: #eef1f8;
+  --c-active: #e4e8f3;
+}
+
+/* Mørk: blåkopi (blueprint) */
+html:not(#nordpdf)[data-mantine-color-scheme="dark"],
+html:not(#nordpdf)[data-theme="dark"] {
+  --c-bg: #0d1322;
+  --c-input-bg: #131a2c;
+  --c-hover: #1a2338;
+  --c-active: #202b44;
+  --c-bg-raised: #131a2c;
+  --c-surface: #111829;
+  --c-surface-raised: #1a2236;
+  --c-surface-sunken: #0a0f1b;
+  --c-border: #243050;
+  --c-border-subtle: rgba(140, 160, 255, 0.08);
+  --c-border-strong: #3a4a74;
+  --nord-grid-minor: rgba(140, 160, 255, 0.06);
+  --nord-grid-major: rgba(140, 160, 255, 0.12);
+}
+
+html:not(#nordpdf),
+html:not(#nordpdf) body {
+  font-family: var(--font-sans);
+}
+
+/* Tegneflaten (midten) får rutenett som millimeterpapir */
+html:not(#nordpdf) [data-tour="workbench"] {
+  background-image:
+    linear-gradient(var(--nord-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nord-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--nord-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nord-grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+}
+
+/* «Legg til filer»: hovedfargen i stedet for svart, skarpe hjørner */
+html:not(#nordpdf) .landing-actions-enter button {
+  border-radius: 2px;
+}
+html:not(#nordpdf) .landing-actions-enter button:first-of-type {
+  background: var(--c-primary);
+  color: #fff;
+}
+html:not(#nordpdf) .landing-actions-enter button:first-of-type:hover {
+  background: var(--c-primary-hover);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Seksjonstitler som på en tegning: monospace, lilla strek foran */
+html:not(#nordpdf) .nordpdf-seksjonstittel,
+html:not(#nordpdf) .tool-subcategory-title {
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.08em !important;
+  color: var(--c-primary) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+html:not(#nordpdf) .nordpdf-seksjonstittel::before,
+html:not(#nordpdf) .tool-subcategory-title::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  background: var(--c-primary);
+}
+
+/* Valgt knapp i venstremenyen: hovedfargen i stedet for svart */
+html:not(#nordpdf) .quick-nav-rail-item[aria-current="true"],
+html:not(#nordpdf) .quick-nav-rail-item[aria-current="true"]:hover,
+html:not(#nordpdf) .quick-nav-rail-item[aria-pressed="true"],
+html:not(#nordpdf) .quick-nav-rail-item[aria-pressed="true"]:hover {
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: 2px;
+}

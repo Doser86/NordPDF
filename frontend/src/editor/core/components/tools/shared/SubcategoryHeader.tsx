@@ -13,6 +13,7 @@ export const SubcategoryHeader: React.FC<SubcategoryHeaderProps> = ({
   mb = 0,
 }) => (
   <div
+    className="nordpdf-seksjonstittel"
     style={{
       marginTop: mt,
       marginBottom: mb,
