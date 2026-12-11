@@ -122,7 +122,7 @@ springBoot {
 
 allprojects {
     group = 'no.nordpdf'
-    version = '3.5.0'
+    version = (rootProject.findProperty('nordpdfVersion') ?: '0.6.2').toString()
 
     configurations.configureEach {
         exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat"

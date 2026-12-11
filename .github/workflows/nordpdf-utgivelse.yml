@@ -107,7 +107,7 @@ jobs:
           node-version: 22
       - name: Bygg PDF-motoren (NordPDF.jar)
         run: |
-          ./gradlew --no-daemon :nordpdf:bootJar -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false
+          ./gradlew --no-daemon :nordpdf:bootJar -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false -PnordpdfVersion="${TAG#v}"
           mkdir -p desktop-bygg
           cp "$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)" desktop-bygg/NordPDF.jar
       - name: Lag egen Java til appen (jlink)
