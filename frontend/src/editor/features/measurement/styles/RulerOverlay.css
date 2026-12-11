@@ -12,9 +12,9 @@
 .ruler-overlay__areas { pointer-events: none; }
 .ruler-overlay__shape { pointer-events: none; cursor: crosshair; }
 .ruler-overlay__shape--interactive { pointer-events: visiblePainted; cursor: pointer; }
-/* NordPDF: stramme måletall – IBM Plex Sans, medium, 1 px hvit kant (tegningen er alltid hvit). */
+/* NordPDF: stramme måletall – appens skrift (Inter), medium, 1 px hvit kant (tegningen er alltid hvit). */
 .ruler-overlay__label {
-  font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+  font-family: var(--font-sans, "Inter Variable", sans-serif);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
