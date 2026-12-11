@@ -1,8 +1,11 @@
 # Builds NordPDF installers for Linux (.deb), Windows (.exe) and macOS (.dmg, Apple silicon and Intel) and
-# attaches them, with the latest*.yml feeds the in-app updater reads, to the GitHub Release that triggered it.
+# attaches them, with the latest*.yml feeds the in-app updater reads, to the GitHub Release for the tag.
+# A pushed vX.Y.Z tag creates that release from utgivelser/vX.Y.Z.md; a release published in the web UI is used as is.
 name: NordPDF utgivelse
 
 on:
+  push:
+    tags: ["v*"]
   release:
     types: [published]
   workflow_dispatch:
@@ -15,10 +18,34 @@ permissions:
   contents: write
 
 env:
-  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+
+# Creating a release in the web UI can fire both the tag push and the release event; only one build per tag survives.
+concurrency:
+  group: utgivelse-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
+  utgivelse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Opprett utgivelsen hvis den ikke finnes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Utgivelsen $TAG finnes allerede."
+          else
+            NOTATER="utgivelser/$TAG.md"
+            [ -f "$NOTATER" ] || { echo "NordPDF ${TAG#v}" > /tmp/notater.md; NOTATER=/tmp/notater.md; }
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "NordPDF ${TAG#v}" --notes-file "$NOTATER" --verify-tag
+          fi
+
   frontend:
+    needs: utgivelse
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
