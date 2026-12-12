@@ -2,6 +2,8 @@ import { Modal } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Logo } from "@editor/ui/Logo";
 import type { ReleaseNotes } from "@editor/services/updateService";
+import hoveLight from "@editor/assets/brand/hove/hove-sort.png";
+import hoveDark from "@editor/assets/brand/hove/hove-hvit.png";
 import "@editor/components/shared/NordUpdateCard.css";
 
 export type NordUpdateState = "idle" | "downloading" | "ready" | "installing" | "error";
@@ -159,6 +161,12 @@ export function NordUpdateCard({
           </>
         )}
       </footer>
+
+      <div className="nord-update__credit">
+        <span>{t("nordUpdate.developedBy", "Developed by")}</span>
+        <img className="nord-update__credit-logo nord-update__credit-logo--light" src={hoveLight} alt="Høve Automasjon & Design" />
+        <img className="nord-update__credit-logo nord-update__credit-logo--dark" src={hoveDark} alt="Høve Automasjon & Design" />
+      </div>
     </Modal>
   );
 }

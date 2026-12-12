@@ -206,3 +206,33 @@
   outline: 2px solid #8b5cf6;
   outline-offset: 2px;
 }
+
+.nord-update__credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.4rem 0.7rem;
+  font-size: 0.7rem;
+  color: var(--c-text-muted, #64748b);
+  border-top: 1px solid var(--c-border, rgba(100, 116, 139, 0.15));
+}
+
+.nord-update__credit-logo {
+  height: 2.3rem;
+  width: auto;
+}
+
+.nord-update__credit-logo--dark {
+  display: none;
+}
+
+[data-mantine-color-scheme="dark"] .nord-update__credit-logo--light,
+[data-theme="dark"] .nord-update__credit-logo--light {
+  display: none;
+}
+
+[data-mantine-color-scheme="dark"] .nord-update__credit-logo--dark,
+[data-theme="dark"] .nord-update__credit-logo--dark {
+  display: block;
+}
