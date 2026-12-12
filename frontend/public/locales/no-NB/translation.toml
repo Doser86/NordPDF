@@ -15976,3 +15976,14 @@ activeGroupHint = "Nye mål legges i denne gruppen. Høyreklikk for å endre nav
 makeActiveHint = "Klikk for å legge nye mål i denne gruppen. Høyreklikk for å endre navn."
 expandGroup = "Vis mål"
 collapseGroup = "Skjul mål"
+
+[nordUpdate]
+title = "Ny versjon av NordPDF"
+downloading = "Laster ned…"
+installing = "Installerer…"
+ready = "Klar – start på nytt for å fullføre"
+error = "Nedlastingen feilet"
+later = "Senere"
+restart = "Start på nytt nå"
+install = "Oppdater"
+download = "Last ned"

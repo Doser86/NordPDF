@@ -4,13 +4,15 @@ import { useFrontendVersionInfo } from "@editor/hooks/useFrontendVersionInfo";
 import { useIsMobile } from "@editor/hooks/useIsMobile";
 import {
   updateService,
+  type ReleaseNotes,
   type UpdateSummary,
 } from "@editor/services/updateService";
 import { isUpdatePopupAllowed } from "@editor/components/shared/updatePopupGate";
-import UpdateModal, {
-  type DesktopInstallProgress,
-  type DesktopInstallState,
-} from "@editor/components/shared/UpdateModal";
+import {
+  NordUpdateCard,
+  type NordUpdateProgress,
+  type NordUpdateState,
+} from "@editor/components/shared/NordUpdateCard";
 import {
   getDesktopUpdater,
   INSTALLER_SUFFIXES,
@@ -25,7 +27,7 @@ import {
 const STARTUP_DELAY_MS = 15_000;
 
 /**
- * localStorage key used by the "Remind me later" button on the UpdateModal.
+ * localStorage key used by the "Later" button on the update card.
  * Shared with the desktop popup so snoozing in either context suppresses
  * both popups for the same 24h window.
  */
@@ -33,7 +35,7 @@ const SNOOZE_KEY = "nordpdf-updater:snoozedUntil";
 const SNOOZE_DURATION_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Web/server-side auto-popup that shows the UpdateModal on startup when a
+ * Startup popup that shows NordPDF's update card when a
  * newer NordPDF version is available.
  */
 export function UpdateStartupPopup() {
@@ -54,10 +56,10 @@ export function UpdateStartupPopup() {
   const [downloadSizeBytes, setDownloadSizeBytes] = useState<number | null>(
     null,
   );
-  const [installState, setInstallState] =
-    useState<DesktopInstallState>("idle");
+  const [notes, setNotes] = useState<ReleaseNotes[]>([]);
+  const [installState, setInstallState] = useState<NordUpdateState>("idle");
   const [installProgress, setInstallProgress] =
-    useState<DesktopInstallProgress | null>(null);
+    useState<NordUpdateProgress | null>(null);
 
   // In the NordPDF desktop window the dialog is always on; the server setting
   // only governs the plain web version.
@@ -101,6 +103,11 @@ export function UpdateStartupPopup() {
                 .catch(() => null),
             );
           }
+          setNotes(
+            await updateService
+              .getReleaseNotes(currentVersion)
+              .catch(() => []),
+          );
           setUpdateSummary(summary);
           setShowModal(true);
         }
@@ -125,60 +132,53 @@ export function UpdateStartupPopup() {
   if (!allowed) return null;
   if (!updateSummary || !currentVersion) return null;
 
-  const machineInfo = {
-    machineType: config?.machineType ?? "unknown",
-    activeSecurity: config?.activeSecurity ?? false,
-    licenseType: config?.license ?? "NORMAL",
+  const remindLater = () => {
+    localStorage.setItem(SNOOZE_KEY, String(Date.now() + SNOOZE_DURATION_MS));
+    setShowModal(false);
   };
 
-  // Windows/Linux desktop: download and install from the dialog. macOS and the
-  // browser get only the download-page button.
-  const desktopInstall =
-    desktopUpdater?.kanInstallere
-      ? {
-          state: installState,
-          progress: installProgress,
-          errorMessage: null,
-          actions: {
-            startInstall: async () => {
-              setInstallState("downloading");
-              setInstallProgress({ downloaded: 0, total: null, percent: 0 });
-              const stopp = desktopUpdater.paFremdrift((p) =>
-                setInstallProgress({
-                  downloaded: p.lastet,
-                  total: p.totalt,
-                  percent: p.prosent,
-                }),
-              );
-              const ok = await desktopUpdater.lastNed();
-              stopp();
-              setInstallState(ok ? "ready-to-restart" : "error");
-              return ok;
-            },
-            restartApp: async () => {
-              setInstallState("installing");
-              await desktopUpdater.installerOgStartPaNytt();
-            },
-          },
-        }
-      : undefined;
+  // Windows/Linux desktop: download and install from the card. macOS and the
+  // browser get the download page.
+  const startInstall = async () => {
+    if (!desktopUpdater) return;
+    setInstallState("downloading");
+    setInstallProgress({ downloaded: 0, total: null, percent: 0 });
+    const stopp = desktopUpdater.paFremdrift((p) =>
+      setInstallProgress({
+        downloaded: p.lastet,
+        total: p.totalt,
+        percent: p.prosent,
+      }),
+    );
+    const ok = await desktopUpdater.lastNed();
+    stopp();
+    setInstallState(ok ? "ready" : "error");
+  };
 
   return (
-    <UpdateModal
+    <NordUpdateCard
       opened={showModal}
-      onClose={() => setShowModal(false)}
-      onRemindLater={() => {
-        localStorage.setItem(
-          SNOOZE_KEY,
-          String(Date.now() + SNOOZE_DURATION_MS),
+      currentVersion={currentVersion}
+      latestVersion={updateSummary.latest_version ?? ""}
+      notes={notes}
+      downloadSizeBytes={downloadSizeBytes}
+      canInstall={desktopUpdater?.kanInstallere ?? false}
+      state={installState}
+      progress={installProgress}
+      onLater={remindLater}
+      onInstall={startInstall}
+      onRestart={async () => {
+        setInstallState("installing");
+        await desktopUpdater?.installerOgStartPaNytt();
+      }}
+      onOpenDownloadPage={() => {
+        window.open(
+          "https://github.com/Doser86/NordPDF/releases/latest",
+          "_blank",
+          "noopener",
         );
         setShowModal(false);
       }}
-      currentVersion={currentVersion}
-      updateSummary={updateSummary}
-      machineInfo={machineInfo}
-      downloadSizeBytes={downloadSizeBytes}
-      desktopInstall={desktopInstall}
     />
   );
 }

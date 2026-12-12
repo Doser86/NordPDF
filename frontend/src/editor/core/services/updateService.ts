@@ -61,6 +61,47 @@ function plainNotes(markdown: string | null): string {
     .trim();
 }
 
+export interface ReleaseNotesSection {
+  /** Section heading from the notes ("New", "Fixed" …), or null for loose text. */
+  title: string | null;
+  items: string[];
+  /** True for a plain paragraph (no bullets) outside any heading. */
+  plain?: boolean;
+}
+
+export interface ReleaseNotes {
+  version: string;
+  sections: ReleaseNotesSection[];
+}
+
+/** Splits release-note Markdown into headed bullet lists ("**New**" / "## New" followed by "- …"). */
+export function parseReleaseNotes(markdown: string | null): ReleaseNotesSection[] {
+  const sections: ReleaseNotesSection[] = [];
+  let current: ReleaseNotesSection | null = null;
+  const clean = (t: string) =>
+    t.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+  for (const raw of (markdown ?? "").replace(/\r/g, "").split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const heading = /^(?:#{1,6}\s+(.+)|\*\*([^*]+)\*\*:?)$/.exec(line);
+    if (heading) {
+      current = { title: clean(heading[1] ?? heading[2]), items: [] };
+      sections.push(current);
+      continue;
+    }
+    const bullet = /^[-*]\s+(.+)$/.exec(line);
+    if (!bullet) {
+      current = { title: null, items: [], plain: true };
+      sections.push(current);
+    } else if (!current || current.plain) {
+      current = { title: null, items: [] };
+      sections.push(current);
+    }
+    current.items.push(clean(bullet ? bullet[1] : line));
+  }
+  return sections.filter((s) => s.items.length > 0);
+}
+
 export class UpdateService {
   private releasesCache: Promise<GitHubRelease[]> | null = null;
 
@@ -131,6 +172,12 @@ export class UpdateService {
         compatibility: { breaking_changes: false },
       })),
     };
+  }
+
+  /** Notes of every release newer than currentVersion, newest first. */
+  async getReleaseNotes(currentVersion: string): Promise<ReleaseNotes[]> {
+    const newer = await this.newerReleases(currentVersion);
+    return newer.map((r) => ({ version: r.tag_name.slice(1), sections: parseReleaseNotes(r.body) }));
   }
 
   /**
