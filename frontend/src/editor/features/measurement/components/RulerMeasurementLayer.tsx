@@ -199,6 +199,14 @@ function getLabelCenter(
   };
 }
 
+/** Centre of a label laid along the segment: offset sideways by half its height plus the usual gap. */
+function getAlignedLabelCenter(a: RulerPoint, b: RulerPoint, height: number): RulerPoint {
+  const mid = midpoint(a, b);
+  const { nx, ny } = preferredPerpUnit(a, b);
+  const offset = height / 2 + RULER_DOT_RADIUS + LABEL_LINE_GAP;
+  return { x: mid.x + nx * offset, y: mid.y + ny * offset };
+}
+
 function getIdleLabelDimensions(label: string, zoom: number) {
   return {
     width: Math.max(label.length * 7 + IDLE_LP * 2, IDLE_LABEL_MIN_WIDTH) * getZoomScale(zoom),
@@ -445,12 +453,11 @@ function MeasurementLine({
       : idleDimensions.width;
   const sw = isSelected ? 6 : 2;
 
-  const labelCenter = getLabelCenter(startS, endS, lw, lh);
+  // The value runs along the measured segment, just outside the line, and is never upside down.
+  const labelCenter = getAlignedLabelCenter(startS, endS, idleDimensions.height + (isSelected ? 8 : 0));
   const deleteCenter = getDeleteCenter(startS, endS, labelCenter, lw, lh);
-  const mono = "'Roboto Mono','Consolas',monospace";
-  // Align the value with the measured segment and keep it readable.
   const rawAngle = Math.atan2(endS.y - startS.y, endS.x - startS.x) * 180 / Math.PI;
-  const labelAngle = rawAngle > 90 ? rawAngle - 180 : rawAngle < -90 ? rawAngle + 180 : rawAngle;
+  const labelAngle = rawAngle > 90 ? rawAngle - 180 : rawAngle <= -90 ? rawAngle + 180 : rawAngle;
 
   return (
     <g
@@ -566,7 +573,7 @@ function MeasurementLine({
       />
 
       {showLabel && (
-        <g transform={isCompactIdle ? undefined : `rotate(${labelAngle} ${labelCenter.x} ${labelCenter.y})`} style={{ pointerEvents: "none" }}>
+        <g transform={`rotate(${labelAngle} ${labelCenter.x} ${labelCenter.y})`} style={{ pointerEvents: "none" }}>
           <rect
             x={labelCenter.x - lw / 2 - 4}
             y={labelCenter.y - lh / 2 - 4}
@@ -594,10 +601,10 @@ function MeasurementLine({
             textAnchor="middle"
             dominantBaseline="middle"
             fill={lineColor}
-            fontSize={isCompactIdle ? 10 : 12 * zoomScale}
-            className={isCompactIdle ? "ruler-overlay__label" : undefined}
+            fontSize={isCompactIdle ? 10 : Math.max(11, 12 * zoomScale)}
+            className="ruler-overlay__label"
             strokeWidth={isCompactIdle ? 2 : undefined}
-            fontFamily={isCompactIdle ? undefined : mono}
+            fontFamily={undefined}
             fontWeight={isCompactIdle ? undefined : 600}
             style={{ userSelect: "none" }}
           >
