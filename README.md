@@ -3,54 +3,48 @@
 </p>
 
 <h1 align="center">NordPDF</h1>
-<p align="center"><b>Gratis, privat PDF-verktøy med måling i tegninger.</b><br>Free, private PDF tool with measurement in drawings – for Windows, Mac and Linux.</p>
+<p align="center"><b>Free, private PDF tool with measurement in drawings.</b><br>For Windows, Mac and Linux.</p>
 
 <p align="center">
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Last%20ned%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Last ned for Windows"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac med Apple-prosessor"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Last%20ned%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Last ned for Mac med Intel"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Last%20ned%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Last ned for Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.2/NordPDF-0.6.2-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
 </p>
-<p align="center"><sub>Versjon 0.6.2 · <a href="https://github.com/Doser86/NordPDF/releases/latest">Hva er nytt</a> · <a href="https://github.com/Doser86/NordPDF/releases">Alle versjoner</a> · <a href="#installering">Installering</a> · <a href="#english">English</a></sub></p>
+<p align="center"><sub>Version 0.6.2 · <a href="https://github.com/Doser86/NordPDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/NordPDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
 
-![NordPDF – måling i en tegning](docs/skjermbilder/maling.png)
+![NordPDF – measuring in a drawing](docs/skjermbilder/maling.png)
 
-## Hva NordPDF kan
+## What NordPDF does
 
-**Måling i tegninger**
-- Lengde, polylinje (flere strekninger med total), rektangel og polygon (areal og omkrets)
-- Målestokk (1:50, 1:100 …) eller kalibrering mot et kjent mål
-- Grupper med egne farger, og eksport til Excel
-- Målene lagres i PDF-en og er der neste gang du åpner den
+**Measurement in drawings**
+- Length, polyline (several segments with a total), rectangle and polygon (area and perimeter)
+- Drawing scale (1:50, 1:100 …) or calibration against a known length
+- Groups with their own colours, and export to Excel
+- Measurements are saved in the PDF and are there the next time you open it
 
-**PDF-verktøy**
-- Slå sammen, del opp, roter, komprimer og konverter
-- Rediger tekst, kommenter, sladd, signer og fyll ut skjemaer
-- Hjelp på norsk og engelsk (?-knappen)
+**PDF tools**
+- Merge, split, rotate, compress and convert
+- Edit text, comment, redact, sign and fill in forms
+- Interface in many languages, including English and Norwegian
 
-**Personvern**
-- Alt kjører lokalt på maskinen din. Ingen konto, ingen sporing, ingen opplasting.
-- Den eneste kontakten med nettet er sjekken etter nye versjoner her på GitHub.
+**Privacy**
+- Everything runs locally on your computer. No account, no tracking, no uploads.
+- The only network contact is the check for new versions here on GitHub.
 
-## Oppdateringer
+## Updates
 
-NordPDF ser selv etter nye versjoner når programmet starter, og viser hva som er nytt.
-På Windows og Linux installeres oppdateringen med **Oppdater nå**. På Mac åpnes nedlastingen, og du installerer den som vanlig.
+NordPDF checks for new versions when it starts and shows what is new.
+On Windows and Linux the update installs with **Install now**. On Mac the download page opens and you install it as usual.
 
-## Installering
+## Installation
 
-| System | Slik gjør du |
+| System | How |
 |---|---|
-| **Windows** | Kjør `.exe`-fila. Første gang kan SmartScreen si «Windows beskyttet PC-en»: velg **Mer informasjon** → **Kjør likevel**. |
-| **Mac** | Åpne `.dmg`-fila og dra NordPDF til **Programmer**. Første gang: høyreklikk NordPDF → **Åpne** → **Åpne**. Velg M1–M4 for nyere Mac-er, Intel for eldre. |
-| **Linux** | Dobbeltklikk `.deb`-fila (Ubuntu, Zorin, Mint, Debian, Pop!_OS) og velg **Installer**. |
+| **Windows** | Run the `.exe` file. The first time, SmartScreen may say "Windows protected your PC": choose **More info** → **Run anyway**. |
+| **Mac** | Open the `.dmg` file and drag NordPDF to **Applications**. First start: right-click NordPDF → **Open** → **Open**. Choose M1–M4 for newer Macs, Intel for older ones. |
+| **Linux** | Double-click the `.deb` file (Ubuntu, Zorin, Mint, Debian, Pop!_OS) and choose **Install**. |
 
-## English
+## License
 
-NordPDF is a free, private PDF tool for Windows, Mac and Linux with a measurement module for drawings: length, polyline, rectangle and polygon (area and perimeter), drawing scales or calibration, groups and Excel export. Everything runs locally – no account, no tracking, no uploads. The app checks GitHub for new versions on start and shows what is new.
-
-Download the file for your system with the buttons above. First start on Windows: **More info** → **Run anyway**. First start on Mac: right-click NordPDF → **Open**.
-
-## Lisens / License
-
-MIT – se [LICENSE](LICENSE).
+MIT – see [LICENSE](LICENSE).

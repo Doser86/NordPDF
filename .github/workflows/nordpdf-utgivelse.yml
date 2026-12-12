@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Versjon som skal bygges og publiseres (f.eks. v0.6.0)"
+        description: "Version to build and publish (e.g. v0.6.3)"
         required: true
 
 permissions:
@@ -138,7 +138,7 @@ jobs:
           V="${TAG#v}"
           sed -E -i \
             -e "s#releases/download/v[0-9.]+/NordPDF-[0-9.]+-#releases/download/$TAG/NordPDF-$V-#g" \
-            -e "s#<sub>Versjon [0-9.]+ ·#<sub>Versjon $V ·#" README.md
+            -e "s#<sub>Version [0-9.]+ ·#<sub>Version $V ·#" README.md
           if git diff --quiet; then echo "README er allerede oppdatert."; exit 0; fi
           git config user.name "NordPDF"
           git config user.email "nordpdf@mtn-reg.no"
