@@ -1,0 +1,156 @@
+{
+ "source": {
+  "repo": "NordPDF",
+  "ref": "",
+  "root": "hjelp"
+ },
+ "nav": [
+  {
+   "id": "kom-i-gang",
+   "label": "Getting started",
+   "icon": "▶",
+   "items": [
+    {
+     "id": "velkommen",
+     "label": "Welcome to NordPDF"
+    },
+    {
+     "id": "filer",
+     "label": "Opening and saving files"
+    }
+   ]
+  },
+  {
+   "id": "verktoy",
+   "label": "Tools",
+   "icon": "🛠",
+   "items": [
+    {
+     "id": "verktoy",
+     "label": "Overview of the tools"
+    },
+    {
+     "id": "redigere",
+     "label": "Editing and annotating"
+    }
+   ]
+  },
+  {
+   "id": "maling",
+   "label": "Measuring",
+   "icon": "📐",
+   "items": [
+    {
+     "id": "maling-skala",
+     "label": "Measuring – scale and calibration"
+    },
+    {
+     "id": "maling-lengde",
+     "label": "Measuring – length and polyline"
+    },
+    {
+     "id": "maling-areal",
+     "label": "Measuring – area"
+    },
+    {
+     "id": "maling-grupper",
+     "label": "Measuring – groups, editing and export"
+    }
+   ]
+  },
+  {
+   "id": "om",
+   "label": "About NordPDF",
+   "icon": "ℹ",
+   "items": [
+    {
+     "id": "om",
+     "label": "About NordPDF"
+    }
+   ]
+  }
+ ],
+ "docs": {
+  "velkommen": {
+   "id": "velkommen",
+   "title": "Welcome to NordPDF",
+   "description": "A free PDF program that runs on your own computer",
+   "section": "kom-i-gang",
+   "markdown": "NordPDF is a free program for reading, editing, combining, converting and measuring PDF files. Everything happens on your own computer – your files are not sent anywhere.\n\n## How the program is laid out\n\n- **Left menu** – the tools, grouped by what they do (combine, convert, security etc.).\n- **Workspace** – your files are shown here. Switch between *Viewer* (read one file), page overview and file overview at the top.\n- **Search** (Ctrl+K) – quickly find a tool, a file or a help page.\n\n## First steps\n\n1. Drag a PDF into the window, or press **＋** in the file library.\n2. Choose a tool in the menu on the left.\n3. Save or download the result.\n\nSee [Files](doc:filer) and [Tools](doc:verktoy) for more.\n",
+   "sourcePath": "hjelp/en/velkommen.md",
+   "editUrl": ""
+  },
+  "filer": {
+   "id": "filer",
+   "title": "Opening and saving files",
+   "description": "The file library, several files at once and downloading",
+   "section": "kom-i-gang",
+   "markdown": "## Opening files\n\n- Drag files into the window, or use **＋** in *PDF Library*.\n- You can have several files open at once. The tick in front of a file shows which files a tool will be used on.\n\n## Saving\n\n- Use the download button at the top right to save the file you are working on.\n- Changes made by a tool can be undone while the file is open.\n\n## Privacy\n\nFiles are processed locally on your computer. NordPDF does not send out any files, statistics or usage data.\n",
+   "sourcePath": "hjelp/en/filer.md",
+   "editUrl": ""
+  },
+  "verktoy": {
+   "id": "verktoy",
+   "title": "Overview of the tools",
+   "description": "What you find in the tool menu",
+   "section": "verktoy",
+   "markdown": "The tools are in the menu on the left, grouped by type. Type in the search field to find a tool quickly.\n\n## Common tasks\n\n- **Combine and split** – merge several PDFs, split a file, move, rotate or delete pages.\n- **Convert** – to and from PDF (images, Office documents, HTML and more).\n- **Compress** – make the file smaller.\n- **Security** – add or remove passwords, redact and sign.\n- **Text** – OCR makes scanned documents searchable.\n\nSelect the files to use the tool on, set the options and press the button at the bottom of the tool.\n\nSome tools need extra programs on the computer (for example OCR or converting Office files). If they are missing, the tool tells you.\n",
+   "sourcePath": "hjelp/en/verktoy.md",
+   "editUrl": ""
+  },
+  "redigere": {
+   "id": "redigere",
+   "title": "Editing and annotating",
+   "description": "Text, annotations, redaction and forms in Viewer",
+   "section": "verktoy",
+   "markdown": "At the top of *Viewer* you find:\n\n- **Edit Text** – correct text directly in the PDF.\n- **Annotate** – comments, highlighting, arrows, shapes and free text.\n- **Redact** – permanently black out text and areas.\n- **Form Editor** – create and fill in form fields.\n- **Accessibility** – check and improve accessibility.\n\nChanges can be undone with Ctrl+Z.\n",
+   "sourcePath": "hjelp/en/redigere.md",
+   "editUrl": ""
+  },
+  "maling-skala": {
+   "id": "maling-skala",
+   "title": "Measuring – scale and calibration",
+   "description": "Correct measurements need the correct scale",
+   "section": "maling",
+   "markdown": "Open the measuring tool with the ruler button at the bottom of Viewer. The **Measurements** panel opens on the right.\n\nBefore measuring, the drawing must have the correct scale. Until then, measurements show **Calibrate** instead of numbers.\n\n## Choose a scale\n\nPick the scale from the **Scale** list (for example 1:50 or 1:100) if the drawing is printed at the correct paper size.\n\n## Calibrate\n\nIf you are unsure, use **Calibrate scale**:\n\n1. Press **Calibrate scale**.\n2. Click each end of a known distance on the drawing (for example a dimensioned wall).\n3. Enter the real length and unit.\n\nChoose the unit for the results at the top of the panel (mm, cm, m …).\n",
+   "sourcePath": "hjelp/en/maling-skala.md",
+   "editUrl": ""
+  },
+  "maling-lengde": {
+   "id": "maling-lengde",
+   "title": "Measuring – length and polyline",
+   "description": "Simple lengths and lines with several points",
+   "section": "maling",
+   "markdown": "## Length\n\n1. Choose **Length**.\n2. Click the start point and the end point.\n3. Click once more to offset the dimension line to the side, or press **Enter** to keep it where it is.\n\n## Polyline (several points)\n\nFor pipes, cables, trims and other lengths that turn.\n\n1. Choose **Polyline**.\n2. Click the points along the line.\n3. Finish with **double-click**, **Enter** or by clicking the **last point again**.\n\nThe length of each segment is shown along the line, and the **total** is shown at the last point.\n\n## Useful keys\n\n- **Backspace** – remove the last point while drawing.\n- **Esc** – cancel the measurement in progress.\n- **Alt** (hold) – draw over existing measurements without selecting them.\n- Points snap to points of existing measurements when you are close.\n",
+   "sourcePath": "hjelp/en/maling-lengde.md",
+   "editUrl": ""
+  },
+  "maling-areal": {
+   "id": "maling-areal",
+   "title": "Measuring – area",
+   "description": "Rectangle and polygon",
+   "section": "maling",
+   "markdown": "## Rectangle\n\n1. Choose **Rectangle**.\n2. Click two diagonally opposite corners.\n\n## Polygon\n\nFor rooms and surfaces with angled or many walls.\n\n1. Choose **Polygon**.\n2. Click the corners in turn.\n3. Finish with **double-click**, **Enter**, **right-click** or by clicking the **first point**.\n\nThe area is shown in the middle of the shape, the length of each side along the edges, and the perimeter below the area.\n\n**Backspace** removes the last corner, **Esc** cancels.\n",
+   "sourcePath": "hjelp/en/maling-areal.md",
+   "editUrl": ""
+  },
+  "maling-grupper": {
+   "id": "maling-grupper",
+   "title": "Measuring – groups, editing and export",
+   "description": "Organise measurements and get them into Excel",
+   "section": "maling",
+   "markdown": "## Groups\n\nNew measurements go into the group chosen under **Active group for new measurements**. Create groups with **+ New group** – each group has its own colour and is totalled separately.\n\n## Changing a measurement\n\n- Click a measurement to select it.\n- **Right-click** opens a menu to move it, change its group or delete it.\n- **Delete** removes the selected measurement.\n\n## Excel\n\nChoose what to include under **Excel export** and press **Download Excel (.xlsx)**. With \"All groups\" each group gets its own sheet.\n\nMeasurements are stored in the PDF file when you download it, and are there again the next time it is opened in NordPDF.\n",
+   "sourcePath": "hjelp/en/maling-grupper.md",
+   "editUrl": ""
+  },
+  "om": {
+   "id": "om",
+   "title": "About NordPDF",
+   "description": "Free and open source",
+   "section": "om",
+   "markdown": "NordPDF is free and built on open source code under the MIT licence. The licence text is included with the program.\n\n- No account, no subscription and no payment features.\n- Your files are processed locally and are not sent out.\n- The program does not track you or collect usage statistics.\n",
+   "sourcePath": "hjelp/en/om.md",
+   "editUrl": ""
+  }
+ }
+}
