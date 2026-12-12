@@ -1,0 +1,156 @@
+{
+ "source": {
+  "repo": "NordPDF",
+  "ref": "",
+  "root": "hjelp"
+ },
+ "nav": [
+  {
+   "id": "kom-i-gang",
+   "label": "Kom i gang",
+   "icon": "▶",
+   "items": [
+    {
+     "id": "velkommen",
+     "label": "Velkommen til NordPDF"
+    },
+    {
+     "id": "filer",
+     "label": "Åpne og lagre filer"
+    }
+   ]
+  },
+  {
+   "id": "verktoy",
+   "label": "Verktøy",
+   "icon": "🛠",
+   "items": [
+    {
+     "id": "verktoy",
+     "label": "Oversikt over verktøyene"
+    },
+    {
+     "id": "redigere",
+     "label": "Redigere og kommentere"
+    }
+   ]
+  },
+  {
+   "id": "maling",
+   "label": "Måling",
+   "icon": "📐",
+   "items": [
+    {
+     "id": "maling-skala",
+     "label": "Måling – skala og kalibrering"
+    },
+    {
+     "id": "maling-lengde",
+     "label": "Måling – lengde og polylinje"
+    },
+    {
+     "id": "maling-areal",
+     "label": "Måling – areal"
+    },
+    {
+     "id": "maling-grupper",
+     "label": "Måling – grupper, endring og eksport"
+    }
+   ]
+  },
+  {
+   "id": "om",
+   "label": "Om NordPDF",
+   "icon": "ℹ",
+   "items": [
+    {
+     "id": "om",
+     "label": "Om NordPDF"
+    }
+   ]
+  }
+ ],
+ "docs": {
+  "velkommen": {
+   "id": "velkommen",
+   "title": "Velkommen til NordPDF",
+   "description": "Et gratis PDF-program som kjører på din egen maskin",
+   "section": "kom-i-gang",
+   "markdown": "NordPDF er et gratis program for å lese, redigere, sette sammen, konvertere og måle i PDF-filer. Alt skjer på din egen maskin – filene dine sendes ikke noe sted.\n\n## Slik er programmet bygd opp\n\n- **Venstre meny** – verktøyene, gruppert etter hva de gjør (sette sammen, konvertere, sikkerhet osv.).\n- **Arbeidsflaten** – her vises filene dine. Bytt mellom *Viewer* (lese én fil), sideoversikt og filoversikt øverst.\n- **Søk** (Ctrl+K) – finn et verktøy, en fil eller en hjelpeside raskt.\n\n## Første steg\n\n1. Dra en PDF inn i vinduet, eller trykk **＋** i filbiblioteket.\n2. Velg et verktøy i menyen til venstre.\n3. Lagre eller last ned resultatet.\n\nSe [Filer](doc:filer) og [Verktøy](doc:verktoy) for mer.\n",
+   "sourcePath": "hjelp/nb/velkommen.md",
+   "editUrl": ""
+  },
+  "filer": {
+   "id": "filer",
+   "title": "Åpne og lagre filer",
+   "description": "Filbiblioteket, flere filer samtidig og nedlasting",
+   "section": "kom-i-gang",
+   "markdown": "## Åpne filer\n\n- Dra filer inn i vinduet, eller bruk **＋** i *PDF Library*.\n- Du kan ha flere filer åpne samtidig. Haken foran en fil viser hvilke filer et verktøy skal brukes på.\n\n## Lagre\n\n- Bruk nedlastingsknappen øverst til høyre for å lagre filen du jobber med.\n- Endringer fra et verktøy kan angres så lenge filen er åpen.\n\n## Personvern\n\nFilene behandles lokalt på maskinen din. NordPDF sender ingen filer, statistikk eller bruksdata ut.\n",
+   "sourcePath": "hjelp/nb/filer.md",
+   "editUrl": ""
+  },
+  "verktoy": {
+   "id": "verktoy",
+   "title": "Oversikt over verktøyene",
+   "description": "Hva du finner i verktøymenyen",
+   "section": "verktoy",
+   "markdown": "Verktøyene ligger i menyen til venstre, gruppert etter type. Skriv i søkefeltet for å finne et verktøy raskt.\n\n## Vanlige oppgaver\n\n- **Sette sammen og dele** – slå sammen flere PDF-er, del opp en fil, flytt, roter eller slett sider.\n- **Konvertere** – til og fra PDF (bilder, Office-dokumenter, HTML m.m.).\n- **Komprimere** – gjøre filen mindre.\n- **Sikkerhet** – legge til eller fjerne passord, sladde (Redact) og signere.\n- **Tekst** – OCR gjør skannede dokumenter søkbare.\n\nVelg filene du vil bruke verktøyet på, still inn valgene og trykk på knappen nederst i verktøyet.\n\nNoen verktøy krever tilleggsprogrammer på maskinen (for eksempel OCR eller konvertering av Office-filer). Mangler de, sier verktøyet fra.\n",
+   "sourcePath": "hjelp/nb/verktoy.md",
+   "editUrl": ""
+  },
+  "redigere": {
+   "id": "redigere",
+   "title": "Redigere og kommentere",
+   "description": "Tekst, merknader, sladding og skjema i Viewer",
+   "section": "verktoy",
+   "markdown": "Øverst i *Viewer* finner du:\n\n- **Edit Text** – rett tekst direkte i PDF-en.\n- **Annotate** – merknader, markering, piler, figurer og fritekst.\n- **Redact** – sladd tekst og områder permanent.\n- **Form Editor** – lag og fyll ut skjemafelt.\n- **Accessibility** – sjekk og forbedre tilgjengeligheten.\n\nEndringene kan angres med Ctrl+Z.\n",
+   "sourcePath": "hjelp/nb/redigere.md",
+   "editUrl": ""
+  },
+  "maling-skala": {
+   "id": "maling-skala",
+   "title": "Måling – skala og kalibrering",
+   "description": "Riktige mål krever riktig skala",
+   "section": "maling",
+   "markdown": "Åpne måleverktøyet med linjal-knappen nederst i Viewer. Panelet **Measurements** åpnes til høyre.\n\nFør du måler må tegningen ha riktig skala. Til da viser målene **Kalibrer** i stedet for tall.\n\n## Velg skala\n\nVelg målestokken fra listen **Scale** (for eksempel 1:50 eller 1:100) hvis tegningen er skrevet ut i riktig papirstørrelse.\n\n## Kalibrer\n\nEr du usikker, bruk **Calibrate scale**:\n\n1. Trykk **Calibrate scale**.\n2. Klikk i hver ende av et mål du kjenner på tegningen (for eksempel en målsatt vegg).\n3. Skriv inn den virkelige lengden og enheten.\n\nVelg enheten resultatene skal vises i øverst i panelet (mm, cm, m …).\n",
+   "sourcePath": "hjelp/nb/maling-skala.md",
+   "editUrl": ""
+  },
+  "maling-lengde": {
+   "id": "maling-lengde",
+   "title": "Måling – lengde og polylinje",
+   "description": "Enkle lengder og linjer med flere punkter",
+   "section": "maling",
+   "markdown": "## Lengde\n\n1. Velg **Length**.\n2. Klikk startpunktet og sluttpunktet.\n3. Klikk en gang til for å flytte målelinjen til siden (som en målsetting), eller trykk **Enter** for å lagre den der den er.\n\n## Polylinje (flere punkter)\n\nBrukes for rør, kabler, lister og andre lengder som svinger.\n\n1. Velg **Polyline**.\n2. Klikk punktene langs linjen.\n3. Avslutt med **dobbeltklikk**, **Enter** eller ved å klikke på **siste punkt igjen**.\n\nLengden på hver strekning vises langs linjen, og **totalen** vises ved siste punkt.\n\n## Nyttige taster\n\n- **Backspace** – fjern siste punkt mens du tegner.\n- **Esc** – avbryt målingen du holder på med.\n- **Alt** (hold inne) – tegn over eksisterende mål uten å velge dem.\n- Punkter fester seg til punkter på eksisterende mål når du er nær.\n",
+   "sourcePath": "hjelp/nb/maling-lengde.md",
+   "editUrl": ""
+  },
+  "maling-areal": {
+   "id": "maling-areal",
+   "title": "Måling – areal",
+   "description": "Rektangel og polygon",
+   "section": "maling",
+   "markdown": "## Rektangel\n\n1. Velg **Rectangle**.\n2. Klikk to hjørner som står diagonalt fra hverandre.\n\n## Polygon\n\nFor rom og flater med skrå eller mange vegger.\n\n1. Velg **Polygon**.\n2. Klikk hjørnene etter tur.\n3. Avslutt med **dobbeltklikk**, **Enter**, **høyreklikk** eller ved å klikke på **første punkt**.\n\nArealet vises midt i figuren, lengden på hver side langs kantene, og omkretsen under arealet.\n\n**Backspace** fjerner siste hjørne, **Esc** avbryter.\n",
+   "sourcePath": "hjelp/nb/maling-areal.md",
+   "editUrl": ""
+  },
+  "maling-grupper": {
+   "id": "maling-grupper",
+   "title": "Måling – grupper, endring og eksport",
+   "description": "Ordne målene og hente dem ut i Excel",
+   "section": "maling",
+   "markdown": "## Grupper\n\nNye mål legges i gruppen som er valgt under **Active group for new measurements**. Lag nye grupper med **+ New group** – hver gruppe har egen farge og summeres for seg.\n\n## Endre et mål\n\n- Klikk på et mål for å velge det.\n- **Høyreklikk** gir menyen *Flytt*, *Endre gruppe* og *Slett*.\n- **Delete** sletter målet som er valgt.\n\n## Excel\n\nVelg hva som skal med under **Excel export**, og trykk **Download Excel (.xlsx)**. Med «All groups» får hver gruppe sitt eget ark.\n\nMålene lagres i PDF-filen når du laster den ned, og er der igjen neste gang den åpnes i NordPDF.\n",
+   "sourcePath": "hjelp/nb/maling-grupper.md",
+   "editUrl": ""
+  },
+  "om": {
+   "id": "om",
+   "title": "Om NordPDF",
+   "description": "Gratis og åpen kildekode",
+   "section": "om",
+   "markdown": "NordPDF er gratis og bygd på åpen kildekode under MIT-lisensen. Lisensteksten følger med programmet.\n\n- Ingen konto, ingen abonnement og ingen betalingsfunksjoner.\n- Filene dine behandles lokalt og sendes ikke ut.\n- Programmet sporer deg ikke og samler ikke inn bruksstatistikk.\n",
+   "sourcePath": "hjelp/nb/om.md",
+   "editUrl": ""
+  }
+ }
+}

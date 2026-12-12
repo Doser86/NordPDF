@@ -1,0 +1,44 @@
+services:
+  nordpdf:
+    build:
+      context: ../..
+      dockerfile: docker/embedded/Dockerfile.ultra-lite
+    container_name: NordPDF-Ultra-Lite
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080$${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status | grep -q 'UP'"]
+      interval: 5s
+      timeout: 10s
+      retries: 16
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../../nordpdf/latest/config:/configs:rw
+      - ../../nordpdf/latest/logs:/logs:rw
+    environment:
+      DISABLE_ADDITIONAL_FEATURES: "true"
+      SECURITY_ENABLELOGIN: "false"
+      ENDPOINTS_GROUPS_TO_REMOVE: "CLI"
+      SYSTEM_DEFAULTLOCALE: en-US
+      UI_APPNAME: NordPDF-Ultra-lite
+      UI_HOMEDESCRIPTION: Demo site for NordPDF-Ultra-lite Latest
+      UI_APPNAMENAVBAR: NordPDF-Ultra-lite Latest
+      SYSTEM_MAXFILESIZE: "100"
+      METRICS_ENABLED: "true"
+      SYSTEM_GOOGLEVISIBILITY: "true"
+      SHOW_SURVEY: "true"
+    networks:
+      - nordpdf-network
+
+networks:
+  nordpdf-network:
+    driver: bridge
+
+volumes:
+  nordpdf-data:
+  nordpdf-config:
+  nordpdf-logs:

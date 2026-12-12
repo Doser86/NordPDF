@@ -1,0 +1,146 @@
+# Builds NordPDF installers for Linux (.deb), Windows (.exe) and macOS (.dmg, Apple silicon and Intel) and
+# attaches them, with the latest*.yml feeds the in-app updater reads, to the GitHub Release for the tag.
+# A pushed tag or a manual run (Actions → Run workflow) creates the release, and its tag on the checked-out commit,
+# from utgivelser/vX.Y.Z.md; a release published in the web UI is used as is.
+name: NordPDF utgivelse
+
+on:
+  push:
+    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Versjon som skal bygges og publiseres (f.eks. v0.6.0)"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+
+# Creating a release in the web UI can fire both the tag push and the release event; only one build per tag survives.
+concurrency:
+  group: utgivelse-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  utgivelse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Opprett utgivelsen hvis den ikke finnes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Utgivelsen $TAG finnes allerede."
+          else
+            NOTATER="utgivelser/$TAG.md"
+            [ -f "$NOTATER" ] || { echo "NordPDF ${TAG#v}" > /tmp/notater.md; NOTATER=/tmp/notater.md; }
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "NordPDF ${TAG#v}" --notes-file "$NOTATER" --target "$GITHUB_SHA"
+          fi
+
+  frontend:
+    needs: utgivelse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Bygg grensesnittet (bare MIT-kjernen)
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          NODE_OPTIONS=--max-old-space-size=6144 npx vite build --mode core
+          find dist \( -name '*.br' -o -name '*.gz' \) -delete
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 3
+
+  pakke:
+    needs: frontend
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            navn: Linux
+            flagg: --linux deb --x64
+          - os: windows-latest
+            navn: Windows
+            flagg: --win nsis --x64
+          - os: macos-15
+            navn: Mac (Apple)
+            flagg: --mac --arm64
+          - os: macos-15-intel
+            navn: Mac (Intel)
+            flagg: --mac --x64
+    name: ${{ matrix.navn }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bygg PDF-motoren (NordPDF.jar)
+        run: |
+          ./gradlew --no-daemon :nordpdf:bootJar -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false -PnordpdfVersion="${TAG#v}"
+          mkdir -p desktop-bygg
+          cp "$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)" desktop-bygg/NordPDF.jar
+      - name: Lag egen Java til appen (jlink)
+        run: |
+          MODULER=$(java --list-modules | tr -d '\r' | sed 's/@.*//' | grep -v -E '^(jdk\.incubator|jdk\.jlink$|jdk\.jpackage$)' | paste -sd, -)
+          jlink --add-modules "$MODULER" --strip-debug --no-man-pages --no-header-files --compress zip-6 --output desktop-bygg/jre
+      - name: Lag installasjonsfil
+        working-directory: desktop
+        run: |
+          npm ci --no-audit --no-fund
+          npm version "${TAG#v}" --no-git-tag-version --allow-same-version
+          npx electron-builder ${{ matrix.flagg }} --publish never
+      - name: Legg filene på utgivelsen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: desktop/dist
+        run: gh release upload "$TAG" NordPDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
+
+  readme:
+    needs: pakke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pek nedlastingsknappene i README på den nye versjonen
+        run: |
+          V="${TAG#v}"
+          sed -E -i \
+            -e "s#releases/download/v[0-9.]+/NordPDF-[0-9.]+-#releases/download/$TAG/NordPDF-$V-#g" \
+            -e "s#<sub>Versjon [0-9.]+ ·#<sub>Versjon $V ·#" README.md
+          if git diff --quiet; then echo "README er allerede oppdatert."; exit 0; fi
+          git config user.name "NordPDF"
+          git config user.email "nordpdf@mtn-reg.no"
+          git commit -am "README: nedlasting for $TAG"
+          git push origin HEAD:main
