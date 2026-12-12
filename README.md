@@ -6,12 +6,12 @@
 <p align="center"><b>Free, private PDF tool with measurement in drawings.</b><br>For Windows, Mac and Linux.</p>
 
 <p align="center">
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.3/NordPDF-0.6.3-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.3/NordPDF-0.6.3-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.3/NordPDF-0.6.3-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
-  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.3/NordPDF-0.6.3-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.4/NordPDF-0.6.4-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.4/NordPDF-0.6.4-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.4/NordPDF-0.6.4-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
+  <a href="https://github.com/Doser86/NordPDF/releases/download/v0.6.4/NordPDF-0.6.4-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
 </p>
-<p align="center"><sub>Version 0.6.3 · <a href="https://github.com/Doser86/NordPDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/NordPDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
+<p align="center"><sub>Version 0.6.4 · <a href="https://github.com/Doser86/NordPDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/NordPDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
 
 ![NordPDF – measuring in a drawing](docs/skjermbilder/maling.png)
 
