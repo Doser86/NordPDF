@@ -82,10 +82,20 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
   const addGroup = () => {
     const name = newGroupName?.trim();
     if (!name) { setNewGroupName(null); return; }
+    createGroup(name);
+    setNewGroupName(null);
+  };
+  const createGroup = (name: string) => {
     const id = `group-${Date.now()}`;
     onGroupsChange([...groups,{id,name,color:GROUP_COLORS[groups.length % GROUP_COLORS.length],lineWidth:2}]);
     onActiveGroupChange(id);
-    setNewGroupName(null);
+  };
+  // An embedding page may supply the group name (the MTN-reg portal offers its element templates);
+  // null from it means the user cancelled.
+  const startNewGroup = () => {
+    const pick = (window as unknown as { mtnVelgGruppe?: () => Promise<string | null> }).mtnVelgGruppe;
+    if (typeof pick !== "function") { setNewGroupName(""); return; }
+    void pick().then((name) => { const n = name?.trim(); if (n) createGroup(n); }).catch(() => setNewGroupName(""));
   };
   const commitRename = () => {
     if (!renaming) return;
@@ -319,7 +329,7 @@ export function MeasurementPanel({ measurements, scale, onCalibrate, isCalibrati
         </select>
         <div style={{fontSize:11,color:"var(--c-text-muted)",marginTop:5}}>{t("measurementWorkbench.groupHelp")}</div>
         {newGroupName === null ? (
-          <button className="measurement-panel__button" type="button" onClick={()=>setNewGroupName("")}>{t("measurementWorkbench.newGroup")}</button>
+          <button className="measurement-panel__button" type="button" onClick={startNewGroup}>{t("measurementWorkbench.newGroup")}</button>
         ) : (
           <div className="measurement-panel__inline-form">
             <input className="measurement-panel__select measurement-panel__inline-input" autoFocus value={newGroupName}

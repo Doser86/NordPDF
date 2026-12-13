@@ -1,4 +1,5 @@
 import { DesktopFileOpener } from "@editor/components/shared/DesktopFileOpener";
+import { EmbedHostBridge } from "@editor/components/shared/EmbedHostBridge";
 import { ReactNode, useEffect } from "react";
 import { FileContextProvider } from "@editor/contexts/FileContext";
 import { NavigationProvider } from "@editor/contexts/NavigationContext";
@@ -96,6 +97,7 @@ export function AppProviders({ children }: AppProvidersProps) {
                                       <AdminTourOrchestrationProvider>
                                         <WorkbenchSessionPersistence />
                                         <DesktopFileOpener />
+                                        <EmbedHostBridge />
                                         <DamagedFileRepairProvider>
                                           {children}
                                         </DamagedFileRepairProvider>

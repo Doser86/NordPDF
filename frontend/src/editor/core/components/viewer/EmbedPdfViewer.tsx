@@ -2036,6 +2036,24 @@ const EmbedPdfViewerContent = ({
 
   useEffect(() => subscribeToMeasurements(setSavedGroupMembership), [subscribeToMeasurements, setSavedGroupMembership]);
 
+  // An embedding page (the MTN-reg portal) reads the open drawing's measurements and PDF bytes from
+  // these. Read at call time from the ref, so the host always gets the current state.
+  useEffect(() => {
+    const w = window as unknown as {
+      mtnMaling?: () => unknown;
+      mtnFil?: File | Blob | null;
+    };
+    w.mtnMaling = () =>
+      currentFile && !previewFile
+        ? { filnavn: currentFile.name, ...measurementPdfSnapshotRef.current, customScale: customScale ?? null }
+        : null;
+    w.mtnFil = !previewFile && effectiveFile?.file ? effectiveFile.file : null;
+    return () => {
+      delete w.mtnMaling;
+      delete w.mtnFil;
+    };
+  }, [currentFile, previewFile, effectiveFile, customScale]);
+
 
   useEffect(() => {
     const escapeToNavigation = (event: KeyboardEvent) => {

@@ -39,6 +39,18 @@ class IndexedDBManager {
   }
 
   /**
+   * Opens the database; on first open in a browser that still has the database under its pre-rename
+   * Stirling name (the MTN-reg portal's "Measure in drawing" ran Stirling at the same origin), copies
+   * those records in first. The old database is left untouched, and the copy runs once per browser.
+   */
+  private async openWithLegacyImport(config: DatabaseConfig): Promise<IDBDatabase> {
+    const legacy = await readLegacyDatabase(config.name);
+    const db = await this.openWithRecovery(config);
+    if (legacy) await writeLegacyRecords(db, legacy, config.name);
+    return db;
+  }
+
+  /**
    * Open or get existing database connection
    */
   async openDatabase(config: DatabaseConfig): Promise<IDBDatabase> {
@@ -57,7 +69,7 @@ class IndexedDBManager {
     // this database during boot got its own connection - and per spec only the
     // FIRST request ever receives `blocked`, leaving the rest waiting on an event
     // that never comes.
-    const initPromise = this.openWithRecovery(config);
+    const initPromise = this.openWithLegacyImport(config);
     this.initPromises.set(config.name, initPromise);
 
     try {
@@ -548,3 +560,102 @@ export const DATABASE_CONFIGS = {
 } as const;
 
 export const indexedDBManager = IndexedDBManager.getInstance();
+
+const LEGACY_DATABASE_NAMES: Record<string, string> = {
+  "nordpdf-files": "stirling-pdf-files",
+  "nordpdf-drafts": "stirling-pdf-drafts",
+  "nordpdf-preferences": "stirling-pdf-preferences",
+};
+const LEGACY_LOCAL_STORAGE_PREFIXES: Array<[string, string]> = [
+  ["stirling-measurement-groups-v3:", "nordpdf-measurement-groups-v3:"],
+  ["stirling-measurement-groups-v2:", "nordpdf-measurement-groups-v2:"],
+  ["stirling-measurement-backup-v1:", "nordpdf-measurement-backup-v1:"],
+];
+const legacyDoneKey = (name: string) => `nordpdf-legacy-import-done:${name}`;
+
+type LegacyStore = { keys: IDBValidKey[]; values: unknown[] };
+
+function requestResult<T>(request: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function copyLegacyLocalStorage(): void {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      for (const [from, to] of LEGACY_LOCAL_STORAGE_PREFIXES) {
+        if (!key.startsWith(from)) continue;
+        const target = to + key.slice(from.length);
+        const value = localStorage.getItem(key);
+        if (value !== null && localStorage.getItem(target) === null) localStorage.setItem(target, value);
+      }
+    }
+  } catch {
+    // Storage blocked: nothing to carry over.
+  }
+}
+
+/** Reads every store of the pre-rename database, or null when there is nothing to import. */
+async function readLegacyDatabase(name: string): Promise<Map<string, LegacyStore> | null> {
+  const legacyName = LEGACY_DATABASE_NAMES[name];
+  if (!legacyName || typeof indexedDB === "undefined" || typeof indexedDB.databases !== "function") return null;
+  try {
+    if (localStorage.getItem(legacyDoneKey(name))) return null;
+    const existing = (await indexedDB.databases()).map((d) => d.name);
+    if (!existing.includes(legacyName) || existing.includes(name)) {
+      if (name === "nordpdf-files" && existing.includes(legacyName)) copyLegacyLocalStorage();
+      localStorage.setItem(legacyDoneKey(name), "1");
+      return null;
+    }
+    if (name === "nordpdf-files") copyLegacyLocalStorage();
+    const old = await requestResult(indexedDB.open(legacyName));
+    const stores = new Map<string, LegacyStore>();
+    try {
+      for (const storeName of Array.from(old.objectStoreNames)) {
+        const store = old.transaction(storeName, "readonly").objectStore(storeName);
+        const [keys, values] = await Promise.all([requestResult(store.getAllKeys()), requestResult(store.getAll())]);
+        stores.set(storeName, { keys, values });
+      }
+    } finally {
+      old.close();
+    }
+    return stores;
+  } catch (error) {
+    console.warn(`Could not read ${legacyName}; starting without its data`, error);
+    return null;
+  }
+}
+
+async function writeLegacyRecords(db: IDBDatabase, stores: Map<string, LegacyStore>, name: string): Promise<void> {
+  let copied = 0;
+  for (const [storeName, { keys, values }] of stores) {
+    if (!db.objectStoreNames.contains(storeName) || !values.length) continue;
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(storeName, "readwrite");
+        const store = tx.objectStore(storeName);
+        values.forEach((value, i) => {
+          if (store.keyPath === null) store.put(value, keys[i]);
+          else store.put(value);
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+      copied += values.length;
+    } catch (error) {
+      console.warn(`Could not copy ${storeName} from the pre-rename database`, error);
+    }
+  }
+  try {
+    localStorage.setItem(legacyDoneKey(name), "1");
+  } catch {
+    // Storage blocked: the copy simply runs again next time, and put() overwrites the same keys.
+  }
+  if (copied) console.log(`Copied ${copied} records into ${name} from the pre-rename database`);
+}
+
