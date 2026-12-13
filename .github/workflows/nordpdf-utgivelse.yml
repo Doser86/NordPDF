@@ -125,6 +125,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         working-directory: desktop/dist
         run: gh release upload "$TAG" NordPDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
+      # PDF-motoren alene (samme fil som ligger i appen) – brukes av MTN-reg-serveren, som oppdaterer seg herfra
+      - name: Legg NordPDF.jar på utgivelsen (bare fra Linux-bygget)
+        if: runner.os == 'Linux'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" desktop-bygg/NordPDF.jar --clobber --repo "$GITHUB_REPOSITORY"
 
   readme:
     needs: pakke
