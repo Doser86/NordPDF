@@ -782,10 +782,10 @@ describe("tagging part of the text of an element the session added", () => {
   test("keeps an added paragraph whose text was all cut out, in its place", async () => {
     const { doc, history } = await taggedPage(
       "Opening line.",
-      "github.com/Doser86/NordPDF",
+      "github.com/Doser86/ViddePDF",
       "Closing line.",
     );
-    tagRange(doc, history, "github.com/Doser86/NordPDF", "Span");
+    tagRange(doc, history, "github.com/Doser86/ViddePDF", "Span");
 
     const bytes = await savedBytes(doc);
     const pdf = (await RawPdf.parse(bytes))!;
@@ -799,7 +799,7 @@ describe("tagging part of the text of an element the session added", () => {
     const textOf = (num: number) =>
       texts.get(Number(kidsOf(pdf, num)[0]))?.trim();
     expect(textOf(first)).toBe("Opening line.");
-    expect(textOf(kidNamed(pdf, middle, "Span"))).toBe("github.com/Doser86/NordPDF");
+    expect(textOf(kidNamed(pdf, middle, "Span"))).toBe("github.com/Doser86/ViddePDF");
     expect(textOf(last)).toBe("Closing line.");
   });
 

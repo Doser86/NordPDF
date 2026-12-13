@@ -385,7 +385,7 @@ function checkLicenseCompatibility(licenseSummary, licenseArray) {
     "MPL-2.0",
     "CC-BY-4.0",
     "OFL-1.1",
-    "SEE LICENSE IN https://raw.githubusercontent.com/NordPDF/NordPDF/refs/heads/main/proprietary/LICENSE",
+    "SEE LICENSE IN https://raw.githubusercontent.com/ViddePDF/ViddePDF/refs/heads/main/proprietary/LICENSE",
     "SEE LICENSE IN LICENSE https://github.com/PostHog/posthog-js/blob/main/LICENSE",
   ]);
 
@@ -424,7 +424,7 @@ function checkLicenseCompatibility(licenseSummary, licenseArray) {
       isOnlyOurPackages &&
       (license === "UNLICENSED" || license.startsWith("SEE LICENSE IN"))
     ) {
-      return; // Skip warnings for our own NordPDF packages
+      return; // Skip warnings for our own ViddePDF packages
     }
 
     // Check for compound licenses like "(MIT AND Zlib)" or "(MIT OR CC0-1.0)"

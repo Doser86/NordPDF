@@ -3,7 +3,7 @@ services:
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile
-    container_name: NordPDF-Security-with-login
+    container_name: ViddePDF-Security-with-login
     restart: unless-stopped
     deploy:
       resources:
@@ -27,9 +27,9 @@ services:
       SECURITY_INITIALLOGIN_USERNAME: "admin"
       SECURITY_INITIALLOGIN_PASSWORD: "nordpdf"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Demo site for NordPDF Latest with Security and Login
-      UI_APPNAMENAVBAR: NordPDF Latest
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF Latest with Security and Login
+      UI_APPNAMENAVBAR: ViddePDF Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

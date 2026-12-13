@@ -51,7 +51,7 @@ services:
 
   nordpdf-oauth:
     container_name: nordpdf-oauth-test
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:latest
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:latest
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile
@@ -81,9 +81,9 @@ services:
       PREMIUM_KEY: "${PREMIUM_KEY:-00000000-0000-0000-0000-000000000000}"
       PREMIUM_ENABLED: "true"
       SECURITY_SSOAUTOLOGIN: "${SECURITY_SSOAUTOLOGIN:-false}"
-      UI_APPNAME: NordPDF OAuth Test
+      UI_APPNAME: ViddePDF OAuth Test
       UI_HOMEDESCRIPTION: Keycloak OAuth2/OIDC Test Instance
-      UI_APPNAMENAVBAR: NordPDF OAuth
+      UI_APPNAMENAVBAR: ViddePDF OAuth
       SYSTEM_MAXFILESIZE: "100"
 
       # OAuth2 Configuration (Keycloak-specific path)

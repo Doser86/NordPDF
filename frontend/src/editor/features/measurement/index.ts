@@ -1,4 +1,4 @@
-/** Measurement feature public entry point. Styling and viewer infrastructure remain owned by NordPDF. */
+/** Measurement feature public entry point. Styling and viewer infrastructure remain owned by ViddePDF. */
 export { MeasurementPanel } from "./components/MeasurementPanel";
 export { exportMeasurementExcel } from "./utils/measurementExcelExport";
 export { calculateMeasurementRows, MEASURE_UNITS, SCALE_OPTIONS, GROUP_COLORS } from "./utils/measurementRows";

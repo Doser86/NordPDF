@@ -162,8 +162,8 @@ class ApplicationPropertiesLogicTest {
         ApplicationProperties.EnterpriseEdition.CustomMetadata eMeta = ee.getCustomMetadata();
         eMeta.setCreator("  ");
         eMeta.setProducer(null);
-        assertEquals("NordPDF", eMeta.getCreator());
-        assertEquals("NordPDF", eMeta.getProducer());
+        assertEquals("ViddePDF", eMeta.getCreator());
+        assertEquals("ViddePDF", eMeta.getProducer());
     }
 
     @Test
@@ -172,8 +172,8 @@ class ApplicationPropertiesLogicTest {
         Premium.ProFeatures.CustomMetadata pMeta = pf.getCustomMetadata();
         pMeta.setCreator("");
         pMeta.setProducer("");
-        assertEquals("NordPDF", pMeta.getCreator());
-        assertEquals("NordPDF", pMeta.getProducer());
+        assertEquals("ViddePDF", pMeta.getCreator());
+        assertEquals("ViddePDF", pMeta.getProducer());
     }
 
     @Test

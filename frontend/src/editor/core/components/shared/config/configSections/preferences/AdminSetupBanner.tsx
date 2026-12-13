@@ -91,7 +91,7 @@ export function AdminSetupBanner() {
           )}
         </Text>
         <Anchor
-          href="https://github.com/Doser86/NordPDF"
+          href="https://github.com/Doser86/ViddePDF"
           target="_blank"
           size="sm"
         >

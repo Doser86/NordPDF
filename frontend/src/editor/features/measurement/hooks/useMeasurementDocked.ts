@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** Read the measurement panel docking state without owning it in NordPDF core. */
+/** Read the measurement panel docking state without owning it in ViddePDF core. */
 export function useMeasurementDocked(): boolean {
   const [measurementDocked, setMeasurementDocked] = useState(false);
 

@@ -10,11 +10,11 @@ test.describe("1. Authentication and Login", () => {
       await page.goto("/editor");
       await expect(page).toHaveURL(/\/login/);
 
-      // Step 2: Confirm the login page displays the NordPDF logo
+      // Step 2: Confirm the login page displays the ViddePDF logo
       await expect(
         page
           .locator(
-            'img[alt*="NordPDF"], img[src*="nordpdf"], img[src*="logo"]',
+            'img[alt*="ViddePDF"], img[src*="nordpdf"], img[src*="logo"]',
           )
           .first(),
       ).toBeVisible();

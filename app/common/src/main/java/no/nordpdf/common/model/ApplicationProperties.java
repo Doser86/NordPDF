@@ -241,7 +241,7 @@ public class ApplicationProperties {
          * Absolute directories that policy folder input sources and output sinks may read from or
          * write to. Empty (the default) disables folder access except to implicitly defined
          * folders, such as server storage folders (if enabled) and the pipeline watched folders.
-         * NordPDF's own config directory is always off-limits, and folder access is always
+         * ViddePDF's own config directory is always off-limits, and folder access is always
          * disabled in SaaS mode regardless of this list. Processing folders let every authenticated
          * user, not only team leaders, read and replace files under these roots.
          */
@@ -354,7 +354,7 @@ public class ApplicationProperties {
     public static class AiEngine {
         private boolean enabled = false;
 
-        /** {@code SELF_HOSTED} calls {@link #url}; {@code CLOUD} runs AI on NordPDF Cloud. */
+        /** {@code SELF_HOSTED} calls {@link #url}; {@code CLOUD} runs AI on ViddePDF Cloud. */
         private AiEngineMode mode = AiEngineMode.SELF_HOSTED;
 
         private String url = "http://localhost:5001";
@@ -389,13 +389,13 @@ public class ApplicationProperties {
         private Features features = new Features();
 
         /**
-         * Cloud mode only: whether NordPDF Cloud may keep document text for later questions. AI
+         * Cloud mode only: whether ViddePDF Cloud may keep document text for later questions. AI
          * tools send page text either way, so this controls retention, not what leaves the server.
          */
         private boolean cloudDocumentIndexing = false;
 
         /**
-         * NordPDF Cloud's API host; blank uses the account-link host, the only one the device
+         * ViddePDF Cloud's API host; blank uses the account-link host, the only one the device
          * credential is valid for. Not in settings.yml: set it via env or custom_settings.yml.
          */
         private String cloudBaseUrl = "";
@@ -619,7 +619,7 @@ public class ApplicationProperties {
         public static class Auth {
             /**
              * {@code oauth} (default): resource server for an external IdP. {@code builtin}: also
-             * NordPDF's own OAuth 2.1 authorization server. {@code apikey}: X-API-KEY, no OAuth.
+             * ViddePDF's own OAuth 2.1 authorization server. {@code apikey}: X-API-KEY, no OAuth.
              */
             private String mode = "oauth";
 
@@ -649,16 +649,16 @@ public class ApplicationProperties {
             private List<String> acceptedAudiences = new ArrayList<>();
 
             /**
-             * JWT claim whose value is matched against a provisioned NordPDF username. Defaults to
+             * JWT claim whose value is matched against a provisioned ViddePDF username. Defaults to
              * {@code sub}; set to {@code email} or {@code preferred_username} to match how your IdP
-             * maps users to NordPDF accounts.
+             * maps users to ViddePDF accounts.
              */
             private String usernameClaim = "sub";
 
             /**
              * When {@code true} (default), a validated token is accepted only if its {@link
-             * #usernameClaim} value resolves to an existing, enabled NordPDF user account. Tokens
-             * whose subject has no NordPDF account (or a disabled one) are rejected with HTTP 403.
+             * #usernameClaim} value resolves to an existing, enabled ViddePDF user account. Tokens
+             * whose subject has no ViddePDF account (or a disabled one) are rejected with HTTP 403.
              * Set to {@code false} only if you intentionally want any IdP-valid token to use MCP
              * without a local account.
              */
@@ -1038,7 +1038,7 @@ public class ApplicationProperties {
     }
 
     /**
-     * HTTP timeouts for loopback calls to internal NordPDF API endpoints, used by the AI workflow
+     * HTTP timeouts for loopback calls to internal ViddePDF API endpoints, used by the AI workflow
      * executor and the pipeline processor. A bounded read timeout prevents a hung tool (e.g. an
      * infinite loop in a PDF processing service) from stalling the entire chat workflow forever.
      * Tools that legitimately need longer than the read timeout should be invoked through the async
@@ -1491,8 +1491,8 @@ public class ApplicationProperties {
         @Data
         public static class ServerCertificate {
             private boolean enabled =
-                    true; // Enable server-side "Sign with NordPDF" certificate
-            private String organizationName = "NordPDF";
+                    true; // Enable server-side "Sign with ViddePDF" certificate
+            private String organizationName = "ViddePDF";
             private int validity = 365; // Certificate validity in days
             private boolean regenerateOnStartup =
                     false; // Generate a new certificate on each startup
@@ -1734,8 +1734,12 @@ public class ApplicationProperties {
         private boolean defaultHideUnavailableConversions = false;
         private HideDisabledTools hideDisabledTools = new HideDisabledTools();
 
+        /** Blank, and the pre-rename default "NordPDF" still in older settings.yml files, mean "use the default name". */
         public String getAppNameNavbar() {
-            return appNameNavbar != null && !appNameNavbar.trim().isEmpty() ? appNameNavbar : null;
+            if (appNameNavbar == null || appNameNavbar.trim().isEmpty() || "NordPDF".equals(appNameNavbar.trim())) {
+                return null;
+            }
+            return appNameNavbar;
         }
 
         public String getDefaultToolPanelMode() {
@@ -1831,12 +1835,12 @@ public class ApplicationProperties {
 
             @Deprecated
             public String getCreator() {
-                return creator == null || creator.trim().isEmpty() ? "NordPDF" : creator;
+                return creator == null || creator.trim().isEmpty() ? "ViddePDF" : creator;
             }
 
             @Deprecated
             public String getProducer() {
-                return producer == null || producer.trim().isEmpty() ? "NordPDF" : producer;
+                return producer == null || producer.trim().isEmpty() ? "ViddePDF" : producer;
             }
         }
     }
@@ -2044,12 +2048,12 @@ public class ApplicationProperties {
                 private String producer;
 
                 public String getCreator() {
-                    return creator == null || creator.trim().isEmpty() ? "NordPDF" : creator;
+                    return creator == null || creator.trim().isEmpty() ? "ViddePDF" : creator;
                 }
 
                 public String getProducer() {
                     return producer == null || producer.trim().isEmpty()
-                            ? "NordPDF"
+                            ? "ViddePDF"
                             : producer;
                 }
             }

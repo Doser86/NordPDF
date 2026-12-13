@@ -34,7 +34,7 @@ class PdfMetadataServiceTest {
         metadata.setAutoUpdateMetadata(true);
         metadata.setAuthor("Our organisation");
         metadata.setCreator("Our editor");
-        PdfMetadataService service = new PdfMetadataService(properties, "NordPDF", false, null);
+        PdfMetadataService service = new PdfMetadataService(properties, "ViddePDF", false, null);
         LicenseServiceInterface licence = mock(LicenseServiceInterface.class);
         org.springframework.test.util.ReflectionTestUtils.setField(
                 service, "licenseService", licence);
@@ -47,13 +47,13 @@ class PdfMetadataServiceTest {
                         paid ? "Our organisation" : "Original",
                         pdf.getDocumentInformation().getAuthor());
                 assertEquals(
-                        paid ? "Our editor" : "NordPDF",
+                        paid ? "Our editor" : "ViddePDF",
                         pdf.getDocumentInformation().getCreator());
             }
         }
     }
 
-    private static final String LABEL = "NordPDF v1.0.0";
+    private static final String LABEL = "ViddePDF v1.0.0";
 
     /**
      * Builds a service whose pro-features are disabled (real ApplicationProperties, all defaults).
@@ -249,7 +249,7 @@ class PdfMetadataServiceTest {
 
                 Calendar creationCal = doc.getDocumentInformation().getCreationDate();
                 assertNotNull(creationCal);
-                // Non-pro path writes the NordPDF label as the creator.
+                // Non-pro path writes the ViddePDF label as the creator.
                 assertEquals(LABEL, doc.getDocumentInformation().getCreator());
             }
         }

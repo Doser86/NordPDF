@@ -104,20 +104,20 @@ public class SignPDFWithCertRequest extends PDFFile {
 
     @Schema(
             description = "The reason for signing the PDF. Omitted from the signature when not set",
-            example = "Signed by NordPDF")
+            example = "Signed by ViddePDF")
     private String reason;
 
     @Schema(
             description =
                     "The location where the PDF is signed. Omitted from the signature when not set",
-            example = "NordPDF")
+            example = "ViddePDF")
     private String location;
 
     @Schema(
             description =
                     "Signer name stored in the signature properties; the visible box shows the"
                             + " certificate's name instead. Omitted when not set.",
-            example = "NordPDF")
+            example = "ViddePDF")
     private String name;
 
     @Schema(
@@ -177,7 +177,7 @@ public class SignPDFWithCertRequest extends PDFFile {
     @Schema(
             description =
                     "Draw the signature logo faded behind the whole visible signature: the"
-                            + " organisation's when an admin has uploaded one, else the NordPDF"
+                            + " organisation's when an admin has uploaded one, else the ViddePDF"
                             + " logo. Defaults to showLogo.")
     private Boolean showWatermark;
 

@@ -1,9 +1,9 @@
-# Example Docker Compose for Unified NordPDF Container
+# Example Docker Compose for Unified ViddePDF Container
 # MODE=BACKEND: Backend API only (no frontend)
 
 services:
   nordpdf-backend-only:
-    container_name: NordPDF-Backend-Only
+    container_name: ViddePDF-Backend-Only
     build:
       context: ../..
       dockerfile: docker/Dockerfile.unified
@@ -19,7 +19,7 @@ services:
       # MODE parameter: BACKEND only
       MODE: BACKEND
 
-      # Standard NordPDF configuration
+      # Standard ViddePDF configuration
       DISABLE_ADDITIONAL_FEATURES: "false"
       DOCKER_ENABLE_SECURITY: "false"
       PUID: 1000
@@ -28,7 +28,7 @@ services:
 
       # Application settings
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
+      UI_APPNAME: ViddePDF
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
 

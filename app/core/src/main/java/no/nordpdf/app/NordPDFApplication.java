@@ -185,7 +185,7 @@ public class NordPDFApplication {
             serverPortStatic = port;
         }
         // Log the actual runtime port for Tauri to parse
-        log.info("NordPDF running on port: {}", serverPortStatic);
+        log.info("ViddePDF running on port: {}", serverPortStatic);
     }
 
     private static void printStartupLogs() {

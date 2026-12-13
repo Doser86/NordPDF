@@ -26,18 +26,18 @@ services:
       - ./nordpdf-data:/configs
     restart: unless-stopped`;
 
-export const HELM_INSTALL_COMMAND = `helm repo add nordpdf https://github.com/Doser86/NordPDF
+export const HELM_INSTALL_COMMAND = `helm repo add nordpdf https://github.com/Doser86/ViddePDF
 helm repo update
 helm install nordpdf nordpdf/nordpdf-chart \\\n  --namespace nordpdf --create-namespace`;
 
 export const SERVER_JAR_URL =
-  "https://github.com/Doser86/NordPDF/releases/latest";
+  "https://github.com/Doser86/ViddePDF/releases/latest";
 
 export const JAR_RUN_COMMAND =
-  "java -Xmx2g -jar NordPDF.jar\n# then open http://localhost:8080";
+  "java -Xmx2g -jar ViddePDF.jar\n# then open http://localhost:8080";
 
 export const SELF_HOST_GUIDES = {
-  docker: "https://github.com/Doser86/NordPDF",
-  kubernetes: "https://github.com/Doser86/NordPDF",
+  docker: "https://github.com/Doser86/ViddePDF",
+  kubernetes: "https://github.com/Doser86/ViddePDF",
   manual: DOWNLOAD_URLS.LINUX_DOCS,
 } as const;

@@ -7,7 +7,7 @@ const ProcessorIntroBody = () => (
     <Trans
       i18nKey="onboarding.processorIntro.body"
       components={{ strong: <strong /> }}
-      defaults="NordPDF now runs <strong>Policies</strong> — automated rules that classify, secure, and process every document as it arrives. Set them up and monitor runs in the <strong>Processor</strong>."
+      defaults="ViddePDF now runs <strong>Policies</strong> — automated rules that classify, secure, and process every document as it arrives. Set them up and monitor runs in the <strong>Processor</strong>."
     />
   </span>
 );
@@ -18,7 +18,7 @@ export default function ProcessorIntroSlide(): SlideConfig {
     title: (
       <Trans
         i18nKey="onboarding.processorIntro.title"
-        defaults="Check out the NordPDF Processor"
+        defaults="Check out the ViddePDF Processor"
       />
     ),
     body: <ProcessorIntroBody />,

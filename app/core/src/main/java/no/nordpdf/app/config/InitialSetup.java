@@ -60,9 +60,9 @@ public class InitialSetup {
 
     public void initLegalUrls() throws IOException {
         // Initialize Terms and Conditions
-        // NordPDF: no default terms link (empty = not shown)
+        // ViddePDF: no default terms link (empty = not shown)
         // Initialize Privacy Policy
-        // NordPDF: no default privacy link (empty = not shown)
+        // ViddePDF: no default privacy link (empty = not shown)
     }
 
     public void initSetAppVersion() throws IOException {

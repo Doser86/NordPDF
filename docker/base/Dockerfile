@@ -1,4 +1,4 @@
-# NordPDF Base Image
+# ViddePDF Base Image
 # Pre-built tools: Ghostscript, QPDF, Python venv with OCR packages
 # This image is reused by Dockerfile and Dockerfile.fat to avoid rebuilding tools on every app release
 
@@ -299,12 +299,12 @@ RUN set -eux; \
     fc-cache -f
 
 # Metadata labels - base image
-LABEL org.opencontainers.image.title="NordPDF Base" \
+LABEL org.opencontainers.image.title="ViddePDF Base" \
       org.opencontainers.image.description="Pre-built base image with Ghostscript, QPDF, OCRmyPDF and dependencies" \
-      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
+      org.opencontainers.image.source="https://github.com/Doser86/ViddePDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="NordPDF" \
-      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
-      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
-      maintainer="NordPDF" \
-      org.opencontainers.image.authors="NordPDF"
+      org.opencontainers.image.vendor="ViddePDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/ViddePDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/ViddePDF" \
+      maintainer="ViddePDF" \
+      org.opencontainers.image.authors="ViddePDF"

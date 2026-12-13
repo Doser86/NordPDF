@@ -11,7 +11,7 @@ import "@editor/components/onboarding/OnboardingTour.css";
 const SAMPLE_STEPS: StepType[] = [
   {
     selector: "body",
-    content: "Welcome to NordPDF! Let's take a quick look around.",
+    content: "Welcome to ViddePDF! Let's take a quick look around.",
   },
   {
     selector: "body",

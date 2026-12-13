@@ -1,5 +1,5 @@
 /**
- * Bridge the NordPDF desktop window exposes on `window.nordpdfOppdatering` (desktop/preload.js).
+ * Bridge the ViddePDF desktop window exposes on `window.nordpdfOppdatering` (desktop/preload.js).
  * Absent in a plain browser, where the update dialog only links to the download page.
  */
 export interface DesktopUpdater {
@@ -9,7 +9,7 @@ export interface DesktopUpdater {
   kanInstallere: boolean;
   /** Downloads the update; resolves true once it is ready to install, false on failure. Never rejects. */
   lastNed: () => Promise<boolean>;
-  /** Stops the engine and installs the downloaded update, restarting NordPDF. */
+  /** Stops the engine and installs the downloaded update, restarting ViddePDF. */
   installerOgStartPaNytt: () => Promise<void>;
   /** Download progress 0–100 with byte counts; returns an unsubscribe function. */
   paFremdrift: (cb: (p: { prosent: number; lastet: number; totalt: number | null }) => void) => () => void;

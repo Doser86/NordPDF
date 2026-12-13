@@ -37,13 +37,13 @@ class FileToPdfTest {
     @Test
     void convertsHtmlToPdfAndCleansUpItsTempFiles() throws Exception {
         byte[] html =
-                "<html><body><p>NordPDF HTML content</p></body></html>"
+                "<html><body><p>ViddePDF HTML content</p></body></html>"
                         .getBytes(StandardCharsets.UTF_8);
 
         byte[] pdf = FileToPdf.convertHtmlToPdf(html, Duration.ofMinutes(1), tempFiles);
 
         try (var document = Loader.loadPDF(pdf)) {
-            assertThat(new PDFTextStripper().getText(document)).contains("NordPDF HTML content");
+            assertThat(new PDFTextStripper().getText(document)).contains("ViddePDF HTML content");
         }
         try (var files = Files.walk(dir)) {
             assertThat(files.filter(Files::isRegularFile)).isEmpty();

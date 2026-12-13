@@ -143,7 +143,7 @@ export const ReviewSessionStep: React.FC<ReviewSessionStepProps> = ({
               {signatureSettings.showLogo
                 ? t(
                     "groupSigning.steps.review.logoShown",
-                    "NordPDF logo shown",
+                    "ViddePDF logo shown",
                   )
                 : t("groupSigning.steps.review.logoHidden", "No logo")}
             </Text>

@@ -12,7 +12,7 @@ comingSoon = "Coming soon"
 confirm = "Confirm"
 confirmClose = "Confirm Close"
 confirmCloseCancel = "Cancel"
-confirmCloseCheckFailed = "NordPDF could not check your open files for unsaved changes."
+confirmCloseCheckFailed = "ViddePDF could not check your open files for unsaved changes."
 confirmCloseConfirm = "Close File"
 confirmCloseDiscard = "Discard changes and close"
 confirmCloseMessage = "Are you sure you want to close this file?"
@@ -56,7 +56,7 @@ loading = "Loading..."
 loginAgreementAccept = "Accept"
 loginAgreementDecline = "Decline"
 loginAgreementLoadFailed = "The login agreement could not be loaded."
-loginAgreementProvider = "This notice is provided by your administrator, not NordPDF"
+loginAgreementProvider = "This notice is provided by your administrator, not ViddePDF"
 loginAgreementRetry = "Retry"
 loginAgreementTitle = "Login Agreement"
 logOut = "Log out"
@@ -741,9 +741,9 @@ permissionNotice = "The tessdata path is not writable. Downloads will be opened 
 
 [admin.settings.ai]
 customProvider = "Custom (OpenAI-compatible)"
-description = "Connect NordPDF to the Python AI engine, choose its models, and set the guardrails it runs under."
-managedByCloud = "Managed by NordPDF Cloud in this mode."
-managedByCloudShort = "Managed by NordPDF Cloud"
+description = "Connect ViddePDF to the Python AI engine, choose its models, and set the guardrails it runs under."
+managedByCloud = "Managed by ViddePDF Cloud in this mode."
+managedByCloudShort = "Managed by ViddePDF Cloud"
 
 [admin.settings.ai.documents]
 description = "Configure the embedding model and retrieval settings used to answer questions over documents. Applied to the AI engine when saved."
@@ -794,16 +794,16 @@ description = "Turn individual AI features on or off. Disabled features are hidd
 title = "Capabilities"
 
 [admin.settings.ai.general.cloud]
-note = "Models and provider keys are managed by NordPDF Cloud, so those settings do not apply in this mode."
+note = "Models and provider keys are managed by ViddePDF Cloud, so those settings do not apply in this mode."
 
 [admin.settings.ai.general.cloud.indexing]
-description = "Every AI tool sends the page text it needs to answer. This decides whether NordPDF Cloud may also keep that text, indexed, so later questions can search across the document."
+description = "Every AI tool sends the page text it needs to answer. This decides whether ViddePDF Cloud may also keep that text, indexed, so later questions can search across the document."
 help = "Off means document questions are unavailable. It does not stop text being sent - only stored."
-label = "Let NordPDF Cloud keep indexed documents"
+label = "Let ViddePDF Cloud keep indexed documents"
 
 [admin.settings.ai.general.cloudNote]
-body = "The reasoning runs on NordPDF's infrastructure, billed to the account this server is linked to. There is no container to run and no provider key to hold here. Whatever the AI reads is processed by NordPDF Cloud rather than on your own hardware."
-title = "About NordPDF Cloud AI"
+body = "The reasoning runs on ViddePDF's infrastructure, billed to the account this server is linked to. There is no container to run and no provider key to hold here. Whatever the AI reads is processed by ViddePDF Cloud rather than on your own hardware."
+title = "About ViddePDF Cloud AI"
 
 [admin.settings.ai.general.enabled]
 description = "Master switch. When off, no AI tools, agents, or engine calls are available."
@@ -841,11 +841,11 @@ label = "Long-running timeout (seconds)"
 label = "Where AI runs"
 
 [admin.settings.ai.general.mode.cloud]
-description = "No container, no provider key, no model choice - the work runs on NordPDF Cloud and is billed to the account this server is linked to."
-linkCta = "Connect this server to a NordPDF account"
+description = "No container, no provider key, no model choice - the work runs on ViddePDF Cloud and is billed to the account this server is linked to."
+linkCta = "Connect this server to a ViddePDF account"
 notLinked = "Link an account first"
-ownerOnly = "Only the organization owner can link this server to a NordPDF account."
-title = "Use NordPDF Cloud AI"
+ownerOnly = "Only the organization owner can link this server to a ViddePDF account."
+title = "Use ViddePDF Cloud AI"
 
 [admin.settings.ai.general.mode.off]
 description = "No AI tools anywhere in the app, and nothing leaves this server."
@@ -857,7 +857,7 @@ title = "Run your own engine"
 
 [admin.settings.ai.general.note]
 docs = "Set-up guide"
-intro = "A separate container you run next to NordPDF. It does the reasoning; NordPDF still does every page operation itself. It needs the same"
+intro = "A separate container you run next to ViddePDF. It does the reasoning; ViddePDF still does every page operation itself. It needs the same"
 outro = "on both containers and a model provider key. Whatever the AI reads is sent to the provider you pick - an Ollama you host keeps every page in-house."
 title = "About the AI engine"
 
@@ -959,24 +959,24 @@ url = "Engine URL"
 
 [admin.settings.ai.status.cloud]
 hostDown = "Down"
-hostLabel = "NordPDF.com"
+hostLabel = "ViddePDF.com"
 hostUp = "Up"
-name = "NordPDF Cloud"
+name = "ViddePDF Cloud"
 sharingLabel = "AI sharing"
 sharingOff = "Disabled"
 sharingOn = "Enabled"
 
 [admin.settings.ai.status.cloud.degraded]
-body = "NordPDF Cloud answered but refused this server. The account link may have been revoked."
-title = "NordPDF Cloud is refusing this server"
+body = "ViddePDF Cloud answered but refused this server. The account link may have been revoked."
+title = "ViddePDF Cloud is refusing this server"
 
 [admin.settings.ai.status.cloud.down]
-body = "This server could not reach NordPDF Cloud. Check the account link and that this server can reach the internet."
-title = "NordPDF Cloud unreachable"
+body = "This server could not reach ViddePDF Cloud. Check the account link and that this server can reach the internet."
+title = "ViddePDF Cloud unreachable"
 
 [admin.settings.ai.status.cloud.ok]
-body = "NordPDF Cloud accepted this server. Nothing to run or patch here."
-title = "Running on NordPDF Cloud"
+body = "ViddePDF Cloud accepted this server. Nothing to run or patch here."
+title = "Running on ViddePDF Cloud"
 
 [admin.settings.ai.status.degraded]
 body = "It answered the health check but rejected a real request. The two sides are using different shared secrets."
@@ -1129,7 +1129,7 @@ confirmCodeLabel = "Enter the confirmation code to proceed"
 confirmImport = "Confirm import"
 confirmImportTitle = "Confirm database import"
 connection = "Connection"
-connectionDescription = "Point NordPDF at an external database instead of the embedded one."
+connectionDescription = "Point ViddePDF at an external database instead of the embedded one."
 createBackup = "Create backup"
 created = "Created"
 delete = "Delete"
@@ -1230,11 +1230,11 @@ description = "Configure optional features and functionality."
 title = "Features"
 
 [admin.settings.features.serverCertificate]
-description = "Generate the certificate that backs the \"Sign with NordPDF\" signing feature."
+description = "Generate the certificate that backs the \"Sign with ViddePDF\" signing feature."
 label = "Certificate Signing"
 
 [admin.settings.features.serverCertificate.enabled]
-description = "Offer \"Sign with NordPDF\" using a certificate this server generates"
+description = "Offer \"Sign with ViddePDF\" using a certificate this server generates"
 label = "Enable Certificate Signing"
 
 [admin.settings.features.serverCertificate.organizationName]
@@ -1252,18 +1252,18 @@ label = "Certificate Validity (days)"
 [admin.settings.features.signatureLogo]
 current = "Current signature logo"
 customInUse = "Your organisation's logo"
-defaultInUse = "NordPDF logo (default)"
-description = "Drawn faded behind visible certificate signatures. The NordPDF logo is used until you upload your organisation's. PNG or JPEG, up to 2 MB."
+defaultInUse = "ViddePDF logo (default)"
+description = "Drawn faded behind visible certificate signatures. The ViddePDF logo is used until you upload your organisation's. PNG or JPEG, up to 2 MB."
 failed = "Could not update the signature logo"
 label = "Signature logo"
-reset = "Use the NordPDF logo"
-resetDone = "Back to the NordPDF logo"
+reset = "Use the ViddePDF logo"
+resetDone = "Back to the ViddePDF logo"
 saved = "Signature logo saved"
 upload = "Upload logo"
 
 [admin.settings.folderAccess]
 description = "Directories that folder sources and folder outputs are allowed to read from and write to. This is a security boundary: automations can never be pointed at a server path outside this list."
-securityNote = "Leave this empty to disable folder sources and outputs entirely. NordPDF's own configuration directory, server file storage and the pipeline watched folders are always off-limits, and folder access is always disabled in hosted (SaaS) mode."
+securityNote = "Leave this empty to disable folder sources and outputs entirely. ViddePDF's own configuration directory, server file storage and the pipeline watched folders are always off-limits, and folder access is always disabled in hosted (SaaS) mode."
 title = "Folder Access"
 
 [admin.settings.folderAccess.roots]
@@ -1341,7 +1341,7 @@ description = "The default language for new users (e.g., en_US, es_ES)"
 label = "Default Locale"
 
 [admin.settings.general.enableFeedback]
-description = "Let users send feedback to the NordPDF team"
+description = "Let users send feedback to the ViddePDF team"
 label = "Enable Feedback"
 
 [admin.settings.general.fileUploadLimit]
@@ -1395,7 +1395,7 @@ description = "URL or filename to cookie policy"
 label = "Cookie Policy"
 
 [admin.settings.legal.disclaimer]
-message = "By customizing these legal documents, you assume full responsibility for ensuring compliance with all applicable laws and regulations, including but not limited to GDPR and other EU data protection requirements. Only modify these settings if: (1) you are operating a personal/private instance, (2) you are outside EU jurisdiction and understand your local legal obligations, or (3) you have obtained proper legal counsel and accept sole responsibility for all user data and legal compliance. NordPDF and its developers assume no liability for your legal obligations."
+message = "By customizing these legal documents, you assume full responsibility for ensuring compliance with all applicable laws and regulations, including but not limited to GDPR and other EU data protection requirements. Only modify these settings if: (1) you are operating a personal/private instance, (2) you are outside EU jurisdiction and understand your local legal obligations, or (3) you have obtained proper legal counsel and accept sole responsibility for all user data and legal compliance. ViddePDF and its developers assume no liability for your legal obligations."
 title = "Legal Responsibility Warning"
 
 [admin.settings.legal.impressum]
@@ -1483,9 +1483,9 @@ description = "Username for SMTP authentication"
 label = "SMTP Username"
 
 [admin.settings.mcp]
-apikeyNote = "Clients send a NordPDF API key in the X-API-KEY header (or Authorization: Bearer <key>). The key maps to its owning NordPDF user - only provisioned accounts get in, and actions are audited as that user. Manage keys under Account > API Keys."
+apikeyNote = "Clients send a ViddePDF API key in the X-API-KEY header (or Authorization: Bearer <key>). The key maps to its owning ViddePDF user - only provisioned accounts get in, and actions are audited as that user. Manage keys under Account > API Keys."
 connectorUrl = "Connector URL for ChatGPT and Claude"
-description = "Expose NordPDF's PDF tools and AI agents to MCP clients over an OAuth-protected endpoint."
+description = "Expose ViddePDF's PDF tools and AI agents to MCP clients over an OAuth-protected endpoint."
 endpointUrl = "MCP endpoint URL"
 title = "MCP Server"
 
@@ -1502,7 +1502,7 @@ description = "Operation ids to hide from MCP (comma or space separated), e.g. a
 label = "Blocked tools"
 
 [admin.settings.mcp.builtin.cimd]
-description = "Lets a client such as ChatGPT identify itself with an https client_id URL. NordPDF fetches that document (public hosts only) instead of requiring registration."
+description = "Lets a client such as ChatGPT identify itself with an https client_id URL. ViddePDF fetches that document (public hosts only) instead of requiring registration."
 label = "Allow client metadata URLs"
 
 [admin.settings.mcp.builtin.dcr]
@@ -1534,11 +1534,11 @@ step2Builtin = "In ChatGPT or claude.ai, add a custom connector with the connect
 step3 = "The client auto-discovers OAuth from:"
 step3ApiKey = "Send the key in an"
 step3ApiKeyb = "header (or Authorization: Bearer <key>). No OAuth or metadata discovery is used."
-step3Builtin = "Sign in with your NordPDF account and approve access. Each user can revoke apps under Settings > MCP Server."
+step3Builtin = "Sign in with your ViddePDF account and approve access. Each user can revoke apps under Settings > MCP Server."
 step4 = "Approve the sign-in; the client retries with a token. Tools appear grouped: convert, pages, misc, security, ai."
 step4ApiKey = "Tools appear grouped: convert, pages, misc, security, ai - and every call is audited as the key's owner."
 tip = "Tip: register the resource ID as an allowed audience in your IdP. Tested with MCP Inspector and Claude Desktop."
-tipApiKey = "Tip: API-key mode needs no external IdP - simplest for self-host. The key maps to its owning NordPDF user."
+tipApiKey = "Tip: API-key mode needs no external IdP - simplest for self-host. The key maps to its owning ViddePDF user."
 tipBuiltin = "Tip: built-in mode needs no external IdP and works with OAuth-only clients. Use Test connection to check what they will see."
 title = "Connect an MCP client"
 
@@ -1552,15 +1552,15 @@ label = "JWKS URL (optional)"
 placeholder = "Auto-discovered from issuer"
 
 [admin.settings.mcp.mode]
-apikey = "API key (NordPDF per-user key)"
+apikey = "API key (ViddePDF per-user key)"
 builtin = "Built-in OAuth 2.1"
-description = "Built-in runs NordPDF's own OAuth server with no IdP - the mode ChatGPT and the claude.ai connector need. OAuth uses an external IdP. API key uses a NordPDF per-user key (X-API-KEY) and publishes no OAuth metadata."
+description = "Built-in runs ViddePDF's own OAuth server with no IdP - the mode ChatGPT and the claude.ai connector need. OAuth uses an external IdP. API key uses a ViddePDF per-user key (X-API-KEY) and publishes no OAuth metadata."
 label = "Authentication mode"
 oauth = "OAuth 2.1 (external IdP)"
 
 [admin.settings.mcp.requireAccount]
-description = "Only let tokens through if their subject maps to a provisioned, enabled NordPDF user."
-label = "Require an existing NordPDF account"
+description = "Only let tokens through if their subject maps to a provisioned, enabled ViddePDF user."
+label = "Require an existing ViddePDF account"
 
 [admin.settings.mcp.resourceId]
 description = "This server's public /mcp URL. Tokens must list it in their audience (RFC 8707) or they are rejected."
@@ -1583,7 +1583,7 @@ running = "Testing..."
 turnedOff = "Turn on the MCP server and save before testing the connection."
 
 [admin.settings.mcp.usernameClaim]
-description = "JWT claim matched against a NordPDF username (e.g. sub, email, preferred_username)."
+description = "JWT claim matched against a ViddePDF username (e.g. sub, email, preferred_username)."
 label = "Username claim"
 
 [admin.settings.plan.noData]
@@ -1912,7 +1912,7 @@ description = "When enabled, only listed user IDs can use the bot."
 label = "Allow Specific User IDs"
 
 [admin.settings.telegram.enabled]
-description = "Allow users to interact with NordPDF through your configured Telegram bot."
+description = "Allow users to interact with ViddePDF through your configured Telegram bot."
 label = "Enable Telegram Bot"
 
 [admin.settings.telegram.feedback]
@@ -1985,7 +1985,7 @@ settingsOverview = "This is the <strong>Settings Panel</strong>. Admin settings 
 systemCustomization = "We have extensive ways to customize the UI: <strong>System Settings</strong> let you change the app name and languages, <strong>Features</strong> allows server certificate management, and <strong>Endpoints</strong> lets you enable or disable specific tools for your users."
 teamsAndUsers = "Manage <strong>Teams</strong> and individual users here. You can invite new users via email, shareable links, or create custom accounts for them yourself."
 welcome = "Welcome to the <strong>Admin Tour</strong>! Let's explore the powerful enterprise features and settings available to system administrators."
-wrapUp = "That's the admin tour! You've seen the enterprise features that make NordPDF a powerful, customizable solution for organizations. You can replay it anytime - just open <strong>Settings</strong> and find it here in the <strong>Tours</strong> section under Help."
+wrapUp = "That's the admin tour! You've seen the enterprise features that make ViddePDF a powerful, customizable solution for organizations. You can replay it anytime - just open <strong>Settings</strong> and find it here in the <strong>Tours</strong> section under Help."
 
 [adminUserSettings]
 admin = "Admin"
@@ -2001,9 +2001,9 @@ thai = "Thai"
 
 [analytics]
 learnMore = "Learn more about our analytics"
-paragraph1 = "NordPDF has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
-paragraph2 = "Please consider enabling analytics to help NordPDF grow and to allow us to understand our users better."
-title = "Do you want to help make NordPDF better?"
+paragraph1 = "ViddePDF has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
+paragraph2 = "Please consider enabling analytics to help ViddePDF grow and to allow us to understand our users better."
+title = "Do you want to help make ViddePDF better?"
 
 [annotate]
 tags = "annotate,highlight,draw,markup,comment,notes,review,redline,feedback,markup tools,sticky notes,shapes,arrows,text box,freehand"
@@ -2888,7 +2888,7 @@ savedFailed = "That signature could not be used. Try another or add a new one."
 showLess = "Show less"
 showMore = "Show more"
 watermark = "Logo behind signature"
-watermarkInfo = "Your organisation's logo if an admin has uploaded one, otherwise the NordPDF logo, faded behind the signature."
+watermarkInfo = "Your organisation's logo if an admin has uploaded one, otherwise the ViddePDF logo, faded behind the signature."
 yourName = "Your name"
 
 [certSign.appearance.options]
@@ -3056,9 +3056,9 @@ typeSignature = "Type your name to create a signature"
 uploadCert = "Upload a certificate"
 uploadCertDesc = "Use your own PKCS12, PFX, PEM or JKS certificate."
 uploadSignature = "Upload your signature image"
-usePersonalCert = "NordPDF Sign · Personal"
+usePersonalCert = "ViddePDF Sign · Personal"
 usePersonalCertDesc = "Sign with the certificate created for your account."
-useServerCert = "NordPDF Sign · Organization"
+useServerCert = "ViddePDF Sign · Organization"
 useServerCertDesc = "Sign with this server's shared organization certificate."
 useSignature = "Use signature"
 
@@ -3389,8 +3389,8 @@ copy = "Copy message"
 
 [chat.dock]
 collapse = "Collapse chat"
-placeholder = "Ask NordPDF Agent"
-title = "NordPDF Agent"
+placeholder = "Ask ViddePDF Agent"
+title = "ViddePDF Agent"
 
 [chat.header]
 clearChat = "Clear chat"
@@ -3576,7 +3576,7 @@ translatedMetadata = "A metadata entry with translations"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (continued)"
-footer = "Checked with NordPDF"
+footer = "Checked with ViddePDF"
 page = "Page {{n}}"
 title = "Accessibility report"
 
@@ -4005,9 +4005,9 @@ label = "Documents by type: {{summary}}"
 noTypes = "These documents did not match a known type."
 
 [classificationDemo.defaultApp]
-body = "Make NordPDF your default PDF app. Every PDF you open, from email, your browser, or your desktop, lands here, ready to read or edit. You can change this any time in Settings."
-cta = "Make NordPDF my default"
-title = "Open every PDF in NordPDF"
+body = "Make ViddePDF your default PDF app. Every PDF you open, from email, your browser, or your desktop, lands here, ready to read or edit. You can change this any time in Settings."
+cta = "Make ViddePDF my default"
+title = "Open every PDF in ViddePDF"
 
 [classificationDemo.followUp]
 background = "This runs in the background. The ring on the left shows progress."
@@ -4022,7 +4022,7 @@ other = "Other"
 body = "Classify and organise the {{count}} most recent PDFs in your Downloads folder by type."
 cta = "Process my Downloads folder"
 privacy = "Your PDFs stay on this device. Your connected server records processing usage."
-title = "See what NordPDF can do with a whole folder"
+title = "See what ViddePDF can do with a whole folder"
 
 [classificationDemo.phase]
 finishing = "Finishing up..."
@@ -4036,10 +4036,10 @@ counts = "of {{total}} PDFs processed"
 [classificationDemo.results]
 documentCount_one = "{{count}} PDF"
 documentCount_other = "{{count}} PDFs"
-failedBody = "NordPDF could not read your Downloads folder. Nothing on your computer was changed."
+failedBody = "ViddePDF could not read your Downloads folder. Nothing on your computer was changed."
 failedTitle = "That did not finish"
 heading = "Your Downloads, sorted"
-summary = "NordPDF read {{documents}} and sorted them into {{types}}."
+summary = "ViddePDF read {{documents}} and sorted them into {{types}}."
 typeCount_one = "{{count}} type"
 typeCount_other = "{{count}} types"
 
@@ -4378,14 +4378,14 @@ upgradeButton = "Upgrade Account"
 
 [config.apiKeys]
 copyKeyAriaLabel = "Copy API key"
-description = "Your API key for accessing NordPDF's suite of PDF tools. Copy it to your project or refresh to generate a new one."
-docsDescription = "Learn more about integrating with NordPDF:"
+description = "Your API key for accessing ViddePDF's suite of PDF tools. Copy it to your project or refresh to generate a new one."
+docsDescription = "Learn more about integrating with ViddePDF:"
 docsLink = "API Documentation"
 docsTitle = "API Documentation"
 generateError = "We couldn't generate your API key."
 goToAccount = "Go to Account"
 guestInfo = "Guest users do not receive API keys. Create an account to get an API key you can use in your applications."
-intro = "Use your API key to programmatically access NordPDF's processing capabilities."
+intro = "Use your API key to programmatically access ViddePDF's processing capabilities."
 label = "API Key"
 publicKeyAriaLabel = "Public API key"
 refreshAriaLabel = "Refresh API key"
@@ -4410,11 +4410,11 @@ warning = "⚠️ Warning: This action will generate new API keys and make your 
 
 [config.mcp]
 apiKeyModeNotice = "This server uses API-key mode. Clients that can send a header - Claude Desktop, Claude Code, VS Code - work with the snippets below. ChatGPT and the claude.ai connector only support OAuth, so an administrator must switch the MCP auth mode to built-in for them."
-description = "Model Context Protocol (MCP) lets AI assistants like Claude use your NordPDF tools directly. Connect a client once and your assistant can convert, edit, secure and process documents on your behalf."
+description = "Model Context Protocol (MCP) lets AI assistants like Claude use your ViddePDF tools directly. Connect a client once and your assistant can convert, edit, secure and process documents on your behalf."
 disabled = "The MCP server is turned off on this instance. An administrator can enable it under Settings > Integrations."
-guestInfo = "Guest users can't connect MCP clients. Create an account to use the MCP server and let your AI assistant run NordPDF tools on your behalf."
+guestInfo = "Guest users can't connect MCP clients. Create an account to use the MCP server and let your AI assistant run ViddePDF tools on your behalf."
 navLabel = "MCP Server"
-tip = "Every action your assistant runs is performed as your account and counts toward your usage, just like using NordPDF directly."
+tip = "Every action your assistant runs is performed as your account and counts toward your usage, just like using ViddePDF directly."
 viewApiKeys = "View API keys"
 
 [config.mcp.copy]
@@ -4426,7 +4426,7 @@ tooltip = "Copy {{label}}"
 tooltipCopied = "{{label}} copied"
 
 [config.mcp.endpoint]
-connectorHint = "In ChatGPT or claude.ai, add a custom connector with this URL. You'll sign in with your NordPDF account and approve access."
+connectorHint = "In ChatGPT or claude.ai, add a custom connector with this URL. You'll sign in with your ViddePDF account and approve access."
 label = "Your MCP endpoint"
 
 [config.mcp.grants]
@@ -4436,7 +4436,7 @@ loadFailed = "Could not load connected apps."
 loading = "Loading connected apps..."
 neverUsed = "Not used yet"
 revoke = "Revoke"
-revokeConfirm = "{{app}} loses access to your NordPDF account and has to ask for your approval again to reconnect."
+revokeConfirm = "{{app}} loses access to your ViddePDF account and has to ask for your approval again to reconnect."
 revokeFailed = "Could not revoke this app. Try again."
 revokeTitle = "Revoke this app?"
 revoking = "Revoking..."
@@ -4444,7 +4444,7 @@ title = "Connected apps"
 
 [config.mcp.setup]
 addTo = "Add to"
-hint = "Pick your client, paste the snippet into the file shown, then restart it. You'll sign in with your NordPDF account on first use - no keys to copy."
+hint = "Pick your client, paste the snippet into the file shown, then restart it. You'll sign in with your ViddePDF account on first use - no keys to copy."
 hintApiKey = "Create an API key under API Keys, paste the snippet into the file shown, replace YOUR_API_KEY, then restart the client."
 title = "Connect your AI assistant"
 
@@ -4469,10 +4469,10 @@ step = "Step {{current}} of {{total}}"
 [connect.confirm]
 acknowledge = "I recognise this address and want to connect it to my team"
 approve = "Connect server"
-cannotDecide = "Only a team owner can approve or decline this connection. Use a different account or dismiss this prompt to continue using NordPDF."
+cannotDecide = "Only a team owner can approve or decline this connection. Use a different account or dismiss this prompt to continue using ViddePDF."
 deny = "Decline"
 dismiss = "Dismiss"
-lead = "A NordPDF server is asking to connect to your team. Check the address below is yours before you approve."
+lead = "A ViddePDF server is asking to connect to your team. Check the address below is yours before you approve."
 originLabel = "Address"
 signedInAs = "Signed in as"
 switchAccount = "Use a different account"
@@ -4512,7 +4512,7 @@ disconnect = "Disconnect"
 google = "Google Drive"
 intro = "Connect your own accounts once. The editor can then open files from them without signing in again, and your pipelines can read from and save to them as you."
 microsoft = "Microsoft (OneDrive & SharePoint)"
-needsReconnect = "NordPDF can no longer reach this account, so pipelines using it are paused."
+needsReconnect = "ViddePDF can no longer reach this account, so pipelines using it are paused."
 none = "Your administrator hasn't turned on connected accounts."
 personal = "Personal account"
 popupBlocked = "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
@@ -4648,7 +4648,7 @@ showPreferencesBtn = "Manage preferences"
 title = "How we use Cookies"
 
 [cookieBanner.popUp.description]
-1 = "We use cookies and other technologies to make NordPDF work better for you-helping us improve our tools and keep building features you'll love."
+1 = "We use cookies and other technologies to make ViddePDF work better for you-helping us improve our tools and keep building features you'll love."
 2 = "If you'd rather not, clicking 'No Thanks' will only enable the essential cookies needed to keep things running smoothly."
 
 [cookieBanner.preferencesModal]
@@ -4661,12 +4661,12 @@ subtitle = "Cookie Usage"
 title = "Consent Preferences Center"
 
 [cookieBanner.preferencesModal.analytics]
-description = "These cookies help us understand how our tools are being used, so we can focus on building the features our community values most. Rest assured-NordPDF cannot and will never track the content of the documents you work with."
+description = "These cookies help us understand how our tools are being used, so we can focus on building the features our community values most. Rest assured-ViddePDF cannot and will never track the content of the documents you work with."
 title = "Analytics"
 
 [cookieBanner.preferencesModal.description]
-1 = "NordPDF uses cookies and similar technologies to enhance your experience and understand how our tools are used. This helps us improve performance, develop the features you care about, and provide ongoing support to our users."
-2 = "NordPDF cannot-and will never-track or access the content of the documents you use."
+1 = "ViddePDF uses cookies and similar technologies to enhance your experience and understand how our tools are used. This helps us improve performance, develop the features you care about, and provide ongoing support to our users."
+2 = "ViddePDF cannot-and will never-track or access the content of the documents you use."
 3 = "Your privacy and trust are at the core of what we do."
 
 [cookieBanner.preferencesModal.necessary]
@@ -4794,11 +4794,11 @@ message = "Failed to set default PDF handler"
 title = "Error"
 
 [defaultApp.settingsOpened]
-message = "In Windows Settings, search for 'PDF' and select NordPDF as your default app"
+message = "In Windows Settings, search for 'PDF' and select ViddePDF as your default app"
 title = "Settings Opened"
 
 [defaultApp.success]
-message = "NordPDF is now your default PDF editor"
+message = "ViddePDF is now your default PDF editor"
 title = "Default App Set"
 
 [desktop.fileSave]
@@ -4815,7 +4815,7 @@ minimize = "Minimize"
 restore = "Restore"
 
 [desktopBilling]
-description = "Manage usage and billing in your browser. Sign in with the same NordPDF account you use here."
+description = "Manage usage and billing in your browser. Sign in with the same ViddePDF account you use here."
 open = "Open Usage & Billing in browser"
 openFailed = "Could not open Usage & Billing. Check your connection and try again."
 selfHostedDescription = "Manage usage and billing on your connected server in your browser. Sign in with your server owner account."
@@ -4867,7 +4867,7 @@ updateFailedMessage = "Failed to download or install the update."
 
 [desktopUpdate.blocked]
 docsLink = "View installation documentation"
-message = "NordPDF does not have permission to update itself on this machine."
+message = "ViddePDF does not have permission to update itself on this machine."
 title = "Administrator permissions required"
 
 [devAirgapped]
@@ -5142,7 +5142,7 @@ description = "Extracts the selected pages into a new PDF, preserving order."
 open = "Send feedback"
 sendMore = "Send more feedback"
 sent = "Thanks for your feedback"
-title = "Help us improve NordPDF"
+title = "Help us improve ViddePDF"
 unavailable = "Feedback is unavailable"
 
 [feedback.tag]
@@ -5356,13 +5356,13 @@ save = "Rename"
 title = "Rename file"
 
 [filesPage]
-addedToLibrary = "Added to NordPDF library"
-addingToLibrary = "Adding to NordPDF library…"
-addToLibrary = "Add to NordPDF library…"
+addedToLibrary = "Added to ViddePDF library"
+addingToLibrary = "Adding to ViddePDF library…"
+addToLibrary = "Add to ViddePDF library…"
 addToLibraryFailed = "Some files could not be added"
 addToWorkspace = "Add to workspace"
 addToWorkspaceCount = "Add {{count}} to workspace"
-allFiles = "NordPDF library"
+allFiles = "ViddePDF library"
 back = "Back"
 backToFolder = "Back to {{folder}}"
 backToMyFiles = "Back to File library"
@@ -5390,7 +5390,7 @@ deleteFolderContents_one = "Also delete {{count}} file inside the folder"
 deleteFolderContents_other = "Also delete {{count}} files inside the folder"
 deleteFolderContentsWarning = "Files will be permanently removed and cannot be recovered."
 deleteFolderError = "Could not delete the folder. Try again."
-deleteFolderKeepHint = "Files inside will be moved to NordPDF library."
+deleteFolderKeepHint = "Files inside will be moved to ViddePDF library."
 deleteFolderTitle = "Delete folder?"
 deselectAll = "Clear selection"
 details = "Details"
@@ -5428,7 +5428,7 @@ moveSkippedRemote_other = "{{count}} files couldn't be moved on the server (no p
 moveTo = "Move to…"
 newFolder = "New folder"
 newFolderStorageDisabled = "Server folder storage isn't enabled."
-newFolderTabUnavailable = "Switch to NordPDF library to create folders."
+newFolderTabUnavailable = "Switch to ViddePDF library to create folders."
 offlineNoFolderEdits = "Server folder sync unavailable - folder changes are disabled. Check sign-in and storage configuration."
 open = "Open"
 openVersionInWorkspace = "Open in workspace"
@@ -5437,7 +5437,7 @@ recentFiles = "Recents"
 refresh = "Refresh"
 refreshNeedsConnection = "Sign in to refresh from the server."
 remove = "Delete"
-removeLocalFolder = "Unmount from NordPDF"
+removeLocalFolder = "Unmount from ViddePDF"
 removeVersion = "Remove this version"
 rename = "Rename"
 renamed = "Renamed"
@@ -5449,7 +5449,7 @@ selectAll = "Select all"
 selectedCount = "{{count}} selected"
 selectedFile = "{{name}}, selected"
 selectFile = "Select file {{name}}"
-serverFolderNeedsConnection = "Sign in to NordPDF Cloud or connect a self-hosted server to use server folders."
+serverFolderNeedsConnection = "Sign in to ViddePDF Cloud or connect a self-hosted server to use server folders."
 shareDisabledHint = "File sharing isn't enabled on this server. Ask your admin to enable it."
 shareManage = "Manage sharing"
 showDetails = "Show details"
@@ -5459,7 +5459,7 @@ summary_other = "{{count}} items"
 tree = "Folders"
 unmount = "Unmount"
 unmountFolderBody = "Unmount \"{{name}}\"? The folder and its files stay on your disk."
-unmountFolderTitle = "Unmount from NordPDF?"
+unmountFolderTitle = "Unmount from ViddePDF?"
 upload = "Upload"
 uploadFromMobile = "Upload from Mobile"
 versionActions = "Version actions"
@@ -5502,7 +5502,7 @@ orphaned = "Not on disk"
 orphanedHint = "The original at {{path}} is gone. This copy is only here - saving it will ask for a new location."
 unavailable = "Unavailable"
 unavailableHintOffline = "The drive or share this file lives on is not connected. Reconnect it to pick up changes again."
-unavailableHintPermission = "NordPDF is not allowed to read this location. Grant access in System Settings to pick up changes again."
+unavailableHintPermission = "ViddePDF is not allowed to read this location. Grant access in System Settings to pick up changes again."
 unavailableHintUnknown = "This file cannot be reached right now. The copy here is unchanged."
 
 [filesPage.diskState]
@@ -5617,7 +5617,7 @@ placeholder = "Folder name"
 
 [filesPage.folderOrigin]
 diskHint = "A folder mounted from a directory on your disk"
-serverHint = "A folder stored on the NordPDF server"
+serverHint = "A folder stored on the ViddePDF server"
 virtualHint = "A folder that lives only in this browser"
 
 [filesPage.moveDialog]
@@ -5641,7 +5641,7 @@ serverHint = "Synced to your account, available wherever you sign in."
 [filesPage.origin]
 all = "All sources"
 cloud = "Cloud"
-cloudHint = "Stored on the NordPDF server"
+cloudHint = "Stored on the ViddePDF server"
 diskFileHint = "Stored on your computer"
 diskHint = "A file in the mounted folder on your disk"
 local = "Local"
@@ -5652,7 +5652,7 @@ sharedHint = "Shared with you via link"
 
 [filesPage.processing]
 active = "Processing folder"
-blockedNeedsConnection = "Sign in to NordPDF Cloud or connect a self-hosted server to process folders."
+blockedNeedsConnection = "Sign in to ViddePDF Cloud or connect a self-hosted server to process folders."
 edit = "Edit processing..."
 nothingToRestore = "No originals to restore - these files are already their originals."
 paused = "Processing paused"
@@ -6050,7 +6050,7 @@ invisible = "Invisible (metadata only)"
 location = "Location:"
 logo = "Logo:"
 logoHidden = "No logo"
-logoShown = "NordPDF logo shown"
+logoShown = "ViddePDF logo shown"
 participantCount_one = "{{count}} participant selected"
 participantCount_other = "{{count}} participants selected"
 participants = "Participants"
@@ -6101,7 +6101,7 @@ title = "Signing in Any Order"
 dismiss = "Dismiss banner"
 message = "Create a free account to save your work, access more features, and support the project."
 signUp = "Sign Up Free"
-title = "You're using NordPDF as a guest!"
+title = "You're using ViddePDF as a guest!"
 
 [home.addAttachments]
 desc = "View, add, extract, rename, or delete embedded PDF attachments"
@@ -6290,7 +6290,7 @@ tags = "combine,join,unite,merge,merge PDFs,combine PDFs,join PDFs,concatenate,a
 title = "Merge"
 
 [home.mobile]
-brandAlt = "NordPDF logo"
+brandAlt = "ViddePDF logo"
 openFiles = "Open files"
 swipeHint = "Swipe left or right to switch views"
 tools = "Tools"
@@ -6502,7 +6502,7 @@ passwordRequired = "Password is required"
 signIn = "Sign in"
 validating = "Validating invitation..."
 validationError = "Failed to validate invitation link"
-welcome = "Welcome to NordPDF"
+welcome = "Welcome to ViddePDF"
 welcomeSubtitle = "Complete your account setup to get started"
 welcomeTitle = "You've been invited!"
 
@@ -6549,8 +6549,8 @@ terms = "Terms and Conditions"
 title = "3rd Party Licenses"
 
 [localMode]
-automationUnavailable = "Sign in to NordPDF Cloud or a self-hosted server to use processing folders and pipelines."
-toolUnavailable = "This tool requires an account. Sign in to NordPDF Cloud or connect to a self-hosted server to use it."
+automationUnavailable = "Sign in to ViddePDF Cloud or a self-hosted server to use processing folders and pipelines."
+toolUnavailable = "This tool requires an account. Sign in to ViddePDF Cloud or connect to a self-hosted server to use it."
 
 [localMode.toolPicker]
 message = "Sign in to unlock all tools."
@@ -6793,7 +6793,7 @@ message = "Authentication was not successful. You can close this window and try 
 title = "Authentication Failed"
 
 [oauth.success]
-message = "You can close this window and return to NordPDF."
+message = "You can close this window and return to ViddePDF."
 title = "Authentication Successful"
 
 [oauthAuthorize]
@@ -6810,11 +6810,11 @@ loading = "Loading authorization request..."
 missingId = "Missing authorization request. Start the connection from your app and try again."
 redirecting = "Returning you to the app..."
 redirectsElsewhere = "Access goes to {{host}}, not {{domain}}, so only continue if you trust that site."
-requesting = "{{app}} wants to access your NordPDF account"
+requesting = "{{app}} wants to access your ViddePDF account"
 scopesIntro = "This will allow {{app}} to:"
 signedInAs = "Signed in as {{name}}"
 signInButton = "Sign in to continue"
-signInPrompt = "Sign in to your NordPDF account to continue connecting the app."
+signInPrompt = "Sign in to your ViddePDF account to continue connecting the app."
 title = "Authorize access"
 unknownApp = "A third-party application"
 unverifiedApp = "Unverified app name. Access goes to {{host}}, so only continue if you trust that site."
@@ -6822,7 +6822,7 @@ verifiedDomain = "Published by {{domain}}"
 
 [oauthConsent.access]
 actAsYou = "Act as you - everything {{app}} does runs under your account and counts towards your usage"
-tools = "Use your NordPDF tools on your behalf - convert, edit, sign, secure and process your documents"
+tools = "Use your ViddePDF tools on your behalf - convert, edit, sign, secure and process your documents"
 
 [oauthConsent.scope]
 email = "See your email address"
@@ -6954,26 +6954,26 @@ skipTheTour = "Skip the tour"
 
 [onboarding.checklist]
 dismiss = "Dismiss"
-title = "Set up NordPDF"
+title = "Set up ViddePDF"
 
 [onboarding.checklist.downloadDesktop]
-description = "Run NordPDF natively on your machine"
-title = "Download NordPDF for Desktop"
+description = "Run ViddePDF natively on your machine"
+title = "Download ViddePDF for Desktop"
 
 [onboarding.checklist.inviteTeam]
 description = "Collaborate with your team"
 title = "Invite team members"
 
 [onboarding.checklist.setDefaultApp]
-description = "Open PDF files in NordPDF"
-title = "Make NordPDF your default"
+description = "Open PDF files in ViddePDF"
+title = "Make ViddePDF your default"
 
 [onboarding.checklist.takeTour]
-description = "See how NordPDF works in a quick walkthrough"
+description = "See how ViddePDF works in a quick walkthrough"
 title = "Take the tour"
 
 [onboarding.desktopInstall]
-body = "NordPDF works best as a desktop app. You can use it offline, access documents faster, and make edits locally on your computer."
+body = "ViddePDF works best as a desktop app. You can use it offline, access documents faster, and make edits locally on your computer."
 selectOs = "Select operating system"
 title = "Download"
 titleWithOs = "Download for {{osLabel}}"
@@ -6981,7 +6981,7 @@ titleWithOs = "Download for {{osLabel}}"
 [onboarding.desktopWelcome]
 body = "There's a whole host of new changes to explore, including <strong>Agent Chat</strong>, automatic document <strong>classification</strong>, and more."
 freeLine = "The editor is now <free>completely free</free>."
-title = "Welcome to NordPDF <product>Desktop</product>"
+title = "Welcome to ViddePDF <product>Desktop</product>"
 
 [onboarding.mfa]
 authenticationCode = "Authentication code"
@@ -7002,21 +7002,21 @@ success = "MFA has been enabled. You can now continue."
 title = "Multi-Factor Authentication Setup"
 
 [onboarding.planOverview]
-adminBodyLoginDisabled = "Once you enable login mode, you can manage users, configure settings, and monitor server health. The first <strong>{{freeTierLimit}}</strong> people on your server get to use NordPDF free of charge."
-adminBodyLoginEnabled = "As an admin, you can manage users, configure settings, and monitor server health. The first <strong>{{freeTierLimit}}</strong> people on your server get to use NordPDF free of charge."
+adminBodyLoginDisabled = "Once you enable login mode, you can manage users, configure settings, and monitor server health. The first <strong>{{freeTierLimit}}</strong> people on your server get to use ViddePDF free of charge."
+adminBodyLoginEnabled = "As an admin, you can manage users, configure settings, and monitor server health. The first <strong>{{freeTierLimit}}</strong> people on your server get to use ViddePDF free of charge."
 adminTitle = "Admin Overview"
 userBody = "Invite teammates, assign roles, and keep your documents organized in one secure workspace. Enable login mode whenever you're ready to grow beyond solo use."
 userTitle = "Plan Overview"
 
 [onboarding.processorIntro]
-body = "NordPDF now runs <strong>Policies</strong> — automated rules that classify, secure, and process every document as it arrives. Set them up and monitor runs in the <strong>Processor</strong>."
+body = "ViddePDF now runs <strong>Policies</strong> — automated rules that classify, secure, and process every document as it arrives. Set them up and monitor runs in the <strong>Processor</strong>."
 cta = "Check out the Processor"
-title = "Check out the NordPDF Processor"
+title = "Check out the ViddePDF Processor"
 
 [onboarding.saas.freeEditor]
 freeLine = "The editor is now <free>completely free</free>."
 premium = "We've added loads of new features, including <strong>Policies</strong> and <strong>Agent Chat</strong>."
-title = "Welcome to NordPDF"
+title = "Welcome to ViddePDF"
 
 [onboarding.saas.team]
 addButton = "Add"
@@ -7037,20 +7037,20 @@ roleUser = "User"
 title = "Security Check"
 
 [onboarding.serverLicense]
-freeBody = "Our <strong>Open-Core</strong> licensing includes <strong>OAuth SSO</strong> and up to <strong>{{freeTierLimit}}</strong> users for free. To scale uninterrupted, we recommend the NordPDF Team plan - additional users at <strong>$1/user/month</strong>, or $10/user/year."
+freeBody = "Our <strong>Open-Core</strong> licensing includes <strong>OAuth SSO</strong> and up to <strong>{{freeTierLimit}}</strong> users for free. To scale uninterrupted, we recommend the ViddePDF Team plan - additional users at <strong>$1/user/month</strong>, or $10/user/year."
 freeTitle = "Team plan"
-overLimitBody = "Our licensing permits up to <strong>{{freeTierLimit}}</strong> users for free. You have <strong>{{overLimitUserCopy}}</strong> NordPDF users. To continue uninterrupted, upgrade to the NordPDF Team plan - additional users at <strong>$1/user/month</strong>, PDF text editing, and full admin control."
+overLimitBody = "Our licensing permits up to <strong>{{freeTierLimit}}</strong> users for free. You have <strong>{{overLimitUserCopy}}</strong> ViddePDF users. To continue uninterrupted, upgrade to the ViddePDF Team plan - additional users at <strong>$1/user/month</strong>, PDF text editing, and full admin control."
 overLimitTitle = "Team plan needed"
 seePlans = "See Plans →"
 upgrade = "Upgrade now →"
 
 [onboarding.tourOverview]
-body = "NordPDF V2 ships with dozens of tools and a refreshed layout. Take a quick tour to see what changed and where to find the features you need."
+body = "ViddePDF V2 ships with dozens of tools and a refreshed layout. Take a quick tour to see what changed and where to find the features you need."
 title = "Tour Overview"
 
 [onboarding.welcomeSlide]
-body = "NordPDF is now ready for teams of all sizes. This update includes a new layout, powerful new admin capabilities, and our most requested feature - <strong>Edit Text</strong>."
-title = "Welcome to NordPDF"
+body = "ViddePDF is now ready for teams of all sizes. This update includes a new layout, powerful new admin capabilities, and our most requested feature - <strong>Edit Text</strong>."
+title = "Welcome to ViddePDF"
 
 [onboarding.whatsNew]
 activeFilesView = "Use Active Files to see everything you have open and pick what to work on."
@@ -7163,7 +7163,7 @@ check = "Check again"
 checkAccount = "Check account"
 chooseEmail = "Choose their account in {{team}}, or enter an email to invite them."
 close = "Close transfer dialog"
-cloudAccount = "NordPDF account"
+cloudAccount = "ViddePDF account"
 cloudScopeStyled = "<user>{{name}}</user> will manage {{team}}, its members and billing."
 cloudTargetChanged = "Choose another cloud member. This account is no longer eligible for the handover."
 confirm = "I understand the access and ownership changes."
@@ -7178,7 +7178,7 @@ inviteAddress = "Invite <account>{{email}}</account> to {{team}}."
 inviteBlocked = "The invitation could not be sent. Check available team seats and whether the recipient already has a paid subscription."
 linkChanged = "The server's cloud link changed. Ask the server operator to restore the original link before resuming."
 linkedServerCount = "{{count}} linked servers"
-linkRevoked = "This server's cloud link is no longer valid. Cancel the transfer, then reconnect your NordPDF account in settings. Ownership will not change."
+linkRevoked = "This server's cloud link is no longer valid. Cancel the transfer, then reconnect your ViddePDF account in settings. Ownership will not change."
 localScope = "They will own this server and manage billing and cloud connections. You keep administrator access, but lose access to those settings."
 membershipDetails = "Team membership details"
 membershipFirst = "They must join the team before you can confirm the transfer."
@@ -7510,7 +7510,7 @@ benefit1Body = "chain tools, schedule runs, batch process"
 benefit1Title = "Automation pipelines"
 benefit2Body = "summarize, classify, redact, AI-OCR"
 benefit2Title = "AI tools"
-benefit3Body = "call any NordPDF endpoint programmatically"
+benefit3Body = "call any ViddePDF endpoint programmatically"
 benefit3Title = "API access"
 button = "Turn on Processor →"
 reassurance = "No minimum · Set a $0 cap to test · Cancel anytime"
@@ -7600,7 +7600,7 @@ editorLabel = "PDF Editor"
 login = "Log in"
 manualToolsPromo = "Unlimited free manual PDF tools"
 processorLabel = "PDF Processor"
-processorTitle = "Create an account to unlock the best of NordPDF"
+processorTitle = "Create an account to unlock the best of ViddePDF"
 readerLabel = "PDF Reader"
 
 [payg.spendCapMeter]
@@ -7640,7 +7640,7 @@ usdNote = "Estimated in USD. You can adjust your cap any time after subscribing,
 [payg.upgrade.checkout]
 capValue = "{{symbol}}{{amount}} / month"
 edit = "Edit"
-help = "Stripe handles your card details. NordPDF never sees them."
+help = "Stripe handles your card details. ViddePDF never sees them."
 loading = "Loading checkout…"
 noCap = "No cap"
 title = "Add your payment method"
@@ -7648,7 +7648,7 @@ title = "Add your payment method"
 [payg.upgrade.help]
 aiBody = "summarize, classify, redact, AI-OCR"
 aiTitle = "AI tools"
-apiBody = "programmatic access to any NordPDF endpoint"
+apiBody = "programmatic access to any ViddePDF endpoint"
 apiTitle = "API calls"
 automationBody = "chained tools or scheduled runs that don't need clicks"
 automationTitle = "Automation pipelines"
@@ -7753,7 +7753,7 @@ overCapacityConsequence = "Existing accounts stay in place. Adding or inviting u
 overCapacityTitle = "Your server has more users than your plan covers"
 perMonth = "/mo"
 perYear = "/yr"
-planName = "NordPDF Team"
+planName = "ViddePDF Team"
 renewalNote = "Renews at {{total}}{{period}}. Cancel any time in Usage & Billing."
 reviewChange = "Review change in Stripe"
 roundsUp = "Rounds up to {{users}} users."
@@ -7794,7 +7794,7 @@ totalSeats_one = "Total ({{count}} seat)"
 totalSeats_other = "Total ({{count}} seats)"
 
 [payment.upgradeTeam]
-title = "Get NordPDF Team"
+title = "Get ViddePDF Team"
 
 [pdfOrganiser]
 placeholder = "(e.g. 1,3,2 or 4-8,2,10-12 or 2n-1)"
@@ -8792,35 +8792,35 @@ pdfa-3b = "PDF/A-3b"
 ownerRequired = "Only the org owner can link or unlink this server."
 
 [portal.accountLink.card]
-billingNote = "This server shares your team’s processing allowance in NordPDF Cloud."
-connectDescription = "Connect this server to use your team’s processing allowance in NordPDF Cloud."
-disconnectBody = "This server will stop using your team’s processing allowance in NordPDF Cloud. Your local files stay on this server. To connect again, follow the original connection steps."
+billingNote = "This server shares your team’s processing allowance in ViddePDF Cloud."
+connectDescription = "Connect this server to use your team’s processing allowance in ViddePDF Cloud."
+disconnectBody = "This server will stop using your team’s processing allowance in ViddePDF Cloud. Your local files stay on this server. To connect again, follow the original connection steps."
 disconnectTitle = "Disconnect this instance?"
 eyebrow = "This instance"
-linkButton = "Connect your NordPDF account"
+linkButton = "Connect your ViddePDF account"
 loading = "Checking account connection"
 notLinked = "Not connected"
-signedInAs = "Signed in to NordPDF Cloud as"
+signedInAs = "Signed in to ViddePDF Cloud as"
 statusError = "Couldn’t check the account connection"
-title = "NordPDF Cloud"
+title = "ViddePDF Cloud"
 unlink = "Disconnect this instance"
 
 [portal.accountLink.card.error]
 title = "Couldn’t update the connection"
 
 [portal.accountLink.card.loginNotConfigured]
-description = "Ask your server administrator to enable the connection to NordPDF Cloud."
+description = "Ask your server administrator to enable the connection to ViddePDF Cloud."
 title = "Account connection unavailable"
 
 [portal.accountLink.connect]
-adminRequired = "Ask your server administrator to open Usage & billing and link a NordPDF account for more monthly credits. Manual PDF tools are still available."
+adminRequired = "Ask your server administrator to open Usage & billing and link a ViddePDF account for more monthly credits. Manual PDF tools are still available."
 adminTitle = "Ask your server administrator"
 close = "Close"
 copied = "Copied"
 copyAdminMessage = "Copy message for administrator"
-exhaustedLede = "This server has used its free credits for the month. Link a new or existing NordPDF account to access your team’s monthly allowance."
+exhaustedLede = "This server has used its free credits for the month. Link a new or existing ViddePDF account to access your team’s monthly allowance."
 notNow = "Not now"
-start = "Connect NordPDF account"
+start = "Connect ViddePDF account"
 step = "Step {{current}} of {{total}}"
 
 [portal.accountLink.connect.benefits]
@@ -8834,9 +8834,9 @@ teamsDetail = "Add more users with a paid Team plan"
 teamsLabel = "Larger teams"
 
 [portal.accountLink.connect.callback]
-linkedNotSignedIn = "You are not signed in to NordPDF in this browser, so usage and billing will ask you to sign in."
+linkedNotSignedIn = "You are not signed in to ViddePDF in this browser, so usage and billing will ask you to sign in."
 retry = "Try again"
-signedInAnyway = "You are signed in to NordPDF, so billing and usage will load. Only the server link is incomplete."
+signedInAnyway = "You are signed in to ViddePDF, so billing and usage will load. Only the server link is incomplete."
 working = "Finishing the connection."
 
 [portal.accountLink.connect.callback.expired]
@@ -8852,7 +8852,7 @@ body = "This request was declined or has already been used. Start another one if
 title = "Connection not completed"
 
 [portal.accountLink.connect.callback.unfinished]
-body = "NordPDF did not confirm the connection. This is usually temporary."
+body = "ViddePDF did not confirm the connection. This is usually temporary."
 title = "Not finished yet"
 
 [portal.accountLink.connect.done]
@@ -8863,23 +8863,23 @@ creditsBarLabel = "Free credits remaining"
 creditsSuffix = "of {{allowance}} free credits left"
 cta = "Done"
 inviteTeam = "Invite your team"
-lede = "This server now runs against your NordPDF account."
+lede = "This server now runs against your ViddePDF account."
 pendingTitle = "Almost there"
 switchOnProcessor = "Switch on the Processor"
 title = "Connected"
 
 [portal.accountLink.connect.handoff]
-opening = "Opening NordPDF sign-in..."
-reauthLede = "Your NordPDF session expired. Signing in again keeps usage and billing visible. This server stays connected either way."
+opening = "Opening ViddePDF sign-in..."
+reauthLede = "Your ViddePDF session expired. Signing in again keeps usage and billing visible. This server stays connected either way."
 title = "Connecting"
 
 [portal.accountLink.connectionNotice]
-expiredBody = "This server has not reached NordPDF Cloud within its offline allowance. Cloud-backed Team features and Processor work are paused. Existing data and installed licence rights are preserved. Access returns automatically after a successful connection confirms your plan."
+expiredBody = "This server has not reached ViddePDF Cloud within its offline allowance. Cloud-backed Team features and Processor work are paused. Existing data and installed licence rights are preserved. Access returns automatically after a successful connection confirms your plan."
 expiredTitle = "Cloud access paused"
 offlineBody = "Your last confirmed plan remains available until {{deadline}}. Restore this server’s connection before then to avoid pausing cloud-backed features and processing."
-offlineTitle = "NordPDF Cloud is unreachable"
+offlineTitle = "ViddePDF Cloud is unreachable"
 retry = "Check connection"
-revokedBody = "NordPDF Cloud rejected this account connection. Reconnect the account in Settings to restore eligible cloud-backed features."
+revokedBody = "ViddePDF Cloud rejected this account connection. Reconnect the account in Settings to restore eligible cloud-backed features."
 revokedTitle = "Account connection revoked"
 
 [portal.accountLink.failure]
@@ -8908,17 +8908,17 @@ callbackMismatch = "This server's configured frontend address does not match the
 cancel = "Cancel"
 continueReauth = "Sign in again"
 exhaustedTitle = "Keep your workflows running"
-identity = "NordPDF account"
-linkTitle = "Connect your NordPDF account"
-noAuthorizeUrl = "NordPDF did not return somewhere to continue. Try again in a moment."
-startFailed = "Could not reach NordPDF to start the connection. Check this server's outbound network access, then try again."
+identity = "ViddePDF account"
+linkTitle = "Connect your ViddePDF account"
+noAuthorizeUrl = "ViddePDF did not return somewhere to continue. Try again in a moment."
+startFailed = "Could not reach ViddePDF to start the connection. Check this server's outbound network access, then try again."
 transferPending = "An ownership transfer is pending. Go to Settings → Users to finish or cancel it, then try linking again."
 
 [portal.accountLink.modal.loginNotConfigured]
 after = "so this server can finish the connection when you come back."
 and = "and"
 before = "Set"
-title = "NordPDF connection not configured"
+title = "ViddePDF connection not configured"
 
 [portal.accountLink.notice]
 loadFailed = "The account linking dialog could not be loaded."
@@ -8927,12 +8927,12 @@ openFailed = "Could not open your browser. Open Usage & billing on your connecte
 [portal.accountLink.panel]
 instancesSub = "Self-hosted servers connected to the same team."
 instancesTitle = "Connected instances"
-manageCloud = "Manage on NordPDF"
-otherInstancesSub = "Other self-hosted servers connected to the same team in NordPDF Cloud."
+manageCloud = "Manage on ViddePDF"
+otherInstancesSub = "Other self-hosted servers connected to the same team in ViddePDF Cloud."
 otherInstancesTitle = "Other connected instances"
 revokeError = "Couldn't revoke instance"
 sessionRequired = "Connected instances will appear after you renew billing access."
-sub = "Manage this server’s connection to your NordPDF Cloud account."
+sub = "Manage this server’s connection to your ViddePDF Cloud account."
 
 [portal.accountLink.panel.loadError]
 forbidden = "Only the team owner can manage connected instances."
@@ -8955,7 +8955,7 @@ viewAll = "View all pipelines"
 
 [portal.accountLink.rail]
 adminCta = "How to get more credits"
-adminSub = "Ask your server administrator to link a NordPDF account for more credits. Manual PDF tools are still available."
+adminSub = "Ask your server administrator to link a ViddePDF account for more credits. Manual PDF tools are still available."
 exhaustedCta = "Link account for more credits"
 exhaustedSub = "Link for monthly credits, shared billing and the option to grow with a Team plan."
 exhaustedTitle = "This server’s free credits are used up"
@@ -8969,9 +8969,9 @@ malformed = "We could not verify this sign-in response. Start again from Usage &
 malformedTitle = "Could not verify sign-in"
 rejected = "This sign-in request was declined or has already been used. Try again to renew billing access."
 rejectedTitle = "Sign-in not completed"
-retry = "NordPDF could not finish renewing billing access. Try again in a moment; your server is still connected."
+retry = "ViddePDF could not finish renewing billing access. Try again in a moment; your server is still connected."
 retryTitle = "Billing access not restored"
-success = "Your billing access has been renewed. This server is still connected to the same NordPDF account."
+success = "Your billing access has been renewed. This server is still connected to the same ViddePDF account."
 title = "Renew billing access"
 working = "Restoring billing access."
 
@@ -8985,7 +8985,7 @@ close = "Close assistant"
 error = "Couldn't reach the assistant."
 errorWithDetail = "Couldn't reach the assistant: {{detail}}"
 inputAriaLabel = "Ask the assistant"
-inputPlaceholder = "Ask about NordPDF…"
+inputPlaceholder = "Ask about ViddePDF…"
 open = "Open assistant"
 send = "Send"
 title = "Assistant"
@@ -9030,7 +9030,7 @@ title = "Set your spend limit"
 [portal.billing.checkout.card]
 fields = "Card number · MM / YY · CVC · ZIP"
 label = "Card details"
-note = "Card details collected by Stripe. NordPDF never stores PAN or CVC."
+note = "Card details collected by Stripe. ViddePDF never stores PAN or CVC."
 
 [portal.billing.checkout.error]
 title = "Couldn't start checkout"
@@ -9114,7 +9114,7 @@ pdfsUsed_one = "{{count}} PDF processed"
 pdfsUsed_other = "{{count}} PDFs processed"
 period = "Agreement period: {{start}} – {{end}}"
 sub = "Air-gapped deployment, SCIM, data residency, uptime SLAs, and an agreement to match."
-title = "Running NordPDF in a regulated environment?"
+title = "Running ViddePDF in a regulated environment?"
 trial = "{{days}}-day trial · ends {{date}}"
 usersAgreed = "{{used}} / {{agreed}} agreed users"
 usersOver_one = "{{count}} user over agreed quantity"
@@ -9272,7 +9272,7 @@ spendAgainstLimit = "{{spend}} of {{cap}} metered this cycle"
 [portal.billing.seats]
 awaitingSync = "Waiting for its daily sync; not yet included in the fleet total."
 breakdown = "Where users are counted"
-cloud = "NordPDF Cloud"
+cloud = "ViddePDF Cloud"
 deployment = "Linked server"
 lastReported = "Reported {{date}}"
 live = "Live user count"
@@ -9406,7 +9406,7 @@ description = "Where processed documents end up - a bucket, a drive, a ticket or
 label = "File & attach"
 
 [portal.connections.commonFields.accessToken]
-helperText = "NordPDF stores this encrypted and never shows it again."
+helperText = "ViddePDF stores this encrypted and never shows it again."
 label = "Access token"
 
 [portal.connections.commonFields.apiKey]
@@ -9995,8 +9995,8 @@ brandTag = "Enterprise"
 callInfo = "A 15-minute call. Bring your questions on pricing, deployment or security, or plan your rollout together."
 callTitle = "Talk to a solutions engineer"
 deployment = "Deployment"
-footer = "Questions about NordPDF Enterprise?"
-home = "Go to NordPDF"
+footer = "Questions about ViddePDF Enterprise?"
+home = "Go to ViddePDF"
 member = "Your team leader runs the Enterprise deal. Once it starts, you can follow its progress here."
 memberDeal = "Your team leader runs this deal. You can follow its progress here."
 quotePanel = "Your quote"
@@ -10009,8 +10009,8 @@ stagesLabel = "Progress"
 lede = "Try it free for 14 days, then build your quote and sign your agreement here. No card required."
 tickAgreement = "One agreement covering the MSA, order form, EULA and DPA"
 tickCompliance = "SCIM, data residency and uptime SLAs"
-tickDeploy = "Run it on NordPDF Cloud, your own servers, or fully air-gapped"
-title = "NordPDF Enterprise"
+tickDeploy = "Run it on ViddePDF Cloud, your own servers, or fully air-gapped"
+title = "ViddePDF Enterprise"
 
 [portal.enterprise.options.airgap]
 more = "Offline licence docs"
@@ -10020,8 +10020,8 @@ point3 = "Sign-in stays inside your network"
 tagline = "Self-hosted on a network with no internet access."
 
 [portal.enterprise.options.cloud]
-more = "NordPDF Cloud docs"
-point1 = "Your team signs in at NordPDF"
+more = "ViddePDF Cloud docs"
+point1 = "Your team signs in at ViddePDF"
 point2 = "Runs on AWS, with stored files encrypted at rest"
 point3 = "Single sign-on through your own identity provider needs self-hosting"
 tagline = "Hosted for you, with nothing to install."
@@ -10062,11 +10062,11 @@ title = "Run your first document"
 
 [portal.enterprise.setup.getApp]
 body = "Install the desktop app for Windows, Mac or Linux and sign in with the account you just made, or use it straight from your browser."
-title = "Get NordPDF"
+title = "Get ViddePDF"
 
 [portal.enterprise.setup.install]
-body = "Run this on your server. It starts NordPDF with your licence applied, and the image includes OCR and office conversion. For larger teams, use Kubernetes."
-title = "Install and start NordPDF"
+body = "Run this on your server. It starts ViddePDF with your licence applied, and the image includes OCR and office conversion. For larger teams, use Kubernetes."
+title = "Install and start ViddePDF"
 
 [portal.enterprise.setup.invite]
 body = "Bring in the people who'll use it, so the trial reflects real work."
@@ -10087,21 +10087,21 @@ invite = "Invite teammates"
 kubernetes = "Kubernetes guide"
 licence = "Licence activation"
 ocr = "OCR languages"
-openApp = "Open NordPDF"
+openApp = "Open ViddePDF"
 samlGuide = "SAML guide"
 ssoGuide = "SSO guide"
 
 [portal.enterprise.setup.offlineInstall]
 body = "Pull the full image on a connected machine, carry it and the licence file across, then load and start it. The full image adds the fonts an offline server can't download."
-title = "Bring NordPDF across and start it"
+title = "Bring ViddePDF across and start it"
 
 [portal.enterprise.setup.offlineLicence]
 body = "An air-gapped server can't reach our licence service, so it checks this signed file instead. Keep it with the image you carry across."
 title = "Download your offline licence"
 
 [portal.enterprise.setup.people]
-bodyAirgap = "Create accounts at <code>/settings/people</code>, or point NordPDF at your internal identity provider so sign-in never leaves your network."
-bodySelfHosted = "Create accounts at <code>/settings/people</code>, or connect your identity provider so your team signs in with their work accounts. They use NordPDF in the browser at your server's address, or in the desktop app pointed at it."
+bodyAirgap = "Create accounts at <code>/settings/people</code>, or point ViddePDF at your internal identity provider so sign-in never leaves your network."
+bodySelfHosted = "Create accounts at <code>/settings/people</code>, or connect your identity provider so your team signs in with their work accounts. They use ViddePDF in the browser at your server's address, or in the desktop app pointed at it."
 title = "Add your people"
 
 [portal.enterprise.setup.signIn]
@@ -10115,7 +10115,7 @@ retry = "Try again"
 title = "Something went wrong on this page"
 
 [portal.failures]
-closedBySystem = "NordPDF"
+closedBySystem = "ViddePDF"
 noMatches = "Nothing matches the current filters"
 occurrences = "{{count}} occurrences"
 searchPlaceholder = "Search issues, users and errors"
@@ -10227,7 +10227,7 @@ description = "This server is missing software the step needs, so the run could 
 title = "Software not installed"
 
 [portal.failures.kind.unknown]
-description = "Something went wrong that NordPDF does not recognise yet."
+description = "Something went wrong that ViddePDF does not recognise yet."
 title = "Unrecognised issue"
 
 [portal.failures.log]
@@ -10260,13 +10260,13 @@ title = "Nothing to review"
 [portal.home.download]
 back = "Back"
 body = "Download the desktop app or self-host the server."
-bodyDesktop = "Download the desktop app, then sign in with your NordPDF account."
+bodyDesktop = "Download the desktop app, then sign in with your ViddePDF account."
 done = "Done"
 guide = "Open the {{name}} guide"
 openInBrowser = "Open in browser instead"
 sectionDesktop = "Desktop app"
 sectionSelfHosted = "Self-hosted"
-title = "Install the NordPDF Editor"
+title = "Install the ViddePDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Run the official image on your server."
@@ -10348,7 +10348,7 @@ usageMonth = "Usage this month"
 usageToday = "Usage today"
 
 [portal.infrastructure.apiKeys.empty]
-description = "Create a key to start calling the NordPDF API."
+description = "Create a key to start calling the ViddePDF API."
 title = "No API keys yet"
 
 [portal.infrastructure.apiKeys.error]
@@ -10438,7 +10438,7 @@ done = "Done"
 keyNameLabel = "Key name"
 keyNamePlaceholder = "e.g. Production ingest"
 secretKeyCaption = "Secret key"
-secretWarning = "Store this in a secrets manager. NordPDF only ever stores a hash, so there is no way to recover it later."
+secretWarning = "Store this in a secrets manager. ViddePDF only ever stores a hash, so there is no way to recover it later."
 subtitle = "Give the key a name so you can recognise it later. You can revoke it at any time."
 subtitleCreated = "Copy this secret now — it won't be shown again."
 title = "Create API key"
@@ -10622,7 +10622,7 @@ connectionCount_one = "{{count}} connection"
 connectionCount_other = "{{count}} connections"
 customApi = "Custom API"
 searchPlaceholder = "Search integrations"
-subtitle = "Everything NordPDF can talk to. Credentials are created once here, then referenced by sources, policies and pipelines."
+subtitle = "Everything ViddePDF can talk to. Credentials are created once here, then referenced by sources, policies and pipelines."
 title = "Integrations"
 typedName = "{{tool}} name"
 
@@ -11294,8 +11294,8 @@ saveFailed = "Couldn't save the pipeline. Please try again."
 
 [portal.policies.wizard.locations]
 aiSettings = "Open AI settings"
-builtin = "NordPDF knowledge base"
-builtinHelp = "Indexes searchable chunks in NordPDF and returns the processed PDF to the destination below. An embedding provider must be configured in AI settings."
+builtin = "ViddePDF knowledge base"
+builtinHelp = "Indexes searchable chunks in ViddePDF and returns the processed PDF to the destination below. An embedding provider must be configured in AI settings."
 checking = "Checking ingestion availability..."
 chooseOutput = "Choose an enabled output destination before saving."
 chooseSource = "Choose where documents come from"
@@ -11387,7 +11387,7 @@ title = "No flow yet"
 
 [portal.processorFlow.sources]
 comingSoonTag = "Connect"
-editor = "NordPDF Editor"
+editor = "ViddePDF Editor"
 heading = "Sources"
 perDay = "{{n}} / 24h"
 
@@ -11403,7 +11403,7 @@ title = "Procurement"
 agreeCta = "Sign agreement"
 confidential = "Confidential"
 confirm = "I have read and agree to this Agreement, and I represent that I am authorized to sign it on behalf of the organization named above."
-docName = "NordPDF Enterprise Agreement"
+docName = "ViddePDF Enterprise Agreement"
 docSub = "MSA, Order Form, EULA and DPA, combined into one signature."
 download = "Download"
 downloadDraftError = "Could not generate the agreement PDF - the document renderer is unavailable. Please try again shortly or contact support."
@@ -11443,7 +11443,7 @@ contactNamePlaceholder = "Jane Doe"
 continue = "Continue"
 done = "Done"
 editUsage = "Edit usage"
-eula = "I have read and agree to the NordPDF Enterprise EULA. It governs the agreement generated from this quote."
+eula = "I have read and agree to the ViddePDF Enterprise EULA. It governs the agreement generated from this quote."
 generate = "Generate quote"
 indemnification = "Enhanced IP Protection"
 indemnificationSub = "Extends our IP defense to patent claims. Baseline copyright, trademark and trade-secret indemnification is included free."
@@ -11451,7 +11451,7 @@ minimum = "Enterprise requires a minimum yearly spend of {{min}}."
 minimumBelow = "This quote comes to {{annual}} a year. If you expect to use more, raise your estimated usage; otherwise the Team plan is likely a better fit."
 minimumNear = "Enterprise requires a minimum yearly spend of {{min}}. Raise your estimated usage to reach it, or talk it through with us."
 minimumNearTitle = "You're {{gap}} a year short of Enterprise."
-paperBrand = "NordPDF"
+paperBrand = "ViddePDF"
 paperEyebrow = "Enterprise quote"
 paperFor = "Prepared for"
 pdfSize = "PDF size"
@@ -11562,7 +11562,7 @@ eyebrow = "Enterprise"
 eyebrowCompany = "{{company}} Enterprise"
 inviteTeammates = "Invite teammates"
 liveSub = "Your organization is provisioned and your licence is active."
-liveTitle = "You are live on NordPDF Enterprise"
+liveTitle = "You are live on ViddePDF Enterprise"
 next = "Next: {{stage}}"
 open = "Open Enterprise"
 scheduleCall = "Schedule a call"
@@ -11598,7 +11598,7 @@ gatingAction = "Accept your quote"
 label = "Quote"
 
 [portal.procurement.journeySteps.trial]
-blurb = "Evaluate NordPDF against your documents and workflows."
+blurb = "Evaluate ViddePDF against your documents and workflows."
 gatingAction = "Build your quote"
 label = "Trial"
 
@@ -11613,7 +11613,7 @@ trialFileHint = "This is your trial licence file. Once your agreement is in plac
 
 [portal.procurement.live]
 description = "Your subscription is active and your licence is issued. Your team is provisioned and billing has started."
-title = "You're live on NordPDF Enterprise"
+title = "You're live on ViddePDF Enterprise"
 
 [portal.procurement.milestone]
 downloadError = "Could not download the quote PDF just yet — please try again in a moment."
@@ -11646,11 +11646,11 @@ airgapSub = "Sealed, no outbound"
 back = "Back"
 businessName = "Business name"
 businessNamePlaceholder = "Acme Corp"
-cloud = "NordPDF Cloud"
+cloud = "ViddePDF Cloud"
 cloudSub = "Managed, fastest start"
 continue = "Continue"
 deployment = "Where should it deploy?"
-eula = "I agree to the NordPDF EULA & Commercial Terms."
+eula = "I agree to the ViddePDF EULA & Commercial Terms."
 fullName = "Full name"
 fullNamePlaceholder = "Your name"
 invites = "Invite teammates"
@@ -11696,7 +11696,7 @@ account-link = "Account connection"
 [portal.shell.sidebar]
 appEditor = "Editor"
 appProcessor = "Processor"
-linkAccount = "Link NordPDF account"
+linkAccount = "Link ViddePDF account"
 primaryNav = "Primary navigation"
 
 [portal.shell.topbar]
@@ -11706,7 +11706,7 @@ search = "Search"
 
 [portal.sources]
 processingModeHelp = "Track keeps originals and processes each version once. Snapshot keeps originals and processes them on every run. Consume deletes originals after successful delivery."
-subtitle = "Reusable input connections that feed documents into NordPDF. Configure a source once, then reference it from any number of pipelines."
+subtitle = "Reusable input connections that feed documents into ViddePDF. Configure a source once, then reference it from any number of pipelines."
 title = "Sources"
 
 [portal.sources.actions]
@@ -11970,15 +11970,15 @@ adminOnly = "This server's monthly credits are shared by everyone on it, so only
 barAria = "Free credits remaining"
 capSuffix_one = "of {{allowance}} free credit left this month"
 capSuffix_other = "of {{allowance}} free credits left this month"
-connect = "Connect a NordPDF account"
+connect = "Connect a ViddePDF account"
 connectBody = "Connecting adds a second monthly allowance, raises the users this server can have, and turns on the Processor."
-connectTitle = "This server has no NordPDF account"
+connectTitle = "This server has no ViddePDF account"
 loadError = "Couldn't read this server's credit usage. Try again in a moment."
 loadErrorTitle = "Couldn't load credit usage"
 resets = "Resets {{date}}"
 
 [portal.usage.sessionExpired]
-body = "Your NordPDF account session has expired. Sign in again to view billing — your instance stays linked."
+body = "Your ViddePDF account session has expired. Sign in again to view billing — your instance stays linked."
 
 [portal.users]
 title = "Users"
@@ -12093,7 +12093,7 @@ name = "Google Drive"
 scope = "Files & pipelines"
 
 [provider.googledrive.accountScope]
-description = "drive reaches every file (Google must verify a public app for it); drive.file only files people pick or NordPDF creates"
+description = "drive reaches every file (Google must verify a public app for it); drive.file only files people pick or ViddePDF creates"
 label = "Drive access"
 
 [provider.googledrive.allowAccountConnections]
@@ -12138,7 +12138,7 @@ description = "One sign-in for the editor and their pipelines. Turn off to allow
 label = "Let people connect their own account"
 
 [provider.microsoft.allowEditorSaves]
-description = "Turn off to keep edits in NordPDF: files opened from OneDrive then download instead, and the server refuses saves to OneDrive."
+description = "Turn off to keep edits in ViddePDF: files opened from OneDrive then download instead, and the server refuses saves to OneDrive."
 label = "Let the editor save back to OneDrive"
 
 [provider.microsoft.clientId]
@@ -12283,7 +12283,7 @@ notConfigured = "OneDrive is not configured"
 pickerFailed = "Failed to open OneDrive"
 popupBlocked = "Your browser blocked the Microsoft sign-in window. Allow pop-ups for this site and try again."
 reconnect = "Your Microsoft account needs to sign in again. Reconnect it in Settings > Connected accounts."
-serverError = "OneDrive or the NordPDF server had a problem. Try again, or ask your administrator if it keeps happening."
+serverError = "OneDrive or the ViddePDF server had a problem. Try again, or ask your administrator if it keeps happening."
 unreachable = "Couldn't reach OneDrive. Check your connection and try again."
 
 [provider.saml2]
@@ -12376,7 +12376,7 @@ files = "Files"
 account = "Account"
 docs = "Documentation"
 editor = "Editor"
-home = "NordPDF"
+home = "ViddePDF"
 invite = "Invite"
 landmark = "Quick navigation"
 noProcessorAccess = "Ask an admin for processor access"
@@ -12803,7 +12803,7 @@ yd = "Yards (yd)"
 back = "Back"
 continue = "Continue"
 subtitle = "Choose where it runs."
-title = "Where do you want to run NordPDF?"
+title = "Where do you want to run ViddePDF?"
 
 [runLocation.choice.browser]
 description = "The web app."
@@ -13000,10 +13000,10 @@ title = "Search PDF"
 hideTools = "Hide unavailable tools ▴"
 messageNoFallback = "Tools are unavailable until your server comes back online."
 messageWithFallback = "Some tools require a server connection."
-serverSigning = "Your NordPDF server is offline. Signing with the server's certificate needs it, so reconnect and try again."
+serverSigning = "Your ViddePDF server is offline. Signing with the server's certificate needs it, so reconnect and try again."
 showTools = "View unavailable tools ▾"
-title = "Your NordPDF server is unreachable"
-toolNotAvailableLocally = "Your NordPDF server is offline and \"{{endpoint}}\" is not available on the local backend."
+title = "Your ViddePDF server is unreachable"
+toolNotAvailableLocally = "Your ViddePDF server is offline and \"{{endpoint}}\" is not available on the local backend."
 
 [serverSetup]
 back = "Back"
@@ -13038,7 +13038,7 @@ usernameHelp = "What you'll sign in with. An email address works too."
 backendUrl = "Server address"
 backendUrlHelp = "Where sign-in providers send people back. Usually the same as the web address."
 frontendUrl = "Web address"
-frontendUrlHelp = "Where people open NordPDF. Used in emails, share links and QR codes."
+frontendUrlHelp = "Where people open ViddePDF. Used in emails, share links and QR codes."
 subtitle = "How people and sign-in providers reach this server."
 title = "Addresses"
 
@@ -13052,7 +13052,7 @@ label = "Self-hosted AI"
 provider = "Model provider"
 providerCustom = "OpenAI-compatible"
 smartModel = "Full model"
-nordpdf = "NordPDF AI"
+nordpdf = "ViddePDF AI"
 subtitle = "Document questions, automated edits and AI agents."
 title = "AI"
 
@@ -13063,7 +13063,7 @@ changeLater = "You can change this at any time in {{path}}."
 decline = "Decline and continue"
 declineFinish = "Decline and finish"
 learnMore = "What we collect"
-note = "Share usage data from this server with us to help us improve NordPDF. We never collect files or their contents."
+note = "Share usage data from this server with us to help us improve ViddePDF. We never collect files or their contents."
 title = "Server analytics"
 
 [serverSetup.documents]
@@ -13201,7 +13201,7 @@ description = "Your own OneDrive, SharePoint and Google Drive, for opening files
 title = "Connected accounts"
 
 [settings.connectedInstances]
-confirmBody = "This revokes the instance’s access to your team in NordPDF Cloud. It does not delete local files or remove usage already recorded. To connect again, follow the original connection steps on the instance."
+confirmBody = "This revokes the instance’s access to your team in ViddePDF Cloud. It does not delete local files or remove usage already recorded. To connect again, follow the original connection steps on the instance."
 confirmTitle = "Remove {{name}}?"
 connectedAt = "Connected: {{date}}"
 connectedDate = "Connected"
@@ -13235,7 +13235,7 @@ unknown = "Not available"
 yourTeam = "Your team"
 
 [settings.connection]
-description = "Work locally on this machine or connect the app to a NordPDF server."
+description = "Work locally on this machine or connect the app to a ViddePDF server."
 localDescription = "You are using the local backend without an account. Some tools requiring cloud processing or a self-hosted server are unavailable."
 logout = "Log Out"
 server = "Server"
@@ -13245,19 +13245,19 @@ user = "Logged in as"
 
 [settings.connection.mode]
 local = "Local Only"
-saas = "NordPDF Cloud"
+saas = "ViddePDF Cloud"
 selfhosted = "Self-Hosted"
 
 [settings.developer]
 apiKeys = "API Keys"
-apiKeysDescription = "Personal keys for calling the NordPDF API from scripts and integrations."
+apiKeysDescription = "Personal keys for calling the ViddePDF API from scripts and integrations."
 title = "Developer"
 
 [settings.feedback]
 label = "Feedback"
 
 [settings.feedback.send]
-description = "Report a problem or suggest an improvement to the NordPDF team."
+description = "Report a problem or suggest an improvement to the ViddePDF team."
 label = "Send feedback"
 
 [settings.general]
@@ -13266,7 +13266,7 @@ autoUnzipFileLimit = "Auto-unzip file limit"
 autoUnzipFileLimitTooltip = "Only unzip if the ZIP contains this many files or fewer. Set higher to extract larger ZIPs."
 autoUnzipTooltip = "Automatically extract ZIP files returned from API operations. Disable to keep ZIP files intact. This does not affect automation workflows."
 defaultPdfEditor = "Default PDF editor"
-defaultPdfEditorActive = "NordPDF is your default PDF editor"
+defaultPdfEditorActive = "ViddePDF is your default PDF editor"
 defaultPdfEditorChecking = "Checking..."
 defaultPdfEditorInactive = "Another application is set as default"
 defaultPdfEditorSet = "Already Default"
@@ -13340,7 +13340,7 @@ updateBehavior = "Update behavior"
 updateBehaviorDescription = "Choose whether to prompt before installing updates, install them automatically, or skip update checks entirely."
 updateBehaviorError = "Could not change update behavior"
 updateBehaviorErrorLocked = "This setting is locked by your administrator."
-updateBehaviorLockedDescription = "Your administrator has configured how NordPDF handles updates on this machine. Contact them to change this."
+updateBehaviorLockedDescription = "Your administrator has configured how ViddePDF handles updates on this machine. Contact them to change this."
 updateBehaviorSaved = "Update behavior saved."
 versionMismatch = "Your desktop application and server are running different versions. Update both to the same version to avoid compatibility issues."
 viewDetails = "View Details"
@@ -13447,7 +13447,7 @@ title = "Monitoring"
 [settings.planBilling]
 currentPlan = "Current Plan"
 loading = "Loading billing information..."
-notAvailable = "Plan & Billing is only available when connected to NordPDF Cloud (SaaS mode)."
+notAvailable = "Plan & Billing is only available when connected to ViddePDF Cloud (SaaS mode)."
 title = "Plan & Billing"
 
 [settings.planBilling.billing]
@@ -13514,7 +13514,7 @@ title = "Preferences"
 title = "Privacy"
 
 [settings.privacy.analytics]
-description = "Share anonymous usage data to help improve NordPDF. File contents and personal information are never collected."
+description = "Share anonymous usage data to help improve ViddePDF. File contents and personal information are never collected."
 error = "Could not update the analytics preference."
 label = "Usage analytics"
 
@@ -13590,7 +13590,7 @@ oauthFailed = "OAuth login failed. Please try again."
 openResetFailed = "Could not open your browser to reset your password."
 
 [setup.saas]
-title = "Sign in to NordPDF"
+title = "Sign in to ViddePDF"
 
 [setup.selfhosted]
 changeServerLocked = "Your organization has restricted this app to a specific server"
@@ -13636,7 +13636,7 @@ step3 = "Restart the server"
 title = "Login Not Enabled"
 
 [setup.server.url]
-description = "Enter the full URL of your self-hosted NordPDF server"
+description = "Enter the full URL of your self-hosted ViddePDF server"
 label = "Server URL"
 
 [sharedSign]
@@ -14096,7 +14096,7 @@ pleaseFillAllFields = "Please fill in all fields"
 signUp = "Sign Up"
 signUpWith = "Sign up with"
 skip = "Skip"
-subtitle = "Join NordPDF to get started"
+subtitle = "Join ViddePDF to get started"
 title = "Create an account"
 unableToAccessTool = "Unable to access tool: {{error}}"
 unexpectedError = "Unexpected error: {{message}}"
@@ -14377,7 +14377,7 @@ download = "Download"
 downloaded = "Downloaded"
 downloadFailed = "Unable to download this file."
 downloadsCount = "Downloads: {{count}}"
-emailWarningBody = "This looks like an email address. If this person is not already a NordPDF user, they will not be able to access the file."
+emailWarningBody = "This looks like an email address. If this person is not already a ViddePDF user, they will not be able to access the file."
 emailWarningConfirm = "Share anyway"
 emailWarningTitle = "Email address"
 errorTitle = "Share failed"
@@ -14408,7 +14408,7 @@ manageTitle = "Manage Sharing"
 noActivity = "No activity yet."
 noLinks = "No active share links yet."
 noSharedUsers = "No users have access yet."
-openInApp = "Open in NordPDF"
+openInApp = "Open in ViddePDF"
 ownerLabel = "Owner"
 removeLink = "Remove link"
 removeUser = "Remove"
@@ -14465,7 +14465,7 @@ all = "All"
 ariaLabel = "Super search"
 filtersAriaLabel = "Search filters"
 hint = "Type to search"
-placeholder = "Search NordPDF"
+placeholder = "Search ViddePDF"
 placeholderShort = "Search"
 showLess = "Show less"
 showMore = "Show {{count}} more"
@@ -14479,7 +14479,7 @@ settings = "Settings"
 tools = "Tools"
 
 [survey]
-title = "NordPDF Survey"
+title = "ViddePDF Survey"
 
 [swagger]
 clickHere = "click here"
@@ -14599,7 +14599,7 @@ noFiles = "Add a file to get started."
 scopeFiles = "files"
 scopeThisFile = "this file"
 selectFilesHint = "Select files in Active Files to run this tool"
-signInRequired = "This needs a NordPDF account. Sign in to continue."
+signInRequired = "This needs a ViddePDF account. Sign in to continue."
 signInToUse = "Sign in to use"
 singleFileScope = "Only applying to: {{fileName}}"
 viewerMode = "Switch to the file editor to add multiple files."
@@ -14652,7 +14652,7 @@ favorites = "Favorites"
 heading = "All tools (fullscreen view)"
 noResults = "Try adjusting your search or toggle descriptions to find what you need."
 recommended = "Recommended"
-selfHostedOffline = "Requires your NordPDF server (currently offline):"
+selfHostedOffline = "Requires your ViddePDF server (currently offline):"
 showDetails = "Show Details"
 unavailable = "Disabled by server administrator:"
 unavailableDependency = "Unavailable - required tool missing on server:"
@@ -14661,7 +14661,7 @@ unfavorite = "Remove from favorites"
 [toolPanel.modePrompt]
 chooseFullscreen = "Use fullscreen mode"
 chooseSidebar = "Use sidebar mode"
-description = "Preview both layouts and decide how you want to explore NordPDF tools."
+description = "Preview both layouts and decide how you want to explore ViddePDF tools."
 dismiss = "Maybe later"
 fullscreenDescription = "Browse every tool in a catalog that covers the workspace until you pick one."
 fullscreenTitle = "Fullscreen mode - (legacy)"
@@ -14742,7 +14742,7 @@ loadingDetailedInfo = "Loading detailed information..."
 migrationGuide = "Migration Guide"
 migrationGuides = "Migration Guides"
 migrationGuidesDesc = "Review important changes before updating."
-modalSubtitle = "A new version of NordPDF is ready to install."
+modalSubtitle = "A new version of ViddePDF is ready to install."
 modalTitle = "Update Available"
 notes = "Notes"
 releaseNotes = "Release Notes"
@@ -14906,7 +14906,7 @@ authWeb = "Password"
 create = "Create account"
 createSubtitle = "Create a self-hosted account with a password or SSO."
 createTitle = "Create account"
-editorDesc = "Edit PDFs in the NordPDF Editor. Everyone gets this."
+editorDesc = "Edit PDFs in the ViddePDF Editor. Everyone gets this."
 email = "Email address"
 emailError = "Enter a valid email address"
 emailPlaceholder2 = "name@company.com"
@@ -14921,7 +14921,7 @@ processorDeferred = "Invite sent, but Processor access couldn't be granted yet -
 processorDesc = "The governance surface, run pipelines, agents, and the API."
 role = "Role"
 send2 = "Send invite"
-subtitle2 = "They'll get an email to join your NordPDF workspace."
+subtitle2 = "They'll get an email to join your ViddePDF workspace."
 team = "Team"
 title = "Invite people"
 username = "Username"
@@ -15065,7 +15065,7 @@ downloads = "Downloads"
 entryLabel = "Signature Summary"
 filesEvaluated_one = "{{count}} file evaluated"
 filesEvaluated_other = "{{count}} files evaluated"
-footer = "Validated via NordPDF"
+footer = "Validated via ViddePDF"
 generatedAt = "Generated"
 noPdf = "PDF report will be available after a successful validation."
 page = "Page"
@@ -15281,7 +15281,7 @@ text = "Text"
 addFile = "Add file"
 count_one = "{{count}} file in this portfolio"
 count_other = "{{count}} files in this portfolio"
-import = "Import into NordPDF"
+import = "Import into ViddePDF"
 importFailed = "This file could not be added to your workspace."
 memberUnavailable = "This file could not be read from the portfolio."
 preview = "Preview"
@@ -15618,7 +15618,7 @@ calibrate = "Calibrate"
 general = "General"
 scaleRequired = "Select or calibrate the scale before exporting to Excel."
 noExport = "No measurements to export."
-creator = "NordPDF Measurements"
+creator = "ViddePDF Measurements"
 uncalibrated = "Uncalibrated"
 group = "Group"
 reportTitle = "QUANTITY TAKEOFF"
@@ -15686,7 +15686,7 @@ measurementResults = "Measurement results"
 noneYet = "No measurements yet"
 
 [nordUpdate]
-title = "New version of NordPDF"
+title = "New version of ViddePDF"
 downloading = "Downloading…"
 installing = "Installing…"
 ready = "Ready – restart to finish"

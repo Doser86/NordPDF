@@ -14,7 +14,7 @@ import type {
   DocsNavSection,
 } from "@editor/docs/manifest/transform";
 
-// NordPDF: own help pages in Norwegian and English (hjelp/, built by scripts/lag-hjelp.py)
+// ViddePDF: own help pages in Norwegian and English (hjelp/, built by scripts/lag-hjelp.py)
 const manifests = {
   en: JSON.parse(manifestEnRaw) as DocsManifest,
   nb: JSON.parse(manifestNbRaw) as DocsManifest,

@@ -3,7 +3,7 @@ import * as path from "path";
 import * as fs from "fs";
 
 /**
- * Seed test for NordPDF E2E tests.
+ * Seed test for ViddePDF E2E tests.
  * This file is copied into generated tests by the Playwright Test Agents.
  * It provides the baseline environment: navigates to the app and verifies it loaded.
  */
@@ -62,9 +62,9 @@ export const TEST_FILES = {
   corrupted: resolveFixturePath("corrupted.pdf"),
 } as const;
 
-test.describe("NordPDF seed", () => {
+test.describe("ViddePDF seed", () => {
   test("seed - app loads", async ({ page }) => {
-    // Navigate to the NordPDF frontend
+    // Navigate to the ViddePDF frontend
     await page.goto("/editor");
 
     // The app may redirect to /login if authentication is enabled.
@@ -72,12 +72,12 @@ test.describe("NordPDF seed", () => {
     await expect(
       page
         .locator(
-          '.h-screen, .mobile-layout, [data-testid="dashboard"], img[alt*="NordPDF"]',
+          '.h-screen, .mobile-layout, [data-testid="dashboard"], img[alt*="ViddePDF"]',
         )
         .first(),
     ).toBeVisible({ timeout: 15000 });
 
-    // Verify the title contains NordPDF
-    await expect(page).toHaveTitle(/NordPDF/i);
+    // Verify the title contains ViddePDF
+    await expect(page).toHaveTitle(/ViddePDF/i);
   });
 });

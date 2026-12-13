@@ -16,4 +16,4 @@ Nye mål legges i gruppen som er valgt under **Active group for new measurements
 
 Velg hva som skal med under **Excel export**, og trykk **Download Excel (.xlsx)**. Med «All groups» får hver gruppe sitt eget ark.
 
-Målene lagres i PDF-filen når du laster den ned, og er der igjen neste gang den åpnes i NordPDF.
+Målene lagres i PDF-filen når du laster den ned, og er der igjen neste gang den åpnes i ViddePDF.

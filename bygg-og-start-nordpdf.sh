@@ -1,5 +1,5 @@
 #!/bin/bash
-# NordPDF – bygger og starter NordPDF på denne PC-en (Zorin/Ubuntu, x86_64).
+# ViddePDF – bygger og starter ViddePDF på denne PC-en (Zorin/Ubuntu, x86_64).
 # Alt havner i denne mappen: Java 25 lastes ned hit (./jdk), ingenting installeres i systemet og ingenting slettes.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -19,22 +19,22 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version 2>&1 | head -1
 
 VERSJON="$(cat "$DIR/NORDPDF_VERSJON" 2>/dev/null || echo 1)"
-if [ -f "$DIR/NordPDF.jar" ] && [ "$(cat "$DIR/.bygget_versjon" 2>/dev/null || echo 1)" != "$VERSJON" ]; then
-  mv "$DIR/NordPDF.jar" "$DIR/NordPDF.jar.forrige"   # ny versjon pakket ut – bygges på nytt, forrige jar beholdes
+if [ -f "$DIR/ViddePDF.jar" ] && [ "$(cat "$DIR/.bygget_versjon" 2>/dev/null || echo 1)" != "$VERSJON" ]; then
+  mv "$DIR/ViddePDF.jar" "$DIR/ViddePDF.jar.forrige"   # ny versjon pakket ut – bygges på nytt, forrige jar beholdes
 fi
-if [ ! -f "$DIR/NordPDF.jar" ]; then
-  echo "== Bygger NordPDF (første gang tar det 5–15 minutter) …"
+if [ ! -f "$DIR/ViddePDF.jar" ]; then
+  echo "== Bygger ViddePDF (første gang tar det 5–15 minutter) …"
   ./gradlew --no-daemon :nordpdf:bootJar \
     -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false \
     -Dorg.gradle.java.installations.paths="$JAVA_HOME" -Dorg.gradle.java.installations.auto-download=false
   JAR=$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)
-  cp "$JAR" "$DIR/NordPDF.jar"
-  echo "== Ferdig bygget: $DIR/NordPDF.jar"
+  cp "$JAR" "$DIR/ViddePDF.jar"
+  echo "== Ferdig bygget: $DIR/ViddePDF.jar"
   echo "$VERSJON" > "$DIR/.bygget_versjon"
 fi
 
 mkdir -p "$DIR/data"
 cd "$DIR/data"
-echo "== Starter NordPDF på http://localhost:$PORT  (Ctrl+C stopper)"
+echo "== Starter ViddePDF på http://localhost:$PORT  (Ctrl+C stopper)"
 ( sleep 25; xdg-open "http://localhost:$PORT" >/dev/null 2>&1 || true ) &
-exec java -jar "$DIR/NordPDF.jar" --server.port="$PORT"
+exec java -jar "$DIR/ViddePDF.jar" --server.port="$PORT"

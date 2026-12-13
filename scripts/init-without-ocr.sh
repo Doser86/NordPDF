@@ -1,5 +1,5 @@
 #!/bin/bash
-# This script initializes NordPDF without OCR features.
+# This script initializes ViddePDF without OCR features.
 set -euo pipefail
 
 log() {
@@ -613,7 +613,7 @@ case "${JAVA_TOOL_OPTIONS}" in
   *) export JAVA_TOOL_OPTIONS="-Djava.awt.headless=true ${JAVA_TOOL_OPTIONS}" ;;
 esac
 # The JVM echoes JAVA_TOOL_OPTIONS itself ("Picked up ..."), so only log what it cannot
-log "Running NordPDF ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
+log "Running ViddePDF ${VERSION_TAG:-<unset>}${DISABLE_ADDITIONAL_FEATURES:+ (DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES})}"
 
 # ---------- UMASK ----------
 # Set default permissions mask.
@@ -714,8 +714,8 @@ for private_dir in /tmp/nordpdf "$NORDPDF_FILE_STORE"; do
 done
 
 # ---------- Java ----------
-# Start NordPDF Java application.
-log "Starting NordPDF"
+# Start ViddePDF Java application.
+log "Starting ViddePDF"
 JAVA_CMD=(
   java
   -Dfile.encoding=UTF-8
@@ -885,10 +885,10 @@ if [ -n "$ENGINE_PID" ] && kill -0 "$ENGINE_PID" 2>/dev/null; then
   wait "$ENGINE_PID" 2>/dev/null || true
 fi
 case "$exit_code" in
-  0)   log "NordPDF exited normally." ;;
-  137) log "NordPDF was OOM-killed (exit 137). Check container memory limits." ;;
-  143) log "NordPDF terminated by SIGTERM (normal orchestrator shutdown)." ;;
-  *)   log "NordPDF exited with code ${exit_code}." ;;
+  0)   log "ViddePDF exited normally." ;;
+  137) log "ViddePDF was OOM-killed (exit 137). Check container memory limits." ;;
+  143) log "ViddePDF terminated by SIGTERM (normal orchestrator shutdown)." ;;
+  *)   log "ViddePDF exited with code ${exit_code}." ;;
 esac
 # Propagate exit code so orchestrators can detect crashes vs clean shutdowns
 exit "${exit_code}"

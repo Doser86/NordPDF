@@ -62,7 +62,7 @@ export function FilesToolbarBulkMenu({
             disabled={Boolean(saveToServerDisabledReason)}
             onClick={onSaveToServer}
           >
-            {t("filesPage.addToLibrary", "Add to NordPDF library…")}
+            {t("filesPage.addToLibrary", "Add to ViddePDF library…")}
           </Menu.Item>
         )}
         {onShowDetails && (

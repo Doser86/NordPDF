@@ -14,4 +14,4 @@ description: The file library, several files at once and downloading
 
 ## Privacy
 
-Files are processed locally on your computer. NordPDF does not send out any files, statistics or usage data.
+Files are processed locally on your computer. ViddePDF does not send out any files, statistics or usage data.

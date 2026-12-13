@@ -477,7 +477,7 @@ class ConvertPDFToPDFAGapTest {
                 invokeInstance(newController(), "sanitizeMetadata", document);
 
                 PDDocumentInformation result = document.getDocumentInformation();
-                assertThat(result.getProducer()).isEqualTo("NordPDF Sanitizer");
+                assertThat(result.getProducer()).isEqualTo("ViddePDF Sanitizer");
                 assertThat(result.getCustomMetadataValue("Custom")).isEqualTo("cleanvalue");
             }
         }
@@ -493,7 +493,7 @@ class ConvertPDFToPDFAGapTest {
                 invokeInstance(newController(), "sanitizeMetadata", document);
 
                 assertThat(document.getDocumentInformation().getProducer())
-                        .isEqualTo("NordPDF Sanitizer");
+                        .isEqualTo("ViddePDF Sanitizer");
             }
         }
 

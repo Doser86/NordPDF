@@ -158,7 +158,7 @@ export const CertificateSelector: React.FC<CertificateSelectorProps> = ({
               icon="user"
               title={t(
                 "certSign.collab.signRequest.usePersonalCert",
-                "NordPDF Sign · Personal",
+                "ViddePDF Sign · Personal",
               )}
               description={t(
                 "certSign.collab.signRequest.usePersonalCertDesc",
@@ -176,7 +176,7 @@ export const CertificateSelector: React.FC<CertificateSelectorProps> = ({
               icon="building-2"
               title={t(
                 "certSign.collab.signRequest.useServerCert",
-                "NordPDF Sign · Organization",
+                "ViddePDF Sign · Organization",
               )}
               description={t(
                 "certSign.collab.signRequest.useServerCertDesc",

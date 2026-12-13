@@ -1,8 +1,8 @@
 ---
-title: Velkommen til NordPDF
+title: Velkommen til ViddePDF
 description: Et gratis PDF-program som kjører på din egen maskin
 ---
-NordPDF er et gratis program for å lese, redigere, sette sammen, konvertere og måle i PDF-filer. Alt skjer på din egen maskin – filene dine sendes ikke noe sted.
+ViddePDF er et gratis program for å lese, redigere, sette sammen, konvertere og måle i PDF-filer. Alt skjer på din egen maskin – filene dine sendes ikke noe sted.
 
 ## Slik er programmet bygd opp
 

@@ -1339,7 +1339,7 @@ export const RulerOverlay = React.forwardRef<
   const areaShapes = [...areaRender.map(v => ({points: v.points as Point[], m: v.m, preview: false})), ...(previewScreen.length > 1 ? [{points: previewScreen, m: null, preview: true}] : [])];
   // Labels grow with zoom but never shrink below 10 px: zoomed out to fit a sheet, smaller text is unreadable.
   const textZoom = Math.max(1, zoom);
-  // NordPDF: the value runs along its segment, just outside the line, and is never upside down.
+  // ViddePDF: the value runs along its segment, just outside the line, and is never upside down.
   // Without "away" it sits above the line; with "away" (e.g. the centre of an area) on the far side from it.
   const segmentLabelPos = (p: { x: number; y: number }, q: { x: number; y: number }, fontSize: number, away?: { x: number; y: number }) => {
     const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;

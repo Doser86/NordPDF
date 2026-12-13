@@ -380,7 +380,7 @@ public class ConfigController {
             // Premium/Enterprise settings
             configData.put("premiumEnabled", Boolean.TRUE.equals(isRunningProOrHigher()));
 
-            // Whether this instance can link a NordPDF (SaaS) account at all. The account-link
+            // Whether this instance can link a ViddePDF (SaaS) account at all. The account-link
             // beans live in :proprietary and are @ConditionalOnProperty on this same key, so when
             // it is off they are absent and /api/v1/account-link/* returns 404. The frontend cannot
             // tell that 404 apart from "not linked yet", so it needs this told to it explicitly

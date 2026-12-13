@@ -18,7 +18,7 @@ type Options = {
   overlayRef: RefObject<RulerOverlayHandle | null>;
 };
 
-/** Persist per-document measurement groups without owning NordPDF's PDF viewer. */
+/** Persist per-document measurement groups without owning ViddePDF's PDF viewer. */
 export function useMeasurementGroups({
   documentName, stableId, legacyFileId, measurements, overlayRef,
 }: Options) {
@@ -45,7 +45,7 @@ export function useMeasurementGroups({
     const validGroups = Array.isArray(saved.groups)
       ? saved.groups.filter(g => g && typeof g.id === "string" && typeof g.name === "string" && /^#[0-9a-fA-F]{6}$/.test(g.color))
       : [];
-    // The default group's colour used to be NordPDF blue; follow the NordPDF accent unless the user picked another.
+    // The default group's colour used to be ViddePDF blue; follow the ViddePDF accent unless the user picked another.
     // The untouched default group is shown in the UI language rather than the stored English name.
     const migrated = validGroups.map(g => g.id !== "default" ? g : {
       ...g,

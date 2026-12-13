@@ -33,7 +33,7 @@ interface NordUpdateCardProps {
 const formatMb = (bytes: number) => `${Math.max(1, Math.round(bytes / 1_000_000))} MB`;
 
 /**
- * NordPDF's own update card: brand header with the logo and "old → new" version, the release notes
+ * ViddePDF's own update card: brand header with the logo and "old → new" version, the release notes
  * of every skipped version, and a footer that turns into a progress bar while the update downloads.
  */
 export function NordUpdateCard({
@@ -66,12 +66,12 @@ export function NordUpdateCard({
       padding={0}
       radius="md"
       classNames={{ content: "nord-update" }}
-      aria-label={t("nordUpdate.title", "New version of NordPDF")}
+      aria-label={t("nordUpdate.title", "New version of ViddePDF")}
     >
       <header className="nord-update__head">
         <Logo variant="iconOnly" iconHeight="3rem" />
         <div className="nord-update__head-text">
-          <h2 className="nord-update__title">{t("nordUpdate.title", "New version of NordPDF")}</h2>
+          <h2 className="nord-update__title">{t("nordUpdate.title", "New version of ViddePDF")}</h2>
           <div className="nord-update__versions">
             <span className="nord-update__version nord-update__version--old">{currentVersion}</span>
             <span className="nord-update__arrow" aria-hidden="true">→</span>
@@ -83,7 +83,7 @@ export function NordUpdateCard({
       <div className="nord-update__body">
         {notes.map((release) => (
           <section key={release.version} className="nord-update__release">
-            {notes.length > 1 && <h3 className="nord-update__release-title">NordPDF {release.version}</h3>}
+            {notes.length > 1 && <h3 className="nord-update__release-title">ViddePDF {release.version}</h3>}
             {release.sections.map((section, i) => (
               <div key={i} className="nord-update__section">
                 {section.title && <h4 className="nord-update__section-title">{section.title}</h4>}

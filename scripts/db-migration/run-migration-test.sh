@@ -2,13 +2,13 @@
 #
 # DB migration smoke test: for each H2 fixture under
 # app/proprietary/src/test/resources/db-migration-fixtures/, copy it into a
-# fresh working directory, boot the current NordPDF JAR against it, then
+# fresh working directory, boot the current ViddePDF JAR against it, then
 # POST /api/v1/auth/login with the fixture's admin credentials. A 200 means
 # Hibernate's ddl-auto=update migrated the legacy schema without breaking
 # existing data.
 #
 # Inputs:
-#   NORDPDF_JAR  - path to a pre-built NordPDF .jar (defaults to the
+#   NORDPDF_JAR  - path to a pre-built ViddePDF .jar (defaults to the
 #                   :nordpdf:bootJar output)
 #   JAVA_BIN      - override the Java executable used to launch the JAR
 #                   (defaults to MIGRATION_TEST_JAVA, JAVA_HOME, then PATH)
@@ -81,7 +81,7 @@ find_jar() {
         [[ -f "$NORDPDF_JAR" ]] || fail "NORDPDF_JAR='$NORDPDF_JAR' not found"
         candidate="$NORDPDF_JAR"
     else
-        candidate=$(find "$REPO_ROOT/app/core/build/libs" -maxdepth 1 -name 'NordPDF*.jar' -o -name 'nordpdf*.jar' 2>/dev/null \
+        candidate=$(find "$REPO_ROOT/app/core/build/libs" -maxdepth 1 -name 'ViddePDF*.jar' -o -name 'nordpdf*.jar' 2>/dev/null \
             | grep -vE '(-plain|-sources)\.jar$' | head -n 1 || true)
         [[ -n "$candidate" ]] || fail "No JAR under app/core/build/libs - run './gradlew :nordpdf:bootJar' first"
     fi

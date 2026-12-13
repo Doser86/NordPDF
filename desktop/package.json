@@ -1,10 +1,10 @@
 {
   "name": "nordpdf",
-  "productName": "NordPDF",
+  "productName": "ViddePDF",
   "version": "0.6.0",
-  "description": "NordPDF – gratis, privat PDF-verktøy med måling i tegninger",
-  "author": "NordPDF <nordpdf@mtn-reg.no>",
-  "homepage": "https://github.com/Doser86/NordPDF",
+  "description": "ViddePDF – gratis, privat PDF-verktøy med måling i tegninger",
+  "author": "ViddePDF <nordpdf@mtn-reg.no>",
+  "homepage": "https://github.com/Doser86/ViddePDF",
   "license": "MIT",
   "main": "main.js",
   "private": true,
@@ -17,9 +17,9 @@
   },
   "build": {
     "appId": "no.mtnreg.nordpdf",
-    "productName": "NordPDF",
-    "copyright": "Copyright © 2026 NordPDF (MIT)",
-    "artifactName": "NordPDF-${version}-${os}-${arch}.${ext}",
+    "productName": "ViddePDF",
+    "copyright": "Copyright © 2026 ViddePDF (MIT)",
+    "artifactName": "ViddePDF-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -38,8 +38,8 @@
         "to": "jre"
       },
       {
-        "from": "../desktop-bygg/NordPDF.jar",
-        "to": "NordPDF.jar"
+        "from": "../desktop-bygg/ViddePDF.jar",
+        "to": "ViddePDF.jar"
       },
       {
         "from": "../LICENSE",
@@ -51,7 +51,7 @@
       {
         "provider": "github",
         "owner": "Doser86",
-        "repo": "NordPDF",
+        "repo": "ViddePDF",
         "releaseType": "release"
       }
     ],
@@ -67,14 +67,14 @@
       "synopsis": "Gratis, privat PDF-verktøy med måling i tegninger",
       "desktop": {
         "entry": {
-          "Name": "NordPDF",
+          "Name": "ViddePDF",
           "GenericName": "PDF-verktøy",
           "Comment": "Gratis, privat PDF-verktøy med måling i tegninger",
-          "StartupWMClass": "NordPDF"
+          "StartupWMClass": "ViddePDF"
         }
       },
-      "maintainer": "NordPDF <nordpdf@mtn-reg.no>",
-      "vendor": "NordPDF"
+      "maintainer": "ViddePDF <nordpdf@mtn-reg.no>",
+      "vendor": "ViddePDF"
     },
     "deb": {
       "packageName": "nordpdf"
@@ -89,7 +89,7 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "NordPDF"
+      "shortcutName": "ViddePDF"
     },
     "mac": {
       "target": [

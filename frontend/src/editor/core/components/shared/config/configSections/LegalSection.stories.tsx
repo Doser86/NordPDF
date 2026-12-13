@@ -58,7 +58,7 @@ export const WithAnalyticsEnabled: Story = {
   ],
 };
 
-/** No legal documents configured — only Privacy Policy and Terms show, using the github.com/Doser86/NordPDF fallback links. */
+/** No legal documents configured — only Privacy Policy and Terms show, using the github.com/Doser86/ViddePDF fallback links. */
 export const MinimalLinks: Story = {
   decorators: [
     (StoryComponent) => (

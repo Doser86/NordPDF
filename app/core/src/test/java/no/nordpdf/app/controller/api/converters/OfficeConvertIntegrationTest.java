@@ -73,7 +73,7 @@ import stirling.software.officeconvert.pdfa.PdfToPdfA;
 import stirling.software.officeconvert.topdf.OfficeToPdf;
 
 class OfficeConvertIntegrationTest {
-    private static final String TEXT = "NordPDF conversion content";
+    private static final String TEXT = "ViddePDF conversion content";
     @TempDir Path dir;
     private final ApplicationProperties properties = new ApplicationProperties();
     private final EndpointConfiguration endpoints = mock(EndpointConfiguration.class);

@@ -23,7 +23,7 @@ const DesktopInstallBody = () => {
     <span>
       {t(
         "onboarding.desktopInstall.body",
-        "NordPDF works best as a desktop app. You can use it offline, access documents faster, and make edits locally on your computer.",
+        "ViddePDF works best as a desktop app. You can use it offline, access documents faster, and make edits locally on your computer.",
       )}
     </span>
   );

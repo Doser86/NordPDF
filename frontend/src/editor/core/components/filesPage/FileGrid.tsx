@@ -1128,7 +1128,7 @@ function FileActionsMenu({
                   : undefined
               }
             >
-              {t("filesPage.addToLibrary", "Add to NordPDF library…")}
+              {t("filesPage.addToLibrary", "Add to ViddePDF library…")}
             </Menu.Item>
           </Tooltip>
         )}

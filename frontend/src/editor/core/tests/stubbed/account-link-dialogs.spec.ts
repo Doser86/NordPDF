@@ -47,10 +47,10 @@ test.beforeEach(async ({ page, context }) => {
 });
 
 for (const [path, action] of [
-  ["/settings/account-link", "Connect your NordPDF account"],
-  ["/settings/billing", "Connect a NordPDF account"],
+  ["/settings/account-link", "Connect your ViddePDF account"],
+  ["/settings/billing", "Connect a ViddePDF account"],
   ["/settings/billing", "Switch on the Processor"],
-  ["/processor/pipelines", "Link NordPDF account"],
+  ["/processor/pipelines", "Link ViddePDF account"],
 ]) {
   test(`dismissing ${action} on ${path} leaves one usable connection action`, async ({
     page,
@@ -61,7 +61,7 @@ for (const [path, action] of [
     await expect(dialog).toHaveCount(1);
     await expect(
       dialog.getByRole("button", {
-        name: "Connect NordPDF account",
+        name: "Connect ViddePDF account",
         exact: true,
       }),
     ).toBeVisible();
@@ -101,7 +101,7 @@ for (const path of ["/settings/account-link", "/settings/billing"]) {
       page.getByRole("button", { name: "Try again", exact: true }),
     ).toHaveCount(0);
     await expect(
-      page.getByText("This server has no NordPDF account"),
+      page.getByText("This server has no ViddePDF account"),
     ).toHaveCount(0);
   });
 }
@@ -109,7 +109,7 @@ for (const path of ["/settings/account-link", "/settings/billing"]) {
 test("the Enterprise address forwards to the hosted Enterprise page, without asking to connect", async ({
   page,
 }) => {
-  // Stands in for github.com/Doser86/NordPDF, so the forward is checked without loading the live site.
+  // Stands in for github.com/Doser86/ViddePDF, so the forward is checked without loading the live site.
   let forwardedTo: string | null = null;
   await page.route(/^https:\/\/[^/]*nordpdf\.com\//, (route) => {
     forwardedTo = route.request().url();
@@ -157,10 +157,10 @@ test("late exhausted-credit responses do not reopen a dismissed dialog", async (
   await page.reload();
   await repeatedFailure;
   await expect(
-    page.getByRole("button", { name: "Link NordPDF account" }),
+    page.getByRole("button", { name: "Link ViddePDF account" }),
   ).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "Link NordPDF account" }).click();
+  await page.getByRole("button", { name: "Link ViddePDF account" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(1);
 });
 
@@ -203,7 +203,7 @@ for (const role of ["ROLE_ADMIN", "ROLE_TEAM_LEAD", "ROLE_USER"]) {
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(
         page.getByRole("button", {
-          name: /^(Connect your NordPDF account|Connect a NordPDF account|Link NordPDF account|Sign in again)$/,
+          name: /^(Connect your ViddePDF account|Connect a ViddePDF account|Link ViddePDF account|Sign in again)$/,
         }),
       ).toHaveCount(0);
       await expect(
@@ -342,7 +342,7 @@ for (const connectionState of [
       ).toBeVisible();
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(
-        page.getByText("Connect your NordPDF account", { exact: true }),
+        page.getByText("Connect your ViddePDF account", { exact: true }),
       ).toHaveCount(0);
       await expect(
         page.getByText("Renew billing access", { exact: true }),

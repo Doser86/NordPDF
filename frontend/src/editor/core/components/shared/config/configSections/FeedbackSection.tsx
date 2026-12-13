@@ -18,7 +18,7 @@ export default function FeedbackSection() {
         <Text size="sm">
           {t(
             "settings.feedback.send.description",
-            "Report a problem or suggest an improvement to the NordPDF team.",
+            "Report a problem or suggest an improvement to the ViddePDF team.",
           )}
         </Text>
         <Button variant="secondary" size="sm" onClick={openFeedback}>

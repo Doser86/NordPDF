@@ -15,11 +15,11 @@ const filledData: PdfInfoReportData = {
       data: {
         Metadata: {
           Title: "Annual Report 2025",
-          Author: "NordPDF",
+          Author: "ViddePDF",
           Subject: "Financials",
           Keywords: "annual, report, finance",
-          Creator: "NordPDF",
-          Producer: "NordPDF",
+          Creator: "ViddePDF",
+          Producer: "ViddePDF",
           CreationDate: "2025-01-15T10:00:00Z",
           ModificationDate: "2025-02-01T08:30:00Z",
         },

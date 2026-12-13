@@ -1,6 +1,6 @@
 # Windows Code Signing Setup Guide
 
-This guide explains how to set up Windows code signing for NordPDF desktop application builds.
+This guide explains how to set up Windows code signing for ViddePDF desktop application builds.
 
 ## Overview
 
@@ -148,8 +148,8 @@ After downloading the built artifacts:
 
 **Windows (PowerShell):**
 ```powershell
-Get-AuthenticodeSignature "NordPDF-windows-x86_64.exe"
-Get-AuthenticodeSignature "NordPDF-windows-x86_64.msi"
+Get-AuthenticodeSignature "ViddePDF-windows-x86_64.exe"
+Get-AuthenticodeSignature "ViddePDF-windows-x86_64.msi"
 ```
 
 Look for:

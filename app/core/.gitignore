@@ -15,7 +15,7 @@ local.properties
 .project
 version.properties
 
-#### NordPDF Files ###
+#### ViddePDF Files ###
 pipeline/*
 customFiles/
 configs/

@@ -19,7 +19,7 @@ export function getFileOrigin(file: NordPDFFileStub): FileOrigin {
   return "local";
 }
 
-/** Local files without a known folder are hidden from NordPDF library but remain in Recents. */
+/** Local files without a known folder are hidden from ViddePDF library but remain in Recents. */
 export function isUnfiledLocalFile(
   file: NordPDFFileStub,
   foldersById: ReadonlyMap<FolderId, FolderRecord>,

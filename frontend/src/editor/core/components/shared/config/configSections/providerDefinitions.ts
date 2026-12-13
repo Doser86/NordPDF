@@ -44,7 +44,7 @@ export interface Provider {
   scope: string; // Summary of what this provider does
   businessTier?: boolean; // Enterprise only
   documentationUrl?: string; // Optional link to documentation
-  /** What an admin does outside NordPDF before the provider works, in order. */
+  /** What an admin does outside ViddePDF before the provider works, in order. */
   setupSteps?: string[];
   fields: ProviderField[];
 }
@@ -59,7 +59,7 @@ const useGoogleProvider = (): Provider => {
     type: "oauth2",
     scope: t("provider.oauth2.google.scope", "Sign-in authentication"),
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "clientId",
@@ -117,7 +117,7 @@ const useGitHubProvider = (): Provider => {
     type: "oauth2",
     scope: t("provider.oauth2.github.scope", "Sign-in authentication"),
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "clientId",
@@ -175,7 +175,7 @@ const useKeycloakProvider = (): Provider => {
     scope: t("provider.oauth2.keycloak.scope", "SSO"),
     businessTier: false,
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "issuer",
@@ -246,7 +246,7 @@ const useGenericOAuth2Provider = (): Provider => {
     scope: t("provider.oauth2.generic.scope", "SSO"),
     businessTier: false,
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "enabled",
@@ -363,7 +363,7 @@ const useSMTPProvider = (): Provider => {
     type: "oauth2",
     scope: t("provider.smtp.scope", "Email Notifications"),
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "enabled",
@@ -450,7 +450,7 @@ const useTelegramProvider = (): Provider => {
         ),
         description: t(
           "admin.settings.telegram.enabled.description",
-          "Allow users to interact with NordPDF through your configured Telegram bot.",
+          "Allow users to interact with ViddePDF through your configured Telegram bot.",
         ),
         defaultValue: false,
       },
@@ -692,7 +692,7 @@ const useSAML2Provider = (): Provider => {
     scope: t("provider.saml2.scope", "SSO (SAML)"),
     businessTier: true,
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "enabled",
@@ -840,7 +840,7 @@ const useGoogleDriveProvider = (): Provider => {
     type: "googledrive",
     scope: t("provider.googledrive.scope", "Files & pipelines"),
     documentationUrl:
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     fields: [
       {
         key: "enabled",
@@ -920,7 +920,7 @@ const useGoogleDriveProvider = (): Provider => {
         label: t("provider.googledrive.accountScope.label", "Drive access"),
         description: t(
           "provider.googledrive.accountScope.description",
-          "drive reaches every file (Google must verify a public app for it); drive.file only files people pick or NordPDF creates",
+          "drive reaches every file (Google must verify a public app for it); drive.file only files people pick or ViddePDF creates",
         ),
         placeholder: "drive",
         defaultValue: "drive",
@@ -1055,7 +1055,7 @@ const useMicrosoftProvider = (): Provider => {
         ),
         description: t(
           "provider.microsoft.allowEditorSaves.description",
-          "Turn off to keep edits in NordPDF: files opened from OneDrive then download instead, and the server refuses saves to OneDrive.",
+          "Turn off to keep edits in ViddePDF: files opened from OneDrive then download instead, and the server refuses saves to OneDrive.",
         ),
         defaultValue: true,
       },

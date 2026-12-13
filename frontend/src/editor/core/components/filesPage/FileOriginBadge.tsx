@@ -60,7 +60,7 @@ export function FileOriginBadge({
           style: styles.cloud,
           tooltip: t(
             "filesPage.origin.cloudHint",
-            "Stored on the NordPDF server",
+            "Stored on the ViddePDF server",
           ),
         };
       case "shared-with-me":

@@ -157,7 +157,7 @@ const PageFooter = ({
   return (
     <Group justify="space-between" align="center" mt="auto" pt="md">
       <Text size="xs" c="dimmed">
-        {t("validateSignature.report.footer", "Validated via NordPDF")}
+        {t("validateSignature.report.footer", "Validated via ViddePDF")}
       </Text>
       <Text size="xs" c="dimmed">
         {t("validateSignature.report.page", "Page")} {pageNumber} / {pageCount}

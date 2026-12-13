@@ -316,7 +316,7 @@ function prerenderOgPlugin(options: {
   canonicalOrigin: string;
 }): PluginOption {
   const { isSaas, precompress, canonicalOrigin } = options;
-  // NordPDF: one manifest for every flavour.
+  // ViddePDF: one manifest for every flavour.
   void isSaas;
   const manifestFile = "public/og-metadata.json";
   return {
@@ -529,7 +529,7 @@ export default defineConfig(async ({ mode, command }) => {
     flavor === "core" || flavor === "proprietary" || flavor === "saas"
       ? flavor
       : null;
-  // NordPDF: bare kjernen (MIT) finnes – alle bygg er core.
+  // ViddePDF: bare kjernen (MIT) finnes – alle bygg er core.
   void explicitMode; void flavorMode;
   const effectiveMode: BuildMode = "core";
 

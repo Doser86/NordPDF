@@ -12,7 +12,7 @@ cat > "$work/address.ps" <<'PS'
 << /PageSize [260 120] >> setpagedevice
 /Helvetica findfont 10 scalefont setfont
 0 0 0 setrgbcolor
-20 98 moveto (NordPDF Tools Ltd) show
+20 98 moveto (ViddePDF Tools Ltd) show
 20 84 moveto (12 Harbour Street) show
 20 70 moveto (Glasgow) show
 20 56 moveto (G1 4EE) show

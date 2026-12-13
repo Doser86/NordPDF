@@ -8,7 +8,7 @@ import lombok.experimental.UtilityClass;
 
 import stirling.software.officeconvert.topdf.OfficeToPdf;
 
-/** HTML to PDF in process through NordPDF Office Convert, with no network or file access. */
+/** HTML to PDF in process through ViddePDF Office Convert, with no network or file access. */
 @UtilityClass
 public class FileToPdf {
 

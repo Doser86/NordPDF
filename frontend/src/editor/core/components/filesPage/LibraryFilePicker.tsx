@@ -560,7 +560,7 @@ export function LibraryFilePicker({
         <div>
           <h2>
             {destination
-              ? t("filesPage.addToLibrary", "Add to NordPDF library…")
+              ? t("filesPage.addToLibrary", "Add to ViddePDF library…")
               : t("filePicker.title", "Add files")}
           </h2>
           <Text size="sm" c="dimmed">

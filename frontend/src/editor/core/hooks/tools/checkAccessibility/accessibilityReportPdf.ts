@@ -607,7 +607,7 @@ export async function createAccessibilityReportPdf(
     layout: LAYOUT,
     regular: await doc.embedFont(StandardFonts.Helvetica),
     bold: await doc.embedFont(StandardFonts.HelveticaBold),
-    footerText: t("checkAccessibility.pdf.footer", "Checked with NordPDF"),
+    footerText: t("checkAccessibility.pdf.footer", "Checked with ViddePDF"),
     pageLabel: (n) => t("checkAccessibility.pdf.page", "Page {{n}}", { n }),
   });
 

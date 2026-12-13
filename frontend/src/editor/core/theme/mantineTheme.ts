@@ -192,7 +192,7 @@ export const appCssVariablesResolver: CSSVariablesResolver = () => ({
 });
 
 export const mantineTheme = createTheme({
-  // NordPDF: IBM Plex og skarpe hjørner
+  // ViddePDF: IBM Plex og skarpe hjørner
   fontFamily: '"Inter Variable", "Inter", "Cantarell", -apple-system, "Segoe UI", system-ui, sans-serif',
   fontFamilyMonospace: '"IBM Plex Mono", Menlo, Consolas, monospace',
   headings: { fontFamily: '"Inter Variable", "Inter", "Cantarell", -apple-system, "Segoe UI", system-ui, sans-serif' },

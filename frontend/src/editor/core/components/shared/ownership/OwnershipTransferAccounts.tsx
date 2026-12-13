@@ -44,7 +44,7 @@ export function OwnershipTransferAccounts({
                 className="ownership-flow__account-label"
                 htmlFor="ownership-cloud-email"
               >
-                {t("ownership.cloudAccount", "NordPDF account")}
+                {t("ownership.cloudAccount", "ViddePDF account")}
               </label>
               {canSelectCloud && !partial ? (
                 <Combobox

@@ -657,7 +657,7 @@ export default function SuperSearch({
           placeholder={
             isMobile
               ? t("superSearch.placeholderShort", "Search")
-              : t("superSearch.placeholder", "Search NordPDF")
+              : t("superSearch.placeholder", "Search ViddePDF")
           }
           icon={<Icon name="search" size="1.1rem" />}
           autoComplete="off"

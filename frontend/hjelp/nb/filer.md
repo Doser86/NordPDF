@@ -14,4 +14,4 @@ description: Filbiblioteket, flere filer samtidig og nedlasting
 
 ## Personvern
 
-Filene behandles lokalt på maskinen din. NordPDF sender ingen filer, statistikk eller bruksdata ut.
+Filene behandles lokalt på maskinen din. ViddePDF sender ingen filer, statistikk eller bruksdata ut.

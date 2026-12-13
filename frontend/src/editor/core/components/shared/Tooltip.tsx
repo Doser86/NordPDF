@@ -75,7 +75,7 @@ function TooltipHeader({
         {header.logo || (
           <img
             src={tooltipLogo}
-            alt="NordPDF"
+            alt="ViddePDF"
             style={{ width: "1.4rem", height: "1.4rem", display: "block" }}
           />
         )}

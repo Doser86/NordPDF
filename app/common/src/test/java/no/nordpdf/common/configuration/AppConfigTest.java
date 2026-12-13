@@ -52,7 +52,7 @@ class AppConfigTest {
         @Test
         @DisplayName("constant beans return fixed values")
         void constants() {
-            assertThat(appConfig.appName()).isEqualTo("NordPDF");
+            assertThat(appConfig.appName()).isEqualTo("ViddePDF");
             assertThat(appConfig.homeText()).isEqualTo("null");
             assertThat(appConfig.contextPath("/ctx")).isEqualTo("/ctx");
         }
@@ -66,7 +66,7 @@ class AppConfigTest {
         @Test
         @DisplayName("NordPDFLabel embeds version")
         void nordpdfLabel() {
-            assertThat(appConfig.nordpdfPDFLabel()).startsWith("NordPDF v");
+            assertThat(appConfig.nordpdfPDFLabel()).startsWith("ViddePDF v");
         }
     }
 
@@ -102,9 +102,9 @@ class AppConfigTest {
         }
 
         @Test
-        @DisplayName("navBarText falls back to NordPDF when unset")
+        @DisplayName("navBarText falls back to ViddePDF when unset")
         void navBarTextFallback() {
-            assertThat(appConfig.navBarText()).isEqualTo("NordPDF");
+            assertThat(appConfig.navBarText()).isEqualTo("ViddePDF");
         }
 
         @Test

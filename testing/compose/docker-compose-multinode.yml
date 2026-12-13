@@ -1,4 +1,4 @@
-# Multi-node NordPDF processor test stack: shared Postgres/Silo/Valkey behind an nginx LB fronting N app nodes, with enterprise features unlocked via a local test licence key.
+# Multi-node ViddePDF processor test stack: shared Postgres/Silo/Valkey behind an nginx LB fronting N app nodes, with enterprise features unlocked via a local test licence key.
 # Bring up: ./start-multinode-test.sh [--valkey sentinel|cluster] (standalone by default). Every topology keeps container 'multinode-valkey', so docker-exec steps still work.
 
 x-nordpdf-node: &nordpdf-node
@@ -104,8 +104,8 @@ x-nordpdf-node: &nordpdf-node
     METRICS_ENABLED: "true"
     SYSTEM_DEFAULTLOCALE: "en-US"
     SYSTEM_MAXFILESIZE: "100"
-    UI_APPNAME: "NordPDF Multi-Node"
-    UI_APPNAMENAVBAR: "NordPDF Multi-Node"
+    UI_APPNAME: "ViddePDF Multi-Node"
+    UI_APPNAMENAVBAR: "ViddePDF Multi-Node"
   networks:
     - nordpdf-multinode
 

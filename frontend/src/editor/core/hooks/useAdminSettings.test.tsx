@@ -32,7 +32,7 @@ function makeWrapper() {
 describe("useAdminSettings", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockFetch.mockResolvedValue({ appName: "NordPDF" });
+    mockFetch.mockResolvedValue({ appName: "ViddePDF" });
     mockPutSection.mockResolvedValue(undefined);
     mockPutSettings.mockResolvedValue(undefined);
   });
@@ -45,7 +45,7 @@ describe("useAdminSettings", () => {
 
     expect(result.current.loading).toBe(true);
     await waitFor(() => expect(result.current.loading).toBe(false));
-    expect(result.current.settings).toEqual({ appName: "NordPDF" });
+    expect(result.current.settings).toEqual({ appName: "ViddePDF" });
     expect(mockFetch).toHaveBeenCalledWith("general");
   });
 
@@ -125,7 +125,7 @@ describe("useAdminSettings", () => {
   });
 
   it("sends only changed fields", async () => {
-    mockFetch.mockResolvedValue({ appName: "NordPDF", theme: "dark" });
+    mockFetch.mockResolvedValue({ appName: "ViddePDF", theme: "dark" });
     const { result } = renderHook(
       () =>
         useAdminSettings<{ appName: string; theme: string }>({
@@ -162,7 +162,7 @@ describe("useAdminSettings", () => {
   });
 
   it("refetches after a save so the _pending block is current", async () => {
-    mockFetch.mockResolvedValue({ appName: "NordPDF" });
+    mockFetch.mockResolvedValue({ appName: "ViddePDF" });
     const { result } = renderHook(
       () => useAdminSettings<{ appName: string }>({ sectionName: "general" }),
       {
@@ -173,7 +173,7 @@ describe("useAdminSettings", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
     mockFetch.mockResolvedValue({
-      appName: "NordPDF",
+      appName: "ViddePDF",
       _pending: { appName: "Renamed" },
     });
     act(() => {
@@ -189,7 +189,7 @@ describe("useAdminSettings", () => {
 
   it("surfaces pending values in the draft and flags the field", async () => {
     mockFetch.mockResolvedValue({
-      appName: "NordPDF",
+      appName: "ViddePDF",
       _pending: { appName: "Queued" },
     });
     const { result } = renderHook(

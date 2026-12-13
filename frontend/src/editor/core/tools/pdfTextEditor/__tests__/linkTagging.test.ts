@@ -42,7 +42,7 @@ import {
   type FixtureObject,
 } from "@editor/tools/pdfTextEditor/__tests__/pdfFixtures";
 
-const LINE = "Visit github.com/Doser86/NordPDF today.";
+const LINE = "Visit github.com/Doser86/ViddePDF today.";
 // In 12 pt Helvetica from x 72, "Visit " is 26.0 pt wide and the address
 // 77.4 pt, so this covers the address and neither space beside it.
 const ADDRESS_RECT = "[97 696 176 710]";
@@ -51,7 +51,7 @@ const LINK = 20;
 function linkAnnotation(extra = ""): FixtureObject {
   return {
     num: LINK,
-    body: `<< /Type /Annot /Subtype /Link /Rect ${ADDRESS_RECT} /Border [0 0 0] /A << /S /URI /URI (https://github.com/Doser86/NordPDF) >>${extra} >>`,
+    body: `<< /Type /Annot /Subtype /Link /Rect ${ADDRESS_RECT} /Border [0 0 0] /A << /S /URI /URI (https://github.com/Doser86/ViddePDF) >>${extra} >>`,
   };
 }
 
@@ -97,7 +97,7 @@ function taggedPdf({
 } = {}): Uint8Array {
   const content = linkElement
     ? "/P <</MCID 0>> BDC BT /F1 12 Tf 72 700 Td (Visit ) Tj ET EMC\n" +
-      "/Link <</MCID 1>> BDC BT /F1 12 Tf 98.004 700 Td (github.com/Doser86/NordPDF) Tj ET EMC\n" +
+      "/Link <</MCID 1>> BDC BT /F1 12 Tf 98.004 700 Td (github.com/Doser86/ViddePDF) Tj ET EMC\n" +
       "/P <</MCID 2>> BDC BT /F1 12 Tf 175.356 700 Td ( today.) Tj ET EMC\n"
     : `/P <</MCID 0>> BDC BT /F1 12 Tf 72 700 Td (${LINE}) Tj ET EMC\n`;
   const slots = linkElement ? "[9 0 R 10 0 R 9 0 R]" : "[9 0 R]";
@@ -262,7 +262,7 @@ describe("reading link annotations", () => {
     const [link] = doc.structure(0).links();
     const text = linkTexts(doc, 0, [link]).get(LINK)!;
     const run = doc.page(0).findRun(text.runId)!;
-    expect(run.text.slice(text.start, text.end)).toBe("github.com/Doser86/NordPDF");
+    expect(run.text.slice(text.start, text.end)).toBe("github.com/Doser86/ViddePDF");
   });
 });
 
@@ -285,24 +285,24 @@ describe("tagging links", () => {
     const link = kidNamed(pdf, paragraph, "Link");
     expect(kidsOf(pdf, link)).toEqual([expect.any(String), `OBJR ${LINK}`]);
     expect(holder(pdf)).toBe(link);
-    expect(contents(pdf)).toBe("github.com/Doser86/NordPDF");
+    expect(contents(pdf)).toBe("github.com/Doser86/ViddePDF");
     expect(pdf.dictName(pdf.objectBody(3)!, "Tabs")).toBe("S");
 
     const reopened = await open(bytes);
     expect(reopened.structure(0).linkHeld(LINK)).toBe(true);
-    expect(reopened.structure(0).linkContents(LINK)).toBe("github.com/Doser86/NordPDF");
+    expect(reopened.structure(0).linkContents(LINK)).toBe("github.com/Doser86/ViddePDF");
   });
 
   test("keeps the description a link already has", async () => {
     const doc = await open(
-      untaggedPdf(linkAnnotation(" /Contents (NordPDF home)")),
+      untaggedPdf(linkAnnotation(" /Contents (ViddePDF home)")),
     );
     new HistoryStack().execute(
       new TagPageContentCommand({ pageIndex: 0 }),
       doc,
     );
     const pdf = await saved(doc);
-    expect(contents(pdf)).toBe("NordPDF home");
+    expect(contents(pdf)).toBe("ViddePDF home");
     expect(holder(pdf)).not.toBeNull();
   });
 
@@ -316,7 +316,7 @@ describe("tagging links", () => {
     expect(doc.annotationEdits()).toEqual([
       expect.objectContaining({
         annotation: LINK,
-        contents: "github.com/Doser86/NordPDF",
+        contents: "github.com/Doser86/ViddePDF",
       }),
     ]);
     expect(holder(await saved(doc))).not.toBeNull();
@@ -367,7 +367,7 @@ describe("tagging links", () => {
 
     const pdf = await saved(doc);
     expect(holder(pdf)).toBeNull();
-    expect(contents(pdf)).toBe("github.com/Doser86/NordPDF");
+    expect(contents(pdf)).toBe("github.com/Doser86/ViddePDF");
   });
 
   test("leaves a link the file already gives an element alone", async () => {
@@ -404,7 +404,7 @@ describe("describing links", () => {
     );
     expect(linkTag(doc)?.link).toEqual({
       annotations: [LINK],
-      description: "github.com/Doser86/NordPDF",
+      description: "github.com/Doser86/ViddePDF",
       editable: true,
     });
   });
@@ -420,13 +420,13 @@ describe("describing links", () => {
       new SetLinkContentsCommand({
         pageIndex: 0,
         annotations: [LINK],
-        contents: "NordPDF home page",
+        contents: "ViddePDF home page",
       }),
       doc,
     );
-    expect(contents(await saved(doc))).toBe("NordPDF home page");
+    expect(contents(await saved(doc))).toBe("ViddePDF home page");
     history.undo(doc);
-    expect(linkTag(doc)?.link?.description).toBe("github.com/Doser86/NordPDF");
+    expect(linkTag(doc)?.link?.description).toBe("github.com/Doser86/ViddePDF");
   });
 
   test("describes a link the file already gives an element without moving it", async () => {
@@ -466,7 +466,7 @@ describe("describing links", () => {
     const [link] = undescribedLinks(doc, 0, run.id);
     expect(link).toMatchObject({
       annotation: LINK,
-      contents: "github.com/Doser86/NordPDF",
+      contents: "github.com/Doser86/ViddePDF",
     });
     expect(undescribedLinks(doc, 0, "another run")).toEqual([]);
     new HistoryStack().execute(
@@ -478,7 +478,7 @@ describe("describing links", () => {
       doc,
     );
     expect(undescribedLinks(doc, 0)).toEqual([]);
-    expect(contents(await saved(doc))).toBe("github.com/Doser86/NordPDF");
+    expect(contents(await saved(doc))).toBe("github.com/Doser86/ViddePDF");
   });
 
   test("lists no undescribed link where the link is untagged or described", async () => {

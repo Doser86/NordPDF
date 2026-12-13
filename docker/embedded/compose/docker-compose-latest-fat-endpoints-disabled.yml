@@ -1,8 +1,8 @@
 
 services:
   nordpdf:
-    container_name: NordPDF-Fat-Disable-Endpoints
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:fat
+    container_name: ViddePDF-Fat-Disable-Endpoints
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:fat
     build:
       context: ../../../
       dockerfile: docker/embedded/Dockerfile.fat
@@ -31,9 +31,9 @@ services:
       PGID: 1002
       UMASK: "022"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Demo site for NordPDF Latest-fat with  all Endpoints Disabled
-      UI_APPNAMENAVBAR: NordPDF Latest-fat
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF Latest-fat with  all Endpoints Disabled
+      UI_APPNAMENAVBAR: ViddePDF Latest-fat
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

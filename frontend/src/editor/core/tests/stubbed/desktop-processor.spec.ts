@@ -164,16 +164,16 @@ test("opens the Processor as a page of the desktop app", async ({ page }) => {
   expect(sidebar?.height).toBeGreaterThan(page.viewportSize()!.height - 60);
 });
 
-test("opens the Processor on NordPDF Cloud", async ({ page }) => {
+test("opens the Processor on ViddePDF Cloud", async ({ page }) => {
   // Context routes yield to the page stubs, so this only catches what they leave:
-  // nothing reaches a real NordPDF host.
+  // nothing reaches a real ViddePDF host.
   await page
     .context()
     .route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
   await installTauri(page, {
     connection: {
       mode: "saas",
-      server_config: { url: "https://github.com/Doser86/NordPDF" },
+      server_config: { url: "https://github.com/Doser86/ViddePDF" },
       lock_connection_mode: false,
     },
     commands: {

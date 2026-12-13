@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# NordPDF Dockerfile - Ultra-lite version with embedded frontend
+# ViddePDF Dockerfile - Ultra-lite version with embedded frontend
 # Single JAR contains both frontend and backend with minimal dependencies
 
 # Stage 1: Build application with embedded frontend
@@ -72,15 +72,15 @@ ENV DEBIAN_FRONTEND=noninteractive \
 ARG VERSION_TAG
 
 # Labels
-LABEL org.opencontainers.image.title="NordPDF Ultra-Lite" \
-      org.opencontainers.image.description="NordPDF with embedded frontend - Ultra-lite version with minimal dependencies" \
-      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
+LABEL org.opencontainers.image.title="ViddePDF Ultra-Lite" \
+      org.opencontainers.image.description="ViddePDF with embedded frontend - Ultra-lite version with minimal dependencies" \
+      org.opencontainers.image.source="https://github.com/Doser86/ViddePDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="NordPDF" \
-      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
-      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
-      maintainer="NordPDF" \
-      org.opencontainers.image.authors="NordPDF" \
+      org.opencontainers.image.vendor="ViddePDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/ViddePDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/ViddePDF" \
+      maintainer="ViddePDF" \
+      org.opencontainers.image.authors="ViddePDF" \
       org.opencontainers.image.version="${VERSION_TAG}" \
       org.opencontainers.image.keywords="PDF, manipulation, ultra-lite, API, Spring Boot, React"
 

@@ -1,9 +1,9 @@
-# Example Docker Compose for Unified NordPDF Container
+# Example Docker Compose for Unified ViddePDF Container
 # MODE=FRONTEND: Frontend only, connects to separate backend
 
 services:
   nordpdf-backend:
-    container_name: NordPDF-Backend
+    container_name: ViddePDF-Backend
     build:
       context: ../..
       dockerfile: docker/Dockerfile.unified
@@ -34,7 +34,7 @@ services:
           memory: 4G
 
   nordpdf-frontend:
-    container_name: NordPDF-Frontend
+    container_name: ViddePDF-Frontend
     build:
       context: ../..
       dockerfile: docker/Dockerfile.unified

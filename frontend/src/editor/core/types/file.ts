@@ -101,7 +101,7 @@ export interface CloudOrigin {
   name: string;
   eTag: string | null;
   webUrl: string | null;
-  /** NordPDF created this item (a copy or a folder save), so Save may update it. */
+  /** ViddePDF created this item (a copy or a folder save), so Save may update it. */
   nordpdfCopy?: boolean;
   /** The file version last read from or saved to OneDrive. */
   savedFileId?: string;

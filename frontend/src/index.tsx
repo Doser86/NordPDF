@@ -10,7 +10,7 @@ import "@mantine/core/styles.css";
 import "@mantine/dates/styles.css";
 import "../vite-env.d.ts"; // oxlint-disable-line no-restricted-imports -- Outside app paths
 import "@editor/styles/index.css"; // Import global styles
-// NordPDF: skrift og «Teknisk tegning»-tema
+// ViddePDF: skrift og «Teknisk tegning»-tema
 import "@fontsource-variable/inter/index.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";

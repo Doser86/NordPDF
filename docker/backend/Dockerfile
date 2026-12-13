@@ -1,4 +1,4 @@
-# NordPDF backend-only image — JAR built with -PbuildWithFrontend=false, UI ships separately.
+# ViddePDF backend-only image — JAR built with -PbuildWithFrontend=false, UI ships separately.
 
 ARG BASE_VERSION=1.2.0@sha256:2e97e233a716a4f32acb14c6af93999d6d9735a4e4b711338a24c8574a8c409f
 ARG BASE_IMAGE=doser86/nordpdf-base:${BASE_VERSION}
@@ -124,15 +124,15 @@ ENV VERSION_TAG=$VERSION_TAG \
     SAL_TMP=/tmp/nordpdf/libre
 
 # Metadata labels
-LABEL org.opencontainers.image.title="NordPDF Backend" \
+LABEL org.opencontainers.image.title="ViddePDF Backend" \
       org.opencontainers.image.description="Backend-only version (no embedded UI) with Tesseract, OCRmyPDF" \
-      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
+      org.opencontainers.image.source="https://github.com/Doser86/ViddePDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="NordPDF" \
-      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
-      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
-      maintainer="NordPDF" \
-      org.opencontainers.image.authors="NordPDF" \
+      org.opencontainers.image.vendor="ViddePDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/ViddePDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/ViddePDF" \
+      maintainer="ViddePDF" \
+      org.opencontainers.image.authors="ViddePDF" \
       org.opencontainers.image.version="${VERSION_TAG}" \
       org.opencontainers.image.keywords="PDF, manipulation, backend, API, Spring Boot"
 

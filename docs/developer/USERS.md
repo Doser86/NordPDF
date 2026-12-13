@@ -1,10 +1,10 @@
-# Who is using NordPDF?
+# Who is using ViddePDF?
 
-Understanding the diverse applications of NordPDF can be an invaluable resource for collaboration and learning. This page provides a directory of users and use cases. If you are using NordPDF, consider sharing your experiences to help others and foster a community of best practices.
+Understanding the diverse applications of ViddePDF can be an invaluable resource for collaboration and learning. This page provides a directory of users and use cases. If you are using ViddePDF, consider sharing your experiences to help others and foster a community of best practices.
 
 ## Adding Yourself as a User
 
-If you're using NordPDF or have integrated it into your platform or workflow, please consider contributing to this list by describing your use case. You can do this by opening a pull request to this file and adding your details in the format below:
+If you're using ViddePDF or have integrated it into your platform or workflow, please consider contributing to this list by describing your use case. You can do this by opening a pull request to this file and adding your details in the format below:
 
 - **N**: Name of the organization or individual.
 - **D**: A brief description of your usage.
@@ -16,7 +16,7 @@ Example entry:
 
 ```
 * N: Example Corp
-  D: Using NordPDF for automated document processing in our SaaS platform focusing on compression.
+  D: Using ViddePDF for automated document processing in our SaaS platform focusing on compression.
   U: OCR, merging PDFs, metadata editing, encryption, compression.
   L: https://example.com/nordpdf
   Q: @example-user on Discord/email
@@ -27,7 +27,7 @@ Example entry:
 ## Requirements for Listing
 
 - You must represent the entity you're listing and ensure the details are accurate.
-- Trial deployments are welcome if they represent a realistic evaluation of NordPDF in action.
+- Trial deployments are welcome if they represent a realistic evaluation of ViddePDF in action.
 - Community contributions, including home-lab setups or non-commercial uses, are encouraged.
 
 ---

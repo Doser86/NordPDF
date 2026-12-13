@@ -24,8 +24,8 @@ import {
 } from "@editor/hooks/useManifestUrl";
 
 const MODERN_MANIFEST: StaticManifest = {
-  short_name: "NordPDF",
-  name: "NordPDF",
+  short_name: "ViddePDF",
+  name: "ViddePDF",
   icons: [
     {
       src: "modern-logo/favicon.ico",

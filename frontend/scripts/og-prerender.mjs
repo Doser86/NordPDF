@@ -7,10 +7,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const SITE_NAME = "NordPDF";
+const SITE_NAME = "ViddePDF";
 const APP_SUFFIX = ` - ${SITE_NAME}`;
 // Public project home - a safe, verifiable sameAs signal for structured data.
-const GITHUB_URL = "https://github.com/Doser86/NordPDF";
+const GITHUB_URL = "https://github.com/Doser86/ViddePDF";
 const LOGO_PATH = "/modern-logo/logo512.png";
 
 export const escapeHtml = (value) =>
@@ -80,7 +80,7 @@ export function buildOgTags(entry, { ogBase = "", pageUrlPath = null } = {}) {
   const lines = [
     "<!-- og:start -->",
     '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="NordPDF" />',
+    '<meta property="og:site_name" content="ViddePDF" />',
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     pageUrl ? `<meta property="og:url" content="${pageUrl}" />` : null,

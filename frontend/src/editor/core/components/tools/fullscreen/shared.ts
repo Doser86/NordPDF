@@ -104,7 +104,7 @@ export const getDisabledLabel = (
   if (disabledReason === "selfHostedOffline") {
     return {
       key: "toolPanel.fullscreen.selfHostedOffline",
-      fallback: "Requires your NordPDF server (currently offline):",
+      fallback: "Requires your ViddePDF server (currently offline):",
     };
   }
   if (disabledReason === "missingDependency") {

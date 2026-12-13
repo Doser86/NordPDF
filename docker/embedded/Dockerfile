@@ -1,4 +1,4 @@
-# NordPDF - Full version (embedded frontend)
+# ViddePDF - Full version (embedded frontend)
 # Uses pre-built base image for fast builds
 
 ARG BASE_VERSION=1.2.0@sha256:2e97e233a716a4f32acb14c6af93999d6d9735a4e4b711338a24c8574a8c409f
@@ -60,9 +60,9 @@ ENV NORDPDF_FLAVOR=${NORDPDF_FLAVOR}
 # Include the processor (admin portal) in the bundled editor; false leaves it out.
 ARG BUILD_PORTAL=true
 
-# Which NordPDF account the portal connects to. Build-time because Vite inlines VITE_* into the
+# Which ViddePDF account the portal connects to. Build-time because Vite inlines VITE_* into the
 # bundle; there is no runtime override. Empty keeps the committed frontend .env defaults, which are
-# production NordPDF, so a stock image links with no build args. Overriding VITE_SAAS_API_URL
+# production ViddePDF, so a stock image links with no build args. Overriding VITE_SAAS_API_URL
 # also means setting NORDPDF_BILLING_ACCOUNT_LINK_SAAS_BASE_URL on the container, or the browser
 # and the server link against different SaaS. The publishable key is client-side by design, not a
 # secret. Pass the URL and the key from the same Supabase project or the browser accepts the pair
@@ -162,15 +162,15 @@ ENV VERSION_TAG=$VERSION_TAG \
     SAL_TMP=/tmp/nordpdf/libre
 
 # Metadata labels
-LABEL org.opencontainers.image.title="NordPDF" \
+LABEL org.opencontainers.image.title="ViddePDF" \
       org.opencontainers.image.description="Full version with Tesseract, OCRmyPDF" \
-      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
+      org.opencontainers.image.source="https://github.com/Doser86/ViddePDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="NordPDF" \
-      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
-      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
-      maintainer="NordPDF" \
-      org.opencontainers.image.authors="NordPDF" \
+      org.opencontainers.image.vendor="ViddePDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/ViddePDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/ViddePDF" \
+      maintainer="ViddePDF" \
+      org.opencontainers.image.authors="ViddePDF" \
       org.opencontainers.image.version="${VERSION_TAG}" \
       org.opencontainers.image.keywords="PDF, manipulation, API, Spring Boot, React"
 

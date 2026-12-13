@@ -25,9 +25,9 @@ services:
       ENDPOINTS_GROUPS_TO_REMOVE: "CLI"
       LANGS: "en_GB,en_US"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Ultra-lite version of NordPDF
-      UI_APPNAMENAVBAR: NordPDF Ultra-lite
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Ultra-lite version of ViddePDF
+      UI_APPNAMENAVBAR: ViddePDF Ultra-lite
       SYSTEM_MAXFILESIZE: "50"
     networks:
       - nordpdf-network

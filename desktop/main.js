@@ -1,4 +1,4 @@
-// NordPDF desktop shell: starts the bundled PDF engine (Java) on a free loopback port and shows it in a window.
+// ViddePDF desktop shell: starts the bundled PDF engine (Java) on a free loopback port and shows it in a window.
 // Everything runs locally; the only outbound calls are update checks against GitHub Releases (update dialog + oppdatering.js).
 const { app, BrowserWindow, shell, dialog, ipcMain } = require("electron");
 const { spawn } = require("child_process");
@@ -8,7 +8,15 @@ const net = require("net");
 const http = require("http");
 const { settOppOppdatering } = require("./oppdatering");
 
-app.setName("NordPDF");
+// Settings, measurement groups and the file library live in the userData folder. Installs from before the
+// rename keep running under the old internal name so that folder (and the keyring entry) stays the same.
+const gammelData = path.join(app.getPath("appData"), "NordPDF");
+if (fs.existsSync(gammelData)) {
+  app.setName("NordPDF");
+  app.setPath("userData", gammelData);
+} else {
+  app.setName("ViddePDF");
+}
 app.commandLine.appendSwitch("disable-component-update");
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -16,7 +24,7 @@ if (!app.requestSingleInstanceLock()) {
 
 const RES = process.resourcesPath;
 const JAVA = path.join(RES, "jre", "bin", process.platform === "win32" ? "java.exe" : "java");
-const JAR = path.join(RES, "NordPDF.jar");
+const JAR = path.join(RES, "ViddePDF.jar");
 const IKON = path.join(__dirname, "ikon.png");
 let motor = null;
 let vindu = null;
@@ -72,7 +80,7 @@ async function startMotor() {
   motor.on("exit", (kode) => {
     motor = null;
     if (!avslutter) {
-      dialog.showErrorBox("NordPDF", `PDF-motoren stoppet (kode ${kode}). Se ${path.join(data, "nordpdf.log")}`);
+      dialog.showErrorBox("ViddePDF", `PDF-motoren stoppet (kode ${kode}). Se ${path.join(data, "nordpdf.log")}`);
       app.quit();
     }
   });
@@ -105,7 +113,7 @@ function stoppMotor() {
   });
 }
 
-// PDFs handed over by the operating system (NordPDF as the default PDF app): file paths in the
+// PDFs handed over by the operating system (ViddePDF as the default PDF app): file paths in the
 // command line on Windows/Linux, the "open-file" event on macOS. Files that arrive before the
 // window is ready wait in ventende until the frontend asks for them (DesktopFileOpener).
 const ventende = [];
@@ -136,7 +144,7 @@ app.whenReady().then(async () => {
   splash.loadFile(path.join(__dirname, "splash.html"));
   const ok = await startMotor();
   if (!ok) {
-    if (!avslutter) dialog.showErrorBox("NordPDF", `PDF-motoren startet ikke. Se loggen i ${path.join(dataMappe(), "nordpdf.log")}`);
+    if (!avslutter) dialog.showErrorBox("ViddePDF", `PDF-motoren startet ikke. Se loggen i ${path.join(dataMappe(), "nordpdf.log")}`);
     await stoppMotor();
     app.quit();
     return;
@@ -147,7 +155,7 @@ app.whenReady().then(async () => {
     minWidth: 900,
     minHeight: 600,
     show: false,
-    title: "NordPDF",
+    title: "ViddePDF",
     backgroundColor: "#f8fafc",
     autoHideMenuBar: true,
     icon: IKON,

@@ -22,7 +22,7 @@ const perPage: PdfPerPageInfo = {
       ContentsCount: 1,
     },
     Images: [{ Name: "Im0", Width: 400, Height: 300, ColorSpace: "DeviceRGB" }],
-    Links: [{ URI: "https://github.com/Doser86/NordPDF" }],
+    Links: [{ URI: "https://github.com/Doser86/ViddePDF" }],
     Fonts: [
       { Name: "Helvetica", IsEmbedded: true, Subtype: "Type1" },
       { Name: "Times-Roman", IsEmbedded: false, Subtype: "Type1" },

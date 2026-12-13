@@ -1,19 +1,19 @@
-# NordPDF Developer Guide
+# ViddePDF Developer Guide
 
 ## 1. Introduction
 
-NordPDF is a robust, locally hosted, web-based PDF manipulation tool. **NordPDF 2.0** represents a complete frontend rewrite with a modern React SPA (Single Page Application).
+ViddePDF is a robust, locally hosted, web-based PDF manipulation tool. **ViddePDF 2.0** represents a complete frontend rewrite with a modern React SPA (Single Page Application).
 
-This guide focuses on developing for NordPDF 2.0, including both the React frontend and Spring Boot backend development workflows.
+This guide focuses on developing for ViddePDF 2.0, including both the React frontend and Spring Boot backend development workflows.
 
 ## 2. Project Overview
 
-**NordPDF 2.0** is built using:
+**ViddePDF 2.0** is built using:
 
 **Backend:**
 - Spring Boot (requires JDK 25)
 - PDFBox for core PDF operations
-- NordPDF Office Convert (in-process Java library) for document conversions
+- ViddePDF Office Convert (in-process Java library) for document conversions
 - qpdf for PDF optimization
 - Spring Security (optional, controlled by `DOCKER_ENABLE_SECURITY`)
 - Lombok for reducing boilerplate code
@@ -67,8 +67,8 @@ These are not required to run the app but enable specific features. The app dete
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Doser86/NordPDF.git
-   cd NordPDF
+   git clone https://github.com/Doser86/ViddePDF.git
+   cd ViddePDF
    ```
 
 2. Install Docker and JDK 25 if not already installed.
@@ -86,19 +86,19 @@ These are not required to run the app but enable specific features. The app dete
       4. Install the required extensions from the list.
 
 4. Lombok Setup
-NordPDF uses Lombok to reduce boilerplate code. Some IDEs, like Eclipse, don't support Lombok out of the box. To set up Lombok in your development environment:
+ViddePDF uses Lombok to reduce boilerplate code. Some IDEs, like Eclipse, don't support Lombok out of the box. To set up Lombok in your development environment:
 Visit the [Lombok website](https://projectlombok.org/setup/) for installation instructions specific to your IDE.
 
 5. Add environment variable
-For local testing, you should generally be testing the full 'Security' version of NordPDF. To do this, you must add the environment flag DISABLE_ADDITIONAL_FEATURES=false to your system and/or IDE build/run step.
-6. **Frontend Setup (Required for NordPDF 2.0)**
+For local testing, you should generally be testing the full 'Security' version of ViddePDF. To do this, you must add the environment flag DISABLE_ADDITIONAL_FEATURES=false to your system and/or IDE build/run step.
+6. **Frontend Setup (Required for ViddePDF 2.0)**
    Navigate to the frontend directory and install dependencies using npm.
 
 ### Verify Setup
 
 Run `task install` to install all project dependencies (frontend npm packages, engine Python packages). Gradle manages its own dependencies automatically. Then run `task check` to verify everything builds and passes. `task check` includes `desktop:check`, which runs `desktop:lint`, so it needs Rust and Cargo, plus the Tauri system libraries on Linux.
 
-## 4. NordPDF 2.0 Development Workflow
+## 4. ViddePDF 2.0 Development Workflow
 
 ### Using Taskfile (Recommended)
 
@@ -120,13 +120,13 @@ The frontend is a React SPA that runs independently during development:
 3. **Development flow**: The Vite dev server automatically proxies API calls to the backend
 
 ### File Storage Architecture
-NordPDF 2.0 uses client-side file storage:
+ViddePDF 2.0 uses client-side file storage:
 - **IndexedDB**: Stores files locally in the browser with automatic thumbnail generation
 - **PDF.js**: Handles client-side PDF rendering and processing
 - **URL Parameters**: Support for deep linking and tool state persistence
 
 ### Tauri Desktop App Development
-NordPDF can be packaged as a cross-platform desktop application using Tauri with PDF file association support and bundled JRE.
+ViddePDF can be packaged as a cross-platform desktop application using Tauri with PDF file association support and bundled JRE.
 
 Using Taskfile: `task desktop:dev` (development) or `task desktop:build` (production build).
 
@@ -135,10 +135,10 @@ See [the frontend README](../../frontend/README.md#tauri) for detailed build ins
 ## 5. Project Structure
 
 ```bash
-NordPDF/
+ViddePDF/
 ├── .github/               # GitHub-specific files (workflows, issue templates)
 ├── configs/               # Configuration files used by nordpdf at runtime (generated at runtime)
-├── frontend/              # Frontend workspace (NordPDF 2.0)
+├── frontend/              # Frontend workspace (ViddePDF 2.0)
 │   ├── editor/            # PDF editor app (the original React SPA)
 │   │   ├── src/
 │   │   │   ├── components/    # React components
@@ -194,7 +194,7 @@ NordPDF/
 
 ## 6. Docker-based Development
 
-NordPDF offers several Docker versions:
+ViddePDF offers several Docker versions:
 
 - Full: All features included
 - Ultra-Lite: Basic PDF operations only
@@ -202,7 +202,7 @@ NordPDF offers several Docker versions:
 
 ### Example Docker Compose Files
 
-NordPDF provides several example Docker Compose files in the `exampleYmlFiles` directory, such as:
+ViddePDF provides several example Docker Compose files in the `exampleYmlFiles` directory, such as:
 
 - `docker-compose-latest.yml`: Latest version without login and security features
 - `docker-compose-latest-security.yml`: Latest version with login and security features enabled
@@ -213,8 +213,8 @@ These files provide pre-configured setups for different scenarios. For example, 
 ```yaml
 services:
   nordpdf:
-    container_name: NordPDF-Security
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:latest
+    container_name: ViddePDF-Security
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:latest
     deploy:
       resources:
         limits:
@@ -237,9 +237,9 @@ services:
       PGID: 1002
       UMASK: "022"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Demo site for NordPDF Latest with Security
-      UI_APPNAMENAVBAR: NordPDF Latest
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF Latest with Security
+      UI_APPNAMENAVBAR: ViddePDF Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"
@@ -269,7 +269,7 @@ task docker:logs             # tail logs
 
 #### Manual Docker Builds
 
-NordPDF uses different Docker images for various configurations. The build process is controlled by environment variables and uses specific Dockerfile variants. Here's how to build the Docker images:
+ViddePDF uses different Docker images for various configurations. The build process is controlled by environment variables and uses specific Dockerfile variants. Here's how to build the Docker images:
 
 1. Set the security environment variable:
 
@@ -319,7 +319,7 @@ task check   # full quality gate: lint + typecheck + test
 
 ### Comprehensive Testing Script
 
-NordPDF also provides a `test.sh` script in the root directory for Docker integration tests. This script builds all versions of NordPDF, checks that each version works, and runs Cucumber tests. It's recommended to run this script before submitting a final pull request.
+ViddePDF also provides a `test.sh` script in the root directory for Docker integration tests. This script builds all versions of ViddePDF, checks that each version works, and runs Cucumber tests. It's recommended to run this script before submitting a final pull request.
 
 To run the test script:
 
@@ -341,7 +341,7 @@ Note: The `test.sh` script will run automatically when you raise a PR. However, 
 
 2. Access the application at `http://localhost:8080` and manually test all features developed.
 
-### Frontend Development Testing (NordPDF 2.0)
+### Frontend Development Testing (ViddePDF 2.0)
 
 For React frontend development:
 
@@ -353,14 +353,14 @@ For React frontend development:
 
 ### Local Testing (Java and UI Components)
 
-For quick iterations and development of Java backend, JavaScript, and UI components, you can run and test NordPDF locally without Docker. This approach allows you to work on and verify changes to:
+For quick iterations and development of Java backend, JavaScript, and UI components, you can run and test ViddePDF locally without Docker. This approach allows you to work on and verify changes to:
 
 - Java backend logic
 - RESTful API endpoints
 - JavaScript functionality
 - User interface components and styling
 
-To run NordPDF locally:
+To run ViddePDF locally:
 
 1. Compile and run the project using built-in IDE methods or by running:
 
@@ -395,7 +395,7 @@ Important notes:
 
 6. Push your changes to your fork.
 7. Submit a pull request to the main repository.
-8. See additional [contributing guidelines](https://github.com/Doser86/NordPDF/blob/main/.github/CONTRIBUTING.md).
+8. See additional [contributing guidelines](https://github.com/Doser86/ViddePDF/blob/main/.github/CONTRIBUTING.md).
 
 When you raise a PR:
 
@@ -408,11 +408,11 @@ Address any issues that arise from these checks before finalizing your pull requ
 
 ## 9. API Documentation
 
-API documentation is available at `/swagger-ui/index.html` when running the application. You can also view the latest API documentation [here](https://app.swaggerhub.com/apis-docs/NordPDF/NordPDF/).
+API documentation is available at `/swagger-ui/index.html` when running the application. You can also view the latest API documentation [here](https://app.swaggerhub.com/apis-docs/ViddePDF/ViddePDF/).
 
 ## 10. Customization
 
-NordPDF can be customized through environment variables or a `settings.yml` file. Key customization options include:
+ViddePDF can be customized through environment variables or a `settings.yml` file. Key customization options include:
 
 - Application name and branding
 - Security settings
@@ -431,7 +431,7 @@ Refer to the main README for a full list of customization options.
 
 ## 11. Language Translations
 
-For managing language translations that affect multiple files, NordPDF provides a helper script:
+For managing language translations that affect multiple files, ViddePDF provides a helper script:
 
 ```bash
 /scripts/replace_translation_line.sh
@@ -449,9 +449,9 @@ Remember to test your changes thoroughly to ensure they don't break any existing
 
 ## Code examples
 
-### React Component Development (NordPDF 2.0)
+### React Component Development (ViddePDF 2.0)
 
-For NordPDF 2.0, new features are built as React components:
+For ViddePDF 2.0, new features are built as React components:
 
 #### Creating a New Tool Component
 
@@ -610,9 +610,9 @@ Every condition in a `when` must hold for the case to apply, and `matches` is co
 
 Endpoints under the tool namespaces must carry a declaration; `ToolIODeclarationCoverageTest` fails the build for any that does not, with a short allowlist for endpoints that manage a session, a device or a stored resource rather than transforming a document. The matching rules are implemented three times (Java `ToolChainValidator`, `toolIOCompat.ts`, `tool_io_compat.py`) and pinned to the same answers by the shared fixtures in `testing/tool-io-cases.json`, so a behaviour change belongs in that file first.
 
-## Adding New Translations to Existing Language Files in NordPDF
+## Adding New Translations to Existing Language Files in ViddePDF
 
-When adding a new feature or modifying existing ones in NordPDF, you'll need to add new translation entries to the existing language files. Here's a step-by-step guide:
+When adding a new feature or modifying existing ones in ViddePDF, you'll need to add new translation entries to the existing language files. Here's a step-by-step guide:
 
 ### 1. Locate Existing Language Files
 

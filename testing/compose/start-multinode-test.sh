@@ -53,7 +53,7 @@ if [ -z "${PREMIUM_KEY:-}" ]; then
   echo "         Run:  export PREMIUM_KEY=<your test licence key>   before starting."
 fi
 
-echo "==> Building the NordPDF image (first run compiles the app; be patient)..."
+echo "==> Building the ViddePDF image (first run compiles the app; be patient)..."
 $COMPOSE build
 
 echo "==> Starting Postgres + Valkey ($VALKEY_TOPOLOGY) + Silo + 2 app nodes + nginx..."
@@ -78,7 +78,7 @@ fi
 cat <<EOF
 
 ============================================================================
- Multi-node NordPDF is UP.   Valkey topology: $VALKEY_TOPOLOGY
+ Multi-node ViddePDF is UP.   Valkey topology: $VALKEY_TOPOLOGY
 
    App (via load balancer): http://localhost:8080     (admin / nordpdf)
    Silo console:            http://localhost:9001     (minioadmin / minioadmin)

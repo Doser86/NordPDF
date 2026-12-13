@@ -1,6 +1,6 @@
 # Frontend Developer Guide
 
-This document is a guide to the main frontend architectural rules in NordPDF.
+This document is a guide to the main frontend architectural rules in ViddePDF.
 
 ## Mode-Specific Code
 

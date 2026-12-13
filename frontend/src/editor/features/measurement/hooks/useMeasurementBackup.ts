@@ -12,7 +12,7 @@ type Options = {
 
 type MembershipSetter = Dispatch<SetStateAction<Record<string, string>>>;
 
-/** Keep NordPDF's existing per-document measurement backup key and restoration behavior. */
+/** Keep ViddePDF's existing per-document measurement backup key and restoration behavior. */
 export function useMeasurementBackup({ documentName, stableId, overlayRef, sourceFile }: Options) {
   const [loadedPayload, setLoadedPayload] = useState<MeasurementPayload | null>(null);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);

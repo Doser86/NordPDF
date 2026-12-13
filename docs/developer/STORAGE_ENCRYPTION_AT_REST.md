@@ -1,6 +1,6 @@
 # Storage Encryption at Rest
 
-Encrypts files stored by NordPDF (My Files, workflow files) so the bytes on disk, in the database,
+Encrypts files stored by ViddePDF (My Files, workflow files) so the bytes on disk, in the database,
 or in S3 are unreadable without the master key. Requires a Pro or Enterprise licence to enable.
 
 > **Back up the master key.** Losing it makes every encrypted stored file permanently

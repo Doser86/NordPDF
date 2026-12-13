@@ -298,7 +298,7 @@ def verify_completion(language_code):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Automated translation pipeline for NordPDF",
+        description="Automated translation pipeline for ViddePDF",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Note: This script works with TOML translation files.

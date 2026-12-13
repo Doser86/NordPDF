@@ -1,8 +1,8 @@
-# NordPDF File History Specification
+# ViddePDF File History Specification
 
 ## Overview
 
-NordPDF implements a client-side file history system using IndexedDB storage. File metadata, including version history and tool chains, are stored as `NordPDFFileStub` objects that travel alongside the actual file data. This enables comprehensive version tracking, tool history, and file lineage management without modifying PDF content.
+ViddePDF implements a client-side file history system using IndexedDB storage. File metadata, including version history and tool chains, are stored as `NordPDFFileStub` objects that travel alongside the actual file data. This enables comprehensive version tracking, tool history, and file lineage management without modifying PDF content.
 
 ## Storage Architecture
 
@@ -315,5 +315,5 @@ const stub = await fileStorage.getNordPDFFileStub(fileId);
 ---
 
 **Last Updated**: January 2025  
-**Implementation**: NordPDF Frontend v2  
+**Implementation**: ViddePDF Frontend v2  
 **Storage Version**: IndexedDB with fileStorage service

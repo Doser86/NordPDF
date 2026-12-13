@@ -71,7 +71,7 @@ class OfficeConversionServiceTest {
     @Test
     void convertsPdfToWord() throws Exception {
         Path docx = dir.resolve("out.docx");
-        try (PDDocument pdf = textPdf("Hello from NordPDF")) {
+        try (PDDocument pdf = textPdf("Hello from ViddePDF")) {
             service.convert(pdf, docx, "docx", service.settings());
         }
 
@@ -79,14 +79,14 @@ class OfficeConversionServiceTest {
             String body =
                     new String(
                             zip.getInputStream(zip.getEntry("word/document.xml")).readAllBytes());
-            assertThat(body).contains("Hello from NordPDF");
+            assertThat(body).contains("Hello from ViddePDF");
         }
     }
 
     @Test
     void convertsPdfToLegacyPowerPoint() throws Exception {
         Path ppt = dir.resolve("out.ppt");
-        try (PDDocument pdf = textPdf("Hello from NordPDF")) {
+        try (PDDocument pdf = textPdf("Hello from ViddePDF")) {
             service.convert(pdf, ppt, "ppt", service.settings());
         }
 
@@ -97,7 +97,7 @@ class OfficeConversionServiceTest {
                     .anySatisfy(
                             paragraphs ->
                                     assertThat(HSLFTextParagraph.getText(paragraphs))
-                                            .contains("Hello from NordPDF"));
+                                            .contains("Hello from ViddePDF"));
         }
     }
 

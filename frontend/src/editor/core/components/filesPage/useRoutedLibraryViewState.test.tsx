@@ -157,7 +157,7 @@ describe("library browser history", () => {
     expect(result.current.currentTab).toBe("recent");
   });
 
-  it("restores folder navigation within NordPDF library", () => {
+  it("restores folder navigation within ViddePDF library", () => {
     const { result } = setup(["/files/invoices"]);
     act(() => result.current.openFolder("receipts" as FolderId));
     act(() => result.current.navigate(-1));
@@ -175,7 +175,7 @@ describe("library browser history", () => {
     }
   });
 
-  it("opens NordPDF library for a folder path and keeps its root addressable", () => {
+  it("opens ViddePDF library for a folder path and keeps its root addressable", () => {
     const { result } = setup(["/files/invoices"]);
     expect(result.current.currentTab).toBe("all");
     act(() => result.current.openFolder(null));

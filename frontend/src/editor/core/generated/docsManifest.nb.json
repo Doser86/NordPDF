@@ -1,6 +1,6 @@
 {
  "source": {
-  "repo": "NordPDF",
+  "repo": "ViddePDF",
   "ref": "",
   "root": "hjelp"
  },
@@ -12,7 +12,7 @@
    "items": [
     {
      "id": "velkommen",
-     "label": "Velkommen til NordPDF"
+     "label": "Velkommen til ViddePDF"
     },
     {
      "id": "filer",
@@ -60,12 +60,12 @@
   },
   {
    "id": "om",
-   "label": "Om NordPDF",
+   "label": "Om ViddePDF",
    "icon": "ℹ",
    "items": [
     {
      "id": "om",
-     "label": "Om NordPDF"
+     "label": "Om ViddePDF"
     }
    ]
   }
@@ -73,10 +73,10 @@
  "docs": {
   "velkommen": {
    "id": "velkommen",
-   "title": "Velkommen til NordPDF",
+   "title": "Velkommen til ViddePDF",
    "description": "Et gratis PDF-program som kjører på din egen maskin",
    "section": "kom-i-gang",
-   "markdown": "NordPDF er et gratis program for å lese, redigere, sette sammen, konvertere og måle i PDF-filer. Alt skjer på din egen maskin – filene dine sendes ikke noe sted.\n\n## Slik er programmet bygd opp\n\n- **Venstre meny** – verktøyene, gruppert etter hva de gjør (sette sammen, konvertere, sikkerhet osv.).\n- **Arbeidsflaten** – her vises filene dine. Bytt mellom *Viewer* (lese én fil), sideoversikt og filoversikt øverst.\n- **Søk** (Ctrl+K) – finn et verktøy, en fil eller en hjelpeside raskt.\n\n## Første steg\n\n1. Dra en PDF inn i vinduet, eller trykk **＋** i filbiblioteket.\n2. Velg et verktøy i menyen til venstre.\n3. Lagre eller last ned resultatet.\n\nSe [Filer](doc:filer) og [Verktøy](doc:verktoy) for mer.\n",
+   "markdown": "ViddePDF er et gratis program for å lese, redigere, sette sammen, konvertere og måle i PDF-filer. Alt skjer på din egen maskin – filene dine sendes ikke noe sted.\n\n## Slik er programmet bygd opp\n\n- **Venstre meny** – verktøyene, gruppert etter hva de gjør (sette sammen, konvertere, sikkerhet osv.).\n- **Arbeidsflaten** – her vises filene dine. Bytt mellom *Viewer* (lese én fil), sideoversikt og filoversikt øverst.\n- **Søk** (Ctrl+K) – finn et verktøy, en fil eller en hjelpeside raskt.\n\n## Første steg\n\n1. Dra en PDF inn i vinduet, eller trykk **＋** i filbiblioteket.\n2. Velg et verktøy i menyen til venstre.\n3. Lagre eller last ned resultatet.\n\nSe [Filer](doc:filer) og [Verktøy](doc:verktoy) for mer.\n",
    "sourcePath": "hjelp/nb/velkommen.md",
    "editUrl": ""
   },
@@ -85,7 +85,7 @@
    "title": "Åpne og lagre filer",
    "description": "Filbiblioteket, flere filer samtidig og nedlasting",
    "section": "kom-i-gang",
-   "markdown": "## Åpne filer\n\n- Dra filer inn i vinduet, eller bruk **＋** i *PDF Library*.\n- Du kan ha flere filer åpne samtidig. Haken foran en fil viser hvilke filer et verktøy skal brukes på.\n\n## Lagre\n\n- Bruk nedlastingsknappen øverst til høyre for å lagre filen du jobber med.\n- Endringer fra et verktøy kan angres så lenge filen er åpen.\n\n## Personvern\n\nFilene behandles lokalt på maskinen din. NordPDF sender ingen filer, statistikk eller bruksdata ut.\n",
+   "markdown": "## Åpne filer\n\n- Dra filer inn i vinduet, eller bruk **＋** i *PDF Library*.\n- Du kan ha flere filer åpne samtidig. Haken foran en fil viser hvilke filer et verktøy skal brukes på.\n\n## Lagre\n\n- Bruk nedlastingsknappen øverst til høyre for å lagre filen du jobber med.\n- Endringer fra et verktøy kan angres så lenge filen er åpen.\n\n## Personvern\n\nFilene behandles lokalt på maskinen din. ViddePDF sender ingen filer, statistikk eller bruksdata ut.\n",
    "sourcePath": "hjelp/nb/filer.md",
    "editUrl": ""
   },
@@ -139,16 +139,16 @@
    "title": "Måling – grupper, endring og eksport",
    "description": "Ordne målene og hente dem ut i Excel",
    "section": "maling",
-   "markdown": "## Grupper\n\nNye mål legges i gruppen som er valgt under **Active group for new measurements**. Lag nye grupper med **+ New group** – hver gruppe har egen farge og summeres for seg.\n\n## Endre et mål\n\n- Klikk på et mål for å velge det.\n- **Høyreklikk** gir menyen *Flytt*, *Endre gruppe* og *Slett*.\n- **Delete** sletter målet som er valgt.\n\n## Excel\n\nVelg hva som skal med under **Excel export**, og trykk **Download Excel (.xlsx)**. Med «All groups» får hver gruppe sitt eget ark.\n\nMålene lagres i PDF-filen når du laster den ned, og er der igjen neste gang den åpnes i NordPDF.\n",
+   "markdown": "## Grupper\n\nNye mål legges i gruppen som er valgt under **Active group for new measurements**. Lag nye grupper med **+ New group** – hver gruppe har egen farge og summeres for seg.\n\n## Endre et mål\n\n- Klikk på et mål for å velge det.\n- **Høyreklikk** gir menyen *Flytt*, *Endre gruppe* og *Slett*.\n- **Delete** sletter målet som er valgt.\n\n## Excel\n\nVelg hva som skal med under **Excel export**, og trykk **Download Excel (.xlsx)**. Med «All groups» får hver gruppe sitt eget ark.\n\nMålene lagres i PDF-filen når du laster den ned, og er der igjen neste gang den åpnes i ViddePDF.\n",
    "sourcePath": "hjelp/nb/maling-grupper.md",
    "editUrl": ""
   },
   "om": {
    "id": "om",
-   "title": "Om NordPDF",
+   "title": "Om ViddePDF",
    "description": "Gratis og åpen kildekode",
    "section": "om",
-   "markdown": "NordPDF er gratis og bygd på åpen kildekode under MIT-lisensen. Lisensteksten følger med programmet.\n\n- Ingen konto, ingen abonnement og ingen betalingsfunksjoner.\n- Filene dine behandles lokalt og sendes ikke ut.\n- Programmet sporer deg ikke og samler ikke inn bruksstatistikk.\n",
+   "markdown": "ViddePDF er gratis og bygd på åpen kildekode under MIT-lisensen. Lisensteksten følger med programmet.\n\n- Ingen konto, ingen abonnement og ingen betalingsfunksjoner.\n- Filene dine behandles lokalt og sendes ikke ut.\n- Programmet sporer deg ikke og samler ikke inn bruksstatistikk.\n",
    "sourcePath": "hjelp/nb/om.md",
    "editUrl": ""
   }

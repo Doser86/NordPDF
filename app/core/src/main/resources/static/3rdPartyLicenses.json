@@ -439,28 +439,28 @@
         },
         {
             "moduleName": "com.stirling:stirling-office-convert",
-            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/ViddePDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert-legacy",
-            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/ViddePDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert-pdfa",
-            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/ViddePDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"
         },
         {
             "moduleName": "com.stirling:stirling-office-convert-topdf",
-            "moduleUrl": "https://github.com/Doser86/NordPDF-Office-Convert",
+            "moduleUrl": "https://github.com/Doser86/ViddePDF-Office-Convert",
             "moduleVersion": "0.3.3",
             "moduleLicense": "MIT License",
             "moduleLicenseUrl": "https://opensource.org/licenses/MIT"

@@ -25,9 +25,9 @@ services:
       SECURITY_ENABLELOGIN: "false"
       FAT_DOCKER: "true"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Full-featured NordPDF with all capabilities
-      UI_APPNAMENAVBAR: NordPDF Fat
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Full-featured ViddePDF with all capabilities
+      UI_APPNAMENAVBAR: ViddePDF Fat
       SYSTEM_MAXFILESIZE: "200"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

@@ -70,7 +70,7 @@ public class AppConfig {
 
     @Bean(name = "appName")
     public String appName() {
-        return "NordPDF";
+        return "ViddePDF";
     }
 
     @Bean(name = "appVersion")
@@ -104,7 +104,7 @@ public class AppConfig {
     @Bean(name = "navBarText")
     public String navBarText() {
         String navBar = applicationProperties.getUi().getAppNameNavbar();
-        return (navBar != null) ? navBar : "NordPDF";
+        return (navBar != null) ? navBar : "ViddePDF";
     }
 
     @Bean(name = "enableAlphaFunctionality")
@@ -201,7 +201,7 @@ public class AppConfig {
 
     @Bean(name = "NordPDFLabel")
     public String nordpdfPDFLabel() {
-        return "NordPDF" + " v" + appVersion();
+        return "ViddePDF" + " v" + appVersion();
     }
 
     @Bean(name = "UUID")

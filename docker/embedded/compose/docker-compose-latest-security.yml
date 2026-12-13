@@ -1,7 +1,7 @@
 services:
   nordpdf:
-    container_name: NordPDF-Security
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:latest
+    container_name: ViddePDF-Security
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:latest
     build:
       context: ../../..
       dockerfile: docker/embedded/Dockerfile
@@ -25,9 +25,9 @@ services:
       PGID: 1002
       UMASK: "022"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Demo site for NordPDF Latest with Security
-      UI_APPNAMENAVBAR: NordPDF Latest
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF Latest with Security
+      UI_APPNAMENAVBAR: ViddePDF Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

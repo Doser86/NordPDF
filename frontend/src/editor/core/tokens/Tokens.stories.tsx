@@ -174,7 +174,7 @@ export const Typography: Story = {
             fontWeight: 700,
           }}
         >
-          NordPDF
+          ViddePDF
         </span>
       </div>
       <div>

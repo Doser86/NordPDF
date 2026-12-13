@@ -923,10 +923,10 @@ export default function MobileScannerPage() {
         >
           <Group gap="sm" align="center" wrap="nowrap">
             <LogoIcon
-              alt={t("home.mobile.brandAlt", "NordPDF logo")}
+              alt={t("home.mobile.brandAlt", "ViddePDF logo")}
               style={{ height: FLUID.logo, width: FLUID.logo }}
             />
-            <Wordmark alt="NordPDF" style={{ height: FLUID.wordmark }} />
+            <Wordmark alt="ViddePDF" style={{ height: FLUID.wordmark }} />
           </Group>
         </Box>
       )}

@@ -38,8 +38,8 @@ class ConfigInitializerMoreTest {
                 customMetadata:
                   autoUpdateMetadata: false
                   author: username
-                  creator: NordPDF
-                  producer: NordPDF
+                  creator: ViddePDF
+                  producer: ViddePDF
             """;
 
     @Nested

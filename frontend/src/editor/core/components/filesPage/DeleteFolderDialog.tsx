@@ -47,7 +47,7 @@ export function DeleteFolderDialog({
       onClose={onClose}
       title={
         isMount
-          ? t("filesPage.unmountFolderTitle", "Unmount from NordPDF?")
+          ? t("filesPage.unmountFolderTitle", "Unmount from ViddePDF?")
           : t("filesPage.deleteFolderTitle", "Delete folder?")
       }
       centered
@@ -86,7 +86,7 @@ export function DeleteFolderDialog({
                 )
               : t(
                   "filesPage.deleteFolderKeepHint",
-                  "Files inside will be moved to NordPDF library.",
+                  "Files inside will be moved to ViddePDF library.",
                 )}
           </Text>
         )}

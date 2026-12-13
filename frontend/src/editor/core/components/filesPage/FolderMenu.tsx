@@ -165,7 +165,7 @@ export function FolderMenu({
                 title={editsDisabled ? editsDisabledHint : undefined}
               >
                 {isMount
-                  ? t("filesPage.removeLocalFolder", "Unmount from NordPDF")
+                  ? t("filesPage.removeLocalFolder", "Unmount from ViddePDF")
                   : t("filesPage.deleteFolder", "Delete folder")}
               </Menu.Item>
             </>

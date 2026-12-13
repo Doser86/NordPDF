@@ -1,4 +1,4 @@
-# Docker Setup for NordPDF
+# Docker Setup for ViddePDF
 
 This directory contains the organized Docker configurations for the split frontend/backend architecture.
 

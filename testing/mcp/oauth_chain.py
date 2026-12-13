@@ -23,7 +23,7 @@ MCP_ACCEPT = "application/json, text/event-stream"
 EPILOG = """steps: 401 -> protected resource metadata -> AS metadata -> DCR -> sign-in -> code + iss -> token -> MCP calls
 
 env:
-  MCP_OAUTH_USERNAME, MCP_OAUTH_PASSWORD  IdP account bound to a NordPDF user (required)
+  MCP_OAUTH_USERNAME, MCP_OAUTH_PASSWORD  IdP account bound to a ViddePDF user (required)
   MCP_OAUTH_SCOPES    default "openid email offline_access mcp.tools.read mcp.tools.write"
   MCP_OAUTH_REDIRECT  default http://localhost:8765/cb (the IdP's DCR policy must allow it)"""
 
@@ -115,7 +115,7 @@ def run(args):
     username = os.environ.get("MCP_OAUTH_USERNAME")
     password = os.environ.get("MCP_OAUTH_PASSWORD")
     if not username or not password:
-        print("Set MCP_OAUTH_USERNAME and MCP_OAUTH_PASSWORD (an IdP account bound to a NordPDF user).")
+        print("Set MCP_OAUTH_USERNAME and MCP_OAUTH_PASSWORD (an IdP account bound to a ViddePDF user).")
         return 2
     scopes = os.environ.get("MCP_OAUTH_SCOPES", DEFAULT_SCOPES)
     redirect = os.environ.get("MCP_OAUTH_REDIRECT", "http://localhost:8765/cb")
@@ -242,7 +242,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=__doc__, epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("base", help="Public base URL of NordPDF, e.g. https://pdf.example.com")
+    parser.add_argument("base", help="Public base URL of ViddePDF, e.g. https://pdf.example.com")
     parser.add_argument("--insecure", action="store_true", help="Skip TLS verification (self-signed test certs)")
     parser.add_argument("--pdf", default=DEFAULT_PDF, help="PDF to send through rotate-pdf")
     sys.exit(run(parser.parse_args()))

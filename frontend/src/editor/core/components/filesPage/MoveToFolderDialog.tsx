@@ -126,7 +126,7 @@ export function MoveToFolderDialog({
           }}
         >
           <FolderPick
-            label={t("filesPage.allFiles", "NordPDF library")}
+            label={t("filesPage.allFiles", "ViddePDF library")}
             isActive={target === ROOT_FOLDER_ID}
             disabled={false}
             depth={0}

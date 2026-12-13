@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NordPDF/NordPDF/main/docs/nordpdf.png" width="80">
+  <img src="https://raw.githubusercontent.com/ViddePDF/ViddePDF/main/docs/nordpdf.png" width="80">
   <br>
-  <h1 align="center">NordPDF</h1>
+  <h1 align="center">ViddePDF</h1>
 </p>
 
-# How to add new languages to NordPDF
+# How to add new languages to ViddePDF
 
-Fork NordPDF and create a new branch out of `main`.
+Fork ViddePDF and create a new branch out of `main`.
 
 ## Frontend Translation Files (TOML Format)
 

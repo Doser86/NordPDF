@@ -1,10 +1,10 @@
 # Translation Management Scripts
 
-This directory contains Python scripts for managing frontend translations in NordPDF. These tools help analyze, merge, validate, and manage translations against the en-US golden truth file.
+This directory contains Python scripts for managing frontend translations in ViddePDF. These tools help analyze, merge, validate, and manage translations against the en-US golden truth file.
 
 ## Current Format: TOML
 
-**NordPDF uses TOML format for translations** in `frontend/public/locales/{lang}/translation.toml`.
+**ViddePDF uses TOML format for translations** in `frontend/public/locales/{lang}/translation.toml`.
 
 **All scripts now support TOML format!**
 
@@ -276,7 +276,7 @@ python3 scripts/translations/auto_translate.py es-ES --skip-verification
 
 **Features:**
 - Fully automated end-to-end translation pipeline
-- Uses GPT-5.6 with specialized prompts for NordPDF
+- Uses GPT-5.6 with specialized prompts for ViddePDF
 - Preserves all placeholders ({n}, {{variable}}, etc.)
 - Maintains consistent terminology
 - Validates translations automatically
@@ -347,7 +347,7 @@ python3 scripts/translations/batch_translator.py batch.json --language it-IT --s
 
 **Features:**
 - Translates JSON batch files using OpenAI GPT-5.6
-- Specialized system prompts for NordPDF translations
+- Specialized system prompts for ViddePDF translations
 - Automatic placeholder validation
 - Supports pattern matching for multiple files
 - Configurable model selection (gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna)

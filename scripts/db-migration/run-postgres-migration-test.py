@@ -348,7 +348,7 @@ def release_jar(version, directory):
     jar = directory / f"nordpdf-{version}.jar"
     if not jar.is_file():
         log(f"Downloading historical release {version}")
-        url = f"https://github.com/Doser86/NordPDF/releases/download/{version}/NordPDF-with-login.jar"
+        url = f"https://github.com/Doser86/ViddePDF/releases/download/{version}/ViddePDF-with-login.jar"
         partial = jar.with_suffix(".jar.part")
         with (
             urllib.request.urlopen(url, timeout=120) as response,

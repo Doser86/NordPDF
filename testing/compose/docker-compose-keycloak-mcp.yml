@@ -27,7 +27,7 @@ services:
       KC_DB_PASSWORD: keycloak
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin
-      # Issuer hostname must resolve identically from host and NordPDF container (see start-mcp-test.sh preflight).
+      # Issuer hostname must resolve identically from host and ViddePDF container (see start-mcp-test.sh preflight).
       KC_HOSTNAME: "${KEYCLOAK_HOST:-kubernetes.docker.internal}"
       KC_HOSTNAME_PORT: 9080
       KC_HOSTNAME_STRICT: "false"
@@ -50,7 +50,7 @@ services:
 
   nordpdf-mcp:
     container_name: nordpdf-mcp-test
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:latest
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:latest
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile
@@ -69,7 +69,7 @@ services:
       - ../../../nordpdf/keycloak-mcp-test/config:/configs:rw
       - ../../../nordpdf/keycloak-mcp-test/logs:/logs:rw
     environment:
-      # Security/login on so we have real NordPDF accounts to bind to.
+      # Security/login on so we have real ViddePDF accounts to bind to.
       DOCKER_ENABLE_SECURITY: "true"
       SECURITY_ENABLELOGIN: "true"
       SECURITY_LOGINMETHOD: "normal"
@@ -80,12 +80,12 @@ services:
       STORAGE_SHARING_ENABLED: "true"
       PREMIUM_KEY: "${PREMIUM_KEY:-00000000-0000-0000-0000-000000000000}"
       PREMIUM_ENABLED: "true"
-      UI_APPNAME: NordPDF MCP Test
+      UI_APPNAME: ViddePDF MCP Test
       UI_HOMEDESCRIPTION: Keycloak MCP (OAuth resource server) Test Instance
-      UI_APPNAMENAVBAR: NordPDF MCP
+      UI_APPNAMENAVBAR: ViddePDF MCP
       SYSTEM_MAXFILESIZE: "100"
 
-      # Seed the NordPDF account the Keycloak "email" claim binds to (proves account-binding).
+      # Seed the ViddePDF account the Keycloak "email" claim binds to (proves account-binding).
       SECURITY_INITIALLOGIN_USERNAME: "mcpuser@nordpdf.local"
       SECURITY_INITIALLOGIN_PASSWORD: "mcppassword"
 
@@ -98,7 +98,7 @@ services:
       MCP_AUTH_ISSUERURI: "http://${KEYCLOAK_HOST:-kubernetes.docker.internal}:9080/realms/nordpdf-mcp"
       # RFC 8707 audience - must equal the "aud" the realm's mapper injects.
       MCP_AUTH_RESOURCEID: "http://localhost:8080/mcp"
-      # Bind the JWT to a NordPDF user by the "email" claim.
+      # Bind the JWT to a ViddePDF user by the "email" claim.
       MCP_AUTH_USERNAMECLAIM: "email"
       MCP_AUTH_REQUIREEXISTINGACCOUNT: "true"
 

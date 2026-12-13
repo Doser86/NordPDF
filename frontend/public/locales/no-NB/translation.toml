@@ -12,7 +12,7 @@ comingSoon = "Kommer snart"
 confirm = "Bekreft"
 confirmClose = "Bekreft lukking"
 confirmCloseCancel = "Avbryt"
-confirmCloseCheckFailed = "NordPDF kunne ikke sjekke om de åpne filene har ulagrede endringer."
+confirmCloseCheckFailed = "ViddePDF kunne ikke sjekke om de åpne filene har ulagrede endringer."
 confirmCloseConfirm = "Lukk fil"
 confirmCloseDiscard = "Forkast endringer og lukk"
 confirmCloseMessage = "Er du sikker på at du vil lukke denne filen?"
@@ -56,7 +56,7 @@ loading = "Laster..."
 loginAgreementAccept = "Godta"
 loginAgreementDecline = "Avslå"
 loginAgreementLoadFailed = "Innloggingsavtalen kunne ikke lastes inn."
-loginAgreementProvider = "Denne meldingen er levert av administratoren din, ikke av NordPDF"
+loginAgreementProvider = "Denne meldingen er levert av administratoren din, ikke av ViddePDF"
 loginAgreementRetry = "Prøv igjen"
 loginAgreementTitle = "Innloggingsavtale"
 logOut = "Logg ut"
@@ -753,9 +753,9 @@ permissionNotice = "tessdata-stien er ikke skrivbar. Nedlastinger åpnes i nettl
 
 [admin.settings.ai]
 customProvider = "Egendefinert (OpenAI-kompatibel)"
-description = "Koble NordPDF til Python AI-motoren, velg modellene dens og angi sikkerhetsrammene den kjører under."
-managedByCloud = "Administreres av NordPDF Cloud i denne modusen."
-managedByCloudShort = "Administreres av NordPDF Cloud"
+description = "Koble ViddePDF til Python AI-motoren, velg modellene dens og angi sikkerhetsrammene den kjører under."
+managedByCloud = "Administreres av ViddePDF Cloud i denne modusen."
+managedByCloudShort = "Administreres av ViddePDF Cloud"
 
 [admin.settings.ai.documents]
 description = "Konfigurer embedding-modellen og innstillingene for henting som brukes til å svare på spørsmål om dokumenter. Brukes på AI-motoren når det lagres."
@@ -806,16 +806,16 @@ description = "Slå individuelle AI-funksjoner av eller på. Deaktiverte funksjo
 title = "Funksjoner"
 
 [admin.settings.ai.general.cloud]
-note = "Modeller og leverandørnøkler administreres av NordPDF Cloud, så disse innstillingene gjelder ikke i denne modusen."
+note = "Modeller og leverandørnøkler administreres av ViddePDF Cloud, så disse innstillingene gjelder ikke i denne modusen."
 
 [admin.settings.ai.general.cloud.indexing]
-description = "Hvert KI-verktøy sender sideteksten det trenger for å svare. Dette bestemmer om NordPDF Cloud også kan beholde teksten, indeksert, slik at senere spørsmål kan søke i dokumentet."
+description = "Hvert KI-verktøy sender sideteksten det trenger for å svare. Dette bestemmer om ViddePDF Cloud også kan beholde teksten, indeksert, slik at senere spørsmål kan søke i dokumentet."
 help = "Av betyr at dokumentspørsmål ikke er tilgjengelige. Det stopper ikke tekst fra å bli sendt – bare lagret."
-label = "La NordPDF Cloud beholde indekserte dokumenter"
+label = "La ViddePDF Cloud beholde indekserte dokumenter"
 
 [admin.settings.ai.general.cloudNote]
-body = "Resonneringen kjører på NordPDFs infrastruktur, fakturert til kontoen denne serveren er koblet til. Det er ingen container å kjøre og ingen leverandørnøkkel å oppbevare her. Det KI leser, behandles av NordPDF Cloud i stedet for på din egen maskinvare."
-title = "Om NordPDF Cloud KI"
+body = "Resonneringen kjører på ViddePDFs infrastruktur, fakturert til kontoen denne serveren er koblet til. Det er ingen container å kjøre og ingen leverandørnøkkel å oppbevare her. Det KI leser, behandles av ViddePDF Cloud i stedet for på din egen maskinvare."
+title = "Om ViddePDF Cloud KI"
 
 [admin.settings.ai.general.enabled]
 description = "Hovedbryter. Når den er av, er ingen AI-verktøy, agenter eller motorkall tilgjengelige."
@@ -853,11 +853,11 @@ label = "Tidsavbrudd for langvarige operasjoner (sekunder)"
 label = "Hvor KI kjører"
 
 [admin.settings.ai.general.mode.cloud]
-description = "Ingen container, ingen leverandørnøkkel, ingen modellvalg – arbeidet kjører på NordPDF Cloud og faktureres til kontoen denne serveren er koblet til."
-linkCta = "Koble denne serveren til en NordPDF-konto"
+description = "Ingen container, ingen leverandørnøkkel, ingen modellvalg – arbeidet kjører på ViddePDF Cloud og faktureres til kontoen denne serveren er koblet til."
+linkCta = "Koble denne serveren til en ViddePDF-konto"
 notLinked = "Koble til en konto først"
-ownerOnly = "Bare organisasjonseieren kan koble denne serveren til en NordPDF-konto."
-title = "Bruk NordPDF Cloud KI"
+ownerOnly = "Bare organisasjonseieren kan koble denne serveren til en ViddePDF-konto."
+title = "Bruk ViddePDF Cloud KI"
 
 [admin.settings.ai.general.mode.off]
 description = "Ingen KI-verktøy noe sted i appen, og ingenting forlater denne serveren."
@@ -869,7 +869,7 @@ title = "Kjør din egen motor"
 
 [admin.settings.ai.general.note]
 docs = "Oppsettsveiledning"
-intro = "En separat container du kjører ved siden av NordPDF. Den gjør resonneringen; NordPDF gjør fortsatt alle sideoperasjoner selv. Den trenger samme"
+intro = "En separat container du kjører ved siden av ViddePDF. Den gjør resonneringen; ViddePDF gjør fortsatt alle sideoperasjoner selv. Den trenger samme"
 outro = "på begge containere og en modellleverandørnøkkel. Det KI leser, sendes til leverandøren du velger – en Ollama du drifter holder hver side internt."
 title = "Om AI-motoren"
 
@@ -971,24 +971,24 @@ url = "Motor-URL"
 
 [admin.settings.ai.status.cloud]
 hostDown = "Nede"
-hostLabel = "NordPDF.com"
+hostLabel = "ViddePDF.com"
 hostUp = "Oppe"
-name = "NordPDF Cloud"
+name = "ViddePDF Cloud"
 sharingLabel = "KI-deling"
 sharingOff = "Deaktivert"
 sharingOn = "Aktivert"
 
 [admin.settings.ai.status.cloud.degraded]
-body = "NordPDF Cloud svarte, men avviste denne serveren. Kontokoblingen kan ha blitt tilbakekalt."
-title = "NordPDF Cloud avviser denne serveren"
+body = "ViddePDF Cloud svarte, men avviste denne serveren. Kontokoblingen kan ha blitt tilbakekalt."
+title = "ViddePDF Cloud avviser denne serveren"
 
 [admin.settings.ai.status.cloud.down]
-body = "Denne serveren kunne ikke nå NordPDF Cloud. Kontroller kontokoblingen og at denne serveren kan nå internett."
-title = "NordPDF Cloud er utilgjengelig"
+body = "Denne serveren kunne ikke nå ViddePDF Cloud. Kontroller kontokoblingen og at denne serveren kan nå internett."
+title = "ViddePDF Cloud er utilgjengelig"
 
 [admin.settings.ai.status.cloud.ok]
-body = "NordPDF Cloud godtok denne serveren. Ingenting å kjøre eller oppdatere her."
-title = "Kjører på NordPDF Cloud"
+body = "ViddePDF Cloud godtok denne serveren. Ingenting å kjøre eller oppdatere her."
+title = "Kjører på ViddePDF Cloud"
 
 [admin.settings.ai.status.degraded]
 body = "Den svarte på helsesjekken, men avviste en ekte forespørsel. De to sidene bruker forskjellige delte hemmeligheter."
@@ -1141,7 +1141,7 @@ confirmCodeLabel = "Skriv inn bekreftelseskoden for å fortsette"
 confirmImport = "Bekreft import"
 confirmImportTitle = "Bekreft databaseimport"
 connection = "Tilkobling"
-connectionDescription = "Pek NordPDF til en ekstern database i stedet for den innebygde."
+connectionDescription = "Pek ViddePDF til en ekstern database i stedet for den innebygde."
 createBackup = "Opprett sikkerhetskopi"
 created = "Opprettet"
 delete = "Slett"
@@ -1242,11 +1242,11 @@ description = "Konfigurer valgfrie funksjoner og funksjonalitet."
 title = "Funksjoner"
 
 [admin.settings.features.serverCertificate]
-description = "Generer sertifikatet som støtter signeringsfunksjonen \"Sign with NordPDF\"."
+description = "Generer sertifikatet som støtter signeringsfunksjonen \"Sign with ViddePDF\"."
 label = "Sertifikatsignering"
 
 [admin.settings.features.serverCertificate.enabled]
-description = "Tilby \"Sign with NordPDF\" med et sertifikat denne serveren genererer"
+description = "Tilby \"Sign with ViddePDF\" med et sertifikat denne serveren genererer"
 label = "Aktiver sertifikatsignering"
 
 [admin.settings.features.serverCertificate.organizationName]
@@ -1264,18 +1264,18 @@ label = "Sertifikatets gyldighet (dager)"
 [admin.settings.features.signatureLogo]
 current = "Gjeldende signaturlogo"
 customInUse = "Organisasjonens logo"
-defaultInUse = "NordPDF-logo (standard)"
-description = "Vises svakt bak synlige sertifikatsignaturer. NordPDF-logoen brukes til du laster opp organisasjonens egen. PNG eller JPEG, opptil 2 MB."
+defaultInUse = "ViddePDF-logo (standard)"
+description = "Vises svakt bak synlige sertifikatsignaturer. ViddePDF-logoen brukes til du laster opp organisasjonens egen. PNG eller JPEG, opptil 2 MB."
 failed = "Kunne ikke oppdatere signaturlogoen"
 label = "Signaturlogo"
-reset = "Bruk NordPDF-logoen"
-resetDone = "Tilbake til NordPDF-logoen"
+reset = "Bruk ViddePDF-logoen"
+resetDone = "Tilbake til ViddePDF-logoen"
 saved = "Signaturlogoen er lagret"
 upload = "Last opp logo"
 
 [admin.settings.folderAccess]
 description = "Kataloger som mappekilder og mappeutdata har lov til å lese fra og skrive til. Dette er en sikkerhetsgrense: automatiseringer kan aldri pekes mot en serversti utenfor denne listen."
-securityNote = "La dette stå tomt for å deaktivere mappekilder og mappeutdata helt. NordPDFs egen konfigurasjonskatalog er alltid forbudt."
+securityNote = "La dette stå tomt for å deaktivere mappekilder og mappeutdata helt. ViddePDFs egen konfigurasjonskatalog er alltid forbudt."
 title = "Mappetilgang"
 
 [admin.settings.folderAccess.roots]
@@ -1353,7 +1353,7 @@ description = "Standardspråk for nye brukere (f.eks. en_US, es_ES)"
 label = "Standard lokalitet"
 
 [admin.settings.general.enableFeedback]
-description = "La brukere sende tilbakemelding til NordPDF-teamet"
+description = "La brukere sende tilbakemelding til ViddePDF-teamet"
 label = "Aktiver tilbakemelding"
 
 [admin.settings.general.fileUploadLimit]
@@ -1407,7 +1407,7 @@ description = "URL eller filnavn til retningslinjer for informasjonskapsler"
 label = "Retningslinjer for informasjonskapsler"
 
 [admin.settings.legal.disclaimer]
-message = "Ved å tilpasse disse juridiske dokumentene påtar du deg fullt ansvar for å sikre samsvar med alle gjeldende lover og regler, inkludert, men ikke begrenset til, GDPR og andre EU-krav til databeskyttelse. Endre kun disse innstillingene hvis: (1) du driver en personlig/privat instans, (2) du er utenfor EU-jurisdiksjon og forstår dine lokale juridiske forpliktelser, eller (3) du har innhentet riktig juridisk rådgivning og aksepterer eneansvar for all brukerdata og juridisk etterlevelse. NordPDF og dets utviklere påtar seg intet ansvar for dine juridiske forpliktelser."
+message = "Ved å tilpasse disse juridiske dokumentene påtar du deg fullt ansvar for å sikre samsvar med alle gjeldende lover og regler, inkludert, men ikke begrenset til, GDPR og andre EU-krav til databeskyttelse. Endre kun disse innstillingene hvis: (1) du driver en personlig/privat instans, (2) du er utenfor EU-jurisdiksjon og forstår dine lokale juridiske forpliktelser, eller (3) du har innhentet riktig juridisk rådgivning og aksepterer eneansvar for all brukerdata og juridisk etterlevelse. ViddePDF og dets utviklere påtar seg intet ansvar for dine juridiske forpliktelser."
 title = "Advarsel om juridisk ansvar"
 
 [admin.settings.legal.impressum]
@@ -1495,9 +1495,9 @@ description = "Brukernavn for SMTP-autentisering"
 label = "SMTP-brukernavn"
 
 [admin.settings.mcp]
-apikeyNote = "Klienter sender en NordPDF API key i X-API-KEY-headeren (eller Authorization: Bearer <key>). Nøkkelen kobles til den tilhørende NordPDF-brukeren – bare klargjorte kontoer får tilgang, og handlinger revideres som den brukeren. Administrer nøkler under Konto > API-nøkler."
+apikeyNote = "Klienter sender en ViddePDF API key i X-API-KEY-headeren (eller Authorization: Bearer <key>). Nøkkelen kobles til den tilhørende ViddePDF-brukeren – bare klargjorte kontoer får tilgang, og handlinger revideres som den brukeren. Administrer nøkler under Konto > API-nøkler."
 connectorUrl = "Tilkoblings-URL for ChatGPT og Claude"
-description = "Gjør NordPDFs PDF-verktøy og AI-agenter tilgjengelige for MCP-klienter over et OAuth-beskyttet endepunkt."
+description = "Gjør ViddePDFs PDF-verktøy og AI-agenter tilgjengelige for MCP-klienter over et OAuth-beskyttet endepunkt."
 endpointUrl = "MCP-endepunkt-URL"
 title = "MCP-server"
 
@@ -1514,7 +1514,7 @@ description = "Operasjons-ID-er som skal skjules fra MCP (kommaseparert eller me
 label = "Blokkerte verktøy"
 
 [admin.settings.mcp.builtin.cimd]
-description = "Lar en klient som ChatGPT identifisere seg med en https-URL som client_id. NordPDF henter dokumentet (bare offentlige verter) i stedet for å kreve registrering."
+description = "Lar en klient som ChatGPT identifisere seg med en https-URL som client_id. ViddePDF henter dokumentet (bare offentlige verter) i stedet for å kreve registrering."
 label = "Tillat URL-er for klientmetadata"
 
 [admin.settings.mcp.builtin.dcr]
@@ -1546,11 +1546,11 @@ step2Builtin = "I ChatGPT eller claude.ai legger du til en egendefinert tilkobli
 step3 = "Klienten oppdager OAuth automatisk fra:"
 step3ApiKey = "Send nøkkelen i en"
 step3ApiKeyb = "header (eller Authorization: Bearer <key>). Ingen OAuth- eller metadataoppdagelse brukes."
-step3Builtin = "Logg inn med NordPDF-kontoen din og godkjenn tilgang. Hver bruker kan trekke tilbake apper under Innstillinger > MCP-server."
+step3Builtin = "Logg inn med ViddePDF-kontoen din og godkjenn tilgang. Hver bruker kan trekke tilbake apper under Innstillinger > MCP-server."
 step4 = "Godkjenn innloggingen; klienten prøver på nytt med et token. Verktøy vises gruppert: konverter, sider, diverse, sikkerhet, ai."
 step4ApiKey = "Verktøy vises gruppert: konverter, sider, diverse, sikkerhet, ai – og hvert kall revideres som nøkkelens eier."
 tip = "Tips: registrer resource ID som en tillatt audience i IdP-en din. Testet med MCP Inspector og Claude Desktop."
-tipApiKey = "Tips: API-key-modus trenger ingen ekstern IdP – enklest for selvhosting. Nøkkelen kobles til den tilhørende NordPDF-brukeren."
+tipApiKey = "Tips: API-key-modus trenger ingen ekstern IdP – enklest for selvhosting. Nøkkelen kobles til den tilhørende ViddePDF-brukeren."
 tipBuiltin = "Tips: innebygd modus trenger ingen ekstern IdP og virker med klienter som bare støtter OAuth. Bruk Test tilkobling for å se hva de vil se."
 title = "Koble til en MCP-klient"
 
@@ -1564,15 +1564,15 @@ label = "JWKS URL (valgfritt)"
 placeholder = "Oppdages automatisk fra utsteder"
 
 [admin.settings.mcp.mode]
-apikey = "API-nøkkel (NordPDF-nøkkel per bruker)"
+apikey = "API-nøkkel (ViddePDF-nøkkel per bruker)"
 builtin = "Innebygd OAuth 2.1"
-description = "OAuth trenger en ekstern IdP. API key bruker en NordPDF API key per bruker (X-API-KEY) – enklest for selvhosting."
+description = "OAuth trenger en ekstern IdP. API key bruker en ViddePDF API key per bruker (X-API-KEY) – enklest for selvhosting."
 label = "Autentiseringsmodus"
 oauth = "OAuth 2.1 (ekstern IdP)"
 
 [admin.settings.mcp.requireAccount]
-description = "Slipp bare gjennom tokens hvis subject-et deres samsvarer med en klargjort, aktivert NordPDF-bruker."
-label = "Krev en eksisterende NordPDF-konto"
+description = "Slipp bare gjennom tokens hvis subject-et deres samsvarer med en klargjort, aktivert ViddePDF-bruker."
+label = "Krev en eksisterende ViddePDF-konto"
 
 [admin.settings.mcp.resourceId]
 description = "Denne serverens offentlige /mcp URL. Tokens må oppgi den i audience (RFC 8707), ellers avvises de."
@@ -1595,7 +1595,7 @@ running = "Tester ..."
 turnedOff = "Slå på MCP-serveren og lagre før du tester tilkoblingen."
 
 [admin.settings.mcp.usernameClaim]
-description = "JWT claim som matches mot et NordPDF-brukernavn (f.eks. sub, email, preferred_username)."
+description = "JWT claim som matches mot et ViddePDF-brukernavn (f.eks. sub, email, preferred_username)."
 label = "Brukernavn-claim"
 
 [admin.settings.plan.noData]
@@ -1924,7 +1924,7 @@ description = "Når aktivert, kan kun listede bruker-ID-er bruke boten."
 label = "Tillat spesifikke bruker-ID-er"
 
 [admin.settings.telegram.enabled]
-description = "La brukere samhandle med NordPDF via din konfigurerte Telegram-bot."
+description = "La brukere samhandle med ViddePDF via din konfigurerte Telegram-bot."
 label = "Aktiver Telegram-bot"
 
 [admin.settings.telegram.feedback]
@@ -1997,7 +1997,7 @@ settingsOverview = "Dette er <strong>Innstillingspanelet</strong>. Admin-innstil
 systemCustomization = "Vi har omfattende måter å tilpasse UI-et på: <strong>System Settings</strong> lar deg endre appnavn og språk, <strong>Features</strong> muliggjør administrasjon av serversertifikater, og <strong>Endpoints</strong> lar deg aktivere eller deaktivere spesifikke verktøy for brukerne dine."
 teamsAndUsers = "Administrer <strong>Team</strong> og individuelle brukere her. Du kan invitere nye brukere via e-post, delbare lenker, eller opprette egendefinerte kontoer for dem selv."
 welcome = "Velkommen til <strong>Administrator-omvisningen</strong>! La oss utforske de kraftige bedriftsfunksjonene og innstillingene som er tilgjengelige for systemadministratorer."
-wrapUp = "Det var admin-omvisningen! Du har sett enterprise-funksjonene som gjør NordPDF til en kraftig, tilpassbar løsning for organisasjoner. Du kan spille den av på nytt når som helst – bare åpne <strong>Innstillinger</strong> og finn den her i <strong>Omvisninger</strong>-delen under Hjelp."
+wrapUp = "Det var admin-omvisningen! Du har sett enterprise-funksjonene som gjør ViddePDF til en kraftig, tilpassbar løsning for organisasjoner. Du kan spille den av på nytt når som helst – bare åpne <strong>Innstillinger</strong> og finn den her i <strong>Omvisninger</strong>-delen under Hjelp."
 
 [adminUserSettings]
 admin = "Admin"
@@ -2013,9 +2013,9 @@ thai = "Thai"
 
 [analytics]
 learnMore = "Les mer om analysene våre"
-paragraph1 = "NordPDF har valgfri analyse for å hjelpe oss med å forbedre produktet. Vi sporer ingen personopplysninger eller filinnhold."
-paragraph2 = "Vennligst vurder å aktivere analyse for å hjelpe NordPDF å vokse og for å la oss forstå brukerne våre bedre."
-title = "Vil du hjelpe til med å gjøre NordPDF bedre?"
+paragraph1 = "ViddePDF har valgfri analyse for å hjelpe oss med å forbedre produktet. Vi sporer ingen personopplysninger eller filinnhold."
+paragraph2 = "Vennligst vurder å aktivere analyse for å hjelpe ViddePDF å vokse og for å la oss forstå brukerne våre bedre."
+title = "Vil du hjelpe til med å gjøre ViddePDF bedre?"
 
 [annotate]
 tags = "annoter,marker,tegn,markup,kommentar,notater,gjennomgang,redline,tilbakemelding,markup-verktøy,klistrelapper,figurer,piler,tekstboks,frihånd"
@@ -2958,7 +2958,7 @@ savedFailed = "Den signaturen kunne ikke brukes. Prøv en annen eller legg til e
 showLess = "Vis mindre"
 showMore = "Vis mer"
 watermark = "Logo bak signaturen"
-watermarkInfo = "Organisasjonens logo hvis en administrator har lastet opp en, ellers NordPDF-logoen, svakt bak signaturen."
+watermarkInfo = "Organisasjonens logo hvis en administrator har lastet opp en, ellers ViddePDF-logoen, svakt bak signaturen."
 yourName = "Navnet ditt"
 
 [certSign.appearance.options]
@@ -3127,9 +3127,9 @@ typeSignature = "Skriv inn navnet ditt for å opprette en signatur"
 uploadCert = "Last opp et sertifikat"
 uploadCertDesc = "Bruk ditt eget PKCS12-, PFX-, PEM- eller JKS-sertifikat."
 uploadSignature = "Last opp signaturbildet ditt"
-usePersonalCert = "NordPDF Sign · Personlig"
+usePersonalCert = "ViddePDF Sign · Personlig"
 usePersonalCertDesc = "Signer med sertifikatet som er opprettet for kontoen din."
-useServerCert = "NordPDF Sign · Organisasjon"
+useServerCert = "ViddePDF Sign · Organisasjon"
 useServerCertDesc = "Signer med denne serverens delte organisasjonssertifikat."
 useSignature = "Bruk signatur"
 
@@ -3480,8 +3480,8 @@ copy = "Kopier melding"
 
 [chat.dock]
 collapse = "Skjul chat"
-placeholder = "Spør NordPDF Agent"
-title = "NordPDF Agent"
+placeholder = "Spør ViddePDF Agent"
+title = "ViddePDF Agent"
 
 [chat.header]
 clearChat = "Tøm chat"
@@ -3669,7 +3669,7 @@ translatedMetadata = "En metadataoppføring med oversettelser"
 
 [checkAccessibility.pdf]
 continued = "{{name}} (fortsetter)"
-footer = "Sjekket med NordPDF"
+footer = "Sjekket med ViddePDF"
 page = "Side {{n}}"
 title = "Tilgjengelighetsrapport"
 
@@ -4110,9 +4110,9 @@ label = "Dokumenter etter type: {{summary}}"
 noTypes = "Disse dokumentene samsvarte ikke med en kjent type."
 
 [classificationDemo.defaultApp]
-body = "Gjør NordPDF til din standard PDF-app. Hver PDF du åpner, fra e-post, nettleseren eller skrivebordet, havner her, klar til å leses eller redigeres. Du kan endre dette når som helst i Innstillinger."
-cta = "Gjør NordPDF til standard"
-title = "Åpne hver PDF i NordPDF"
+body = "Gjør ViddePDF til din standard PDF-app. Hver PDF du åpner, fra e-post, nettleseren eller skrivebordet, havner her, klar til å leses eller redigeres. Du kan endre dette når som helst i Innstillinger."
+cta = "Gjør ViddePDF til standard"
+title = "Åpne hver PDF i ViddePDF"
 
 [classificationDemo.followUp]
 background = "Dette kjører i bakgrunnen. Ringen til venstre viser fremdriften."
@@ -4127,7 +4127,7 @@ other = "Annet"
 body = "Klassifiser og organiser de {{count}} nyeste PDF-ene i Nedlastinger-mappen etter type."
 cta = "Behandle Nedlastinger-mappen min"
 privacy = "PDF-ene dine blir på denne enheten. Den tilkoblede serveren registrerer behandlingsbruk."
-title = "Se hva NordPDF kan gjøre med en hel mappe"
+title = "Se hva ViddePDF kan gjøre med en hel mappe"
 
 [classificationDemo.phase]
 finishing = "Avslutter..."
@@ -4141,10 +4141,10 @@ counts = "av {{total}} PDF-er behandlet"
 [classificationDemo.results]
 documentCount_one = "{{count}} PDF"
 documentCount_other = "{{count}} PDF-er"
-failedBody = "NordPDF kunne ikke lese Nedlastinger-mappen din. Ingenting på datamaskinen din ble endret."
+failedBody = "ViddePDF kunne ikke lese Nedlastinger-mappen din. Ingenting på datamaskinen din ble endret."
 failedTitle = "Det ble ikke fullført"
 heading = "Nedlastingene dine, sortert"
-summary = "NordPDF leste {{documents}} og sorterte dem i {{types}}."
+summary = "ViddePDF leste {{documents}} og sorterte dem i {{types}}."
 typeCount_one = "{{count}} type"
 typeCount_other = "{{count}} typer"
 
@@ -4483,14 +4483,14 @@ upgradeButton = "Oppgrader konto"
 
 [config.apiKeys]
 copyKeyAriaLabel = "Kopier API-nøkkel"
-description = "API-nøkkelen din for tilgang til NordPDFs pakke med PDF-verktøy. Kopier den til prosjektet ditt eller oppdater for å generere en ny."
-docsDescription = "Lær mer om integrasjon med NordPDF:"
+description = "API-nøkkelen din for tilgang til ViddePDFs pakke med PDF-verktøy. Kopier den til prosjektet ditt eller oppdater for å generere en ny."
+docsDescription = "Lær mer om integrasjon med ViddePDF:"
 docsLink = "API-dokumentasjon"
 docsTitle = "API-dokumentasjon"
 generateError = "Vi kunne ikke generere API-nøkkelen din."
 goToAccount = "Gå til konto"
 guestInfo = "Gjestebrukere mottar ikke API-nøkler. Opprett en konto for å få en API-nøkkel du kan bruke i applikasjonene dine."
-intro = "Bruk API-nøkkelen din for programmatisk tilgang til NordPDF sine prosesseringsmuligheter."
+intro = "Bruk API-nøkkelen din for programmatisk tilgang til ViddePDF sine prosesseringsmuligheter."
 label = "API-nøkkel"
 publicKeyAriaLabel = "Offentlig API-nøkkel"
 refreshAriaLabel = "Oppdater API-nøkkel"
@@ -4515,11 +4515,11 @@ warning = "⚠️ Advarsel: Denne handlingen vil generere nye API-nøkler og gj�
 
 [config.mcp]
 apiKeyModeNotice = "Denne serveren bruker API-nøkkelmodus. Klienter som kan sende en header – Claude Desktop, Claude Code, VS Code – virker med eksemplene under. ChatGPT og claude.ai-tilkoblingen støtter bare OAuth, så en administrator må sette MCP-autentisering til innebygd for dem."
-description = "Model Context Protocol (MCP) lar AI-assistenter som Claude bruke NordPDF-verktøyene dine direkte. Koble til en klient én gang, så kan assistenten konvertere, redigere, sikre og behandle dokumenter på dine vegne."
+description = "Model Context Protocol (MCP) lar AI-assistenter som Claude bruke ViddePDF-verktøyene dine direkte. Koble til en klient én gang, så kan assistenten konvertere, redigere, sikre og behandle dokumenter på dine vegne."
 disabled = "MCP-serveren er slått av her. En administrator kan slå den på under Innstillinger > Integrasjoner."
-guestInfo = "Gjestebrukere kan ikke koble til MCP-klienter. Opprett en konto for å bruke MCP-serveren og la AI-assistenten din kjøre NordPDF-verktøy på dine vegne."
+guestInfo = "Gjestebrukere kan ikke koble til MCP-klienter. Opprett en konto for å bruke MCP-serveren og la AI-assistenten din kjøre ViddePDF-verktøy på dine vegne."
 navLabel = "MCP-server"
-tip = "Every action your assistant runs is performed as your account and counts towards your usage, just like using NordPDF directly."
+tip = "Every action your assistant runs is performed as your account and counts towards your usage, just like using ViddePDF directly."
 viewApiKeys = "Vis API-nøkler"
 
 [config.mcp.copy]
@@ -4531,7 +4531,7 @@ tooltip = "Kopier {{label}}"
 tooltipCopied = "{{label}} kopiert"
 
 [config.mcp.endpoint]
-connectorHint = "I ChatGPT eller claude.ai legger du til en egendefinert tilkobling med denne URL-en. Du logger inn med NordPDF-kontoen din og godkjenner tilgang."
+connectorHint = "I ChatGPT eller claude.ai legger du til en egendefinert tilkobling med denne URL-en. Du logger inn med ViddePDF-kontoen din og godkjenner tilgang."
 label = "Ditt MCP-endepunkt"
 
 [config.mcp.grants]
@@ -4541,7 +4541,7 @@ loadFailed = "Kunne ikke laste tilkoblede apper."
 loading = "Laster tilkoblede apper ..."
 neverUsed = "Ikke brukt ennå"
 revoke = "Trekk tilbake"
-revokeConfirm = "{{app}} mister tilgangen til NordPDF-kontoen din og må be om godkjenning på nytt for å koble til igjen."
+revokeConfirm = "{{app}} mister tilgangen til ViddePDF-kontoen din og må be om godkjenning på nytt for å koble til igjen."
 revokeFailed = "Kunne ikke trekke tilbake tilgangen. Prøv igjen."
 revokeTitle = "Trekke tilbake tilgangen?"
 revoking = "Trekker tilbake ..."
@@ -4549,7 +4549,7 @@ title = "Tilkoblede apper"
 
 [config.mcp.setup]
 addTo = "Legg til i"
-hint = "Velg klienten din, lim inn utdraget i filen som vises, og start den på nytt. Du logger inn med NordPDF-kontoen din ved første bruk – ingen nøkler å kopiere."
+hint = "Velg klienten din, lim inn utdraget i filen som vises, og start den på nytt. Du logger inn med ViddePDF-kontoen din ved første bruk – ingen nøkler å kopiere."
 hintApiKey = "Lag en API-nøkkel under API-nøkler, lim inn eksemplet i filen som vises, erstatt YOUR_API_KEY og start klienten på nytt."
 title = "Koble til AI-assistenten din"
 
@@ -4574,10 +4574,10 @@ step = "Trinn {{current}} av {{total}}"
 [connect.confirm]
 acknowledge = "Jeg kjenner igjen denne adressen og vil koble den til teamet mitt"
 approve = "Koble til server"
-cannotDecide = "Bare en teameier kan godkjenne eller avslå denne tilkoblingen. Bruk en annen konto eller avvis denne meldingen for å fortsette å bruke NordPDF."
+cannotDecide = "Bare en teameier kan godkjenne eller avslå denne tilkoblingen. Bruk en annen konto eller avvis denne meldingen for å fortsette å bruke ViddePDF."
 deny = "Avslå"
 dismiss = "Avvis"
-lead = "En NordPDF-server ber om å koble til teamet ditt. Kontroller at adressen nedenfor er din før du godkjenner."
+lead = "En ViddePDF-server ber om å koble til teamet ditt. Kontroller at adressen nedenfor er din før du godkjenner."
 originLabel = "Adresse"
 signedInAs = "Logget inn som"
 switchAccount = "Bruk en annen konto"
@@ -4617,7 +4617,7 @@ disconnect = "Koble fra"
 google = "Google Drive"
 intro = "Koble til dine egne kontoer én gang. Deretter kan pipeliner lese fra og lagre til dem som deg."
 microsoft = "Microsoft (OneDrive & SharePoint)"
-needsReconnect = "NordPDF kan ikke lenger nå denne kontoen, så pipeliner som bruker den er satt på pause."
+needsReconnect = "ViddePDF kan ikke lenger nå denne kontoen, så pipeliner som bruker den er satt på pause."
 none = "Administratoren din har ikke slått på tilkoblede kontoer."
 personal = "Personlig konto"
 popupBlocked = "Nettleseren din blokkerte påloggingsvinduet. Tillat popup-vinduer for dette nettstedet og prøv igjen."
@@ -4763,7 +4763,7 @@ showPreferencesBtn = "Administrer innstillinger"
 title = "Hvordan vi bruker informasjonskapsler"
 
 [cookieBanner.popUp.description]
-1 = "Vi bruker cookies og andre teknologier for å få NordPDF til å fungere bedre for deg – det hjelper oss å forbedre verktøyene våre og fortsette å bygge funksjoner du vil like."
+1 = "Vi bruker cookies og andre teknologier for å få ViddePDF til å fungere bedre for deg – det hjelper oss å forbedre verktøyene våre og fortsette å bygge funksjoner du vil like."
 2 = "Hvis du heller ikke vil, vil et klikk på 'Nei takk' bare aktivere de nødvendige cookies som trengs for at ting skal fungere problemfritt."
 
 [cookieBanner.preferencesModal]
@@ -4776,12 +4776,12 @@ subtitle = "Bruk av informasjonskapsler"
 title = "Senter for samtykkeinnstillinger"
 
 [cookieBanner.preferencesModal.analytics]
-description = "Disse cookies hjelper oss å forstå hvordan verktøyene våre brukes, slik at vi kan fokusere på å bygge funksjonene fellesskapet vårt verdsetter mest. Du kan være trygg – NordPDF kan ikke og vil aldri spore innholdet i dokumentene du arbeider med."
+description = "Disse cookies hjelper oss å forstå hvordan verktøyene våre brukes, slik at vi kan fokusere på å bygge funksjonene fellesskapet vårt verdsetter mest. Du kan være trygg – ViddePDF kan ikke og vil aldri spore innholdet i dokumentene du arbeider med."
 title = "Analyse"
 
 [cookieBanner.preferencesModal.description]
-1 = "NordPDF bruker informasjonskapsler og lignende teknologier for å forbedre opplevelsen din og forstå hvordan verktøyene våre brukes. Dette hjelper oss å forbedre ytelsen, utvikle funksjonene du bryr deg om, og gi løpende støtte til brukerne våre."
-2 = "NordPDF kan ikke – og vil aldri – spore eller få tilgang til innholdet i dokumentene du bruker."
+1 = "ViddePDF bruker informasjonskapsler og lignende teknologier for å forbedre opplevelsen din og forstå hvordan verktøyene våre brukes. Dette hjelper oss å forbedre ytelsen, utvikle funksjonene du bryr deg om, og gi løpende støtte til brukerne våre."
+2 = "ViddePDF kan ikke – og vil aldri – spore eller få tilgang til innholdet i dokumentene du bruker."
 3 = "Personvernet ditt og tilliten din står i sentrum av det vi gjør."
 
 [cookieBanner.preferencesModal.necessary]
@@ -4909,11 +4909,11 @@ message = "Kunne ikke angi standard PDF-behandler"
 title = "Feil"
 
 [defaultApp.settingsOpened]
-message = "I Windows-innstillinger, søk etter 'PDF' og velg NordPDF som standardapp"
+message = "I Windows-innstillinger, søk etter 'PDF' og velg ViddePDF som standardapp"
 title = "Innstillinger åpnet"
 
 [defaultApp.success]
-message = "NordPDF er nå din standard PDF-redigerer"
+message = "ViddePDF er nå din standard PDF-redigerer"
 title = "Standardapp satt"
 
 [desktop.fileSave]
@@ -4930,7 +4930,7 @@ minimize = "Minimer"
 restore = "Gjenopprett"
 
 [desktopBilling]
-description = "Administrer bruk og fakturering i nettleseren. Logg inn med den samme NordPDF-kontoen du bruker her."
+description = "Administrer bruk og fakturering i nettleseren. Logg inn med den samme ViddePDF-kontoen du bruker her."
 open = "Åpne bruk og fakturering i nettleser"
 openFailed = "Kunne ikke åpne bruk og fakturering. Sjekk tilkoblingen og prøv igjen."
 selfHostedDescription = "Administrer bruk og fakturering på den tilkoblede serveren i nettleseren. Logg inn med servereierkontoen din."
@@ -4982,7 +4982,7 @@ updateFailedMessage = "Kunne ikke laste ned eller installere oppdateringen."
 
 [desktopUpdate.blocked]
 docsLink = "Se installasjonsdokumentasjon"
-message = "NordPDF har ikke tillatelse til å oppdatere seg selv på denne maskinen."
+message = "ViddePDF har ikke tillatelse til å oppdatere seg selv på denne maskinen."
 title = "Administratorrettigheter kreves"
 
 [devAirgapped]
@@ -5261,7 +5261,7 @@ description = "Ekstraherer de valgte sidene til en ny PDF og bevarer rekkefølge
 open = "Send tilbakemelding"
 sendMore = "Send mer tilbakemelding"
 sent = "Takk for tilbakemeldingen"
-title = "Hjelp oss å forbedre NordPDF"
+title = "Hjelp oss å forbedre ViddePDF"
 unavailable = "Tilbakemelding er utilgjengelig"
 
 [feedback.tag]
@@ -5475,13 +5475,13 @@ save = "Gi nytt navn"
 title = "Gi fil nytt navn"
 
 [filesPage]
-addedToLibrary = "Lagt til i NordPDF-biblioteket"
-addingToLibrary = "Legger til i NordPDF-biblioteket…"
-addToLibrary = "Legg til i NordPDF-biblioteket…"
+addedToLibrary = "Lagt til i ViddePDF-biblioteket"
+addingToLibrary = "Legger til i ViddePDF-biblioteket…"
+addToLibrary = "Legg til i ViddePDF-biblioteket…"
 addToLibraryFailed = "Noen filer kunne ikke legges til"
 addToWorkspace = "Legg til i arbeidsområde"
 addToWorkspaceCount = "Legg {{count}} til i arbeidsområde"
-allFiles = "NordPDF-bibliotek"
+allFiles = "ViddePDF-bibliotek"
 back = "Tilbake"
 backToFolder = "Tilbake til {{folder}}"
 backToMyFiles = "Tilbake til filbibliotek"
@@ -5509,7 +5509,7 @@ deleteFolderContents_one = "Slett også {{count}} fil i mappen"
 deleteFolderContents_other = "Slett også {{count}} filer i mappen"
 deleteFolderContentsWarning = "Filer vil bli fjernet permanent og kan ikke gjenopprettes."
 deleteFolderError = "Kunne ikke slette mappen. Prøv igjen."
-deleteFolderKeepHint = "Filer inni flyttes til NordPDF-biblioteket."
+deleteFolderKeepHint = "Filer inni flyttes til ViddePDF-biblioteket."
 deleteFolderTitle = "Slette mappe?"
 deselectAll = "Tøm utvalg"
 details = "Detaljer"
@@ -5547,7 +5547,7 @@ moveSkippedRemote_other = "{{count}} filer kunne ikke flyttes på serveren (inge
 moveTo = "Flytt til…"
 newFolder = "Ny mappe"
 newFolderStorageDisabled = "Servermappelagring er ikke aktivert."
-newFolderTabUnavailable = "Bytt til NordPDF-biblioteket for å opprette mapper."
+newFolderTabUnavailable = "Bytt til ViddePDF-biblioteket for å opprette mapper."
 offlineNoFolderEdits = "Serversynk for mapper er utilgjengelig – mappeendringer er deaktivert. Sjekk innlogging og lagringskonfigurasjon."
 open = "Åpne"
 openVersionInWorkspace = "Åpne i arbeidsområde"
@@ -5556,7 +5556,7 @@ recentFiles = "Nylige"
 refresh = "Oppdater"
 refreshNeedsConnection = "Logg på for å oppdatere fra serveren."
 remove = "Slett"
-removeLocalFolder = "Avmonter fra NordPDF"
+removeLocalFolder = "Avmonter fra ViddePDF"
 removeVersion = "Fjern denne versjonen"
 rename = "Gi nytt navn"
 renamed = "Omdøpt"
@@ -5568,7 +5568,7 @@ selectAll = "Velg alt"
 selectedCount = "{{count}} valgt"
 selectedFile = "{{name}}, valgt"
 selectFile = "Velg fil {{name}}"
-serverFolderNeedsConnection = "Logg på NordPDF Cloud eller koble til en egenhostet server for å bruke servermapper."
+serverFolderNeedsConnection = "Logg på ViddePDF Cloud eller koble til en egenhostet server for å bruke servermapper."
 shareDisabledHint = "Fildeling er ikke aktivert på denne serveren. Be administratoren om å aktivere det."
 shareManage = "Administrer deling"
 showDetails = "Vis detaljer"
@@ -5578,7 +5578,7 @@ summary_other = "{{count}} elementer"
 tree = "Mapper"
 unmount = "Avmonter"
 unmountFolderBody = "Avmontere \"{{name}}\"? Mappen og filene blir værende på disken."
-unmountFolderTitle = "Avmontere fra NordPDF?"
+unmountFolderTitle = "Avmontere fra ViddePDF?"
 upload = "Last opp"
 uploadFromMobile = "Last opp fra mobil"
 versionActions = "Versjonshandlinger"
@@ -5621,7 +5621,7 @@ orphaned = "Ikke på disk"
 orphanedHint = "Originalen på {{path}} er borte. Denne kopien finnes bare her – ved lagring blir du bedt om en ny plassering."
 unavailable = "Utilgjengelig"
 unavailableHintOffline = "Stasjonen eller delingen denne filen ligger på, er ikke tilkoblet. Koble den til igjen for å hente endringer på nytt."
-unavailableHintPermission = "NordPDF har ikke tillatelse til å lese denne plasseringen. Gi tilgang i Systeminnstillinger for å hente endringer på nytt."
+unavailableHintPermission = "ViddePDF har ikke tillatelse til å lese denne plasseringen. Gi tilgang i Systeminnstillinger for å hente endringer på nytt."
 unavailableHintUnknown = "Denne filen kan ikke nås akkurat nå. Kopien her er uendret."
 
 [filesPage.diskState]
@@ -5736,7 +5736,7 @@ placeholder = "Mappenavn"
 
 [filesPage.folderOrigin]
 diskHint = "En mappe montert fra en katalog på disken din"
-serverHint = "En mappe lagret på NordPDF-serveren"
+serverHint = "En mappe lagret på ViddePDF-serveren"
 virtualHint = "En mappe som bare finnes i denne nettleseren"
 
 [filesPage.moveDialog]
@@ -5760,7 +5760,7 @@ serverHint = "Synkronisert med kontoen din, tilgjengelig uansett hvor du logger 
 [filesPage.origin]
 all = "Alle kilder"
 cloud = "Sky"
-cloudHint = "Lagret på NordPDF-serveren"
+cloudHint = "Lagret på ViddePDF-serveren"
 diskFileHint = "Lagret på datamaskinen din"
 diskHint = "En fil i den monterte mappen på disken din"
 local = "Lokal"
@@ -5771,7 +5771,7 @@ sharedHint = "Delt med deg via lenke"
 
 [filesPage.processing]
 active = "Behandler mappe"
-blockedNeedsConnection = "Logg på NordPDF Cloud eller koble til en egenhostet server for å behandle mapper."
+blockedNeedsConnection = "Logg på ViddePDF Cloud eller koble til en egenhostet server for å behandle mapper."
 edit = "Rediger behandling..."
 nothingToRestore = "Ingen originaler å gjenopprette – disse filene er allerede originalene sine."
 paused = "Behandling satt på pause"
@@ -6200,7 +6200,7 @@ invisible = "Usynlig (kun metadata)"
 location = "Sted:"
 logo = "Logo:"
 logoHidden = "Ingen logo"
-logoShown = "NordPDF-logo vises"
+logoShown = "ViddePDF-logo vises"
 participantCount_one = "{{count}} deltaker valgt"
 participantCount_other = "{{count}} deltakere valgt"
 participants = "Deltakere"
@@ -6251,7 +6251,7 @@ title = "Signering i valgfri rekkefølge"
 dismiss = "Lukk banner"
 message = "Opprett en gratis konto for å lagre arbeidet ditt, få tilgang til flere funksjoner og støtte prosjektet."
 signUp = "Registrer deg gratis"
-title = "Du bruker NordPDF som gjest!"
+title = "Du bruker ViddePDF som gjest!"
 
 [home.addAttachments]
 desc = "Vis, legg til, pakk ut, gi nytt navn til eller slett innebygde PDF-vedlegg"
@@ -6440,7 +6440,7 @@ tags = "kombiner,slå sammen,foren,merge,slå sammen PDF-er,kombiner PDF-er,slå
 title = "Slå sammen"
 
 [home.mobile]
-brandAlt = "NordPDF-logo"
+brandAlt = "ViddePDF-logo"
 openFiles = "Åpne filer"
 swipeHint = "Sveip til venstre eller høyre for å bytte visning"
 tools = "Verktøy"
@@ -6474,7 +6474,7 @@ tags = "organiser,omorganiser,endre rekkefølge,ordne sider,sorter,flytt sider,s
 title = "Organiser"
 
 [home.pdfTextEditor]
-desc = "Gå gjennom og rediger NordPDF JSON-eksporter med gruppert tekstredigering og regenerering av PDF"
+desc = "Gå gjennom og rediger ViddePDF JSON-eksporter med gruppert tekstredigering og regenerering av PDF"
 tags = "rediger tekst,endre tekst,endre tekst,rediger innhold,oppdater tekst,skriv om,korriger,endre,redline,revider,teksteditor,innholdseditor"
 title = "PDF-tekstredigerer"
 
@@ -6652,7 +6652,7 @@ passwordRequired = "Passord er påkrevd"
 signIn = "Logg inn"
 validating = "Validerer invitasjon..."
 validationError = "Kunne ikke validere invitasjonslenken"
-welcome = "Velkommen til NordPDF"
+welcome = "Velkommen til ViddePDF"
 welcomeSubtitle = "Fullfør kontooppsettet for å komme i gang"
 welcomeTitle = "Du er invitert!"
 
@@ -6699,8 +6699,8 @@ terms = "Vilkår og betingelser"
 title = "Tredjeparts lisenser"
 
 [localMode]
-automationUnavailable = "Logg på NordPDF Cloud eller en egenhostet server for å bruke behandlingsmapper og pipelines."
-toolUnavailable = "Dette verktøyet krever en konto. Logg inn på NordPDF Cloud eller koble til en selvhostet server for å bruke det."
+automationUnavailable = "Logg på ViddePDF Cloud eller en egenhostet server for å bruke behandlingsmapper og pipelines."
+toolUnavailable = "Dette verktøyet krever en konto. Logg inn på ViddePDF Cloud eller koble til en selvhostet server for å bruke det."
 
 [localMode.toolPicker]
 message = "Logg inn for å låse opp alle verktøy."
@@ -6943,7 +6943,7 @@ message = "Autentiseringen var ikke vellykket. Du kan lukke dette vinduet og pr�
 title = "Autentisering mislyktes"
 
 [oauth.success]
-message = "Du kan lukke dette vinduet og gå tilbake til NordPDF."
+message = "Du kan lukke dette vinduet og gå tilbake til ViddePDF."
 title = "Autentisering vellykket"
 
 [oauthAuthorize]
@@ -6960,11 +6960,11 @@ loading = "Loading authorisation request..."
 missingId = "Missing authorisation request. Start the connection from your app and try again."
 redirecting = "Sender deg tilbake til appen..."
 redirectsElsewhere = "Tilgangen går til {{host}}, ikke {{domain}}, så fortsett bare hvis du stoler på det nettstedet."
-requesting = "{{app}} vil ha tilgang til NordPDF-kontoen din"
+requesting = "{{app}} vil ha tilgang til ViddePDF-kontoen din"
 scopesIntro = "Dette vil tillate {{app}} å:"
 signedInAs = "Logget inn som {{name}}"
 signInButton = "Logg inn for å fortsette"
-signInPrompt = "Logg inn på NordPDF-kontoen din for å fortsette å koble til appen."
+signInPrompt = "Logg inn på ViddePDF-kontoen din for å fortsette å koble til appen."
 title = "Authorise access"
 unknownApp = "En tredjepartsapplikasjon"
 unverifiedApp = "Ubekreftet appnavn. Tilgangen går til {{host}}, så fortsett bare hvis du stoler på det nettstedet."
@@ -6972,7 +6972,7 @@ verifiedDomain = "Publisert av {{domain}}"
 
 [oauthConsent.access]
 actAsYou = "Handle som deg – alt {{app}} gjør, kjøres under kontoen din og teller mot bruken din"
-tools = "Bruke NordPDF-verktøyene dine på dine vegne – konvertere, redigere, signere, sikre og behandle dokumentene dine"
+tools = "Bruke ViddePDF-verktøyene dine på dine vegne – konvertere, redigere, signere, sikre og behandle dokumentene dine"
 
 [oauthConsent.scope]
 email = "Se e-postadressen din"
@@ -7127,26 +7127,26 @@ skipTheTour = "Hopp over omvisningen"
 
 [onboarding.checklist]
 dismiss = "Avvis"
-title = "Sett opp NordPDF"
+title = "Sett opp ViddePDF"
 
 [onboarding.checklist.downloadDesktop]
-description = "Kjør NordPDF direkte på maskinen din"
-title = "Last ned NordPDF for skrivebord"
+description = "Kjør ViddePDF direkte på maskinen din"
+title = "Last ned ViddePDF for skrivebord"
 
 [onboarding.checklist.inviteTeam]
 description = "Samarbeid med teamet ditt"
 title = "Inviter teammedlemmer"
 
 [onboarding.checklist.setDefaultApp]
-description = "Åpne PDF-filer i NordPDF"
-title = "Gjør NordPDF til standardappen din"
+description = "Åpne PDF-filer i ViddePDF"
+title = "Gjør ViddePDF til standardappen din"
 
 [onboarding.checklist.takeTour]
-description = "Se hvordan NordPDF fungerer i en rask gjennomgang"
+description = "Se hvordan ViddePDF fungerer i en rask gjennomgang"
 title = "Ta omvisningen"
 
 [onboarding.desktopInstall]
-body = "NordPDF fungerer best som en skrivebordsapp. Du kan bruke den offline, få raskere tilgang til dokumenter og gjøre redigeringer lokalt på datamaskinen."
+body = "ViddePDF fungerer best som en skrivebordsapp. Du kan bruke den offline, få raskere tilgang til dokumenter og gjøre redigeringer lokalt på datamaskinen."
 selectOs = "Velg operativsystem"
 title = "Last ned"
 titleWithOs = "Last ned for {{osLabel}}"
@@ -7154,7 +7154,7 @@ titleWithOs = "Last ned for {{osLabel}}"
 [onboarding.desktopWelcome]
 body = "Det finnes en hel rekke nye endringer å utforske, inkludert <strong>Agent Chat</strong>, automatisk dokument<strong>klassifisering</strong> og mer."
 freeLine = "Redigeringsprogrammet er nå <free>helt gratis</free>."
-title = "Velkommen til NordPDF <product>Desktop</product>"
+title = "Velkommen til ViddePDF <product>Desktop</product>"
 
 [onboarding.mfa]
 authenticationCode = "Autentiseringskode"
@@ -7175,21 +7175,21 @@ success = "MFA er aktivert. Du kan nå fortsette."
 title = "Oppsett av flerfaktorautentisering"
 
 [onboarding.planOverview]
-adminBodyLoginDisabled = "Når du aktiverer innloggingsmodus, kan du administrere brukere, konfigurere innstillinger og overvåke serverstatus. De første <strong>{{freeTierLimit}}</strong> på serveren din kan bruke NordPDF gratis."
-adminBodyLoginEnabled = "Som admin kan du administrere brukere, konfigurere innstillinger og overvåke serverstatus. De første <strong>{{freeTierLimit}}</strong> på serveren din kan bruke NordPDF gratis."
+adminBodyLoginDisabled = "Når du aktiverer innloggingsmodus, kan du administrere brukere, konfigurere innstillinger og overvåke serverstatus. De første <strong>{{freeTierLimit}}</strong> på serveren din kan bruke ViddePDF gratis."
+adminBodyLoginEnabled = "Som admin kan du administrere brukere, konfigurere innstillinger og overvåke serverstatus. De første <strong>{{freeTierLimit}}</strong> på serveren din kan bruke ViddePDF gratis."
 adminTitle = "Admin-oversikt"
 userBody = "Inviter teammedlemmer, tildel roller og hold dokumentene organiserte i et sikkert arbeidsområde. Aktiver innloggingsmodus når du er klar til å vokse utover solobruk."
 userTitle = "Planoversikt"
 
 [onboarding.processorIntro]
-body = "NordPDF kjører nå <strong>policyer</strong> — automatiserte regler som klassifiserer, sikrer og behandler hvert dokument når det ankommer. Sett dem opp og overvåk kjøringer i <strong>Processor</strong>."
+body = "ViddePDF kjører nå <strong>policyer</strong> — automatiserte regler som klassifiserer, sikrer og behandler hvert dokument når det ankommer. Sett dem opp og overvåk kjøringer i <strong>Processor</strong>."
 cta = "Sjekk ut Processor"
-title = "Sjekk ut NordPDF Processor"
+title = "Sjekk ut ViddePDF Processor"
 
 [onboarding.saas.freeEditor]
 freeLine = "Editoren er nå <free>helt gratis</free>."
 premium = "Vi har lagt til mange nye funksjoner, inkludert <strong>Retningslinjer</strong> og <strong>Agent Chat</strong>."
-title = "Velkommen til NordPDF"
+title = "Velkommen til ViddePDF"
 
 [onboarding.saas.team]
 addButton = "Legg til"
@@ -7210,20 +7210,20 @@ roleUser = "Bruker"
 title = "Sikkerhetssjekk"
 
 [onboarding.serverLicense]
-freeBody = "Vår <strong>Open-Core</strong>-lisens inkluderer <strong>OAuth SSO</strong> og opptil <strong>{{freeTierLimit}}</strong> brukere gratis. For å vokse uten avbrudd anbefaler vi NordPDF Team-abonnementet — <strong>100 brukere</strong> for $99/mnd."
+freeBody = "Vår <strong>Open-Core</strong>-lisens inkluderer <strong>OAuth SSO</strong> og opptil <strong>{{freeTierLimit}}</strong> brukere gratis. For å vokse uten avbrudd anbefaler vi ViddePDF Team-abonnementet — <strong>100 brukere</strong> for $99/mnd."
 freeTitle = "Team-plan"
-overLimitBody = "Lisensen vår tillater opptil <strong>{{freeTierLimit}}</strong> brukere gratis. Du har <strong>{{overLimitUserCopy}}</strong> NordPDF-brukere. For å fortsette uten avbrudd, oppgrader til NordPDF Team-planen – <strong>100 brukere</strong>, PDF-tekstredigering og full administratorkontroll for $99/md."
+overLimitBody = "Lisensen vår tillater opptil <strong>{{freeTierLimit}}</strong> brukere gratis. Du har <strong>{{overLimitUserCopy}}</strong> ViddePDF-brukere. For å fortsette uten avbrudd, oppgrader til ViddePDF Team-planen – <strong>100 brukere</strong>, PDF-tekstredigering og full administratorkontroll for $99/md."
 overLimitTitle = "Team-plan nødvendig"
 seePlans = "Se planer →"
 upgrade = "Oppgrader nå →"
 
 [onboarding.tourOverview]
-body = "NordPDF V2 leveres med dusinvis av verktøy og et fornyet grensesnitt. Ta en rask omvisning for å se hva som er endret og hvor du finner funksjonene du trenger."
+body = "ViddePDF V2 leveres med dusinvis av verktøy og et fornyet grensesnitt. Ta en rask omvisning for å se hva som er endret og hvor du finner funksjonene du trenger."
 title = "Omvisningsoversikt"
 
 [onboarding.welcomeSlide]
-body = "NordPDF er nå klart for team i alle størrelser. Denne oppdateringen inkluderer et nytt oppsett, kraftige nye admin-funksjoner og vår mest etterspurte funksjon – <strong>Rediger tekst</strong>."
-title = "Velkommen til NordPDF"
+body = "ViddePDF er nå klart for team i alle størrelser. Denne oppdateringen inkluderer et nytt oppsett, kraftige nye admin-funksjoner og vår mest etterspurte funksjon – <strong>Rediger tekst</strong>."
+title = "Velkommen til ViddePDF"
 
 [onboarding.whatsNew]
 activeFilesView = "Bruk Aktive filer for å se alt du har åpent og velge hva du vil jobbe med."
@@ -7336,7 +7336,7 @@ check = "Sjekk igjen"
 checkAccount = "Sjekk konto"
 chooseEmail = "Velg kontoen deres i {{team}}, eller skriv inn en e-post for å invitere dem."
 close = "Lukk overføringsdialog"
-cloudAccount = "NordPDF-konto"
+cloudAccount = "ViddePDF-konto"
 cloudScopeStyled = "<user>{{name}}</user> vil administrere {{team}}, medlemmene og faktureringen."
 cloudTargetChanged = "Velg et annet skymedlem. Denne kontoen er ikke lenger kvalifisert for overleveringen."
 confirm = "Jeg forstår endringene i tilgang og eierskap."
@@ -7351,7 +7351,7 @@ inviteAddress = "Inviter <account>{{email}}</account> til {{team}}."
 inviteBlocked = "Invitasjonen kunne ikke sendes. Sjekk tilgjengelige teamplasser og om mottakeren allerede har et betalt abonnement."
 linkChanged = "Serverens skytilkobling er endret. Be serveroperatøren gjenopprette den opprinnelige tilkoblingen før du fortsetter."
 linkedServerCount = "{{count}} tilkoblede servere"
-linkRevoked = "Denne serverens skytilkobling er ikke lenger gyldig. Avbryt overføringen, og koble deretter til NordPDF-kontoen din på nytt i innstillinger. Eierskapet vil ikke endres."
+linkRevoked = "Denne serverens skytilkobling er ikke lenger gyldig. Avbryt overføringen, og koble deretter til ViddePDF-kontoen din på nytt i innstillinger. Eierskapet vil ikke endres."
 localScope = "De vil eie denne serveren og administrere fakturering og skytilkoblinger. Du beholder administratortilgang, men mister tilgang til disse innstillingene."
 membershipDetails = "Detaljer om teammedlemskap"
 membershipFirst = "De må bli med i teamet før du kan bekrefte overføringen."
@@ -7683,7 +7683,7 @@ benefit1Body = "koble verktøy, planlegg kjøringer, batchbehandle"
 benefit1Title = "Automatiseringspipelines"
 benefit2Body = "summarise, classify, redact, AI-OCR"
 benefit2Title = "AI-verktøy"
-benefit3Body = "kall ethvert NordPDF-endpoint programmatisk"
+benefit3Body = "kall ethvert ViddePDF-endpoint programmatisk"
 benefit3Title = "API-tilgang"
 button = "Slå på Processor →"
 reassurance = "Ingen minimum · Sett et tak på $0 for å teste · Kanseller når som helst"
@@ -7773,7 +7773,7 @@ editorLabel = "PDF-redigerer"
 login = "Logg inn"
 manualToolsPromo = "Ubegrensede gratis manuelle PDF-verktøy"
 processorLabel = "PDF-prosessor"
-processorTitle = "Opprett en konto for å låse opp det beste fra NordPDF"
+processorTitle = "Opprett en konto for å låse opp det beste fra ViddePDF"
 readerLabel = "PDF-leser"
 
 [payg.spendCapMeter]
@@ -7813,7 +7813,7 @@ usdNote = "Estimert i USD. Du kan justere taket når som helst etter abonnement,
 [payg.upgrade.checkout]
 capValue = "{{symbol}}{{amount}} / måned"
 edit = "Rediger"
-help = "Stripe håndterer kortopplysningene dine. NordPDF ser dem aldri."
+help = "Stripe håndterer kortopplysningene dine. ViddePDF ser dem aldri."
 loading = "Laster checkout…"
 noCap = "Ingen tak"
 title = "Legg til betalingsmetode"
@@ -7821,7 +7821,7 @@ title = "Legg til betalingsmetode"
 [payg.upgrade.help]
 aiBody = "summarise, classify, redact, AI-OCR"
 aiTitle = "AI-verktøy"
-apiBody = "programmatisk tilgang til ethvert NordPDF-endpoint"
+apiBody = "programmatisk tilgang til ethvert ViddePDF-endpoint"
 apiTitle = "API-kall"
 automationBody = "koblede verktøy eller planlagte kjøringer som ikke trenger klikk"
 automationTitle = "Automatiseringspipelines"
@@ -7925,7 +7925,7 @@ overCapacityConsequence = "Eksisterende kontoer forblir på plass. Det er blokke
 overCapacityTitle = "Serveren din har flere brukere enn planen din dekker"
 perMonth = "/mnd"
 perYear = "/år"
-planName = "NordPDF Team"
+planName = "ViddePDF Team"
 renewalNote = "Fornyes til {{total}}{{period}}. Avbryt når som helst i Bruk og fakturering."
 reviewChange = "Se gjennom endring i Stripe"
 roundsUp = "Runder opp til {{users}} brukere."
@@ -9028,35 +9028,35 @@ pdfa-3b = "PDF/A-3b"
 ownerRequired = "Bare organisasjonseieren kan koble til eller fra denne serveren."
 
 [portal.accountLink.card]
-billingNote = "Denne serveren deler teamets behandlingskvote i NordPDF Cloud."
-connectDescription = "Koble til denne serveren for å bruke teamets behandlingskvote i NordPDF Cloud."
-disconnectBody = "Denne serveren slutter å bruke teamets behandlingskvote i NordPDF Cloud. De lokale filene dine blir værende på denne serveren. Følg de opprinnelige tilkoblingstrinnene for å koble til igjen."
+billingNote = "Denne serveren deler teamets behandlingskvote i ViddePDF Cloud."
+connectDescription = "Koble til denne serveren for å bruke teamets behandlingskvote i ViddePDF Cloud."
+disconnectBody = "Denne serveren slutter å bruke teamets behandlingskvote i ViddePDF Cloud. De lokale filene dine blir værende på denne serveren. Følg de opprinnelige tilkoblingstrinnene for å koble til igjen."
 disconnectTitle = "Koble fra denne instansen?"
 eyebrow = "Denne instansen"
-linkButton = "Koble til NordPDF-kontoen din"
+linkButton = "Koble til ViddePDF-kontoen din"
 loading = "Kontrollerer kontotilkobling"
 notLinked = "Ikke tilkoblet"
-signedInAs = "Logget på NordPDF Cloud som"
+signedInAs = "Logget på ViddePDF Cloud som"
 statusError = "Kunne ikke kontrollere kontotilkoblingen"
-title = "NordPDF Cloud"
+title = "ViddePDF Cloud"
 unlink = "Koble fra denne instansen"
 
 [portal.accountLink.card.error]
 title = "Kunne ikke oppdatere tilkoblingen"
 
 [portal.accountLink.card.loginNotConfigured]
-description = "Be serveradministratoren din om å aktivere tilkoblingen til NordPDF Cloud."
+description = "Be serveradministratoren din om å aktivere tilkoblingen til ViddePDF Cloud."
 title = "Kontotilkobling utilgjengelig"
 
 [portal.accountLink.connect]
-adminRequired = "Be serveradministratoren din om å åpne Bruk og fakturering og koble til en NordPDF-konto for flere månedlige kreditter. Manuelle PDF-verktøy er fortsatt tilgjengelige."
+adminRequired = "Be serveradministratoren din om å åpne Bruk og fakturering og koble til en ViddePDF-konto for flere månedlige kreditter. Manuelle PDF-verktøy er fortsatt tilgjengelige."
 adminTitle = "Spør serveradministratoren din"
 close = "Lukk"
 copied = "Kopiert"
 copyAdminMessage = "Kopier melding til administrator"
-exhaustedLede = "Denne serveren har brukt opp gratiskredittene sine for måneden. Koble til en ny eller eksisterende NordPDF-konto for å få tilgang til teamets månedlige kvote."
+exhaustedLede = "Denne serveren har brukt opp gratiskredittene sine for måneden. Koble til en ny eller eksisterende ViddePDF-konto for å få tilgang til teamets månedlige kvote."
 notNow = "Ikke nå"
-start = "Koble til NordPDF-konto"
+start = "Koble til ViddePDF-konto"
 step = "Trinn {{current}} av {{total}}"
 
 [portal.accountLink.connect.benefits]
@@ -9070,9 +9070,9 @@ teamsDetail = "Legg til flere brukere med en betalt Team-plan"
 teamsLabel = "Større team"
 
 [portal.accountLink.connect.callback]
-linkedNotSignedIn = "Du er ikke logget på NordPDF i denne nettleseren, så bruk og fakturering vil be deg om å logge på."
+linkedNotSignedIn = "Du er ikke logget på ViddePDF i denne nettleseren, så bruk og fakturering vil be deg om å logge på."
 retry = "Prøv igjen"
-signedInAnyway = "Du er logget på NordPDF, så fakturering og bruk lastes inn. Bare serverkoblingen er ufullstendig."
+signedInAnyway = "Du er logget på ViddePDF, så fakturering og bruk lastes inn. Bare serverkoblingen er ufullstendig."
 working = "Fullfører tilkoblingen."
 
 [portal.accountLink.connect.callback.expired]
@@ -9088,7 +9088,7 @@ body = "Denne forespørselen ble avvist eller er allerede brukt. Start en ny hvi
 title = "Tilkobling ikke fullført"
 
 [portal.accountLink.connect.callback.unfinished]
-body = "NordPDF bekreftet ikke tilkoblingen. Dette er vanligvis midlertidig."
+body = "ViddePDF bekreftet ikke tilkoblingen. Dette er vanligvis midlertidig."
 title = "Ikke ferdig ennå"
 
 [portal.accountLink.connect.done]
@@ -9099,23 +9099,23 @@ creditsBarLabel = "Gjenværende gratiskreditter"
 creditsSuffix = "av {{allowance}} gratiskreditter igjen"
 cta = "Ferdig"
 inviteTeam = "Inviter teamet ditt"
-lede = "Denne serveren kjører nå mot NordPDF-kontoen din."
+lede = "Denne serveren kjører nå mot ViddePDF-kontoen din."
 pendingTitle = "Nesten ferdig"
 switchOnProcessor = "Slå på Processor"
 title = "Tilkoblet"
 
 [portal.accountLink.connect.handoff]
-opening = "Åpner NordPDF-innlogging..."
-reauthLede = "NordPDF-økten din er utløpt. Hvis du logger inn igjen, forblir bruk og fakturering synlig. Denne serveren forblir tilkoblet uansett."
+opening = "Åpner ViddePDF-innlogging..."
+reauthLede = "ViddePDF-økten din er utløpt. Hvis du logger inn igjen, forblir bruk og fakturering synlig. Denne serveren forblir tilkoblet uansett."
 title = "Kobler til"
 
 [portal.accountLink.connectionNotice]
-expiredBody = "Denne serveren har ikke nådd NordPDF Cloud innenfor sin frakoblede kvote. Skybaserte Team-funksjoner og Processor-arbeid er satt på pause. Eksisterende data og installerte lisensrettigheter bevares. Tilgangen kommer automatisk tilbake etter at en vellykket tilkobling bekrefter planen din."
+expiredBody = "Denne serveren har ikke nådd ViddePDF Cloud innenfor sin frakoblede kvote. Skybaserte Team-funksjoner og Processor-arbeid er satt på pause. Eksisterende data og installerte lisensrettigheter bevares. Tilgangen kommer automatisk tilbake etter at en vellykket tilkobling bekrefter planen din."
 expiredTitle = "Skytilgang satt på pause"
 offlineBody = "Den sist bekreftede planen din er tilgjengelig til {{deadline}}. Gjenopprett denne serverens tilkobling før da for å unngå at skybaserte funksjoner og behandling settes på pause."
-offlineTitle = "NordPDF Cloud kan ikke nås"
+offlineTitle = "ViddePDF Cloud kan ikke nås"
 retry = "Sjekk tilkobling"
-revokedBody = "NordPDF Cloud avviste denne kontotilkoblingen. Koble til kontoen på nytt i Innstillinger for å gjenopprette kvalifiserte skybaserte funksjoner."
+revokedBody = "ViddePDF Cloud avviste denne kontotilkoblingen. Koble til kontoen på nytt i Innstillinger for å gjenopprette kvalifiserte skybaserte funksjoner."
 revokedTitle = "Kontotilkobling tilbakekalt"
 
 [portal.accountLink.failure]
@@ -9144,17 +9144,17 @@ callbackMismatch = "Denne serverens konfigurerte frontend-adresse samsvarer ikke
 cancel = "Avbryt"
 continueReauth = "Logg inn igjen"
 exhaustedTitle = "Hold arbeidsflytene dine i gang"
-identity = "NordPDF-konto"
-linkTitle = "Koble til NordPDF-kontoen din"
-noAuthorizeUrl = "NordPDF returnerte ikke noe sted å fortsette. Prøv igjen om et øyeblikk."
-startFailed = "Kunne ikke nå NordPDF for å starte tilkoblingen. Sjekk denne serverens utgående nettverkstilgang, og prøv igjen."
+identity = "ViddePDF-konto"
+linkTitle = "Koble til ViddePDF-kontoen din"
+noAuthorizeUrl = "ViddePDF returnerte ikke noe sted å fortsette. Prøv igjen om et øyeblikk."
+startFailed = "Kunne ikke nå ViddePDF for å starte tilkoblingen. Sjekk denne serverens utgående nettverkstilgang, og prøv igjen."
 transferPending = "En eierskapsoverføring venter. Gå til Innstillinger → Brukere for å fullføre eller avbryte den, og prøv deretter å koble til igjen."
 
 [portal.accountLink.modal.loginNotConfigured]
 after = "slik at denne serveren kan fullføre tilkoblingen når du kommer tilbake."
 and = "og"
 before = "Angi"
-title = "NordPDF-tilkobling ikke konfigurert"
+title = "ViddePDF-tilkobling ikke konfigurert"
 
 [portal.accountLink.notice]
 loadFailed = "Dialogen for kontokobling kunne ikke lastes inn."
@@ -9163,12 +9163,12 @@ openFailed = "Kunne ikke åpne nettleseren din. Åpne Bruk og fakturering på de
 [portal.accountLink.panel]
 instancesSub = "Selvhostede servere koblet til samme team."
 instancesTitle = "Tilkoblede instanser"
-manageCloud = "Administrer på NordPDF"
-otherInstancesSub = "Andre selvhostede servere koblet til samme team i NordPDF Cloud."
+manageCloud = "Administrer på ViddePDF"
+otherInstancesSub = "Andre selvhostede servere koblet til samme team i ViddePDF Cloud."
 otherInstancesTitle = "Andre tilkoblede instanser"
 revokeError = "Kunne ikke tilbakekalle instans"
 sessionRequired = "Tilkoblede instanser vises etter at du fornyer faktureringstilgangen."
-sub = "Administrer denne serverens tilkobling til NordPDF Cloud-kontoen din."
+sub = "Administrer denne serverens tilkobling til ViddePDF Cloud-kontoen din."
 
 [portal.accountLink.panel.loadError]
 forbidden = "Bare teameieren kan administrere tilkoblede instanser."
@@ -9191,7 +9191,7 @@ viewAll = "Vis alle pipelines"
 
 [portal.accountLink.rail]
 adminCta = "Slik får du flere kreditter"
-adminSub = "Be serveradministratoren din om å koble til en NordPDF-konto for flere kreditter. Manuelle PDF-verktøy er fortsatt tilgjengelige."
+adminSub = "Be serveradministratoren din om å koble til en ViddePDF-konto for flere kreditter. Manuelle PDF-verktøy er fortsatt tilgjengelige."
 exhaustedCta = "Koble til konto for flere kreditter"
 exhaustedSub = "Koble til for månedlige kreditter, delt fakturering og muligheten til å vokse med en Team-plan."
 exhaustedTitle = "Denne serverens gratiskreditter er brukt opp"
@@ -9205,9 +9205,9 @@ malformed = "Vi kunne ikke verifisere dette innloggingssvaret. Start på nytt fr
 malformedTitle = "Kunne ikke verifisere innlogging"
 rejected = "Denne innloggingsforespørselen ble avvist eller er allerede brukt. Prøv igjen for å fornye faktureringstilgangen."
 rejectedTitle = "Innlogging ikke fullført"
-retry = "NordPDF kunne ikke fullføre fornyelsen av faktureringstilgangen. Prøv igjen om et øyeblikk; serveren din er fortsatt tilkoblet."
+retry = "ViddePDF kunne ikke fullføre fornyelsen av faktureringstilgangen. Prøv igjen om et øyeblikk; serveren din er fortsatt tilkoblet."
 retryTitle = "Faktureringstilgang ikke gjenopprettet"
-success = "Faktureringstilgangen din er fornyet. Denne serveren er fortsatt koblet til samme NordPDF-konto."
+success = "Faktureringstilgangen din er fornyet. Denne serveren er fortsatt koblet til samme ViddePDF-konto."
 title = "Forny faktureringstilgang"
 working = "Gjenoppretter faktureringstilgang."
 
@@ -9221,7 +9221,7 @@ close = "Lukk assistent"
 error = "Kunne ikke nå assistenten."
 errorWithDetail = "Kunne ikke nå assistenten: {{detail}}"
 inputAriaLabel = "Spør assistenten"
-inputPlaceholder = "Spør om NordPDF…"
+inputPlaceholder = "Spør om ViddePDF…"
 open = "Åpne assistent"
 send = "Send"
 title = "Assistent"
@@ -9266,7 +9266,7 @@ title = "Sett forbruksgrensen din"
 [portal.billing.checkout.card]
 fields = "Kortnummer · MM / ÅÅ · CVC · ZIP"
 label = "Kortdetaljer"
-note = "Kortdetaljer samles inn av Stripe. NordPDF lagrer aldri PAN eller CVC."
+note = "Kortdetaljer samles inn av Stripe. ViddePDF lagrer aldri PAN eller CVC."
 
 [portal.billing.checkout.error]
 title = "Kunne ikke starte checkout"
@@ -9350,7 +9350,7 @@ pdfsUsed_one = "{{count}} PDF behandlet"
 pdfsUsed_other = "{{count}} PDF-er behandlet"
 period = "Avtaleperiode: {{start}} – {{end}}"
 sub = "Isolert distribusjon, SCIM, datalagring i valgt region, oppetids-SLA-er og en passende avtale."
-title = "Kjører du NordPDF i et regulert miljø?"
+title = "Kjører du ViddePDF i et regulert miljø?"
 trial = "{{days}}-dagers prøveperiode · slutter {{date}}"
 usersAgreed = "{{used}} / {{agreed}} avtalte brukere"
 usersOver_one = "{{count}} bruker over avtalt antall"
@@ -9500,7 +9500,7 @@ spendAgainstLimit = "{{spend}} av {{cap}} målt denne syklusen"
 [portal.billing.seats]
 awaitingSync = "Venter på daglig synkronisering; ikke inkludert i flåtetotalen ennå."
 breakdown = "Hvor brukere telles"
-cloud = "NordPDF Cloud"
+cloud = "ViddePDF Cloud"
 deployment = "Tilkoblet server"
 lastReported = "Rapportert {{date}}"
 live = "Direkte brukertall"
@@ -9634,7 +9634,7 @@ description = "Der behandlede dokumenter ender opp – en bucket, en disk, en sa
 label = "Fil og legg ved"
 
 [portal.connections.commonFields.accessToken]
-helperText = "NordPDF lagrer dette kryptert og viser det aldri igjen."
+helperText = "ViddePDF lagrer dette kryptert og viser det aldri igjen."
 label = "Tilgangstoken"
 
 [portal.connections.commonFields.apiKey]
@@ -10223,8 +10223,8 @@ brandTag = "Enterprise"
 callInfo = "En 15-minutters samtale. Ta med spørsmål om priser, distribusjon eller sikkerhet, eller planlegg utrullingen sammen."
 callTitle = "Snakk med en løsningsingeniør"
 deployment = "Distribusjon"
-footer = "Spørsmål om NordPDF Enterprise?"
-home = "Gå til NordPDF"
+footer = "Spørsmål om ViddePDF Enterprise?"
+home = "Gå til ViddePDF"
 member = "Teamlederen din styrer Enterprise-avtalen. Når den starter, kan du følge fremdriften her."
 memberDeal = "Teamlederen din styrer denne avtalen. Du kan følge fremdriften her."
 quotePanel = "Tilbudet ditt"
@@ -10237,8 +10237,8 @@ stagesLabel = "Fremdrift"
 lede = "Prøv gratis i 14 dager, lag deretter tilbudet ditt og signer avtalen her. Ingen kort kreves."
 tickAgreement = "Én avtale som dekker MSA, ordreformular, EULA og DPA"
 tickCompliance = "SCIM, dataresidens og oppetids-SLA-er"
-tickDeploy = "Kjør den på NordPDF Cloud, egne servere, eller helt luftgapet"
-title = "NordPDF Enterprise"
+tickDeploy = "Kjør den på ViddePDF Cloud, egne servere, eller helt luftgapet"
+title = "ViddePDF Enterprise"
 
 [portal.enterprise.options.airgap]
 more = "Frakoblede lisensdokumenter"
@@ -10248,8 +10248,8 @@ point3 = "Innlogging forblir i nettverket ditt"
 tagline = "Selvhostet på et nettverk uten internettilgang."
 
 [portal.enterprise.options.cloud]
-more = "NordPDF Cloud-dokumentasjon"
-point1 = "Teamet ditt logger inn på NordPDF"
+more = "ViddePDF Cloud-dokumentasjon"
+point1 = "Teamet ditt logger inn på ViddePDF"
 point2 = "Kjører på AWS, med lagrede filer kryptert i hvile"
 point3 = "Single sign-on via din egen identitetsleverandør krever selvhosting"
 tagline = "Hostet for deg, uten noe å installere."
@@ -10290,11 +10290,11 @@ title = "Kjør ditt første dokument"
 
 [portal.enterprise.setup.getApp]
 body = "Installer skrivebordsappen for Windows, Mac eller Linux og logg inn med kontoen du nettopp opprettet, eller bruk den direkte fra nettleseren."
-title = "Skaff NordPDF"
+title = "Skaff ViddePDF"
 
 [portal.enterprise.setup.install]
-body = "Kjør dette på serveren din. Det starter NordPDF med lisensen din brukt, og imaget inkluderer OCR og kontorkonvertering. For større team, bruk Kubernetes."
-title = "Installer og start NordPDF"
+body = "Kjør dette på serveren din. Det starter ViddePDF med lisensen din brukt, og imaget inkluderer OCR og kontorkonvertering. For større team, bruk Kubernetes."
+title = "Installer og start ViddePDF"
 
 [portal.enterprise.setup.invite]
 body = "Ta inn personene som skal bruke det, slik at prøveperioden gjenspeiler reelt arbeid."
@@ -10315,21 +10315,21 @@ invite = "Inviter teammedlemmer"
 kubernetes = "Kubernetes-veiledning"
 licence = "Lisensaktivering"
 ocr = "OCR-språk"
-openApp = "Åpne NordPDF"
+openApp = "Åpne ViddePDF"
 samlGuide = "SAML-veiledning"
 ssoGuide = "SSO-veiledning"
 
 [portal.enterprise.setup.offlineInstall]
 body = "Trekk ned hele imaget på en tilkoblet maskin, ta det og lisensfilen med over, og last det deretter inn og start det. Hele imaget legger til skriftene en frakoblet server ikke kan laste ned."
-title = "Ta med NordPDF over og start det"
+title = "Ta med ViddePDF over og start det"
 
 [portal.enterprise.setup.offlineLicence]
 body = "En luftgapet server kan ikke nå lisens-tjenesten vår, så den sjekker denne signerte filen i stedet. Hold den sammen med imaget du tar med over."
 title = "Last ned din frakoblede lisens"
 
 [portal.enterprise.setup.people]
-bodyAirgap = "Opprett kontoer på <code>/settings/people</code>, eller pek NordPDF mot din interne identitetsleverandør slik at innlogging aldri forlater nettverket ditt."
-bodySelfHosted = "Opprett kontoer på <code>/settings/people</code>, eller koble til identitetsleverandøren din slik at teamet ditt logger inn med jobbkontoene sine. De bruker NordPDF i nettleseren på serverens adresse, eller i skrivebordsappen pekt mot den."
+bodyAirgap = "Opprett kontoer på <code>/settings/people</code>, eller pek ViddePDF mot din interne identitetsleverandør slik at innlogging aldri forlater nettverket ditt."
+bodySelfHosted = "Opprett kontoer på <code>/settings/people</code>, eller koble til identitetsleverandøren din slik at teamet ditt logger inn med jobbkontoene sine. De bruker ViddePDF i nettleseren på serverens adresse, eller i skrivebordsappen pekt mot den."
 title = "Legg til folkene dine"
 
 [portal.enterprise.setup.signIn]
@@ -10343,7 +10343,7 @@ retry = "Prøv igjen"
 title = "Noe gikk galt på denne siden"
 
 [portal.failures]
-closedBySystem = "NordPDF"
+closedBySystem = "ViddePDF"
 noMatches = "Ingenting samsvarer med gjeldende filtre"
 occurrences = "{{count}} forekomster"
 searchPlaceholder = "Søk i problemer, brukere og feil"
@@ -10455,7 +10455,7 @@ description = "Denne serveren mangler programvare som trinnet trenger, så kjør
 title = "Programvare ikke installert"
 
 [portal.failures.kind.unknown]
-description = "Noe gikk galt som NordPDF ikke gjenkjenner ennå."
+description = "Noe gikk galt som ViddePDF ikke gjenkjenner ennå."
 title = "Ukjent problem"
 
 [portal.failures.log]
@@ -10488,13 +10488,13 @@ title = "Ingenting å gjennomgå"
 [portal.home.download]
 back = "Tilbake"
 body = "Last ned skrivebordsappen eller selvhost serveren."
-bodyDesktop = "Last ned skrivebordsappen, og logg deretter inn med NordPDF-kontoen din."
+bodyDesktop = "Last ned skrivebordsappen, og logg deretter inn med ViddePDF-kontoen din."
 done = "Ferdig"
 guide = "Åpne {{name}}-veiledningen"
 openInBrowser = "Åpne i nettleseren i stedet"
 sectionDesktop = "Skrivebordsapp"
 sectionSelfHosted = "Selvhostet"
-title = "Installer NordPDF Editor"
+title = "Installer ViddePDF Editor"
 
 [portal.home.download.docker]
 detailBody = "Kjør det offisielle imaget på serveren din."
@@ -10576,7 +10576,7 @@ usageMonth = "Bruk denne måneden"
 usageToday = "Bruk i dag"
 
 [portal.infrastructure.apiKeys.empty]
-description = "Opprett en nøkkel for å begynne å kalle NordPDF API."
+description = "Opprett en nøkkel for å begynne å kalle ViddePDF API."
 title = "Ingen API-nøkler ennå"
 
 [portal.infrastructure.apiKeys.error]
@@ -10666,7 +10666,7 @@ done = "Ferdig"
 keyNameLabel = "Nøkkelnavn"
 keyNamePlaceholder = "f.eks. Produksjonsinntak"
 secretKeyCaption = "Hemmelig nøkkel"
-secretWarning = "Lagre dette i en secrets manager. NordPDF lagrer bare en hash, så det er ingen måte å gjenopprette den senere."
+secretWarning = "Lagre dette i en secrets manager. ViddePDF lagrer bare en hash, så det er ingen måte å gjenopprette den senere."
 subtitle = "Gi nøkkelen et navn slik at du kan kjenne den igjen senere. Du kan tilbakekalle den når som helst."
 subtitleCreated = "Kopier denne hemmeligheten nå — den vises ikke igjen."
 title = "Opprett API-nøkkel"
@@ -10850,7 +10850,7 @@ connectionCount_one = "{{count}} tilkobling"
 connectionCount_other = "{{count}} tilkoblinger"
 customApi = "Tilpasset API"
 searchPlaceholder = "Søk i integrasjoner"
-subtitle = "Alt NordPDF kan snakke med. Legitimasjon opprettes én gang her, og refereres deretter av kilder, retningslinjer og pipelines."
+subtitle = "Alt ViddePDF kan snakke med. Legitimasjon opprettes én gang her, og refereres deretter av kilder, retningslinjer og pipelines."
 title = "Integrasjoner"
 typedName = "{{tool}}-navn"
 
@@ -11539,8 +11539,8 @@ saveFailed = "Kunne ikke lagre pipelinen. Prøv igjen."
 
 [portal.policies.wizard.locations]
 aiSettings = "Åpne AI-innstillinger"
-builtin = "NordPDF-kunnskapsbase"
-builtinHelp = "Indekserer søkbare segmenter i NordPDF og returnerer den behandlede PDF-en til destinasjonen nedenfor. En embedding-leverandør må være konfigurert i AI-innstillinger."
+builtin = "ViddePDF-kunnskapsbase"
+builtinHelp = "Indekserer søkbare segmenter i ViddePDF og returnerer den behandlede PDF-en til destinasjonen nedenfor. En embedding-leverandør må være konfigurert i AI-innstillinger."
 checking = "Sjekker tilgjengelighet for inntak..."
 chooseOutput = "Velg en aktivert output-destinasjon før du lagrer."
 chooseSource = "Velg hvor dokumenter kommer fra"
@@ -11632,7 +11632,7 @@ title = "Ingen flyt ennå"
 
 [portal.processorFlow.sources]
 comingSoonTag = "Koble til"
-editor = "NordPDF-redigerer"
+editor = "ViddePDF-redigerer"
 heading = "Kilder"
 perDay = "{{n}} / 24 t"
 
@@ -11648,7 +11648,7 @@ title = "Innkjøp"
 agreeCta = "Signer avtale"
 confidential = "Konfidensielt"
 confirm = "Jeg har lest og godtar denne avtalen, og jeg bekrefter at jeg er autorisert til å signere den på vegne av organisasjonen som er oppgitt ovenfor."
-docName = "NordPDF Enterprise-avtale"
+docName = "ViddePDF Enterprise-avtale"
 docSub = "MSA, bestillingsskjema, EULA og DPA, kombinert i én signatur."
 download = "Last ned"
 downloadDraftError = "Kunne ikke generere avtale-PDF-en – dokumentgjengiveren er utilgjengelig. Prøv igjen om litt eller kontakt kundestøtte."
@@ -11688,7 +11688,7 @@ contactNamePlaceholder = "Jane Doe"
 continue = "Fortsett"
 done = "Ferdig"
 editUsage = "Rediger bruk"
-eula = "Jeg har lest og godtar NordPDF Enterprise EULA. Den styrer avtalen som genereres fra dette tilbudet."
+eula = "Jeg har lest og godtar ViddePDF Enterprise EULA. Den styrer avtalen som genereres fra dette tilbudet."
 generate = "Generer tilbud"
 indemnification = "Utvidet IP-beskyttelse"
 indemnificationSub = "Utvider vårt IP-forsvar til patentkrav. Grunnleggende skadesløsholdelse for opphavsrett, varemerker og forretningshemmeligheter er inkludert gratis."
@@ -11696,7 +11696,7 @@ minimum = "Enterprise krever et årlig minimumsforbruk på {{min}}."
 minimumBelow = "Dette tilbudet blir {{annual}} i året. Hvis du forventer å bruke mer, øk estimert bruk; ellers passer sannsynligvis Team-planen bedre."
 minimumNear = "Enterprise krever et årlig minimumsforbruk på {{min}}. Øk estimert bruk for å nå det, eller snakk det gjennom med oss."
 minimumNearTitle = "Du mangler {{gap}} i året for Enterprise."
-paperBrand = "NordPDF"
+paperBrand = "ViddePDF"
 paperEyebrow = "Enterprise-tilbud"
 paperFor = "Utarbeidet for"
 pdfSize = "PDF-størrelse"
@@ -11807,7 +11807,7 @@ eyebrow = "Enterprise"
 eyebrowCompany = "{{company}} Enterprise"
 inviteTeammates = "Inviter teammedlemmer"
 liveSub = "Organisasjonen din er klargjort, og lisensen din er aktiv."
-liveTitle = "Du er live på NordPDF Enterprise"
+liveTitle = "Du er live på ViddePDF Enterprise"
 next = "Neste: {{stage}}"
 open = "Åpne innkjøp"
 scheduleCall = "Planlegg en samtale"
@@ -11843,7 +11843,7 @@ gatingAction = "Godta tilbudet ditt"
 label = "Tilbud"
 
 [portal.procurement.journeySteps.trial]
-blurb = "Evaluer NordPDF mot dokumentene og arbeidsflytene dine."
+blurb = "Evaluer ViddePDF mot dokumentene og arbeidsflytene dine."
 gatingAction = "Bygg tilbudet ditt"
 label = "Prøveperiode"
 
@@ -11858,7 +11858,7 @@ trialFileHint = "Dette er prøvelisensfilen din. Når avtalen din er på plass, 
 
 [portal.procurement.live]
 description = "Abonnementet ditt er aktivt og lisensen din er utstedt. Teamet ditt er klargjort, og fakturering har startet."
-title = "Du er i drift på NordPDF Enterprise"
+title = "Du er i drift på ViddePDF Enterprise"
 
 [portal.procurement.milestone]
 downloadError = "Kunne ikke laste ned tilbuds-PDF-en ennå — prøv igjen om et øyeblikk."
@@ -11891,11 +11891,11 @@ airgapSub = "Forseglet, ingen utgående trafikk"
 back = "Tilbake"
 businessName = "Bedriftsnavn"
 businessNamePlaceholder = "Acme Corp"
-cloud = "NordPDF Cloud"
+cloud = "ViddePDF Cloud"
 cloudSub = "Administrert, raskest start"
 continue = "Fortsett"
 deployment = "Hvor skal det distribueres?"
-eula = "Jeg godtar NordPDF EULA og kommersielle vilkår."
+eula = "Jeg godtar ViddePDF EULA og kommersielle vilkår."
 fullName = "Fullt navn"
 fullNamePlaceholder = "Navnet ditt"
 invites = "Inviter teammedlemmer · valgfritt"
@@ -11941,7 +11941,7 @@ account-link = "Kontotilkobling"
 [portal.shell.sidebar]
 appEditor = "Redigerer"
 appProcessor = "Prosessor"
-linkAccount = "Koble til NordPDF-konto"
+linkAccount = "Koble til ViddePDF-konto"
 primaryNav = "Primær navigasjon"
 
 [portal.shell.topbar]
@@ -11951,7 +11951,7 @@ search = "Søk"
 
 [portal.sources]
 processingModeHelp = "Sporing beholder originaler og behandler hver versjon én gang. Øyeblikksbilde beholder originaler og behandler dem ved hver kjøring. Forbruk sletter originaler etter vellykket levering."
-subtitle = "Gjenbrukbare inndatatilkoblinger som mater dokumenter inn i NordPDF. Konfigurer en kilde én gang, og referer deretter til den fra et hvilket som helst antall pipelines."
+subtitle = "Gjenbrukbare inndatatilkoblinger som mater dokumenter inn i ViddePDF. Konfigurer en kilde én gang, og referer deretter til den fra et hvilket som helst antall pipelines."
 title = "Kilder"
 
 [portal.sources.actions]
@@ -12215,15 +12215,15 @@ adminOnly = "Denne serverens månedlige kreditter deles av alle på den, så bar
 barAria = "Gjenværende gratiskreditter"
 capSuffix_one = "av {{allowance}} gratiskreditt igjen denne måneden"
 capSuffix_other = "av {{allowance}} gratiskreditter igjen denne måneden"
-connect = "Koble til en NordPDF-konto"
+connect = "Koble til en ViddePDF-konto"
 connectBody = "Tilkobling legger til en ekstra månedlig kvote, øker antallet brukere denne serveren kan ha, og aktiverer Processor."
-connectTitle = "Denne serveren har ingen NordPDF-konto"
+connectTitle = "Denne serveren har ingen ViddePDF-konto"
 loadError = "Kunne ikke lese denne serverens kredittbruk. Prøv igjen om et øyeblikk."
 loadErrorTitle = "Kunne ikke laste kredittbruk"
 resets = "Tilbakestilles {{date}}"
 
 [portal.usage.sessionExpired]
-body = "NordPDF-kontoøkten din er utløpt. Logg på igjen for å vise fakturering — instansen din forblir koblet."
+body = "ViddePDF-kontoøkten din er utløpt. Logg på igjen for å vise fakturering — instansen din forblir koblet."
 
 [portal.users]
 title = "Brukere"
@@ -12338,7 +12338,7 @@ name = "Google Drive"
 scope = "Filimport"
 
 [provider.googledrive.accountScope]
-description = "drive får tilgang til alle filer (Google må verifisere en offentlig app for dette); drive.file kun filer folk velger eller NordPDF oppretter"
+description = "drive får tilgang til alle filer (Google må verifisere en offentlig app for dette); drive.file kun filer folk velger eller ViddePDF oppretter"
 label = "Drive-tilgang"
 
 [provider.googledrive.allowAccountConnections]
@@ -12383,7 +12383,7 @@ description = "Én innlogging for redaktøren og deres pipelines. Slå av for ku
 label = "La folk koble til sin egen konto"
 
 [provider.microsoft.allowEditorSaves]
-description = "Slå av for å beholde endringer i NordPDF: filer som åpnes fra OneDrive lastes da ned i stedet, og serveren avslår lagring til OneDrive."
+description = "Slå av for å beholde endringer i ViddePDF: filer som åpnes fra OneDrive lastes da ned i stedet, og serveren avslår lagring til OneDrive."
 label = "La redigeringsprogrammet lagre tilbake til OneDrive"
 
 [provider.microsoft.clientId]
@@ -12528,7 +12528,7 @@ notConfigured = "OneDrive er ikke konfigurert"
 pickerFailed = "Kunne ikke åpne OneDrive"
 popupBlocked = "Nettleseren blokkerte Microsoft-påloggingsvinduet. Tillat popup-vinduer for dette nettstedet og prøv igjen."
 reconnect = "Microsoft-kontoen din må logge på igjen. Koble den til på nytt under Innstillinger > Tilknyttede kontoer."
-serverError = "OneDrive eller NordPDF-serveren hadde et problem. Prøv igjen, eller kontakt administratoren hvis det fortsetter."
+serverError = "OneDrive eller ViddePDF-serveren hadde et problem. Prøv igjen, eller kontakt administratoren hvis det fortsetter."
 unreachable = "Kunne ikke nå OneDrive. Sjekk tilkoblingen og prøv igjen."
 
 [provider.saml2]
@@ -12621,7 +12621,7 @@ files = "Filer"
 account = "Konto"
 docs = "Dokumentasjon"
 editor = "Redigeringsverktøy"
-home = "NordPDF"
+home = "ViddePDF"
 invite = "Inviter"
 landmark = "Hurtignavigasjon"
 noProcessorAccess = "Be en administrator om tilgang til Processor"
@@ -13075,7 +13075,7 @@ yd = "Yards (yd)"
 back = "Tilbake"
 continue = "Fortsett"
 subtitle = "Velg hvor det skal kjøres."
-title = "Hvor vil du kjøre NordPDF?"
+title = "Hvor vil du kjøre ViddePDF?"
 
 [runLocation.choice.browser]
 description = "Webappen."
@@ -13274,10 +13274,10 @@ title = "Søk i PDF"
 hideTools = "Skjul utilgjengelige verktøy ▴"
 messageNoFallback = "Verktøy er utilgjengelige til serveren din er tilbake på nett."
 messageWithFallback = "Noen verktøy krever servertilkobling."
-serverSigning = "NordPDF-serveren din er frakoblet. Signering med serverens sertifikat krever den, så koble til igjen og prøv på nytt."
+serverSigning = "ViddePDF-serveren din er frakoblet. Signering med serverens sertifikat krever den, så koble til igjen og prøv på nytt."
 showTools = "Vis utilgjengelige verktøy ▾"
-title = "NordPDF-serveren din kan ikke nås"
-toolNotAvailableLocally = "NordPDF-serveren din er frakoblet og \"{{endpoint}}\" er ikke tilgjengelig på det lokale backend."
+title = "ViddePDF-serveren din kan ikke nås"
+toolNotAvailableLocally = "ViddePDF-serveren din er frakoblet og \"{{endpoint}}\" er ikke tilgjengelig på det lokale backend."
 
 [serverSetup]
 back = "Tilbake"
@@ -13312,7 +13312,7 @@ usernameHelp = "Det du logger inn med. En e-postadresse fungerer også."
 backendUrl = "Serveradresse"
 backendUrlHelp = "Der innloggingsleverandører sender folk tilbake. Vanligvis det samme som nettadressen."
 frontendUrl = "Nettadresse"
-frontendUrlHelp = "Der folk åpner NordPDF. Brukes i e-poster, delingslenker og QR-koder."
+frontendUrlHelp = "Der folk åpner ViddePDF. Brukes i e-poster, delingslenker og QR-koder."
 subtitle = "Hvordan folk og innloggingsleverandører når denne serveren."
 title = "Adresser"
 
@@ -13326,7 +13326,7 @@ label = "Selvhostet AI"
 provider = "Modellleverandør"
 providerCustom = "OpenAI-kompatibel"
 smartModel = "Full modell"
-nordpdf = "NordPDF AI"
+nordpdf = "ViddePDF AI"
 subtitle = "Dokumentspørsmål, automatiske redigeringer og AI-agenter."
 title = "AI"
 
@@ -13337,7 +13337,7 @@ changeLater = "Du kan endre dette når som helst i {{path}}."
 decline = "Avslå og fortsett"
 declineFinish = "Avslå og fullfør"
 learnMore = "Hva vi samler inn"
-note = "Del bruksdata fra denne serveren med oss for å hjelpe oss å forbedre NordPDF. Vi samler aldri inn filer eller innholdet deres."
+note = "Del bruksdata fra denne serveren med oss for å hjelpe oss å forbedre ViddePDF. Vi samler aldri inn filer eller innholdet deres."
 title = "Serveranalyse"
 
 [serverSetup.documents]
@@ -13475,7 +13475,7 @@ description = "Din egen OneDrive, SharePoint og Google Drive, for dine pipelines
 title = "Tilkoblede kontoer"
 
 [settings.connectedInstances]
-confirmBody = "Dette tilbakekaller instansens tilgang til teamet ditt i NordPDF Cloud. Det sletter ikke lokale filer eller fjerner bruk som allerede er registrert. For å koble til igjen, følg de opprinnelige tilkoblingstrinnene på instansen."
+confirmBody = "Dette tilbakekaller instansens tilgang til teamet ditt i ViddePDF Cloud. Det sletter ikke lokale filer eller fjerner bruk som allerede er registrert. For å koble til igjen, følg de opprinnelige tilkoblingstrinnene på instansen."
 confirmTitle = "Fjerne {{name}}?"
 connectedAt = "Tilkoblet: {{date}}"
 connectedDate = "Tilkoblet"
@@ -13509,7 +13509,7 @@ unknown = "Ikke tilgjengelig"
 yourTeam = "Teamet ditt"
 
 [settings.connection]
-description = "Arbeid lokalt på denne maskinen eller koble appen til en NordPDF-server."
+description = "Arbeid lokalt på denne maskinen eller koble appen til en ViddePDF-server."
 localDescription = "Du bruker den lokale backend-en uten en konto. Noen verktøy som krever skybehandling eller en selvhostet server er utilgjengelige."
 logout = "Logg ut"
 server = "Server"
@@ -13519,19 +13519,19 @@ user = "Logget inn som"
 
 [settings.connection.mode]
 local = "Kun lokalt"
-saas = "NordPDF Cloud"
+saas = "ViddePDF Cloud"
 selfhosted = "Selvhostet"
 
 [settings.developer]
 apiKeys = "API-nøkler"
-apiKeysDescription = "Personlige nøkler for å kalle NordPDF API fra skript og integrasjoner."
+apiKeysDescription = "Personlige nøkler for å kalle ViddePDF API fra skript og integrasjoner."
 title = "Utvikler"
 
 [settings.feedback]
 label = "Tilbakemelding"
 
 [settings.feedback.send]
-description = "Rapporter et problem eller foreslå en forbedring til NordPDF-teamet."
+description = "Rapporter et problem eller foreslå en forbedring til ViddePDF-teamet."
 label = "Send tilbakemelding"
 
 [settings.general]
@@ -13540,7 +13540,7 @@ autoUnzipFileLimit = "Grense for auto-utpakking av filer"
 autoUnzipFileLimitTooltip = "Pakk bare ut hvis ZIP-en inneholder så mange filer eller færre. Sett høyere for å pakke ut større ZIP-er."
 autoUnzipTooltip = "Pakk automatisk ut ZIP-filer returnert fra API-operasjoner. Deaktiver for å beholde ZIP-filer intakte. Dette påvirker ikke automatiseringsarbeidsflyter."
 defaultPdfEditor = "Standard PDF-redigerer"
-defaultPdfEditorActive = "NordPDF er din standard PDF-redigerer"
+defaultPdfEditorActive = "ViddePDF er din standard PDF-redigerer"
 defaultPdfEditorChecking = "Sjekker..."
 defaultPdfEditorInactive = "En annen app er satt som standard"
 defaultPdfEditorSet = "Allerede standard"
@@ -13614,7 +13614,7 @@ updateBehavior = "Oppdateringsatferd"
 updateBehaviorDescription = "Velg om du vil bli spurt før installering av oppdateringer, installere dem automatisk, eller hoppe over oppdateringssjekker helt."
 updateBehaviorError = "Kunne ikke endre oppdateringsatferd"
 updateBehaviorErrorLocked = "Denne innstillingen er låst av administratoren din."
-updateBehaviorLockedDescription = "Administratoren din har konfigurert hvordan NordPDF håndterer oppdateringer på denne maskinen. Kontakt dem for å endre dette."
+updateBehaviorLockedDescription = "Administratoren din har konfigurert hvordan ViddePDF håndterer oppdateringer på denne maskinen. Kontakt dem for å endre dette."
 updateBehaviorSaved = "Oppdateringsatferd lagret."
 versionMismatch = "Skrivebordsprogrammet og serveren kjører forskjellige versjoner. Oppdater begge til samme versjon for å unngå kompatibilitetsproblemer."
 viewDetails = "Vis detaljer"
@@ -13721,7 +13721,7 @@ title = "Overvåking"
 [settings.planBilling]
 currentPlan = "Gjeldende plan"
 loading = "Laster faktureringsinformasjon..."
-notAvailable = "Plan og fakturering er bare tilgjengelig når du er koblet til NordPDF Cloud (SaaS-modus)."
+notAvailable = "Plan og fakturering er bare tilgjengelig når du er koblet til ViddePDF Cloud (SaaS-modus)."
 title = "Plan og fakturering"
 
 [settings.planBilling.billing]
@@ -13788,7 +13788,7 @@ title = "Preferanser"
 title = "Personvern"
 
 [settings.privacy.analytics]
-description = "Del anonyme bruksdata for å gjøre NordPDF bedre. Filinnhold og personopplysninger samles aldri inn."
+description = "Del anonyme bruksdata for å gjøre ViddePDF bedre. Filinnhold og personopplysninger samles aldri inn."
 error = "Kunne ikke oppdatere valget for bruksdata."
 label = "Bruksstatistikk"
 
@@ -13864,7 +13864,7 @@ oauthFailed = "OAuth-innlogging mislyktes. Prøv igjen."
 openResetFailed = "Kunne ikke åpne nettleseren din for å tilbakestille passordet ditt."
 
 [setup.saas]
-title = "Logg inn i NordPDF"
+title = "Logg inn i ViddePDF"
 
 [setup.selfhosted]
 changeServerLocked = "Organisasjonen din har begrenset denne appen til en bestemt server"
@@ -13910,7 +13910,7 @@ step3 = "Start serveren på nytt"
 title = "Innlogging ikke aktivert"
 
 [setup.server.url]
-description = "Skriv inn full URL til din selvhostede NordPDF-server"
+description = "Skriv inn full URL til din selvhostede ViddePDF-server"
 label = "Server-URL"
 
 [sharedSign]
@@ -14373,7 +14373,7 @@ pleaseFillAllFields = "Vennligst fyll inn alle feltene"
 signUp = "Registrer deg"
 signUpWith = "Registrer deg med"
 skip = "Hopp over"
-subtitle = "Bli med i NordPDF for å komme i gang"
+subtitle = "Bli med i ViddePDF for å komme i gang"
 title = "Opprett en konto"
 unableToAccessTool = "Får ikke tilgang til verktøy: {{error}}"
 unexpectedError = "Uventet feil: {{message}}"
@@ -14655,7 +14655,7 @@ download = "Last ned"
 downloaded = "Lastet ned"
 downloadFailed = "Kan ikke laste ned denne filen."
 downloadsCount = "Nedlastinger: {{count}}"
-emailWarningBody = "Dette ser ut som en e-postadresse. Hvis denne personen ikke allerede er NordPDF-bruker, vil vedkommende ikke kunne få tilgang til filen."
+emailWarningBody = "Dette ser ut som en e-postadresse. Hvis denne personen ikke allerede er ViddePDF-bruker, vil vedkommende ikke kunne få tilgang til filen."
 emailWarningConfirm = "Del likevel"
 emailWarningTitle = "E-postadresse"
 errorTitle = "Deling mislyktes"
@@ -14686,7 +14686,7 @@ manageTitle = "Administrer deling"
 noActivity = "Ingen aktivitet ennå."
 noLinks = "Ingen aktive delingslenker ennå."
 noSharedUsers = "Ingen brukere har tilgang ennå."
-openInApp = "Åpne i NordPDF"
+openInApp = "Åpne i ViddePDF"
 ownerLabel = "Eier"
 removeLink = "Fjern lenke"
 removeUser = "Fjern"
@@ -14743,7 +14743,7 @@ all = "Alle"
 ariaLabel = "Supersøk"
 filtersAriaLabel = "Søkefiltre"
 hint = "Skriv for å søke"
-placeholder = "Søk i NordPDF"
+placeholder = "Søk i ViddePDF"
 placeholderShort = "Søk"
 showLess = "Vis mindre"
 showMore = "Vis {{count}} til"
@@ -14757,7 +14757,7 @@ settings = "Innstillinger"
 tools = "Verktøy"
 
 [survey]
-title = "NordPDF-undersøkelse"
+title = "ViddePDF-undersøkelse"
 
 [swagger]
 clickHere = "klikk her"
@@ -14879,7 +14879,7 @@ noFiles = "Legg til en fil for å komme i gang."
 scopeFiles = "filer"
 scopeThisFile = "denne filen"
 selectFilesHint = "Velg filer i Aktive filer for å kjøre dette verktøyet"
-signInRequired = "Dette krever en NordPDF-konto. Logg inn for å fortsette."
+signInRequired = "Dette krever en ViddePDF-konto. Logg inn for å fortsette."
 signInToUse = "Logg inn for å bruke"
 singleFileScope = "Gjelder kun: {{fileName}}"
 viewerMode = "Bytt til filredigereren for å legge til flere filer."
@@ -14932,7 +14932,7 @@ favorites = "Favoritter"
 heading = "Alle verktøy (fullskjermsvisning)"
 noResults = "Prøv å justere søket eller slå av/på beskrivelser for å finne det du trenger."
 recommended = "Anbefalt"
-selfHostedOffline = "Krever NordPDF-serveren din (for øyeblikket frakoblet):"
+selfHostedOffline = "Krever ViddePDF-serveren din (for øyeblikket frakoblet):"
 showDetails = "Vis detaljer"
 unavailable = "Deaktivert av serveradministrator:"
 unavailableDependency = "Utilgjengelig – nødvendig verktøy mangler på serveren:"
@@ -14941,7 +14941,7 @@ unfavorite = "Fjern fra favoritter"
 [toolPanel.modePrompt]
 chooseFullscreen = "Bruk fullskjerm-modus"
 chooseSidebar = "Bruk sidepanel-modus"
-description = "Forhåndsvis begge oppsett og bestem hvordan du vil utforske NordPDF-verktøyene."
+description = "Forhåndsvis begge oppsett og bestem hvordan du vil utforske ViddePDF-verktøyene."
 dismiss = "Kanskje senere"
 fullscreenDescription = "Bla gjennom alle verktøy i en katalog som dekker arbeidsområdet til du velger ett."
 fullscreenTitle = "Fullskjerm-modus - (eldre)"
@@ -15022,7 +15022,7 @@ loadingDetailedInfo = "Laster detaljert informasjon..."
 migrationGuide = "Migreringsveiledning"
 migrationGuides = "Migreringsveiledninger"
 migrationGuidesDesc = "Gå gjennom viktige endringer før du oppdaterer."
-modalSubtitle = "En ny versjon av NordPDF er klar til installasjon."
+modalSubtitle = "En ny versjon av ViddePDF er klar til installasjon."
 modalTitle = "Oppdatering tilgjengelig"
 notes = "Notater"
 releaseNotes = "Versjonsnotater"
@@ -15048,7 +15048,7 @@ urgent = "Kritisk"
 attentionBody = "Adminen din må logge inn for å se mer info. Kontakt dem umiddelbart."
 attentionBodyAdmin = "Gå gjennom lisenskravene for å holde denne serveren i samsvar."
 attentionTitle = "Denne serveren trenger admin-oppmerksomhet"
-message = "Få mest mulig ut av NordPDF med 100 brukere, PDF-tekstredigering og avanserte funksjoner"
+message = "Få mest mulig ut av ViddePDF med 100 brukere, PDF-tekstredigering og avanserte funksjoner"
 seeInfo = "Se info"
 title = "Oppgrader til Team-planen"
 upgradeButton = "Oppgrader nå"
@@ -15186,7 +15186,7 @@ authWeb = "Passord"
 create = "Opprett konto"
 createSubtitle = "Opprett en selvdriftet konto med passord eller SSO."
 createTitle = "Opprett konto"
-editorDesc = "Rediger PDF-er i NordPDF Editor. Alle får dette."
+editorDesc = "Rediger PDF-er i ViddePDF Editor. Alle får dette."
 email = "E-postadresse"
 emailError = "Angi en gyldig e-postadresse"
 emailPlaceholder2 = "navn@bedrift.no"
@@ -15201,7 +15201,7 @@ processorDeferred = "Invitasjon sendt, men Processor-tilgang kunne ikke gis enn�
 processorDesc = "Styringsflaten, kjør pipelines, agenter og API."
 role = "Rolle"
 send2 = "Send invitasjon"
-subtitle2 = "De får en e-post for å bli med i NordPDF-arbeidsområdet ditt."
+subtitle2 = "De får en e-post for å bli med i ViddePDF-arbeidsområdet ditt."
 team = "Team"
 title = "Inviter personer"
 username = "Brukernavn"
@@ -15346,7 +15346,7 @@ downloads = "Nedlastinger"
 entryLabel = "Signaturoppsummering"
 filesEvaluated_one = "{{count}} fil vurdert"
 filesEvaluated_other = "{{count}} filer vurdert"
-footer = "Validert via NordPDF"
+footer = "Validert via ViddePDF"
 generatedAt = "Generert"
 noPdf = "PDF-rapport vil være tilgjengelig etter en vellykket validering."
 page = "Side"
@@ -15566,7 +15566,7 @@ text = "Tekst"
 addFile = "Legg til fil"
 count_one = "{{count}} fil i denne porteføljen"
 count_other = "{{count}} filer i denne porteføljen"
-import = "Importer til NordPDF"
+import = "Importer til ViddePDF"
 importFailed = "Denne filen kunne ikke legges til i arbeidsområdet ditt."
 memberUnavailable = "Denne filen kunne ikke leses fra porteføljen."
 preview = "Forhåndsvisning"
@@ -15899,7 +15899,7 @@ calibrate = "Kalibrer"
 general = "Generelt"
 scaleRequired = "Velg eller kalibrer målestokk før eksport til Excel."
 noExport = "Ingen målinger å eksportere."
-creator = "NordPDF – målinger"
+creator = "ViddePDF – målinger"
 uncalibrated = "Ikke kalibrert"
 group = "Gruppe"
 reportTitle = "MENGDEBEREGNING"
@@ -15978,7 +15978,7 @@ expandGroup = "Vis mål"
 collapseGroup = "Skjul mål"
 
 [nordUpdate]
-title = "Ny versjon av NordPDF"
+title = "Ny versjon av ViddePDF"
 downloading = "Laster ned…"
 installing = "Installerer…"
 ready = "Klar – start på nytt for å fullføre"

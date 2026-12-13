@@ -3,7 +3,7 @@ services:
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile.ultra-lite
-    container_name: NordPDF-Ultra-Lite
+    container_name: ViddePDF-Ultra-Lite
     restart: unless-stopped
     deploy:
       resources:
@@ -24,9 +24,9 @@ services:
       SECURITY_ENABLELOGIN: "false"
       ENDPOINTS_GROUPS_TO_REMOVE: "CLI"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF-Ultra-lite
-      UI_HOMEDESCRIPTION: Demo site for NordPDF-Ultra-lite Latest
-      UI_APPNAMENAVBAR: NordPDF-Ultra-lite Latest
+      UI_APPNAME: ViddePDF-Ultra-lite
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF-Ultra-lite Latest
+      UI_APPNAMENAVBAR: ViddePDF-Ultra-lite Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

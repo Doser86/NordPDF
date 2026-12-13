@@ -45,7 +45,7 @@ class CertSignServerCertificateTest {
         return new JcaX509CertificateConverter()
                 .getCertificate(
                         new JcaX509v3CertificateBuilder(
-                                        new X500Name("CN=NordPDF Issuing CA"),
+                                        new X500Name("CN=ViddePDF Issuing CA"),
                                         BigInteger.TEN,
                                         now,
                                         new Date(now.getTime() + 86_400_000L),
@@ -69,7 +69,7 @@ class CertSignServerCertificateTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         HardwareCertificateInfo info = response.getBody();
         assertEquals("Records Office", info.subjectCommonName());
-        assertEquals("NordPDF Issuing CA", info.issuerCommonName());
+        assertEquals("ViddePDF Issuing CA", info.issuerCommonName());
         assertEquals("SERVER", info.source());
         assertFalse(info.expired());
     }

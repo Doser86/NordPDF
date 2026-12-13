@@ -39,7 +39,7 @@ class OpenApiConfigTest {
             assertThat(openAPI).isNotNull();
             assertThat(openAPI.getOpenapi()).isEqualTo("3.0.3");
             assertThat(openAPI.getInfo()).isNotNull();
-            assertThat(openAPI.getInfo().getTitle()).isEqualTo("NordPDF API");
+            assertThat(openAPI.getInfo().getTitle()).isEqualTo("ViddePDF API");
             // Version falls back to 1.0.0 when no implementation version on the package.
             assertThat(openAPI.getInfo().getVersion()).isNotBlank();
         }
@@ -52,7 +52,7 @@ class OpenApiConfigTest {
             assertThat(openAPI.getInfo().getLicense()).isNotNull();
             assertThat(openAPI.getInfo().getLicense().getName()).contains("MIT");
             assertThat(openAPI.getInfo().getTermsOfService())
-                    .isEqualTo("https://github.com/Doser86/NordPDF");
+                    .isEqualTo("https://github.com/Doser86/ViddePDF");
             assertThat(openAPI.getInfo().getContact()).isNotNull();
             assertThat(openAPI.getInfo().getContact().getEmail())
                     .isEqualTo("nordpdf@mtn-reg.no");

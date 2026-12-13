@@ -1,5 +1,5 @@
 /**
- * NordPDF File Storage Service
+ * ViddePDF File Storage Service
  * Single-table architecture with typed query methods
  * Forces correct usage patterns through service API design
  */

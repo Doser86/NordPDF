@@ -1,7 +1,7 @@
 {
   "id": "nordpdf-oauth-adfs",
   "realm": "nordpdf-oauth-adfs",
-  "displayName": "NordPDF AD FS Simulation",
+  "displayName": "ViddePDF AD FS Simulation",
   "enabled": true,
   "sslRequired": "none",
   "registrationAllowed": false,
@@ -53,7 +53,7 @@
   "clients": [
     {
       "clientId": "nordpdf-adfs-client",
-      "name": "NordPDF AD FS simulation client",
+      "name": "ViddePDF AD FS simulation client",
       "enabled": true,
       "clientAuthenticatorType": "client-secret",
       "secret": "test-adfs-client-secret",

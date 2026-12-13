@@ -117,9 +117,9 @@ class InitialSetupTest {
                 initialSetup.initLegalUrls();
 
                 assertThat(legal.getTermsAndConditions())
-                        .isEqualTo("https://github.com/Doser86/NordPDF");
+                        .isEqualTo("https://github.com/Doser86/ViddePDF");
                 assertThat(legal.getPrivacyPolicy())
-                        .isEqualTo("https://github.com/Doser86/NordPDF");
+                        .isEqualTo("https://github.com/Doser86/ViddePDF");
                 util.verify(
                         () -> GeneralUtils.saveKeyToSettings(eq("legal.termsAndConditions"), any()),
                         times(1));

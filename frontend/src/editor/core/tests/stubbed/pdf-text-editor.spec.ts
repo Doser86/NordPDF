@@ -499,7 +499,7 @@ test.describe("PDF text editor - whitespace preservation", () => {
     page,
   }) => {
     // Repro for the recurring "all spaces vanish when I delete a single letter"
-    // bug on the NordPDF marketing PDF.
+    // bug on the ViddePDF marketing PDF.
     await gotoEditor(page);
     await openInTextEditor(
       page,

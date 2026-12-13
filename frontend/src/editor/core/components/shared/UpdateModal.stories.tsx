@@ -15,7 +15,7 @@ const UPDATE_SUMMARY: UpdateSummary = {
     {
       version: "2.5.0",
       notes: "Config file format changed for custom watermark presets.",
-      url: "https://github.com/Doser86/NordPDF",
+      url: "https://github.com/Doser86/ViddePDF",
     },
   ],
 };

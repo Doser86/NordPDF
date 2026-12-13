@@ -35,8 +35,8 @@ const SNOOZE_KEY = "nordpdf-updater:snoozedUntil";
 const SNOOZE_DURATION_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Startup popup that shows NordPDF's update card when a
- * newer NordPDF version is available.
+ * Startup popup that shows ViddePDF's update card when a
+ * newer ViddePDF version is available.
  */
 export function UpdateStartupPopup() {
   const { config } = useAppConfig();
@@ -61,7 +61,7 @@ export function UpdateStartupPopup() {
   const [installProgress, setInstallProgress] =
     useState<NordUpdateProgress | null>(null);
 
-  // In the NordPDF desktop window the dialog is always on; the server setting
+  // In the ViddePDF desktop window the dialog is always on; the server setting
   // only governs the plain web version.
   const desktopUpdater = getDesktopUpdater();
   const allowed =
@@ -173,7 +173,7 @@ export function UpdateStartupPopup() {
       }}
       onOpenDownloadPage={() => {
         window.open(
-          "https://github.com/Doser86/NordPDF/releases/latest",
+          "https://github.com/Doser86/ViddePDF/releases/latest",
           "_blank",
           "noopener",
         );

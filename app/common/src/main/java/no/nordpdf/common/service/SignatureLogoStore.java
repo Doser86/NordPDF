@@ -23,7 +23,7 @@ import no.nordpdf.common.configuration.InstallationPathConfig;
 import no.nordpdf.common.util.ExceptionUtils;
 
 /**
- * The logo drawn faded behind visible certificate signatures: the bundled NordPDF logo unless
+ * The logo drawn faded behind visible certificate signatures: the bundled ViddePDF logo unless
  * an admin has uploaded the organisation's, which is kept as a PNG under customFiles so it survives
  * upgrades. Uploads are PNG or JPEG, decoded and re-encoded so the stored file carries no metadata
  * and every reader gets a plain PNG.
@@ -46,7 +46,7 @@ public class SignatureLogoStore {
         this.file = file;
     }
 
-    /** The logo to draw: the uploaded one, or else the bundled NordPDF logo. */
+    /** The logo to draw: the uploaded one, or else the bundled ViddePDF logo. */
     public byte[] effective() throws IOException {
         Optional<byte[]> custom = read();
         if (custom.isPresent()) {

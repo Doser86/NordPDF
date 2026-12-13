@@ -225,9 +225,9 @@ tasks:
       - docker compose -f testing/compose/docker-compose-keycloak-saml.yml down -v
 
   mcp:up:
-    desc: "Start the MCP keycloak test environment (NordPDF as OAuth resource server)"
+    desc: "Start the MCP keycloak test environment (ViddePDF as OAuth resource server)"
     summary: |
-      Brings up Keycloak (OAuth authorization server) + NordPDF configured as an
+      Brings up Keycloak (OAuth authorization server) + ViddePDF configured as an
       MCP resource server, then you can exercise /mcp with real Keycloak tokens.
       Set LICENSE_KEY=<KEY> to skip the interactive license prompt:
         task e2e:mcp:up LICENSE_KEY=abc123
@@ -252,7 +252,7 @@ tasks:
   mcp:apikey:
     desc: "Start the MCP test env in API-KEY manual mode (no OAuth/IdP): mints a key + prints client settings"
     summary: |
-      Brings NordPDF up in apikey auth mode and prints copy-paste client settings with a freshly
+      Brings ViddePDF up in apikey auth mode and prints copy-paste client settings with a freshly
       minted X-API-KEY - ideal for clients whose OAuth layer can't reach localhost.
         task e2e:mcp:apikey LICENSE_KEY=<your-license-key>
       Add --nobuild if images are already built:

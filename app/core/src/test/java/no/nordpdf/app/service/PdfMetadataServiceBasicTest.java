@@ -27,7 +27,7 @@ import no.nordpdf.common.service.UserServiceInterface;
 class PdfMetadataServiceBasicTest {
 
     private PdfMetadataService pdfMetadataService;
-    private static final String NORDPDF_LABEL = "NordPDF";
+    private static final String NORDPDF_LABEL = "ViddePDF";
 
     @BeforeEach
     void setUp() {

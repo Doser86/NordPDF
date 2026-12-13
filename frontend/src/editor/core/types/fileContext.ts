@@ -128,7 +128,7 @@ export function createQuickKey(file: File): string {
   return `${file.name}|${file.size}|${file.lastModified}`;
 }
 
-// NordPDF file with embedded UUID - replaces loose File + FileId parameter passing
+// ViddePDF file with embedded UUID - replaces loose File + FileId parameter passing
 export interface NordPDFFile extends File {
   readonly fileId: FileId;
   readonly quickKey: string; // Fast deduplication key: name|size|lastModified
@@ -195,7 +195,7 @@ export function createNordPDFFile(
   id?: FileId,
   options?: { bindSessionAccess?: boolean },
 ): NordPDFFile {
-  // If the file already has NordPDF metadata and we aren't trying to override it,
+  // If the file already has ViddePDF metadata and we aren't trying to override it,
   // return as–is. When a new id is requested we clone the File so we can embed
   // the fresh identifier without mutating the original object.
   if (isNordPDFFile(file)) {

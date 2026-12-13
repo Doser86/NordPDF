@@ -38,7 +38,7 @@ export interface MachineInfo {
 }
 
 /** Public GitHub Releases feed; anonymous requests are limited to 60 an hour per IP, ample for one check per start. */
-const RELEASES_API = "https://api.github.com/repos/Doser86/NordPDF/releases?per_page=50";
+const RELEASES_API = "https://api.github.com/repos/Doser86/ViddePDF/releases?per_page=50";
 
 interface GitHubRelease {
   tag_name: string;
@@ -127,9 +127,9 @@ export class UpdateService {
     return 0;
   }
 
-  /** The NordPDF release page, where every platform's installer is listed. */
+  /** The ViddePDF release page, where every platform's installer is listed. */
   getDownloadUrl(_machineInfo: MachineInfo): string | null {
-    return "https://github.com/Doser86/NordPDF/releases/latest";
+    return "https://github.com/Doser86/ViddePDF/releases/latest";
   }
 
   private releases(): Promise<GitHubRelease[]> {
@@ -168,7 +168,7 @@ export class UpdateService {
       new_versions: newer.map((r) => ({
         version: r.tag_name.slice(1),
         priority: "normal",
-        announcement: { title: r.name ?? `NordPDF ${r.tag_name.slice(1)}`, message: plainNotes(r.body) },
+        announcement: { title: r.name ?? `ViddePDF ${r.tag_name.slice(1)}`, message: plainNotes(r.body) },
         compatibility: { breaking_changes: false },
       })),
     };

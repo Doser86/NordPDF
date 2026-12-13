@@ -142,7 +142,7 @@ export function FileDetailsActions({
                   disabled={saveToServerDisabled}
                   onClick={() => onSaveToServer?.(localOnlyFiles)}
                 >
-                  {t("filesPage.addToLibrary", "Add to NordPDF library…")}
+                  {t("filesPage.addToLibrary", "Add to ViddePDF library…")}
                 </Menu.Item>
               </Tooltip>
             )}

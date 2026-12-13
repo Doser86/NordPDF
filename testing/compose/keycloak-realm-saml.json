@@ -1,8 +1,8 @@
 {
   "id": "nordpdf-saml",
   "realm": "nordpdf-saml",
-  "displayName": "NordPDF SAML Test",
-  "displayNameHtml": "<div class=\"kc-logo-text\"><span>NordPDF SAML</span></div>",
+  "displayName": "ViddePDF SAML Test",
+  "displayNameHtml": "<div class=\"kc-logo-text\"><span>ViddePDF SAML</span></div>",
   "enabled": true,
   "sslRequired": "none",
   "registrationAllowed": true,
@@ -75,8 +75,8 @@
   "clients": [
     {
     "clientId": "http://localhost:8080/saml2/service-provider-metadata/keycloak",
-      "name": "NordPDF SAML Client",
-      "description": "SAML2 client for NordPDF testing",
+      "name": "ViddePDF SAML Client",
+      "description": "SAML2 client for ViddePDF testing",
       "rootUrl": "http://localhost:8080",
       "adminUrl": "http://localhost:8080",
       "baseUrl": "http://localhost:8080",

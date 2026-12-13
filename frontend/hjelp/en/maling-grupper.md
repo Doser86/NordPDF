@@ -16,4 +16,4 @@ New measurements go into the group chosen under **Active group for new measureme
 
 Choose what to include under **Excel export** and press **Download Excel (.xlsx)**. With "All groups" each group gets its own sheet.
 
-Measurements are stored in the PDF file when you download it, and are there again the next time it is opened in NordPDF.
+Measurements are stored in the PDF file when you download it, and are there again the next time it is opened in ViddePDF.

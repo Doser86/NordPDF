@@ -1,8 +1,8 @@
 ---
-title: Welcome to NordPDF
+title: Welcome to ViddePDF
 description: A free PDF program that runs on your own computer
 ---
-NordPDF is a free program for reading, editing, combining, converting and measuring PDF files. Everything happens on your own computer – your files are not sent anywhere.
+ViddePDF is a free program for reading, editing, combining, converting and measuring PDF files. Everything happens on your own computer – your files are not sent anywhere.
 
 ## How the program is laid out
 

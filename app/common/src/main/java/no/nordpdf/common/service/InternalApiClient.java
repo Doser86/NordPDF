@@ -31,7 +31,7 @@ import no.nordpdf.common.util.TempFile;
 import no.nordpdf.common.util.TempFileManager;
 
 /**
- * Dispatches HTTP POST requests to internal NordPDF API endpoints via loopback. Used by
+ * Dispatches HTTP POST requests to internal ViddePDF API endpoints via loopback. Used by
  * PipelineProcessor and AiWorkflowService to execute tool operations programmatically without
  * leaving the JVM network stack.
  */

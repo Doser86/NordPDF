@@ -51,7 +51,7 @@ services:
 
   nordpdf-saml:
     container_name: nordpdf-saml-test
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:latest
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:latest
     build:
       context: ../..
       dockerfile: docker/embedded/Dockerfile
@@ -102,9 +102,9 @@ services:
       LOGGING_LEVEL_ORG_OPENSAML: DEBUG
       LOGGING_LEVEL_NORDPDF_SOFTWARE_PROPRIETARY_SECURITY: DEBUG
       LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: DEBUG
-      UI_APPNAME: NordPDF SAML Test
+      UI_APPNAME: ViddePDF SAML Test
       UI_HOMEDESCRIPTION: Keycloak SAML Test Instance
-      UI_APPNAMENAVBAR: NordPDF SAML
+      UI_APPNAMENAVBAR: ViddePDF SAML
       SYSTEM_MAXFILESIZE: "100"
 
       # SAML Configuration (Keycloak)

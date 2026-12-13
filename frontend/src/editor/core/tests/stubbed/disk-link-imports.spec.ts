@@ -127,7 +127,7 @@ test("the Files page upload uses the native picker", async ({ page }) => {
   // Recents is read-only; the upload CTA lives in the library view.
   await page
     .getByRole("navigation", { name: "File sources", exact: true })
-    .getByRole("button", { name: /^(NordPDF library|Local files)$/ })
+    .getByRole("button", { name: /^(ViddePDF library|Local files)$/ })
     .click();
   await page
     .getByRole("button", { name: "Upload files", exact: true })

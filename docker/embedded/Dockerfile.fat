@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# NordPDF - Fat version (embedded frontend)
+# ViddePDF - Fat version (embedded frontend)
 # Extra fonts for air-gapped environments
 # Uses pre-built base image for fast builds
 
@@ -185,15 +185,15 @@ ENV VERSION_TAG=$VERSION_TAG \
     SAL_TMP=/tmp/nordpdf/libre
 
 # Metadata labels
-LABEL org.opencontainers.image.title="NordPDF Fat" \
+LABEL org.opencontainers.image.title="ViddePDF Fat" \
       org.opencontainers.image.description="Fat version with extra fonts for air-gapped environments, includes Tesseract, OCRmyPDF" \
-      org.opencontainers.image.source="https://github.com/Doser86/NordPDF" \
+      org.opencontainers.image.source="https://github.com/Doser86/ViddePDF" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="NordPDF" \
-      org.opencontainers.image.url="https://github.com/Doser86/NordPDF" \
-      org.opencontainers.image.documentation="https://github.com/Doser86/NordPDF" \
-      maintainer="NordPDF" \
-      org.opencontainers.image.authors="NordPDF" \
+      org.opencontainers.image.vendor="ViddePDF" \
+      org.opencontainers.image.url="https://github.com/Doser86/ViddePDF" \
+      org.opencontainers.image.documentation="https://github.com/Doser86/ViddePDF" \
+      maintainer="ViddePDF" \
+      org.opencontainers.image.authors="ViddePDF" \
       org.opencontainers.image.version="${VERSION_TAG}" \
       org.opencontainers.image.keywords="PDF, manipulation, fat, air-gapped, API, Spring Boot, React"
 

@@ -1,4 +1,4 @@
-/* NordPDF Sample Document Styles */
+/* ViddePDF Sample Document Styles */
 
 :root {
   /* Brand Colors */
@@ -194,7 +194,7 @@ body {
   border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Page 2: What is NordPDF */
+/* Page 2: What is ViddePDF */
 .page-2 {
   padding: 60px;
 }

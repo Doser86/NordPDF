@@ -269,7 +269,7 @@ const WetSignatureInput = ({
               value="USER_CERT"
               label={t(
                 "certSign.collab.signRequest.usePersonalCert",
-                "NordPDF Sign · Personal",
+                "ViddePDF Sign · Personal",
               )}
               description={t(
                 "certSign.collab.signRequest.usePersonalCertDesc",
@@ -281,7 +281,7 @@ const WetSignatureInput = ({
               value="SERVER"
               label={t(
                 "certSign.collab.signRequest.useServerCert",
-                "NordPDF Sign · Organization",
+                "ViddePDF Sign · Organization",
               )}
               description={t(
                 "certSign.collab.signRequest.useServerCertDesc",

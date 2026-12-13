@@ -37,12 +37,12 @@ else
     exit 1
 fi
 
-# Check NordPDF
-echo -n "Checking NordPDF status... "
+# Check ViddePDF
+echo -n "Checking ViddePDF status... "
 if curl -sf http://localhost:8080/api/v1/info/status 2>/dev/null | grep -q "UP"; then
     echo -e "${GREEN}✓${NC}"
 else
-    echo -e "${RED}✗ NordPDF is not ready${NC}"
+    echo -e "${RED}✗ ViddePDF is not ready${NC}"
     exit 1
 fi
 

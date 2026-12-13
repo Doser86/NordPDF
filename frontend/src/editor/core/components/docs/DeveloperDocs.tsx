@@ -16,7 +16,7 @@ import "@editor/components/docs/DeveloperDocs.css";
 
 /**
  * Developer Docs — a markdown browser over the docs manifest generated from the
- * NordPDF help pages (hjelp/, built by scripts/lag-hjelp.py). The nav is auto-sorted
+ * ViddePDF help pages (hjelp/, built by scripts/lag-hjelp.py). The nav is auto-sorted
  * from the repo's folders + frontmatter; content is the repo markdown. Full-text
  * search across docs lives in the global super search (Cmd/Ctrl+K).
  */

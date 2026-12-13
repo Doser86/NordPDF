@@ -382,11 +382,11 @@ class StampControllerMoreTest {
         void rotatedQrStampDecodes() throws Exception {
             AddStampRequest req = baseRequest(pdfFile(1));
             req.setStampType("qr");
-            req.setStampText("https://github.com/Doser86/NordPDF");
+            req.setStampText("https://github.com/Doser86/ViddePDF");
             req.setFontSize(200f);
             req.setRotation(90f);
             req.setOpacity(1f);
-            assertThat(stampAndDecodeQr(req)).isEqualTo("https://github.com/Doser86/NordPDF");
+            assertThat(stampAndDecodeQr(req)).isEqualTo("https://github.com/Doser86/ViddePDF");
         }
 
         @Test
@@ -405,11 +405,11 @@ class StampControllerMoreTest {
         void qrStampDecodesToContent() throws Exception {
             AddStampRequest req = baseRequest(pdfFile(1));
             req.setStampType("qr");
-            req.setStampText("https://github.com/Doser86/NordPDF");
+            req.setStampText("https://github.com/Doser86/ViddePDF");
             req.setFontSize(200f);
             req.setOpacity(1f);
 
-            assertThat(stampAndDecodeQr(req)).isEqualTo("https://github.com/Doser86/NordPDF");
+            assertThat(stampAndDecodeQr(req)).isEqualTo("https://github.com/Doser86/ViddePDF");
         }
 
         @Test
@@ -448,11 +448,11 @@ class StampControllerMoreTest {
         void qrStampZeroFontSizeFallsBackToDefaultSize() throws Exception {
             AddStampRequest req = baseRequest(pdfFile(1));
             req.setStampType("qr");
-            req.setStampText("https://github.com/Doser86/NordPDF");
+            req.setStampText("https://github.com/Doser86/ViddePDF");
             req.setFontSize(0f);
             req.setOpacity(1f);
 
-            assertThat(stampAndDecodeQr(req)).isEqualTo("https://github.com/Doser86/NordPDF");
+            assertThat(stampAndDecodeQr(req)).isEqualTo("https://github.com/Doser86/ViddePDF");
         }
 
         @Test

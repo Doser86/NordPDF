@@ -60,7 +60,7 @@ class ReactRoutingControllerTest {
         assertEquals(MediaType.TEXT_HTML, response.getHeaders().getContentType());
         String body = response.getBody();
         assertNotNull(body);
-        assertTrue(body.contains("NordPDF"));
+        assertTrue(body.contains("ViddePDF"));
     }
 
     @Test
@@ -93,7 +93,7 @@ class ReactRoutingControllerTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
-        assertTrue(response.getBody().contains("NordPDF"));
+        assertTrue(response.getBody().contains("ViddePDF"));
     }
 
     @Test
@@ -106,7 +106,7 @@ class ReactRoutingControllerTest {
         assertEquals(MediaType.TEXT_HTML, response.getHeaders().getContentType());
         String body = response.getBody();
         assertNotNull(body);
-        assertTrue(body.contains("NordPDF"));
+        assertTrue(body.contains("ViddePDF"));
     }
 
     // --- mobile scanner route ---
@@ -178,7 +178,7 @@ class ReactRoutingControllerTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
-        assertTrue(response.getBody().contains("NordPDF"));
+        assertTrue(response.getBody().contains("ViddePDF"));
     }
 
     @Test
@@ -212,7 +212,7 @@ class ReactRoutingControllerTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
-        assertTrue(response.getBody().contains("<title>Prerender Test - NordPDF</title>"));
+        assertTrue(response.getBody().contains("<title>Prerender Test - ViddePDF</title>"));
         // context path applied on the way out, then memoised under the route key
         assertTrue(response.getBody().contains("window.NORDPDF_API_BASE_URL"));
         assertEquals(Set.of("prerender-test"), prerenderedCache().keySet());
@@ -276,7 +276,7 @@ class ReactRoutingControllerTest {
         assertEquals(HttpStatus.OK, response.statusCode());
         assertInstanceOf(EntityResponse.class, response);
         Object body = ((EntityResponse<?>) response).entity();
-        assertTrue(body.toString().contains("NordPDF"));
+        assertTrue(body.toString().contains("ViddePDF"));
     }
 
     @Test

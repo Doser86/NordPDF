@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Visual catalogue of the shared brand assets (shared/assets/brand) — the single
-// source of truth for the NordPDF logos used across the apps.
+// source of truth for the ViddePDF logos used across the apps.
 import modernMarkDark from "@editor/assets/brand/modern-logo/NordPDFLogoNoTextDark.svg";
 import modernMarkLight from "@editor/assets/brand/modern-logo/NordPDFLogoNoTextLight.svg";
 import modernBlack from "@editor/assets/brand/modern-logo/NordPDFLogoBlackText.svg";

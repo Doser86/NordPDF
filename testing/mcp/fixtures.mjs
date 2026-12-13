@@ -12,7 +12,7 @@ const FIXED_DATE = new Date("2026-01-01T00:00:00Z");
 
 /** Words and tokens the checks look for; kept here so fixtures and assertions agree. */
 export const EXPECT = {
-  words: ["NordPDF", "correctness", "harbour", "lighthouse"],
+  words: ["ViddePDF", "correctness", "harbour", "lighthouse"],
   secret: "SECRET-7Q4X-TOKEN",
   keep: "lighthouse",
   pageLabels: ["MARKER-ALPHA", "MARKER-BRAVO", "MARKER-CHARLIE", "MARKER-DELTA", "MARKER-ECHO"],
@@ -39,7 +39,7 @@ async function textPdf() {
   const { doc, font } = await newDoc("Text fixture");
   const page = doc.addPage(PageSizes.A4);
   const lines = [
-    "NordPDF correctness fixture for the MCP regression suite.",
+    "ViddePDF correctness fixture for the MCP regression suite.",
     "The harbour lighthouse guides ships home at night.",
     `Account reference ${EXPECT.secret} must never leak.`,
     "Closing line after the secret, kept intact by redaction.",

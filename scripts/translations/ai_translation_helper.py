@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AI Translation Helper for NordPDF Frontend
+AI Translation Helper for ViddePDF Frontend
 Provides utilities for AI-assisted translation workflows including
 batch processing, quality checks, and integration helpers.
 TOML format only.

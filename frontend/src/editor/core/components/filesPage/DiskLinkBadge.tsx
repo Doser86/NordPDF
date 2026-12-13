@@ -17,7 +17,7 @@ interface DiskLinkBadgeProps {
 const unavailableHint = {
   permission: [
     "filesPage.diskLink.unavailableHintPermission",
-    "NordPDF is not allowed to read this location. Grant access in System Settings to pick up changes again.",
+    "ViddePDF is not allowed to read this location. Grant access in System Settings to pick up changes again.",
   ],
   offline: [
     "filesPage.diskLink.unavailableHintOffline",

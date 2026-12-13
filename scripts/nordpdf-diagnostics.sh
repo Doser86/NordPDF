@@ -166,8 +166,8 @@ if ! [ -t 0 ]; then
   exit 1
 fi
 
-log "=== NordPDF Diagnostics ==="
-log "This tool collects a diagnostic bundle for NordPDF."
+log "=== ViddePDF Diagnostics ==="
+log "This tool collects a diagnostic bundle for ViddePDF."
 log "Auto mode includes: logs (last ${DEFAULT_DAYS} day(s)), configs, system info,"
 log "metrics/health endpoints, and directory trees for main folders."
 log "Custom mode lets you choose what to include and redaction options."

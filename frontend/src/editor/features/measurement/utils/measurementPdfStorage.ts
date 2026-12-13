@@ -50,12 +50,12 @@ export async function readMeasurementPayloadFromPdf(bytes: ArrayBuffer): Promise
   const pdf = await PDFDocument.load(bytes);
   const entry = pdf.catalog.get(CATALOG_KEY) ?? pdf.catalog.get(OLD_CATALOG_KEY);
   if (!entry) return null;
-  if (!(entry instanceof PDFHexString)) throw new Error("Invalid NordPDF measurement metadata");
+  if (!(entry instanceof PDFHexString)) throw new Error("Invalid ViddePDF measurement metadata");
   const payload: unknown = JSON.parse(entry.decodeText());
   if (!payload || typeof payload !== "object") throw new Error("Invalid measurement payload");
   const data = payload as Partial<MeasurementPayload>;
   if ((data.schema !== SCHEMA && data.schema !== OLD_SCHEMA) || data.version !== 2 || !Array.isArray(data.measurements)) {
-    throw new Error("Unsupported NordPDF measurement payload");
+    throw new Error("Unsupported ViddePDF measurement payload");
   }
   return {
     schema: SCHEMA,

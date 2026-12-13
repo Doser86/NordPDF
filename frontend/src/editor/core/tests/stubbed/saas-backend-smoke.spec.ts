@@ -90,13 +90,13 @@ test.describe("SaaS backend smoke", () => {
     const r = await ctx.fetch(`${SAAS_URL}/api/v1/credits`, {
       method: "OPTIONS",
       headers: {
-        Origin: "https://github.com/Doser86/NordPDF",
+        Origin: "https://github.com/Doser86/ViddePDF",
         "Access-Control-Request-Method": "GET",
       },
     });
     expect(r.status()).toBe(200);
     expect(r.headers()["access-control-allow-origin"]).toBe(
-      "https://github.com/Doser86/NordPDF",
+      "https://github.com/Doser86/ViddePDF",
     );
     expect(r.headers()["access-control-allow-credentials"]).toBe("true");
   });

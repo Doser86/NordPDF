@@ -45,7 +45,7 @@ export const Input_WithIcon: Story = {
     <FormField label="Search">
       <Input
         leadingIcon={<SearchIcon size={14} />}
-        placeholder="Search NordPDF…"
+        placeholder="Search ViddePDF…"
       />
     </FormField>
   ),
@@ -106,8 +106,8 @@ export const Radio_Group: Story = {
             options={[
               {
                 value: "nordpdf",
-                label: "NordPDF-managed",
-                description: "NordPDF generates and rotates keys.",
+                label: "ViddePDF-managed",
+                description: "ViddePDF generates and rotates keys.",
               },
               {
                 value: "byok",
@@ -117,7 +117,7 @@ export const Radio_Group: Story = {
               {
                 value: "hyok",
                 label: "HYOK (Enterprise)",
-                description: "NordPDF never sees the key material.",
+                description: "ViddePDF never sees the key material.",
               },
             ]}
           />
@@ -236,7 +236,7 @@ export const FullForm: Story = {
               value={mode}
               onChange={setMode}
               options={[
-                { value: "nordpdf", label: "NordPDF-managed" },
+                { value: "nordpdf", label: "ViddePDF-managed" },
                 { value: "byok", label: "BYOK" },
                 { value: "hyok", label: "HYOK" },
               ]}

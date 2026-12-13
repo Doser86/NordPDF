@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CodeBlock } from "@editor/ui/CodeBlock";
 
-const CURL_EXAMPLE = `curl https://github.com/Doser86/NordPDF \\
+const CURL_EXAMPLE = `curl https://github.com/Doser86/ViddePDF \\
   -H "Authorization: Bearer sk_live_a3f8..." \\
   -F "file=@certificate.pdf"`;
 

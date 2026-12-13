@@ -207,7 +207,7 @@ const SplitSettings = ({
   const renderByPageDividerForm = () => (
     <Stack gap="sm">
       <Anchor
-        href="https://github.com/Doser86/NordPDF"
+        href="https://github.com/Doser86/ViddePDF"
         target="_blank"
         size="sm"
         style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}

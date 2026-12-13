@@ -14,7 +14,7 @@ interface NordpdfFiler {
 }
 
 /**
- * Opens PDFs that the operating system hands to the NordPDF desktop window (NordPDF as the default
+ * Opens PDFs that the operating system hands to the ViddePDF desktop window (ViddePDF as the default
  * PDF app). Does nothing in the browser, where window.nordpdfFiler does not exist.
  */
 export function DesktopFileOpener() {

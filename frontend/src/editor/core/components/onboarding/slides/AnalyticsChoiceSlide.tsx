@@ -18,19 +18,19 @@ export default function AnalyticsChoiceSlide({
     key: "analytics-choice",
     title: i18n.t(
       "analytics.title",
-      "Do you want to help make NordPDF better?",
+      "Do you want to help make ViddePDF better?",
     ),
     body: (
       <div className={styles.bodyCopyInner}>
         <Trans
           i18nKey="analytics.paragraph1"
-          defaults="NordPDF has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
+          defaults="ViddePDF has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
           components={{ strong: <strong /> }}
         />
         <br />
         <Trans
           i18nKey="analytics.paragraph2"
-          defaults="Please consider enabling analytics to help NordPDF grow and to allow us to understand our users better."
+          defaults="Please consider enabling analytics to help ViddePDF grow and to allow us to understand our users better."
           components={{ strong: <strong /> }}
         />
         <br />
@@ -40,7 +40,7 @@ export default function AnalyticsChoiceSlide({
             size="sm"
             onClick={() =>
               window.open(
-                "https://github.com/Doser86/NordPDF",
+                "https://github.com/Doser86/ViddePDF",
                 "_blank",
               )
             }

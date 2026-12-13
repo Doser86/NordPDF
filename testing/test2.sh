@@ -53,14 +53,14 @@ build_and_test() {
     local security_suffix=""
     local docker_compose_base="./testing/compose/docker-compose"
     local compose_suffix=".yml"
-    local service_name_base="NordPDF"
+    local service_name_base="ViddePDF"
 
     case "$build_type" in
         full)
             dockerfile_name="./docker/embedded/Dockerfile.fat"
             if [ "$enable_security" == "true" ]; then
                 compose_file="${docker_compose_base}-fat-security${compose_suffix}"
-                service_name="NordPDF-Security-Fat"
+                service_name="ViddePDF-Security-Fat"
             else
                 compose_file="${docker_compose_base}-fat${compose_suffix}"
                 service_name="nordpdf-fat"
@@ -73,7 +73,7 @@ build_and_test() {
                 service_name="nordpdf-backend-ultra-lite-security"
             else
                 compose_file="${docker_compose_base}-ultra-lite${compose_suffix}"
-                service_name="NordPDF-Ultra-Lite"
+                service_name="ViddePDF-Ultra-Lite"
             fi
             ;;
     esac

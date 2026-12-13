@@ -41,7 +41,7 @@ export const WithMenu: Story = {
 
 /** Loading state — pulsing status dot on the icon + a tinted border. */
 export const Loading: Story = {
-  args: { title: "NordPDF", loading: true },
+  args: { title: "ViddePDF", loading: true },
 };
 
 /** Right-aligned actions rendered before the close button. */

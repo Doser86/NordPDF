@@ -20,7 +20,7 @@ const TEMPLATE = `<!doctype html>
 <html lang="en-US">
   <head>
     <base href="./" />
-    <title>NordPDF</title>
+    <title>ViddePDF</title>
     <meta
       name="description"
       content="A free, private PDF editor you can run on any infrastructure."
@@ -60,13 +60,13 @@ describe("getToolOgImage (client resolver)", () => {
 describe("injectOg (build-time prerender)", () => {
   const entry = {
     image: "/og_images/compress.png",
-    title: "Compress - NordPDF",
+    title: "Compress - ViddePDF",
     description: "Compress PDFs to reduce their file size.",
   };
 
   it("replaces title + description and injects exactly one of each", () => {
     const out = injectOg(TEMPLATE, entry, {});
-    expect(out).toContain("<title>Compress - NordPDF</title>");
+    expect(out).toContain("<title>Compress - ViddePDF</title>");
     expect(out).toContain(
       '<meta name="description" content="Compress PDFs to reduce their file size." />',
     );
@@ -86,14 +86,14 @@ describe("injectOg (build-time prerender)", () => {
 
   it("uses absolute URLs + og:url + secure_url when a canonical base is given", () => {
     const out = injectOg(TEMPLATE, entry, {
-      ogBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
       pageUrlPath: "/compress",
     });
     expect(out).toContain(
-      '<meta property="og:image" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:image" content="https://github.com/Doser86/ViddePDF" />',
     );
     expect(out).toContain(
-      '<meta property="og:url" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:url" content="https://github.com/Doser86/ViddePDF" />',
     );
     expect(out).toContain("og:image:secure_url");
     // asset path stays absolute-from-root so it resolves at the clean URL
@@ -112,22 +112,22 @@ describe("injectOg (build-time prerender)", () => {
     // The caller folds any sub-path into ogBase, because only it knows whether
     // an origin serves the app at the sub-path or at its own root.
     const subpath = buildOgTags(entry, {
-      ogBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
       pageUrlPath: "/compress",
     });
     expect(subpath).toContain(
-      '<meta property="og:image" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:image" content="https://github.com/Doser86/ViddePDF" />',
     );
     expect(subpath).toContain(
-      '<meta name="twitter:image" content="https://github.com/Doser86/NordPDF" />',
+      '<meta name="twitter:image" content="https://github.com/Doser86/ViddePDF" />',
     );
 
     const originRoot = buildOgTags(entry, {
-      ogBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
       pageUrlPath: "/compress",
     });
     expect(originRoot).toContain(
-      '<meta property="og:image" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:image" content="https://github.com/Doser86/ViddePDF" />',
     );
   });
 
@@ -136,14 +136,14 @@ describe("injectOg (build-time prerender)", () => {
       TEMPLATE,
       {
         image: "/og_images/saas/app.png",
-        title: "NordPDF - Edit any PDF. Govern every PDF.",
+        title: "ViddePDF - Edit any PDF. Govern every PDF.",
         ogTitle: "Edit any PDF. Govern every PDF.",
         description: "d",
       },
       {},
     );
     expect(out).toContain(
-      "<title>NordPDF - Edit any PDF. Govern every PDF.</title>",
+      "<title>ViddePDF - Edit any PDF. Govern every PDF.</title>",
     );
     expect(out).toContain(
       '<meta property="og:title" content="Edit any PDF. Govern every PDF." />',
@@ -157,7 +157,7 @@ describe("injectOg (build-time prerender)", () => {
 describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
   const entry = {
     image: "/og_images/compress.png",
-    title: "Compress - NordPDF",
+    title: "Compress - ViddePDF",
     description: "Compress PDFs to reduce their file size.",
   };
 
@@ -179,13 +179,13 @@ describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
 
   it("emits an absolute self-canonical and WebApplication JSON-LD with a base", () => {
     const out = injectOg(TEMPLATE, entry, {
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
       pageUrlPath: "/compress",
       canonicalPath: "/compress",
     });
     expect(out).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
     expect(out).toContain('<script type="application/ld+json">');
     expect(out).toContain('"@type":"WebApplication"');
@@ -194,8 +194,8 @@ describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
 
   it("omits the price-0 Offer when the entry opts out (metered surfaces)", () => {
     const opts = {
-      siteRoot: "https://github.com/Doser86/NordPDF",
-      pageUrl: "https://github.com/Doser86/NordPDF",
+      siteRoot: "https://github.com/Doser86/ViddePDF",
+      pageUrl: "https://github.com/Doser86/ViddePDF",
       isHome: false,
     };
     expect(buildJsonLd(entry, opts)).toContain('"price":"0"');
@@ -207,10 +207,10 @@ describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
   it("escapes '<' inside JSON-LD so a value cannot close the script early", () => {
     const out = injectOg(
       TEMPLATE,
-      { ...entry, title: "A <script> B - NordPDF" },
+      { ...entry, title: "A <script> B - ViddePDF" },
       {
-        ogBase: "https://github.com/Doser86/NordPDF",
-        canonicalBase: "https://github.com/Doser86/NordPDF",
+        ogBase: "https://github.com/Doser86/ViddePDF",
+        canonicalBase: "https://github.com/Doser86/ViddePDF",
         pageUrlPath: "/x",
       },
     );
@@ -223,13 +223,13 @@ describe("injectOg SEO extras (robots, canonical, JSON-LD)", () => {
 
   it("canonical can point somewhere other than the page URL (alias dedupe)", () => {
     const out = injectOg(TEMPLATE, entry, {
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
       pageUrlPath: "/compress-pdf",
       canonicalPath: "/compress",
     });
     expect(out).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
   });
 });
@@ -238,18 +238,18 @@ describe("buildSitemap", () => {
   const manifest = {
     default: {
       image: "/og_images/home.png",
-      title: "NordPDF",
+      title: "ViddePDF",
       description: "d",
     },
     byTool: {
       compress: {
         image: "/og_images/compress.png",
-        title: "Compress - NordPDF",
+        title: "Compress - ViddePDF",
         description: "c",
       },
       "/settings/people": {
         image: "/og_images/home.png",
-        title: "People Settings - NordPDF",
+        title: "People Settings - ViddePDF",
         description: "p",
         noindex: true,
       },
@@ -268,10 +268,10 @@ describe("buildSitemap", () => {
 
   it("lists indexable routes as absolute URLs and excludes noindex ones", () => {
     const xml = buildSitemap(manifest, {
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
     });
-    expect(xml).toContain("<loc>https://github.com/Doser86/NordPDF</loc>");
-    expect(xml).toContain("<loc>https://github.com/Doser86/NordPDF</loc>");
+    expect(xml).toContain("<loc>https://github.com/Doser86/ViddePDF</loc>");
+    expect(xml).toContain("<loc>https://github.com/Doser86/ViddePDF</loc>");
     expect(xml).not.toContain("/settings/people");
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(xml).toContain("<urlset");
@@ -279,18 +279,18 @@ describe("buildSitemap", () => {
 
   it("keeps the sub-path the canonical base carries", () => {
     const xml = buildSitemap(manifest, {
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
     });
-    expect(xml).toContain("<loc>https://github.com/Doser86/NordPDF</loc>");
-    expect(xml).toContain("<loc>https://github.com/Doser86/NordPDF</loc>");
+    expect(xml).toContain("<loc>https://github.com/Doser86/ViddePDF</loc>");
+    expect(xml).toContain("<loc>https://github.com/Doser86/ViddePDF</loc>");
   });
 
   it("omits aliases that canonicalise to another URL (no duplicate content)", () => {
     const xml = buildSitemap(manifest, {
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
     });
     expect(xml).not.toContain("/compress-pdf");
-    expect(xml).toContain("<loc>https://github.com/Doser86/NordPDF</loc>");
+    expect(xml).toContain("<loc>https://github.com/Doser86/ViddePDF</loc>");
   });
 });
 
@@ -301,13 +301,13 @@ describe("prerenderOg leaves the React mount point empty", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "NordPDF",
+        title: "ViddePDF",
         description: "home",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - NordPDF",
+          title: "Compress - ViddePDF",
           description: "c",
         },
       },
@@ -317,8 +317,8 @@ describe("prerenderOg leaves the React mount point empty", () => {
     await prerenderOg({
       distDir: dir,
       manifest,
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
       baseHref: "/",
     });
 
@@ -328,9 +328,9 @@ describe("prerenderOg leaves the React mount point empty", () => {
       expect(html).not.toContain("<h1>");
     }
     const compress = await fs.readFile(path.join(dir, "compress.html"), "utf8");
-    expect(compress).toContain("<title>Compress - NordPDF</title>");
+    expect(compress).toContain("<title>Compress - ViddePDF</title>");
     expect(compress).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
 
     await fs.rm(dir, { recursive: true, force: true });
@@ -344,18 +344,18 @@ describe("prerenderOg (flat + nested route files)", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "NordPDF",
+        title: "ViddePDF",
         description: "d",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - NordPDF",
+          title: "Compress - ViddePDF",
           description: "c",
         },
         "/settings/people": {
           image: "/og_images/home.png",
-          title: "People Settings - NordPDF",
+          title: "People Settings - ViddePDF",
           description: "p",
         },
       },
@@ -383,7 +383,7 @@ describe("prerenderOg (flat + nested route files)", () => {
       path.join(dir, "settings", "people.html"),
       "utf8",
     );
-    expect(nested).toContain("<title>People Settings - NordPDF</title>");
+    expect(nested).toContain("<title>People Settings - ViddePDF</title>");
     expect(nested).toContain('<base href="/"'); // nested base rewritten to absolute
 
     await fs.rm(dir, { recursive: true, force: true });
@@ -395,13 +395,13 @@ describe("prerenderOg (flat + nested route files)", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "NordPDF",
+        title: "ViddePDF",
         description: "d",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - NordPDF",
+          title: "Compress - ViddePDF",
           description: "c",
         },
       },
@@ -412,8 +412,8 @@ describe("prerenderOg (flat + nested route files)", () => {
     await prerenderOg({
       distDir: dir,
       manifest,
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
       baseHref: "/",
     });
 
@@ -422,16 +422,16 @@ describe("prerenderOg (flat + nested route files)", () => {
       "utf8",
     );
     expect(alias).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
     // og:url still names the page itself, only the canonical dedupes.
     expect(alias).toContain(
-      '<meta property="og:url" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:url" content="https://github.com/Doser86/ViddePDF" />',
     );
 
     const primary = await fs.readFile(path.join(dir, "compress.html"), "utf8");
     expect(primary).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
 
     await fs.rm(dir, { recursive: true, force: true });
@@ -443,13 +443,13 @@ describe("prerenderOg (flat + nested route files)", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "NordPDF",
+        title: "ViddePDF",
         description: "home",
       },
       byTool: {
         "/login": {
           image: "/og_images/home.png",
-          title: "Sign In - NordPDF",
+          title: "Sign In - ViddePDF",
           description: "l",
           noindex: true,
         },
@@ -460,15 +460,15 @@ describe("prerenderOg (flat + nested route files)", () => {
     await prerenderOg({
       distDir: dir,
       manifest,
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
       baseHref: "/",
     });
 
     const home = await fs.readFile(path.join(dir, "index.html"), "utf8");
     expect(home).toContain('"@type":"WebSite"');
     expect(home).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF"',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF"',
     );
 
     const login = await fs.readFile(path.join(dir, "login.html"), "utf8");
@@ -482,24 +482,24 @@ describe("resolveDeployBases (which origin may be published)", () => {
   it("prefixes only the canonical origin with the deploy sub-path", () => {
     expect(
       resolveDeployBases({
-        canonicalOrigin: "https://github.com/Doser86/NordPDF",
-        deployOrigin: "https://github.com/Doser86/NordPDF",
+        canonicalOrigin: "https://github.com/Doser86/ViddePDF",
+        deployOrigin: "https://github.com/Doser86/ViddePDF",
         baseHref: "/app/",
       }),
     ).toEqual({
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
     });
   });
 
   it("serves a per-deployment origin from its own root and never canonicalises there", () => {
     expect(
       resolveDeployBases({
-        deployOrigin: "https://github.com/Doser86/NordPDF",
+        deployOrigin: "https://github.com/Doser86/ViddePDF",
         baseHref: "/app/",
       }),
     ).toEqual({
-      ogBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
       canonicalBase: "",
     });
   });
@@ -516,13 +516,13 @@ describe("prerenderOg on a sub-path deploy", () => {
   const manifest = {
     default: {
       image: "/og_images/home.png",
-      title: "NordPDF",
+      title: "ViddePDF",
       description: "home",
     },
     byTool: {
       compress: {
         image: "/og_images/compress.png",
-        title: "Compress - NordPDF",
+        title: "Compress - ViddePDF",
         description: "c",
       },
     },
@@ -551,13 +551,13 @@ describe("prerenderOg on a sub-path deploy", () => {
   it("keeps assets at the deployment's own root and publishes no indexing signal", async () => {
     const { html, bases } = await run(
       {
-        deployOrigin: "https://github.com/Doser86/NordPDF",
+        deployOrigin: "https://github.com/Doser86/ViddePDF",
         baseHref: "/app/",
       },
       "og-preview-",
     );
     expect(html).toContain(
-      '<meta property="og:image" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:image" content="https://github.com/Doser86/ViddePDF" />',
     );
     expect(html).not.toContain("/app/og_images");
     expect(html).not.toContain('rel="canonical"');
@@ -568,22 +568,22 @@ describe("prerenderOg on a sub-path deploy", () => {
   it("weaves the sub-path in once the public origin is configured", async () => {
     const { html, bases } = await run(
       {
-        canonicalOrigin: "https://github.com/Doser86/NordPDF",
-        deployOrigin: "https://github.com/Doser86/NordPDF",
+        canonicalOrigin: "https://github.com/Doser86/ViddePDF",
+        deployOrigin: "https://github.com/Doser86/ViddePDF",
         baseHref: "/app/",
       },
       "og-canonical-",
     );
     expect(html).toContain(
-      '<meta property="og:image" content="https://github.com/Doser86/NordPDF" />',
+      '<meta property="og:image" content="https://github.com/Doser86/ViddePDF" />',
     );
     expect(html).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
-    expect(html).toContain('"logo":"https://github.com/Doser86/NordPDF');
-    expect(html).not.toContain("github.com/Doser86/NordPDF");
+    expect(html).toContain('"logo":"https://github.com/Doser86/ViddePDF');
+    expect(html).not.toContain("github.com/Doser86/ViddePDF");
     expect(buildSitemap(manifest, bases)).toContain(
-      "<loc>https://github.com/Doser86/NordPDF</loc>",
+      "<loc>https://github.com/Doser86/ViddePDF</loc>",
     );
   });
 });
@@ -591,7 +591,7 @@ describe("prerenderOg on a sub-path deploy", () => {
 describe("prerender refuses a drifted HTML shell", () => {
   const entry = {
     image: "/og_images/compress.png",
-    title: "Compress - NordPDF",
+    title: "Compress - ViddePDF",
     description: "c",
   };
 
@@ -619,13 +619,13 @@ describe("prerender refuses a drifted HTML shell", () => {
     const manifest = {
       default: {
         image: "/og_images/home.png",
-        title: "NordPDF",
+        title: "ViddePDF",
         description: "home",
       },
       byTool: {
         compress: {
           image: "/og_images/compress.png",
-          title: "Compress - NordPDF",
+          title: "Compress - ViddePDF",
           description: "c",
         },
       },
@@ -635,16 +635,16 @@ describe("prerender refuses a drifted HTML shell", () => {
     await prerenderOg({
       distDir: dir,
       manifest,
-      ogBase: "https://github.com/Doser86/NordPDF",
-      canonicalBase: "https://github.com/Doser86/NordPDF",
+      ogBase: "https://github.com/Doser86/ViddePDF",
+      canonicalBase: "https://github.com/Doser86/ViddePDF",
       baseHref: "/",
     });
 
     const html = await fs.readFile(path.join(dir, "compress.html"), "utf8");
-    expect(html).toContain("<title>Compress - NordPDF</title>");
+    expect(html).toContain("<title>Compress - ViddePDF</title>");
     expect(html).toContain('<meta name="description" content="c" />');
     expect(html).toContain(
-      '<link rel="canonical" href="https://github.com/Doser86/NordPDF" />',
+      '<link rel="canonical" href="https://github.com/Doser86/ViddePDF" />',
     );
     expect(html).toContain('<div id="root"></div>');
 
@@ -680,11 +680,11 @@ describe("shipped OG manifests", () => {
       expect(linkPaths.length).toBeGreaterThanOrEqual(linkIds.length);
 
       const xml = buildSitemap(manifest, {
-        canonicalBase: "https://github.com/Doser86/NordPDF",
+        canonicalBase: "https://github.com/Doser86/ViddePDF",
       });
       for (const routePath of linkPaths)
         expect(xml).not.toContain(
-          `<loc>https://github.com/Doser86/NordPDF${routePath}</loc>`,
+          `<loc>https://github.com/Doser86/ViddePDF${routePath}</loc>`,
         );
     },
   );
@@ -696,7 +696,7 @@ describe("shipped OG manifests", () => {
       const canonicalByPath: Record<string, string> =
         manifest.canonicalByPath ?? {};
       const xml = buildSitemap(manifest, {
-        canonicalBase: "https://github.com/Doser86/NordPDF",
+        canonicalBase: "https://github.com/Doser86/ViddePDF",
       });
       for (const [alias, primary] of Object.entries(canonicalByPath)) {
         expect(alias, `${alias} canonicalises to itself`).not.toBe(primary);
@@ -712,7 +712,7 @@ describe("shipped OG manifests", () => {
         const entry = manifest.byTool[manifest.byPath[primary]];
         if (!entry?.noindex)
           expect(xml, `${alias} -> ${primary}`).toContain(
-            `<loc>https://github.com/Doser86/NordPDF${primary}</loc>`,
+            `<loc>https://github.com/Doser86/ViddePDF${primary}</loc>`,
           );
       }
     },
@@ -726,13 +726,13 @@ describe("shipped OG manifests", () => {
 
   it("gives the self-hosted home the brand card, verbatim", async () => {
     const manifest = await load("og-metadata.json");
-    expect(manifest.default.title).toBe("NordPDF - 30M+ Downloads");
+    expect(manifest.default.title).toBe("ViddePDF - 30M+ Downloads");
     expect(manifest.default.description).toBe(
       "A free, private PDF editor you can run on any infrastructure.",
     );
     const html = injectOg(TEMPLATE, manifest.default, { isHome: true });
     expect(html).toContain(
-      '<meta name="twitter:title" content="NordPDF - 30M+ Downloads" />',
+      '<meta name="twitter:title" content="ViddePDF - 30M+ Downloads" />',
     );
     expect(html).toContain(
       '<meta name="twitter:description" content="A free, private ' +

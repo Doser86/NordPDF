@@ -23,7 +23,7 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'NordPDF'
+rootProject.name = 'ViddePDF'
 
 // Flavors: core | proprietary (default) | saas.
 // Selectable via NORDPDF_FLAVOR or by setting DISABLE_ADDITIONAL_FEATURES/ENABLE_SAAS directly.
@@ -86,7 +86,7 @@ if (enableSaas && disableAdditional) {
 gradle.ext.disableAdditional = disableAdditional
 gradle.ext.enableSaas = enableSaas
 
-// NordPDF: bare MIT-kjernen (proprietary/saas er fjernet)
+// ViddePDF: bare MIT-kjernen (proprietary/saas er fjernet)
 disableAdditional = true
 enableSaas = false
 gradle.ext.disableAdditional = true

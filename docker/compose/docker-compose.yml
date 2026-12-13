@@ -20,9 +20,9 @@ services:
       DISABLE_ADDITIONAL_FEATURES: "true"
       SECURITY_ENABLELOGIN: "false"
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF
-      UI_HOMEDESCRIPTION: Demo site for NordPDF Latest
-      UI_APPNAMENAVBAR: NordPDF Latest
+      UI_APPNAME: ViddePDF
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF Latest
+      UI_APPNAMENAVBAR: ViddePDF Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

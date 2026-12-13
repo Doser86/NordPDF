@@ -1,8 +1,8 @@
-# Builds NordPDF installers for Linux (.deb), Windows (.exe) and macOS (.dmg, Apple silicon and Intel) and
+# Builds ViddePDF installers for Linux (.deb), Windows (.exe) and macOS (.dmg, Apple silicon and Intel) and
 # attaches them, with the latest*.yml feeds the in-app updater reads, to the GitHub Release for the tag.
 # A pushed tag or a manual run (Actions → Run workflow) creates the release, and its tag on the checked-out commit,
 # from utgivelser/vX.Y.Z.md; a release published in the web UI is used as is.
-name: NordPDF utgivelse
+name: ViddePDF utgivelse
 
 on:
   push:
@@ -39,8 +39,8 @@ jobs:
             echo "Utgivelsen $TAG finnes allerede."
           else
             NOTATER="utgivelser/$TAG.md"
-            [ -f "$NOTATER" ] || { echo "NordPDF ${TAG#v}" > /tmp/notater.md; NOTATER=/tmp/notater.md; }
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "NordPDF ${TAG#v}" --notes-file "$NOTATER" --target "$GITHUB_SHA"
+            [ -f "$NOTATER" ] || { echo "ViddePDF ${TAG#v}" > /tmp/notater.md; NOTATER=/tmp/notater.md; }
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "ViddePDF ${TAG#v}" --notes-file "$NOTATER" --target "$GITHUB_SHA"
           fi
 
   frontend:
@@ -105,11 +105,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Bygg PDF-motoren (NordPDF.jar)
+      - name: Bygg PDF-motoren (ViddePDF.jar)
         run: |
           ./gradlew --no-daemon :nordpdf:bootJar -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false -PnordpdfVersion="${TAG#v}"
           mkdir -p desktop-bygg
-          cp "$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)" desktop-bygg/NordPDF.jar
+          cp "$(ls -S app/core/build/libs/*.jar | grep -v plain | head -1)" desktop-bygg/ViddePDF.jar
       - name: Lag egen Java til appen (jlink)
         run: |
           MODULER=$(java --list-modules | tr -d '\r' | sed 's/@.*//' | grep -v -E '^(jdk\.incubator|jdk\.jlink$|jdk\.jpackage$)' | paste -sd, -)
@@ -124,13 +124,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         working-directory: desktop/dist
-        run: gh release upload "$TAG" NordPDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" ViddePDF-* latest*.yml --clobber --repo "$GITHUB_REPOSITORY"
       # PDF-motoren alene (samme fil som ligger i appen) – brukes av MTN-reg-serveren, som oppdaterer seg herfra
-      - name: Legg NordPDF.jar på utgivelsen (bare fra Linux-bygget)
+      - name: Legg ViddePDF.jar på utgivelsen (bare fra Linux-bygget)
         if: runner.os == 'Linux'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" desktop-bygg/NordPDF.jar --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" desktop-bygg/ViddePDF.jar --clobber --repo "$GITHUB_REPOSITORY"
 
   readme:
     needs: pakke
@@ -143,10 +143,10 @@ jobs:
         run: |
           V="${TAG#v}"
           sed -E -i \
-            -e "s#releases/download/v[0-9.]+/NordPDF-[0-9.]+-#releases/download/$TAG/NordPDF-$V-#g" \
+            -e "s#releases/download/v[0-9.]+/ViddePDF-[0-9.]+-#releases/download/$TAG/ViddePDF-$V-#g" \
             -e "s#<sub>Version [0-9.]+ ·#<sub>Version $V ·#" README.md
           if git diff --quiet; then echo "README er allerede oppdatert."; exit 0; fi
-          git config user.name "NordPDF"
+          git config user.name "ViddePDF"
           git config user.email "nordpdf@mtn-reg.no"
           git commit -am "README: nedlasting for $TAG"
           git push origin HEAD:main

@@ -1,7 +1,7 @@
 services:
   nordpdf:
-    container_name: NordPDF-Ultra-Lite
-    image: github.com/Doser86/NordPDF/doser86/nordpdf:ultra-lite
+    container_name: ViddePDF-Ultra-Lite
+    image: github.com/Doser86/ViddePDF/doser86/nordpdf:ultra-lite
     build:
       context: ../../../
       dockerfile: docker/embedded/Dockerfile.ultra-lite
@@ -24,9 +24,9 @@ services:
       # JAVA_BASE_OPTS: ""               # Full JVM flag override (default comes from the image _JVM_OPTS)
       # JAVA_CUSTOM_OPTS: ""              # Additional JVM flags appended to the active options
       SYSTEM_DEFAULTLOCALE: en-US
-      UI_APPNAME: NordPDF-Ultra-lite
-      UI_HOMEDESCRIPTION: Demo site for NordPDF-Ultra-lite Latest
-      UI_APPNAMENAVBAR: NordPDF-Ultra-lite Latest
+      UI_APPNAME: ViddePDF-Ultra-lite
+      UI_HOMEDESCRIPTION: Demo site for ViddePDF-Ultra-lite Latest
+      UI_APPNAMENAVBAR: ViddePDF-Ultra-lite Latest
       SYSTEM_MAXFILESIZE: "100"
       METRICS_ENABLED: "true"
       SYSTEM_GOOGLEVISIBILITY: "true"

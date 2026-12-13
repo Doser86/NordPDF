@@ -48,7 +48,7 @@ export interface OnboardingSlideShellProps {
 }
 
 /**
- * Hero art for the inset panel. `appIcon` renders the NordPDF app mark
+ * Hero art for the inset panel. `appIcon` renders the ViddePDF app mark
  * directly; otherwise the children glyph sits inside a soft white tile.
  */
 export function ShellHero({
@@ -60,7 +60,7 @@ export function ShellHero({
 }) {
   if (appIcon) {
     return (
-      <img src={nordpdfMark} alt="NordPDF" className={styles.heroAppIcon} />
+      <img src={nordpdfMark} alt="ViddePDF" className={styles.heroAppIcon} />
     );
   }
   return <div className={styles.heroTile}>{children}</div>;
@@ -197,7 +197,7 @@ function ShellHeader({
           aria-hidden="true"
           className={styles.brandLogo}
         />
-        <span className={styles.wordmark}>NordPDF</span>
+        <span className={styles.wordmark}>ViddePDF</span>
       </div>
       <div className={styles.headerRight}>
         {stepLabel && <span className={styles.stepPill}>{stepLabel}</span>}

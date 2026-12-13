@@ -1,6 +1,6 @@
 # Checks a branch before it reaches main: compiles the engine and its tests, runs the configuration and
 # native-library smoke tests, and starts the engine to confirm it answers over HTTP.
-name: NordPDF prøvebygg
+name: ViddePDF prøvebygg
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
         run: ./gradlew --no-daemon :common:compileTestJava :nordpdf:compileTestJava -PbuildWithPortal=false
       - name: Utvalgte tester
         run: ./gradlew --no-daemon :common:test --tests '*SupersededDefaultsTest' --tests '*JPDFiumSmokeTest' -PbuildWithPortal=false
-      - name: Bygg NordPDF.jar
+      - name: Bygg ViddePDF.jar
         run: ./gradlew --no-daemon :nordpdf:bootJar -PbuildWithFrontend=true -PprebuiltFrontend=true -PbuildWithPortal=false
       - name: Start motoren og sjekk at den svarer
         run: |

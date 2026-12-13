@@ -1,4 +1,4 @@
-# Adding New React Tools to NordPDF
+# Adding New React Tools to ViddePDF
 
 This guide covers how to add new PDF tools to the React frontend.
 

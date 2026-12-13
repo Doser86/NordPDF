@@ -24,7 +24,7 @@ export const Default: Story = {
   args: {
     hero: <ShellHero appIcon />,
     slideKey: "default",
-    title: "Welcome to NordPDF",
+    title: "Welcome to ViddePDF",
     body: "Everything you need to view, edit and manage your PDFs in one place.",
     stepIndex: 0,
     stepCount: 1,

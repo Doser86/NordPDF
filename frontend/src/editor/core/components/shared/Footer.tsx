@@ -88,7 +88,7 @@ export default function Footer({
           className="footer-link px-3"
           target="_blank"
           rel="noopener noreferrer"
-          href="https://github.com/Doser86/NordPDF"
+          href="https://github.com/Doser86/ViddePDF"
         >
           {t("footer.issues", "GitHub")}
         </a>

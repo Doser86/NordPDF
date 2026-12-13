@@ -11,7 +11,7 @@ usage() {
     echo "Examples:"
     echo "  $0                                    # Run all tests"
     echo "  $0 --rerun-failed                     # Rerun tests that failed previously"
-    echo "  $0 --rerun \"NordPDF-Regression NordPDF-Security-Fat-with-login,Webpage-Accessibility-full\""
+    echo "  $0 --rerun \"ViddePDF-Regression ViddePDF-Security-Fat-with-login,Webpage-Accessibility-full\""
     exit 0
 }
 
@@ -724,9 +724,9 @@ main() {
     # 1. Ultra-Lite (no additional features)
     # ==================================================================
     # Check if any ultra-lite tests need to run before building
-    if should_run_test "NordPDF-Ultra-Lite" || \
+    if should_run_test "ViddePDF-Ultra-Lite" || \
        should_run_test "Webpage-Accessibility-lite" || \
-       should_run_test "NordPDF-Ultra-Lite-Version-Check"; then
+       should_run_test "ViddePDF-Ultra-Lite-Version-Check"; then
 
         gha_group "Build: Ultra-Lite image"
         # No host Gradle build here: the Dockerfile compiles the backend and
@@ -749,7 +749,7 @@ main() {
         fi
         local ultra_lite_build_log="$REPORT_DIR/Build-Ultra-Lite-Docker.build.log"
         if ! docker buildx build --build-arg VERSION_TAG=alpha \
-            -t github.com/Doser86/NordPDF/doser86/nordpdf:ultra-lite \
+            -t github.com/Doser86/ViddePDF/doser86/nordpdf:ultra-lite \
             -f ./docker/embedded/Dockerfile.ultra-lite \
             --load \
             ${DOCKER_CACHE_ARGS_ULTRA_LITE} . 2>&1 | tee "$ultra_lite_build_log"; then
@@ -764,7 +764,7 @@ main() {
     fi
 
     # Test Ultra-Lite configuration
-    run_tests "NordPDF-Ultra-Lite" "./docker/embedded/compose/docker-compose-latest-ultra-lite.yml"
+    run_tests "ViddePDF-Ultra-Lite" "./docker/embedded/compose/docker-compose-latest-ultra-lite.yml"
 
     if should_run_test "Webpage-Accessibility-lite"; then
         start_test_timer "Webpage-Accessibility-lite"
@@ -783,18 +783,18 @@ main() {
         stop_test_timer "Webpage-Accessibility-lite"
     fi
 
-    if should_run_test "NordPDF-Ultra-Lite-Version-Check"; then
-        start_test_timer "NordPDF-Ultra-Lite-Version-Check"
+    if should_run_test "ViddePDF-Ultra-Lite-Version-Check"; then
+        start_test_timer "ViddePDF-Ultra-Lite-Version-Check"
         echo "Testing version verification..."
-        if verify_app_version "NordPDF-Ultra-Lite" "http://localhost:8080"; then
-            passed_tests+=("NordPDF-Ultra-Lite-Version-Check")
-            echo "Version verification passed for NordPDF-Ultra-Lite"
+        if verify_app_version "ViddePDF-Ultra-Lite" "http://localhost:8080"; then
+            passed_tests+=("ViddePDF-Ultra-Lite-Version-Check")
+            echo "Version verification passed for ViddePDF-Ultra-Lite"
         else
-            failed_tests+=("NordPDF-Ultra-Lite-Version-Check")
-            capture_failure_logs "NordPDF-Ultra-Lite-Version-Check" "$CURRENT_CONTAINER"
-            echo "Version verification failed for NordPDF-Ultra-Lite"
+            failed_tests+=("ViddePDF-Ultra-Lite-Version-Check")
+            capture_failure_logs "ViddePDF-Ultra-Lite-Version-Check" "$CURRENT_CONTAINER"
+            echo "Version verification failed for ViddePDF-Ultra-Lite"
         fi
-        stop_test_timer "NordPDF-Ultra-Lite-Version-Check"
+        stop_test_timer "ViddePDF-Ultra-Lite-Version-Check"
     fi
 
     docker-compose -f "./docker/embedded/compose/docker-compose-latest-ultra-lite.yml" down -v
@@ -803,14 +803,14 @@ main() {
     # 2. Full Fat + Security
     # ==================================================================
     # Check if any fat image tests need to run before building
-    if should_run_test "NordPDF-Security-Fat" || \
+    if should_run_test "ViddePDF-Security-Fat" || \
        should_run_test "Webpage-Accessibility-full" || \
-       should_run_test "NordPDF-Security-Fat-Version-Check" || \
-       should_run_test "NordPDF-Security-Fat-with-login" || \
-       should_run_test "NordPDF-Regression NordPDF-Security-Fat-with-login" || \
-       should_run_test "NordPDF-Fat-Disable-Endpoints" || \
+       should_run_test "ViddePDF-Security-Fat-Version-Check" || \
+       should_run_test "ViddePDF-Security-Fat-with-login" || \
+       should_run_test "ViddePDF-Regression ViddePDF-Security-Fat-with-login" || \
+       should_run_test "ViddePDF-Fat-Disable-Endpoints" || \
        should_run_test "Disabled-Endpoints" || \
-       should_run_test "NordPDF-Fat-Disable-Endpoints-Version-Check"; then
+       should_run_test "ViddePDF-Fat-Disable-Endpoints-Version-Check"; then
 
         gha_group "Build: Fat + Security image"
         export DISABLE_ADDITIONAL_FEATURES=false
@@ -828,7 +828,7 @@ main() {
         local fat_build_log="$REPORT_DIR/Build-Fat-Docker.build.log"
         if ! docker buildx build --build-arg VERSION_TAG=alpha \
             ${BASE_IMAGE_ARG} \
-            -t github.com/Doser86/NordPDF/doser86/nordpdf:fat \
+            -t github.com/Doser86/ViddePDF/doser86/nordpdf:fat \
             -f ./docker/embedded/Dockerfile.fat \
             --load \
             ${DOCKER_CACHE_ARGS_FAT} . 2>&1 | tee "$fat_build_log"; then
@@ -843,7 +843,7 @@ main() {
     fi
 
     # Test fat + security compose
-    run_tests "NordPDF-Security-Fat" "./docker/embedded/compose/docker-compose-latest-fat-security.yml"
+    run_tests "ViddePDF-Security-Fat" "./docker/embedded/compose/docker-compose-latest-fat-security.yml"
 
     if should_run_test "Webpage-Accessibility-full"; then
         start_test_timer "Webpage-Accessibility-full"
@@ -862,18 +862,18 @@ main() {
         stop_test_timer "Webpage-Accessibility-full"
     fi
 
-    if should_run_test "NordPDF-Security-Fat-Version-Check"; then
-        start_test_timer "NordPDF-Security-Fat-Version-Check"
+    if should_run_test "ViddePDF-Security-Fat-Version-Check"; then
+        start_test_timer "ViddePDF-Security-Fat-Version-Check"
         echo "Testing version verification..."
-        if verify_app_version "NordPDF-Security-Fat" "http://localhost:8080"; then
-            passed_tests+=("NordPDF-Security-Fat-Version-Check")
-            echo "Version verification passed for NordPDF-Security-Fat"
+        if verify_app_version "ViddePDF-Security-Fat" "http://localhost:8080"; then
+            passed_tests+=("ViddePDF-Security-Fat-Version-Check")
+            echo "Version verification passed for ViddePDF-Security-Fat"
         else
-            failed_tests+=("NordPDF-Security-Fat-Version-Check")
-            capture_failure_logs "NordPDF-Security-Fat-Version-Check" "$CURRENT_CONTAINER"
-            echo "Version verification failed for NordPDF-Security-Fat"
+            failed_tests+=("ViddePDF-Security-Fat-Version-Check")
+            capture_failure_logs "ViddePDF-Security-Fat-Version-Check" "$CURRENT_CONTAINER"
+            echo "Version verification failed for ViddePDF-Security-Fat"
         fi
-        stop_test_timer "NordPDF-Security-Fat-Version-Check"
+        stop_test_timer "ViddePDF-Security-Fat-Version-Check"
     fi
 
     docker-compose -f "./docker/embedded/compose/docker-compose-latest-fat-security.yml" down -v
@@ -902,10 +902,10 @@ main() {
         fi
     fi
 
-    run_tests "NordPDF-Security-Fat-with-login" "./docker/embedded/compose/test_cicd.yml"
+    run_tests "ViddePDF-Security-Fat-with-login" "./docker/embedded/compose/test_cicd.yml"
 
     # Only run behave tests if the container started successfully
-    if [[ " ${passed_tests[*]} " =~ "NordPDF-Security-Fat-with-login" ]]; then
+    if [[ " ${passed_tests[*]} " =~ "ViddePDF-Security-Fat-with-login" ]]; then
 
         CONTAINER_NAME=$(docker-compose -f "./docker/embedded/compose/test_cicd.yml" ps --format '{{.Names}}' --filter "status=running" | head -n1)
 
@@ -922,7 +922,7 @@ main() {
         CUCUMBER_JUNIT_DIR="$PROJECT_ROOT/testing/cucumber/junit"
         mkdir -p "$CUCUMBER_JUNIT_DIR"
         cd "testing/cucumber"
-        start_test_timer "NordPDF-Regression $CONTAINER_NAME"
+        start_test_timer "ViddePDF-Regression $CONTAINER_NAME"
 
         # Snapshot docker log line count before behave so we can extract only behave-window logs
         DOCKER_LOG_BEFORE=$(docker logs "$CONTAINER_NAME" 2>&1 | wc -l)
@@ -967,7 +967,7 @@ main() {
 
             if compare_file_lists "$BEFORE_FILE" "$AFTER_FILE" "$DIFF_FILE" "$CONTAINER_NAME"; then
                 echo "No unexpected temporary files found."
-                passed_tests+=("NordPDF-Regression $CONTAINER_NAME")
+                passed_tests+=("ViddePDF-Regression $CONTAINER_NAME")
             else
                 echo "WARNING: Unexpected temporary files detected after behave tests!"
 
@@ -999,18 +999,18 @@ main() {
                 cp "$DIFF_FILE" "$REPORT_DIR/" 2>/dev/null || true
                 cp "${DIFF_FILE}.tmp" "$REPORT_DIR/files_diff_tmp_matches.txt" 2>/dev/null || true
 
-                test_failure_logs["NordPDF-Regression-Temp-Files"]="$tempfile_log"
-                failed_tests+=("NordPDF-Regression-Temp-Files")
+                test_failure_logs["ViddePDF-Regression-Temp-Files"]="$tempfile_log"
+                failed_tests+=("ViddePDF-Regression-Temp-Files")
             fi
-            passed_tests+=("NordPDF-Regression $CONTAINER_NAME")
+            passed_tests+=("ViddePDF-Regression $CONTAINER_NAME")
         else
             gha_endgroup
-            failed_tests+=("NordPDF-Regression $CONTAINER_NAME")
+            failed_tests+=("ViddePDF-Regression $CONTAINER_NAME")
 
             # Save docker logs from the behave window to a dedicated file
             local cucumber_log="$REPORT_DIR/cucumber-docker-context.log"
             docker logs "$CONTAINER_NAME" 2>&1 | tail -n +"$((DOCKER_LOG_BEFORE + 1))" > "$cucumber_log" 2>/dev/null || true
-            test_failure_logs["NordPDF-Regression $CONTAINER_NAME"]="$cucumber_log"
+            test_failure_logs["ViddePDF-Regression $CONTAINER_NAME"]="$cucumber_log"
 
             gha_group "Docker logs during behave run: $CONTAINER_NAME"
             tail -100 "$cucumber_log"
@@ -1023,7 +1023,7 @@ main() {
             capture_file_list "$CONTAINER_NAME" "$AFTER_FILE"
             compare_file_lists "$BEFORE_FILE" "$AFTER_FILE" "$DIFF_FILE" "$CONTAINER_NAME"
         fi
-        stop_test_timer "NordPDF-Regression $CONTAINER_NAME"
+        stop_test_timer "ViddePDF-Regression $CONTAINER_NAME"
     fi
     # `down` with the override removes the agent bind-mount cleanly. The
     # SIGTERM that `down` sends is what triggers dumponexit=true in the
@@ -1036,7 +1036,7 @@ main() {
     # ==================================================================
     # 4. Disabled Endpoints Test
     # ==================================================================
-    run_tests "NordPDF-Fat-Disable-Endpoints" "./docker/embedded/compose/docker-compose-latest-fat-endpoints-disabled.yml"
+    run_tests "ViddePDF-Fat-Disable-Endpoints" "./docker/embedded/compose/docker-compose-latest-fat-endpoints-disabled.yml"
 
     if should_run_test "Disabled-Endpoints"; then
         start_test_timer "Disabled-Endpoints"
@@ -1053,18 +1053,18 @@ main() {
         stop_test_timer "Disabled-Endpoints"
     fi
 
-    if should_run_test "NordPDF-Fat-Disable-Endpoints-Version-Check"; then
-        start_test_timer "NordPDF-Fat-Disable-Endpoints-Version-Check"
+    if should_run_test "ViddePDF-Fat-Disable-Endpoints-Version-Check"; then
+        start_test_timer "ViddePDF-Fat-Disable-Endpoints-Version-Check"
         echo "Testing version verification..."
-        if verify_app_version "NordPDF-Fat-Disable-Endpoints" "http://localhost:8080"; then
-            passed_tests+=("NordPDF-Fat-Disable-Endpoints-Version-Check")
-            echo "Version verification passed for NordPDF-Fat-Disable-Endpoints"
+        if verify_app_version "ViddePDF-Fat-Disable-Endpoints" "http://localhost:8080"; then
+            passed_tests+=("ViddePDF-Fat-Disable-Endpoints-Version-Check")
+            echo "Version verification passed for ViddePDF-Fat-Disable-Endpoints"
         else
-            failed_tests+=("NordPDF-Fat-Disable-Endpoints-Version-Check")
-            capture_failure_logs "NordPDF-Fat-Disable-Endpoints-Version-Check" "$CURRENT_CONTAINER"
-            echo "Version verification failed for NordPDF-Fat-Disable-Endpoints"
+            failed_tests+=("ViddePDF-Fat-Disable-Endpoints-Version-Check")
+            capture_failure_logs "ViddePDF-Fat-Disable-Endpoints-Version-Check" "$CURRENT_CONTAINER"
+            echo "Version verification failed for ViddePDF-Fat-Disable-Endpoints"
         fi
-        stop_test_timer "NordPDF-Fat-Disable-Endpoints-Version-Check"
+        stop_test_timer "ViddePDF-Fat-Disable-Endpoints-Version-Check"
     fi
 
     docker-compose -f "./docker/embedded/compose/docker-compose-latest-fat-endpoints-disabled.yml" down -v

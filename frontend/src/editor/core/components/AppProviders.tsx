@@ -73,7 +73,7 @@ export function AppProviders({ children }: AppProvidersProps) {
       <BannerProvider>
         <AppConfigLoader />
         <OcrLanguagesPrefetch />
-        {/* Auto-popup on startup when a newer NordPDF release is available.
+        {/* Auto-popup on startup when a newer ViddePDF release is available.
               No-ops inside Tauri — the desktop popup handles that flow. */}
         <UpdateStartupPopup />
         <FileContextProvider enableUrlSync={true} enablePersistence={true}>

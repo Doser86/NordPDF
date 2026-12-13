@@ -8,7 +8,7 @@ const mockProvider: Provider = {
   icon: "key",
   type: "oauth2",
   scope: "Sign-in authentication",
-  documentationUrl: "https://github.com/Doser86/NordPDF",
+  documentationUrl: "https://github.com/Doser86/ViddePDF",
   fields: [
     {
       key: "clientId",

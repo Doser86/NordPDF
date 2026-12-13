@@ -731,7 +731,7 @@ def _valkey_cli(*args):
 
 @given("I have an MCP API key")
 def step_mcp_api_key(context):
-    # mcp.auth.mode=apikey on this stack, so the admin's own NordPDF API key opens /mcp.
+    # mcp.auth.mode=apikey on this stack, so the admin's own ViddePDF API key opens /mcp.
     for path in ("/api/v1/user/get-api-key", "/api/v1/user/update-api-key"):
         r = requests.post(f"{LB_URL}{path}", headers=_auth(context), timeout=15)
         key = r.json().get("apiKey") if r.status_code == 200 else None

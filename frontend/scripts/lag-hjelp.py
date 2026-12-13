@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NordPDF: bygger hjelpesidene (src/editor/core/generated/docsManifest*.json) fra hjelp/<språk>/*.md.
+"""ViddePDF: bygger hjelpesidene (src/editor/core/generated/docsManifest*.json) fra hjelp/<språk>/*.md.
 Kjør: python3 scripts/lag-hjelp.py"""
 import json, os, re, sys
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +21,6 @@ for sprak, fil in (("en", "docsManifest.json"), ("nb", "docsManifest.nb.json")):
     for d in docs.values():
         for lenke in re.findall(r"\]\(doc:([^)]+)\)", d["markdown"]):
             if lenke not in docs: sys.exit(f"død lenke doc:{lenke} i {sprak}/{d['id']}")
-    json.dump({"source": {"repo": "NordPDF", "ref": "", "root": "hjelp"}, "nav": nav, "docs": docs},
+    json.dump({"source": {"repo": "ViddePDF", "ref": "", "root": "hjelp"}, "nav": nav, "docs": docs},
               open(os.path.join(UT, fil), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"ok: {fil} – {len(docs)} sider ({sprak})")

@@ -57,7 +57,7 @@ export const startReportPage = ({
   });
 
   page.drawText(
-    t("validateSignature.report.footer", "Validated via NordPDF"),
+    t("validateSignature.report.footer", "Validated via ViddePDF"),
     {
       x: marginX,
       y: marginY / 2,

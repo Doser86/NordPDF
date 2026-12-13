@@ -218,7 +218,7 @@ function AccountRow({
           <Text size="xs" style={{ color: "var(--c-danger)" }}>
             {t(
               "connectedAccounts.needsReconnect",
-              "NordPDF can no longer reach this account, so pipelines using it are paused.",
+              "ViddePDF can no longer reach this account, so pipelines using it are paused.",
             )}
           </Text>
         )}

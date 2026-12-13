@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "Real MCP client (official @modelcontextprotocol/sdk) used to validate the NordPDF MCP server end-to-end over streamable HTTP.",
+  "description": "Real MCP client (official @modelcontextprotocol/sdk) used to validate the ViddePDF MCP server end-to-end over streamable HTTP.",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0"
   }

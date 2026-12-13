@@ -21,13 +21,13 @@ describe("buildMobileRouteUrl", () => {
   test("routes other mobile pages (mobile-sign) with the base path", () => {
     expect(
       buildMobileRouteUrl({
-        configuredUrl: "https://github.com/Doser86/NordPDF",
+        configuredUrl: "https://github.com/Doser86/ViddePDF",
         sessionId,
-        origin: "https://github.com/Doser86/NordPDF",
+        origin: "https://github.com/Doser86/ViddePDF",
         basePath: "/app",
         routePath: "mobile-sign",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 
   test("configured URL with subpath keeps the route un-doubled", () => {
@@ -59,34 +59,34 @@ describe("buildMobileScannerUrl", () => {
   test("origin-only frontendUrl keeps the app base path (SaaS web regression)", () => {
     expect(
       buildMobileScannerUrl({
-        configuredUrl: "https://github.com/Doser86/NordPDF",
+        configuredUrl: "https://github.com/Doser86/ViddePDF",
         sessionId,
-        origin: "https://github.com/Doser86/NordPDF",
+        origin: "https://github.com/Doser86/ViddePDF",
         basePath: "/app",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 
   test("origin-only frontendUrl with a trailing slash keeps the app base path", () => {
     expect(
       buildMobileScannerUrl({
-        configuredUrl: "https://github.com/Doser86/NordPDF",
+        configuredUrl: "https://github.com/Doser86/ViddePDF",
         sessionId,
-        origin: "https://github.com/Doser86/NordPDF",
+        origin: "https://github.com/Doser86/ViddePDF",
         basePath: "/app",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 
   test("configured URL that already carries the subpath is used verbatim (no doubled base)", () => {
     expect(
       buildMobileScannerUrl({
-        configuredUrl: "https://github.com/Doser86/NordPDF",
+        configuredUrl: "https://github.com/Doser86/ViddePDF",
         sessionId,
         origin: "https://elsewhere.example",
         basePath: "/app",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 
   test("configured URL subpath with trailing slash is normalized", () => {
@@ -116,10 +116,10 @@ describe("buildMobileScannerUrl", () => {
       buildMobileScannerUrl({
         configuredUrl: "   ",
         sessionId,
-        origin: "https://github.com/Doser86/NordPDF",
+        origin: "https://github.com/Doser86/ViddePDF",
         basePath: "/app",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 
   test("custom port (LAN/desktop) is preserved", () => {
@@ -138,10 +138,10 @@ describe("buildMobileScannerUrl", () => {
       buildMobileScannerUrl({
         configuredUrl: "not a url",
         sessionId,
-        origin: "https://github.com/Doser86/NordPDF",
+        origin: "https://github.com/Doser86/ViddePDF",
         basePath: "/app",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 
   test("non-http(s) configured URL is ignored (no javascript: injection)", () => {
@@ -149,9 +149,9 @@ describe("buildMobileScannerUrl", () => {
       buildMobileScannerUrl({
         configuredUrl: "javascript:alert(1)",
         sessionId,
-        origin: "https://github.com/Doser86/NordPDF",
+        origin: "https://github.com/Doser86/ViddePDF",
         basePath: "/app",
       }),
-    ).toBe("https://github.com/Doser86/NordPDF");
+    ).toBe("https://github.com/Doser86/ViddePDF");
   });
 });

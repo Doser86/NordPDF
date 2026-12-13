@@ -1,5 +1,5 @@
 // Updates: the app's own update dialog (frontend UpdateStartupPopup) finds new versions on GitHub Releases
-// (Doser86/NordPDF) and shows what is new. This file lets that dialog download and install through
+// (Doser86/ViddePDF) and shows what is new. This file lets that dialog download and install through
 // electron-updater. Windows and Linux (.deb) install in place; macOS only gets the download page, because
 // Squirrel.Mac refuses to install updates into an unsigned app.
 const { app, ipcMain } = require("electron");

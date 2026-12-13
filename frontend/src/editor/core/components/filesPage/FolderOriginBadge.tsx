@@ -19,7 +19,7 @@ export function FolderOriginBadge({ folder }: { folder: FolderRecord }) {
           )
         : t(
             "filesPage.folderOrigin.serverHint",
-            "A folder stored on the NordPDF server",
+            "A folder stored on the ViddePDF server",
           );
   return (
     <FileOriginBadge

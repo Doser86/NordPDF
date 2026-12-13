@@ -51,7 +51,7 @@ WHERE p.is_default = TRUE
   );
 
 -- ---------------------------------------------------------------------------
--- 1. Test team. The NordPDF backend auto-creates `Default` and
+-- 1. Test team. The ViddePDF backend auto-creates `Default` and
 --    `Internal` teams at boot; we add a third one specifically for the
 --    PAYG scenarios so we can isolate state and assert per-team.
 -- ---------------------------------------------------------------------------

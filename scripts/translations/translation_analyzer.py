@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Translation Analyzer for NordPDF Frontend
+Translation Analyzer for ViddePDF Frontend
 Compares language files against en-US golden truth file.
 """
 

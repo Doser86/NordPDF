@@ -153,7 +153,7 @@ const LanguagePicker: React.FC<LanguagePickerProps> = ({
           }}
           onClick={() =>
             window.open(
-              "https://github.com/Doser86/NordPDF",
+              "https://github.com/Doser86/ViddePDF",
               "_blank",
             )
           }

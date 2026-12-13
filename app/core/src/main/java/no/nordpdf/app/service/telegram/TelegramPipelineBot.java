@@ -120,7 +120,7 @@ public class TelegramPipelineBot extends TelegramLongPollingBot {
                 sendMessage(
                         chatId,
                         """
-                        Welcome to the NordPDF Telegram Bot!
+                        Welcome to the ViddePDF Telegram Bot!
 
                         To get started, please send me a PDF document that you would like to process.
                         Make sure the document is in PDF format.

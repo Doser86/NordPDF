@@ -99,9 +99,9 @@ class FormUtilsTest {
             attachField(setup, checkBox, new PDRectangle(60, 680, 16, 16));
 
             FormUtils.applyFieldValues(
-                    document, Map.of("company", "NordPDF", "subscribed", true), false);
+                    document, Map.of("company", "ViddePDF", "subscribed", true), false);
 
-            assertEquals("NordPDF", textField.getValueAsString());
+            assertEquals("ViddePDF", textField.getValueAsString());
             assertTrue(checkBox.isChecked());
 
             FormUtils.applyFieldValues(document, Map.of("subscribed", false), false);

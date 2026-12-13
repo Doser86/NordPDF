@@ -52,8 +52,8 @@ class SignatureTextWriterTest {
 
     @Test
     void latinUsesOnlyTheRegularFaceAndStaysSmall() throws Exception {
-        Rendered rendered = render("Signed by Anthony NordPDF");
-        assertEquals("Signed by Anthony NordPDF", rendered.text());
+        Rendered rendered = render("Signed by Anthony ViddePDF");
+        assertEquals("Signed by Anthony ViddePDF", rendered.text());
         assertEquals(Set.of("NotoSans-Regular"), rendered.faces());
         assertTrue(rendered.pdf().length < 100_000, "length " + rendered.pdf().length);
     }

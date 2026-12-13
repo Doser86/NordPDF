@@ -1,15 +1,15 @@
-echo "Running NordPDF with DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES} and VERSION_TAG=${VERSION_TAG}"
+echo "Running ViddePDF with DISABLE_ADDITIONAL_FEATURES=${DISABLE_ADDITIONAL_FEATURES} and VERSION_TAG=${VERSION_TAG}"
 # Check for DISABLE_ADDITIONAL_FEATURES and download the appropriate JAR if required
 if [ "$VERSION_TAG" != "alpha" ] && [ "$VERSION_TAG" != "ALPHA" ]; then
     if [ "$DISABLE_ADDITIONAL_FEATURES" = "false" ] || [ "$DISABLE_ADDITIONAL_FEATURES" = "FALSE" ] || [ "$DOCKER_ENABLE_SECURITY" = "true" ] || [ "$DOCKER_ENABLE_SECURITY" = "TRUE" ]; then
         if [ ! -f app-security.jar ]; then
-            echo "Trying to download from: https://github.com/Doser86/NordPDF"
-            curl -L -o app-security.jar https://github.com/Doser86/NordPDF
+            echo "Trying to download from: https://github.com/Doser86/ViddePDF"
+            curl -L -o app-security.jar https://github.com/Doser86/ViddePDF
 
             # If the first download attempt failed, try without the 'v' prefix
             if [ $? -ne 0 ]; then
-                echo "Trying to download from: https://github.com/Doser86/NordPDF"
-                curl -L -o app-security.jar https://github.com/Doser86/NordPDF
+                echo "Trying to download from: https://github.com/Doser86/ViddePDF"
+                curl -L -o app-security.jar https://github.com/Doser86/ViddePDF
             fi
 
             if [ $? -eq 0 ]; then  # checks if curl was successful

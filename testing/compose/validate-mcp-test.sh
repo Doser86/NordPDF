@@ -47,9 +47,9 @@ else
     fail "Keycloak OIDC discovery not reachable"
 fi
 if curl -sf http://localhost:8080/api/v1/info/status 2>/dev/null | grep -q "UP"; then
-    pass "NordPDF is UP"
+    pass "ViddePDF is UP"
 else
-    fail "NordPDF is not UP"
+    fail "ViddePDF is not UP"
 fi
 echo ""
 
@@ -80,7 +80,7 @@ fi
 
 # RFC 9728 path-inserted form: clients derive {origin}/.well-known/oauth-protected-resource/mcp
 # for a resource at /mcp. This must serve the SAME customized metadata; a default document here
-# (no authorization_servers) makes clients fall back to treating NordPDF as its own AS.
+# (no authorization_servers) makes clients fall back to treating ViddePDF as its own AS.
 PRM_SUB=$(curl -s -o /tmp/mcp_prm_sub.json -w "%{http_code}" "${PRM_URL}/mcp")
 PRM_SUB_BODY=$(cat /tmp/mcp_prm_sub.json 2>/dev/null)
 if [ "$PRM_SUB" = "200" ]; then
@@ -192,8 +192,8 @@ else
 fi
 echo ""
 
-# account-binding: valid Keycloak user with no NordPDF account -> 403
-echo -e "${YELLOW}[6] Account-binding rejects users without a NordPDF account${NC}"
+# account-binding: valid Keycloak user with no ViddePDF account -> 403
+echo -e "${YELLOW}[6] Account-binding rejects users without a ViddePDF account${NC}"
 GHOST_TOKEN=$(get_token "ghost@nordpdf.local" "ghostpassword")
 if [ -n "$GHOST_TOKEN" ]; then
     pass "Obtained a valid Keycloak token for ghost@nordpdf.local"
@@ -201,7 +201,7 @@ if [ -n "$GHOST_TOKEN" ]; then
         -H "Content-Type: application/json" \
         -H "Authorization: Bearer $GHOST_TOKEN" -d "$RPC_LIST")
     if [ "$GHOST_CODE" = "403" ]; then
-        pass "Valid token, no NordPDF account -> 403 (account-binding enforced)"
+        pass "Valid token, no ViddePDF account -> 403 (account-binding enforced)"
     else
         fail "ghost user -> $GHOST_CODE (expected 403)"
     fi

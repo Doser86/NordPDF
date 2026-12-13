@@ -57,7 +57,7 @@ import no.nordpdf.common.util.TempFileManager;
 @DisplayName("AutoSplitPdfController additional branch tests")
 class AutoSplitPdfControllerMoreTest {
 
-    private static final String VALID_QR = "https://github.com/Doser86/NordPDF";
+    private static final String VALID_QR = "https://github.com/Doser86/ViddePDF";
 
     @Mock private CustomPDFDocumentFactory pdfDocumentFactory;
     @Mock private TempFileManager tempFileManager;

@@ -1,8 +1,8 @@
-/* NordPDF – samme familieuttrykk som Nordmail («Your mail. Your way.»):
+/* ViddePDF – samme familieuttrykk som Nordmail («Your mail. Your way.»):
    Inter, avrundede hjørner (8 px), indigo #6366F1 + lilla #8B5CF6, mørk bakgrunn #161925 / lys #F8FAFC.
    Tegningsflaten i midten holdes nøytral (hvitt papir, svakt rutenett) slik at strekene og målene leses rent.
-   :not(#nordpdf) gir høy nok prioritet til å slå NordPDF-temaene uansett lasterekkefølge.
-   Forrige stil («Teknisk tegning», IBM Plex, skarpe hjørner) ligger i git før commit «NordPDF: Nordmail-stil». */
+   :not(#nordpdf) gir høy nok prioritet til å slå ViddePDF-temaene uansett lasterekkefølge.
+   Forrige stil («Teknisk tegning», IBM Plex, skarpe hjørner) ligger i git før commit «ViddePDF: Nordmail-stil». */
 html:not(#nordpdf) {
   --font-sans: "Inter Variable", "Inter", "Cantarell", -apple-system, "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
@@ -23,7 +23,7 @@ html:not(#nordpdf) {
   --p-nord-700: #4338ca;
   --nord-secondary: #8b5cf6;
   --nord-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
-  /* Filled accent controls (active tool, toggles) in NordPDF indigo instead of the inherited blue */
+  /* Filled accent controls (active tool, toggles) in ViddePDF indigo instead of the inherited blue */
   --c-accent-solid: #6366f1;
 
   /* Rutenett på tegningsflaten – nøytralt og svakt */

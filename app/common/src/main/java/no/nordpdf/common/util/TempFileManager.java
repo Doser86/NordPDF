@@ -17,7 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import no.nordpdf.common.model.ApplicationProperties;
 
 /**
- * Service for managing temporary files in NordPDF. Provides methods for creating, tracking,
+ * Service for managing temporary files in ViddePDF. Provides methods for creating, tracking,
  * and cleaning up temporary files.
  */
 @Slf4j
@@ -40,7 +40,7 @@ public class TempFileManager {
     }
 
     /**
-     * Create a temporary file with the NordPDF prefix. The file is automatically registered
+     * Create a temporary file with the ViddePDF prefix. The file is automatically registered
      * with the registry.
      *
      * @param suffix The suffix for the temporary file
@@ -66,7 +66,7 @@ public class TempFileManager {
     }
 
     /**
-     * Create a temporary directory with the NordPDF prefix. The directory is automatically
+     * Create a temporary directory with the ViddePDF prefix. The directory is automatically
      * registered with the registry.
      *
      * @return The created temporary directory
@@ -211,7 +211,7 @@ public class TempFileManager {
     }
 
     /**
-     * Generate a unique temporary file name with the NordPDF prefix.
+     * Generate a unique temporary file name with the ViddePDF prefix.
      *
      * @param type Type identifier for the temp file
      * @param extension File extension (without the dot)

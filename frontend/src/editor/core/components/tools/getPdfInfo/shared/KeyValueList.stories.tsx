@@ -14,7 +14,7 @@ export const Default: Story = {
     obj: {
       Title: "Sample Document",
       Author: "Jane Doe",
-      Producer: "NordPDF",
+      Producer: "ViddePDF",
       CreationDate: "2026-01-15",
     },
   },

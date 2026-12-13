@@ -33,7 +33,7 @@ class PdfMetadataServiceTest {
     @Mock private ApplicationProperties applicationProperties;
     @Mock private UserServiceInterface userService;
     private PdfMetadataService pdfMetadataService;
-    private static final String NORDPDF_LABEL = "NordPDF";
+    private static final String NORDPDF_LABEL = "ViddePDF";
 
     @BeforeEach
     void setUp() {

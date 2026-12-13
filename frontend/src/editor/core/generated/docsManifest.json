@@ -1,6 +1,6 @@
 {
  "source": {
-  "repo": "NordPDF",
+  "repo": "ViddePDF",
   "ref": "",
   "root": "hjelp"
  },
@@ -12,7 +12,7 @@
    "items": [
     {
      "id": "velkommen",
-     "label": "Welcome to NordPDF"
+     "label": "Welcome to ViddePDF"
     },
     {
      "id": "filer",
@@ -60,12 +60,12 @@
   },
   {
    "id": "om",
-   "label": "About NordPDF",
+   "label": "About ViddePDF",
    "icon": "ℹ",
    "items": [
     {
      "id": "om",
-     "label": "About NordPDF"
+     "label": "About ViddePDF"
     }
    ]
   }
@@ -73,10 +73,10 @@
  "docs": {
   "velkommen": {
    "id": "velkommen",
-   "title": "Welcome to NordPDF",
+   "title": "Welcome to ViddePDF",
    "description": "A free PDF program that runs on your own computer",
    "section": "kom-i-gang",
-   "markdown": "NordPDF is a free program for reading, editing, combining, converting and measuring PDF files. Everything happens on your own computer – your files are not sent anywhere.\n\n## How the program is laid out\n\n- **Left menu** – the tools, grouped by what they do (combine, convert, security etc.).\n- **Workspace** – your files are shown here. Switch between *Viewer* (read one file), page overview and file overview at the top.\n- **Search** (Ctrl+K) – quickly find a tool, a file or a help page.\n\n## First steps\n\n1. Drag a PDF into the window, or press **＋** in the file library.\n2. Choose a tool in the menu on the left.\n3. Save or download the result.\n\nSee [Files](doc:filer) and [Tools](doc:verktoy) for more.\n",
+   "markdown": "ViddePDF is a free program for reading, editing, combining, converting and measuring PDF files. Everything happens on your own computer – your files are not sent anywhere.\n\n## How the program is laid out\n\n- **Left menu** – the tools, grouped by what they do (combine, convert, security etc.).\n- **Workspace** – your files are shown here. Switch between *Viewer* (read one file), page overview and file overview at the top.\n- **Search** (Ctrl+K) – quickly find a tool, a file or a help page.\n\n## First steps\n\n1. Drag a PDF into the window, or press **＋** in the file library.\n2. Choose a tool in the menu on the left.\n3. Save or download the result.\n\nSee [Files](doc:filer) and [Tools](doc:verktoy) for more.\n",
    "sourcePath": "hjelp/en/velkommen.md",
    "editUrl": ""
   },
@@ -85,7 +85,7 @@
    "title": "Opening and saving files",
    "description": "The file library, several files at once and downloading",
    "section": "kom-i-gang",
-   "markdown": "## Opening files\n\n- Drag files into the window, or use **＋** in *PDF Library*.\n- You can have several files open at once. The tick in front of a file shows which files a tool will be used on.\n\n## Saving\n\n- Use the download button at the top right to save the file you are working on.\n- Changes made by a tool can be undone while the file is open.\n\n## Privacy\n\nFiles are processed locally on your computer. NordPDF does not send out any files, statistics or usage data.\n",
+   "markdown": "## Opening files\n\n- Drag files into the window, or use **＋** in *PDF Library*.\n- You can have several files open at once. The tick in front of a file shows which files a tool will be used on.\n\n## Saving\n\n- Use the download button at the top right to save the file you are working on.\n- Changes made by a tool can be undone while the file is open.\n\n## Privacy\n\nFiles are processed locally on your computer. ViddePDF does not send out any files, statistics or usage data.\n",
    "sourcePath": "hjelp/en/filer.md",
    "editUrl": ""
   },
@@ -139,16 +139,16 @@
    "title": "Measuring – groups, editing and export",
    "description": "Organise measurements and get them into Excel",
    "section": "maling",
-   "markdown": "## Groups\n\nNew measurements go into the group chosen under **Active group for new measurements**. Create groups with **+ New group** – each group has its own colour and is totalled separately.\n\n## Changing a measurement\n\n- Click a measurement to select it.\n- **Right-click** opens a menu to move it, change its group or delete it.\n- **Delete** removes the selected measurement.\n\n## Excel\n\nChoose what to include under **Excel export** and press **Download Excel (.xlsx)**. With \"All groups\" each group gets its own sheet.\n\nMeasurements are stored in the PDF file when you download it, and are there again the next time it is opened in NordPDF.\n",
+   "markdown": "## Groups\n\nNew measurements go into the group chosen under **Active group for new measurements**. Create groups with **+ New group** – each group has its own colour and is totalled separately.\n\n## Changing a measurement\n\n- Click a measurement to select it.\n- **Right-click** opens a menu to move it, change its group or delete it.\n- **Delete** removes the selected measurement.\n\n## Excel\n\nChoose what to include under **Excel export** and press **Download Excel (.xlsx)**. With \"All groups\" each group gets its own sheet.\n\nMeasurements are stored in the PDF file when you download it, and are there again the next time it is opened in ViddePDF.\n",
    "sourcePath": "hjelp/en/maling-grupper.md",
    "editUrl": ""
   },
   "om": {
    "id": "om",
-   "title": "About NordPDF",
+   "title": "About ViddePDF",
    "description": "Free and open source",
    "section": "om",
-   "markdown": "NordPDF is free and built on open source code under the MIT licence. The licence text is included with the program.\n\n- No account, no subscription and no payment features.\n- Your files are processed locally and are not sent out.\n- The program does not track you or collect usage statistics.\n",
+   "markdown": "ViddePDF is free and built on open source code under the MIT licence. The licence text is included with the program.\n\n- No account, no subscription and no payment features.\n- Your files are processed locally and are not sent out.\n- The program does not track you or collect usage statistics.\n",
    "sourcePath": "hjelp/en/om.md",
    "editUrl": ""
   }

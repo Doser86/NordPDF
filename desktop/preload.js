@@ -15,7 +15,7 @@ contextBridge.exposeInMainWorld("nordpdfOppdatering", {
   },
 });
 
-// PDFs opened from the file manager (NordPDF as the default PDF app); see frontend DesktopFileOpener.
+// PDFs opened from the file manager (ViddePDF as the default PDF app); see frontend DesktopFileOpener.
 contextBridge.exposeInMainWorld("nordpdfFiler", {
   hentVentende: () => ipcRenderer.invoke("filer:ventende"),
   paFiler: (cb) => {

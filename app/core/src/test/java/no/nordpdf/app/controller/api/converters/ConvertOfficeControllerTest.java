@@ -198,7 +198,7 @@ class ConvertOfficeControllerTest {
     }
 
     @Nested
-    @DisplayName("NordPDF Office Convert")
+    @DisplayName("ViddePDF Office Convert")
     class InProcess {
 
         @Test

@@ -58,7 +58,7 @@ class SpringDocConfigTest {
 
             OpenAPI openApi = applyCustomizers(api);
 
-            assertThat(openApi.getInfo().getTitle()).isEqualTo("NordPDF - Processing API");
+            assertThat(openApi.getInfo().getTitle()).isEqualTo("ViddePDF - Processing API");
             assertThat(openApi.getInfo().getDescription()).contains("PDF");
         }
     }
@@ -85,7 +85,7 @@ class SpringDocConfigTest {
 
             OpenAPI openApi = applyCustomizers(api);
 
-            assertThat(openApi.getInfo().getTitle()).isEqualTo("NordPDF - Management API");
+            assertThat(openApi.getInfo().getTitle()).isEqualTo("ViddePDF - Management API");
             assertThat(openApi.getInfo().getDescription()).isNotBlank();
         }
     }
@@ -112,7 +112,7 @@ class SpringDocConfigTest {
 
             OpenAPI openApi = applyCustomizers(api);
 
-            assertThat(openApi.getInfo().getTitle()).isEqualTo("NordPDF - System API");
+            assertThat(openApi.getInfo().getTitle()).isEqualTo("ViddePDF - System API");
             assertThat(openApi.getInfo().getDescription()).isNotBlank();
         }
     }
