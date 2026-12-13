@@ -6,12 +6,12 @@
 <p align="center"><b>Free, private PDF tool with measurement in drawings.</b><br>For Windows, Mac and Linux.</p>
 
 <p align="center">
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.0/ViddePDF-0.7.0-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.0/ViddePDF-0.7.0-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.0/ViddePDF-0.7.0-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.0/ViddePDF-0.7.0-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.1/ViddePDF-0.7.1-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.1/ViddePDF-0.7.1-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.1/ViddePDF-0.7.1-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.7.1/ViddePDF-0.7.1-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
 </p>
-<p align="center"><sub>Version 0.7.0 · <a href="https://github.com/Doser86/ViddePDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/ViddePDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
+<p align="center"><sub>Version 0.7.1 · <a href="https://github.com/Doser86/ViddePDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/ViddePDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
 
 ![ViddePDF – measuring in a drawing](docs/skjermbilder/maling.png)
 
